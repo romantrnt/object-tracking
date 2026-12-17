@@ -59,7 +59,7 @@ fn sample(f: &mut Frame, i: i32, k: i32, p: V, noise_scale: f64) {
 #[no_mangle]
 pub extern "C" fn simulate(frozen: i32, scene: i32, lag: i32) -> *mut f64 {
     lab(
-        frozen, lag, 0, 0, 0, 5., 3., 4., 2., 4000, 6000, 1., 1., 5., 5., 1.5, 0., 0., 0., scene,
+        frozen, lag, 0, 0, 0, 5., 3., 4., 2., 4000, 6000, 1., 1., 5., 5., 1.5, 0., 0., 0., scene, 0,
     )
 }
 #[no_mangle]
@@ -84,6 +84,7 @@ pub extern "C" fn lab(
     pitch: f64,
     roll: f64,
     scene: i32,
+    covered: i32,
 ) -> *mut f64 {
     let n = 6001;
     let mut frames = vec![Frame::default(); n];
@@ -112,12 +113,7 @@ pub extern "C" fn lab(
             } else {
                 0
             };
-            if views.count_ones() < 2 {
-                mask |= 1
-            }
-            if (views & 15) == 0 {
-                mask |= 2
-            }
+            mask |= room::optical_loss(views, covered);
             if (511 & !off).count_ones() < 4 {
                 mask |= 4
             }

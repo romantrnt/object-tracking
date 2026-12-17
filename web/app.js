@@ -25,7 +25,10 @@ $('step').onclick=()=>{playing=false;frame=Math.min(6000,Math.round(frame)+10);u
 $('seek').oninput=()=>{playing=false;frame=+$('seek').value;update()};
 $('speed').onclick=()=>{rate=rate==1?.25:rate==.25?.5:rate==.5?2:1;update()};
 window.onkeydown=e=>{if(e.code==='Space'&&!['INPUT','BUTTON','SUMMARY'].includes(e.target.tagName)){e.preventDefault();$('play').click()}};
-$('csv').onclick=()=>{let rows=['time_ms,true_x,true_y,true_z,true_yaw,true_pitch,true_roll,x,y,z,yaw,pitch,roll,real_u,real_v,u,v,tip_mm,wall_mm,optical_age_ms,frozen_mask'];for(let i=0;i<=6000;i++)rows.push(i*2+','+data.slice(i*20,i*20+20).join(','));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='object-'+frozen+'-'+$('lag').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('csv').onclick=()=>{let rows=['time_ms,true_x,true_y,true_z,true_yaw,true_pitch,true_roll,x,y,z,yaw,pitch,roll,real_u,real_v,u,v,tip_mm,wall_mm,optical_age_ms,loss_mask,covered_mask,powered_mask,geometric_view_mask,lighthouse_views,camera_views,age_ok,wall_output'];for(let i=0;i<=6000;i++){
+ const d=data.subarray(i*20,i*20+20),seen=visibility(d),ok=d[18]<=80;
+ rows.push([i*2,...d,covered,511&~off,seen,d[19]&2?0:pop(seen&15),d[19]&1?0:pop(seen),+ok,+(ok&&d[14]>=0&&d[14]<=10&&d[15]>=0&&d[15]<=3)].join(','))
+}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='tracking-'+covered+'-'+frozen+'-'+off+'-'+$('lag').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 function canvas(id){let c=$(id),w=c.clientWidth,h=c.clientHeight,r=Math.min(2,devicePixelRatio),g=c.getContext('2d');if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.lineCap='round';g.lineJoin='round';
 function line(a,color,width=1,dash=[],fill=false){g.beginPath();a.forEach(([x,y])=>g.lineTo(x,y));g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke();if(fill){g.fillStyle=fill;g.fill()}}
 function dot([x,y],s,col){g.fillStyle=col;g.beginPath();g.arc(x,y,s,0,7);g.fill()}
@@ -90,4 +93,4 @@ let vals=[0,1,2].map(i=>rust.advance(pt,i?.06:0,i===2?dt:0));
 for(let i=0;i<3;i++){let y=35+65*i;line([[20,y],[w-20,y]],grid,1);dot([w/2+vals[i]*w*.39,y],7,[W,B,G][i])}
 let x=w/2+vals[0]*w*.39;line([[x,35],[x,177]],D,1,[3,4]);$('pe').textContent='Δ = '+mm(Math.abs(vals[0]-vals[2])*500)}
 let last=performance.now();function tick(t){if(playing){frame=(frame+Math.min(100,t-last)*.5*rate)%6001;render()}if(runP)pt+=Math.min(100,t-last)*.0005;predict();last=t;requestAnimationFrame(tick)}
-window.onresize=()=>{render();diagrams();paint()};group('sections',0);model();example();let initial=0;try{initial=Number(localStorage.getItem('otLanguage'))||0}catch{}translate(initial);requestAnimationFrame(tick);
+window.onresize=()=>{render();diagrams();paint()};group('sections',0);model();example();let initial=0;try{initial=Number(localStorage.getItem('otLanguage'))||0}catch{}translate(initial);restoreScene();requestAnimationFrame(tick);

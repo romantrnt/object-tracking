@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Object Tracking</title><style>@@STYLE@@</style>
 <header><a class="brand" href="#room"><svg viewBox="0 0 32 32" width="33" height="33"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M16 1v16l14 8M16 17L2 25M2 13l14-8 14 8-14 8Z"/><circle cx="16" cy="17" r="3.5" fill="var(--m)"/></svg>Object Tracking</a>
-<nav><a href="#room">Experiment|Эксперимент|实验</a><a href="#geometry">Geometry|Геометрия|几何</a><a href="#timing">Timing|Время|时间</a><a href="#guide">Research|Исследования|研究</a></nav>
+<nav><a href="#room">Experiment|Эксперимент|实验</a><a href="#infrared">Infrared|ИК-свет|红外光</a><a href="#geometry">Geometry|Геометрия|几何</a><a href="#timing">Timing|Время|时间</a><a href="#guide">Research|Исследования|研究</a></nav>
 <div class="choices"><button id="theme"></button><button id="flag"></button><a href="Object-Tracking-EN.pdf" id="pdf" download>PDF ↓</a></div></header><main>
 <section id="room">
 <div class="eyeline"><h1>Where does the tip point?|Куда направлен объект?|尖端指向哪里？</h1>
@@ -10,7 +10,9 @@
 <div class="lab"><div class="viewer">
 <div class="overlay"><div><strong id="status"></strong><span id="counts"></span></div><div class="zooms"><button id="less">−</button><button id="view">1×</button><button id="more">+</button></div></div>
 <canvas id="scene" aria-label="3D"></canvas>
-<div class="nodekey"><span><b>IR</b> <i>camera|камера|相机</i></span><span><b>U</b> UWB</span><span><b>L</b> Lighthouse</span><span><b>D*</b> Orbbec RGB-D</span><span><b>S</b> <i>sync|синхронизация|同步</i></span></div>
+<div id="beams"><div id="routes" class="tabs"><button>Both|Оба|两路</button><button class="k2">Valve → Tundra</button><button class="k0">LED → IR</button></div><a href="#infrared">How it works ↓|Как это работает ↓|原理 ↓</a></div>
+<div id="beamStats"><span class="k2"><i>Laser sweeps|Развёртки Valve|激光扫描</i> <output id="down"></output></span><span class="k0"><i>LED views|Камеры с обзором|可见相机</i> <output id="up"></output></span></div>
+<div class="nodekey"><span><b class="k0">IR</b> <i>camera|камера|相机</i></span><span><b class="k1">U</b> UWB</span><span><b class="k2">L</b> Lighthouse</span><span><b class="k3">D*</b> Orbbec RGB-D</span><span><b class="k4">S</b> <i>sync|синхронизация|同步</i></span></div>
 <div id="inspector"></div><div id="hint"></div>
 <div class="line controls"><button id="play"></button><button id="step">+20 ms</button><input type="range" id="seek" min="0" max="6000" value="1600" aria-label="t"><output id="time"></output><button id="speed">1×</button></div>
 </div>
@@ -38,15 +40,53 @@
 <div class="pane" id="install" hidden><div id="picker"></div><div id="mountCard"></div><button id="power"></button></div><div class="metrics"><div><span>Tip error|Ошибка XYZ|尖端误差</span><output id="err"></output></div><div><span>Wall error|Промах|落点误差</span><output id="miss"></output></div></div>
 </aside></div>
 <div class="plot">
-<div class="line legend"><strong>Tracking error|Ошибка трекинга|跟踪误差</strong><div><span class="mint">● Tip|● Конец|● 尖端</span><span class="gold">● Wall|● Стена|● 墙面</span><span class="red">20 mm</span></div><button id="csv">CSV ↓</button></div>
+<div class="line legend"><strong>Tracking error|Ошибка трекинга|跟踪误差</strong><div><span class="mint">● Tip|● Конец|● 尖端</span><span class="gold">● Wall|● Стена|● 墙面</span><span class="red">20 mm</span></div><button id="share">Copy scene|Ссылка на сцену|复制场景</button><button id="csv">CSV ↓</button></div>
 <canvas id="chart"></canvas>
-<div id="stats"></div></div>
+<div id="stats"></div><input id="linkOut" readonly hidden aria-label="URL"></div>
 <div class="experiment"><div><h2>Which sensors can see it?|Какие датчики видят объект?|哪些传感器看得见？</h2><p>Choose a mount to inspect the optical path. D* marks a reserved depth camera position. S is the active marker sync base. The map counts unobstructed rays at the current tip height. Each mount is an ideal observer with no lens or range limit.|Выбери узел для разбора луча. D* — место для дополнительной камеры глубины. S — база синхронизации активных меток. Карта считает открытые направления на высоте наконечника. В этой модели у оптики нет ограничений по углу обзора и дальности.|选取节点检查光路。D* 是深度相机的预留位置，S 表示主动标记同步基站。覆盖图统计当前尖端高度的可见射线，暂不考虑镜头视场与量程。</p><canvas id="plan"></canvas></div><div><div id="sensorTable"></div><p id="explain"></p></div></div>
 <details><summary>Assumptions and limits|Условия и ограничения модели|模型假设与局限</summary>
 <p>Rust computes 6,001 samples. Dragging a manual pose sets the reference for the entire run. The screen is 7 cm thick, the block is 46 cm thick. Both obstruct optics only. Two views enable the IR channel, one upper mount enables Lighthouse and four powered nodes enable UWB. This optimistic rule tests occlusion only. It cannot certify actual pose quality.|Rust рассчитывает 6001 отсчёт. В ручном режиме выбранная поза задана на весь прогон. Толщина ширмы 7 см, блока 46 см. Они перекрывают только оптику. Для ИК в модели достаточно двух открытых лучей, для Lighthouse одного верхнего узла, для UWB четырёх включённых узлов. Это упрощённая проверка видимости. Реальная точность позы зависит ещё и от геометрии меток и помех.|Rust 计算 6001 个采样点。手动模式将给定姿态应用于整段实验。屏风厚 7 厘米，方块厚 46 厘米，两者仅阻断光学信号。模型假定红外需要两个视角，灯塔需要一个上方节点，UWB 需要四个通电节点。这只是可见性测试，不能验证真实位姿精度。</p>
 <p>The model samples synthetic inertial changes at 500 Hz, camera poses at 125 Hz, Lighthouse at 100 Hz and radio fixes at 20 Hz. Delays are 8 ms, 12 ms and the selected UWB delay. Fixed gains, deterministic noise and a perfect initial pose make runs repeatable. A freeze suppresses fresh measurements. After 80 ms without optics, ink stops while error estimates continue. These are illustrative settings, not device benchmarks.|Модель получает инерциальные приращения при 500 Гц, позу камер при 125 Гц, Lighthouse при 100 Гц и радиопозицию при 20 Гц. Задержки составляют 8 мс, 12 мс и выбранное значение UWB. Веса фиксированы, ошибки повторяемы, старт идеален. Заморозка убирает новые измерения. Через 80 мс без оптики штрих прерывается, расчёт ошибок продолжается. Все числа заданы для опыта, реальное оборудование здесь не измерялось.|仿真使用 500 Hz 惯性增量、125 Hz 相机位姿、100 Hz 灯塔位姿和 20 Hz 无线定位。延迟分别为 8 毫秒、12 毫秒和设定的 UWB 延迟。采用固定增益、确定性噪声和理想初值。冻结时没有新观测。光学数据中断超过 80 毫秒后停笔，继续计算误差。数值均为仿真假设，不代表设备实测性能。</p>
 </details></section>
 
+<section id="infrared">
+<div class="eyeline"><h2>Two directions of infrared light|Два направления ИК-света|红外光的两个方向</h2><button id="returnRoom">Show N1 in the room|Показать N1 в комнате|在房间中显示 N1</button></div>
+<p class="intro">One object carries both a receiver and a set of emitters. On the room side, the laser station and the IR camera are separate devices. The two colours show the direction of travel.|В одном корпусе стоят фотодатчики и отдельная группа светодиодов. По другую сторону комнаты станция Valve и ИК-камера тоже работают по отдельности. Цвет показывает, откуда идёт свет.|物体上同时安装光敏元件和独立的发光阵列。房间里的 Valve 基站与红外相机也是独立设备。颜色标识光线方向。</p>
+<div class="opt-layout"><div>
+<div class="optrow k2"><strong>Valve Lighthouse</strong><span>laser sweep →|лазерная развёртка →|激光扫描 →</span><strong>Tundra</strong></div>
+<svg id="optical" viewBox="0 0 580 264" role="img" aria-label="Valve → Tundra, LED → IR">
+<defs><pattern id="pattern" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M0 0H17V17" stroke="currentColor" fill="none" stroke-width=".45" opacity=".18"/></pattern></defs>
+<path fill="url(#pattern)" d="M0 0H580V264H0z"/>
+<g fill="var(--bg)" stroke="currentColor" stroke-width="1.7">
+<path d="M21 25h7v76h-7zM21 169h7v70h-7zM28 63h18M28 204h18"/>
+<rect x="45" y="34" width="63" height="60" rx="8"/><path d="M56 34v60M93 34v60M61 44h26v40H61z" fill="var(--p)"/>
+<rect x="44" y="180" width="56" height="48" rx="4"/><path d="M100 193h11v23h-11zM111 187h12v34h-12zM51 189h32m-32 6h32m-32 6h32"/>
+<path d="M486 40l12-25 12 25v189q-12 14-24 0z" fill="var(--p)"/>
+<path d="M486 41h24M486 220h24M486 142h24M486 149h24M486 156h24"/>
+<rect x="452" y="49" width="67" height="46" rx="12"/><path d="M462 59l9 13-9 13M500 61h8v18h-8" stroke-width="1"/>
+<path d="M463 184l24-11 32 9v34l-25 10-31-10z"/>
+</g>
+<g class="k2" fill="currentColor"><circle cx="461" cy="62" r="3.7"/><circle cx="461" cy="81" r="3.7"/><circle cx="477" cy="71" r="3.7"/><rect x="101" y="45" width="5" height="37" rx="2"/></g>
+<g class="k0" fill="currentColor"><circle cx="469" cy="188" r="4"/><circle cx="480" cy="210" r="4"/><circle cx="467" cy="204" r="3"/><circle cx="502" cy="197" r="3.5"/><rect x="119" y="189" width="4" height="30" rx="2"/></g>
+<g class="beam k2" fill="currentColor"><path d="M108 64L452 48V95Z" opacity=".08"/><path d="M108 64L452 70" fill="none" stroke="currentColor" stroke-width="2"/><path d="M291 67l-16-8v16z"/><circle class="to" r="4" cx="110" cy="64"/></g>
+<g class="beam k0" fill="currentColor"><path d="M124 205L464 188M124 205L465 205M124 205L478 210" stroke="currentColor" stroke-dasharray="6 5" stroke-width="1.4"/><path d="M261 205l16-8v16z"/><circle class="back" r="4" cx="462" cy="205"/></g>
+<g fill="var(--red)" class="coverT"><rect x="443" y="46" width="35" height="51" rx="4"/></g>
+<g fill="var(--red)" class="coverL"><rect x="452" y="174" width="65" height="50" rx="5"/></g>
+<g font-family="CM,serif" font-size="18" font-style="italic" fill="currentColor"><text x="69" y="139">Nᵢ</text><text x="535" y="76">tᵢ</text><text x="532" y="210">LED</text><text x="101" y="246">(u, v)</text></g>
+</svg>
+<div class="optrow k0"><strong>IR camera|ИК-камера|红外相机</strong><span>← marker light|← свет меток|← 标记光</span><strong>IR LEDs|ИК-диоды|红外灯</strong></div>
+</div>
+<div class="shutters"><h3>Cover one side|Закрой один канал|遮挡一条光路</h3>
+<p>These controls affect the whole run. The clock, screen and enabled mounts are shared with the room above.|Эти кнопки меняют весь прогон. Время, ширма и работающие узлы общие со сценой выше.|这些控件作用于整个实验，与上方房间共用时间、屏风和节点开关。</p>
+<div id="cover"><button><span>Cover Tundra|Закрыть Tundra|遮住 Tundra</span><output class="k2" id="down2"></output></button><button><span>Cover LEDs|Закрыть диоды|遮住发光点</span><output class="k0" id="up2"></output></button></div>
+<button id="bothOff"></button><div class="trial"><span>Peak tip error|Пик ошибки XYZ|尖端峰值</span><output id="trialPeak"></output><span>Optical age over 80 ms|Без оптики дольше 80 мс|光学数据超时</span><output id="trialDrop"></output></div><p id="verdict" aria-live="polite"></p></div></div>
+<div class="methods">
+<article><h3 class="k2">Valve → Tundra</h3><p>The base sweeps a coded laser plane. Tundra records when light crosses each sensor. SteamVR estimates pose from these times and the sensor layout.|База проводит по комнате кодированной лазерной плоскостью. Датчики Tundra фиксируют моменты прохождения света. По ним и известной форме трекера SteamVR оценивает позу.|基站发出编码激光扫描面。Tundra 记录光扫过每个传感器的时刻。SteamVR 根据时间和传感器布局估计位姿。</p><a href="https://www.valvesoftware.com/en/index/base-stations">Valve ↗</a></article>
+<article><h3 class="k0">Touch Plus → Quest 3</h3><p>Headset cameras observe the controller’s IR LEDs. Inertial measurements help between images. The headset moves with the user.|Камеры шлема видят ИК-диоды контроллера. Между кадрами помогают инерциальные измерения. Камеры движутся вместе с головой.|头显相机观测控制器的红外发光点。惯性测量补充帧间信息。相机随头部一起移动。</p><a href="https://developers.meta.com/vr/design/controllers-technology/">Meta ↗</a></article>
+<article><h3>Our fixed cameras|Наши стационарные камеры|本方案的固定相机</h3><p>We use our own marker array and cameras fixed to the room. We align two poses in space and time. Neither device replies to the other. Both paths can be blocked at once.|Мы ставим свои метки и закрепляем камеры в комнате. Две оценки позы сводим по координатам и времени. Диоды не отвечают на импульс Valve. Ткань может перекрыть оба пути сразу.|本方案使用独立标记阵列与固定在房间内的相机。两组位姿按空间和时间对齐。两路光并非应答关系，织物可能同时遮挡二者。</p><a href="https://docs.optitrack.com/virtual-reality/active-marker-tracking">OptiTrack ↗</a></article>
+</div>
+<p class="fine">The drawing separates the paths for clarity. Rates and colours are illustrative. It demonstrates documented principles without emulating proprietary firmware.|На схеме пути разнесены для наглядности. Цвета и скорость условны. Модель иллюстрирует опубликованные принципы работы. Закрытые прошивки и алгоритмы устройств мы не воспроизводили.|为便于阅读，图中两条光路分开显示，颜色和速度仅作示意。本模型演示公开原理，未复刻专有固件与算法。</p>
+</section>
 <section id="geometry" class="split">
 <div><h2>One active end|Один рабочий конец|单个工作端</h2>
 <p>The controller pivots around C = (5, 5, 1.5) m. Only the end marked P emits the virtual ray. Roll rotates the side mark while the target stays fixed.|Контроллер вращается вокруг центра C = (5, 5, 1,5) м. Виртуальный луч выходит только из конца P. При крене боковая метка поворачивается, а цель остаётся на месте.|控制器绕中心 C = (5, 5, 1.5) 米旋转。虚拟射线仅从 P 端发出。横滚会转动侧面标记，但不会改变落点。</p>
@@ -67,7 +107,7 @@
 <label><span>Tilt|Наклон|倾角</span><output id="inclVal"></output><input id="incl" type="range" min="0" max="60" value="0"></label></div>
 <div><canvas id="rays"></canvas><div class="eq" id="hit"></div></div></section>
 <section class="split"><div><h2>Aiming ahead|Прогноз к показу|显示时刻预测</h2>
-<p>White marks the current position. Blue lags behind by 60 ms. Ochre continues at the last measured speed. Set the horizon to 60 ms and watch the overshoot at the turn.|Белая точка показывает текущее положение. Синяя запаздывает на 60 мс. Жёлтая продолжает движение с последней известной скоростью. Выставь прогноз 60 мс и посмотри, что случится на развороте.|白点表示当前位置，蓝点滞后 60 毫秒，金点按最近速度外推。将预测时长调到 60 毫秒，观察转向处的过冲。</p>
+<p>The top point marks the current position. The middle point lags by 60 ms. Ochre continues at the last measured speed. Set the horizon to 60 ms and watch the overshoot at the turn.|Верхняя точка показывает текущее положение. Средняя запаздывает на 60 мс. Жёлтая продолжает движение с последней известной скоростью. Выставь прогноз 60 мс и посмотри, что случится на развороте.|上方点表示当前位置，中间点滞后 60 毫秒，金点按最近速度外推。将预测时长调到 60 毫秒，观察转向处的过冲。</p>
 <label><span>Prediction horizon|Горизонт прогноза|预测时长</span><output id="aheadV"></output><input id="ahead" type="range" min="0" max="160" value="60" step="5"></label><button id="freezeP"></button></div>
 <div><canvas id="prediction" style="height:200px"></canvas><div id="pe" class="eq"></div></div></section>
 <section id="draw"><h2>From samples to ink|От точек к штриху|从采样到笔迹</h2>

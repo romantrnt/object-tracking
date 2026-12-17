@@ -1,0 +1,26 @@
+[
+  {
+    "covered": 0,
+    "peak": 5.239385122202992,
+    "valid": 6001,
+    "firstGap": null
+  },
+  {
+    "covered": 2,
+    "peak": 5.72266231553629,
+    "valid": 6001,
+    "firstGap": null
+  },
+  {
+    "covered": 1,
+    "peak": 10.019392085420439,
+    "valid": 6001,
+    "firstGap": null
+  },
+  {
+    "covered": 3,
+    "peak": 17083.16336055455,
+    "valid": 41,
+    "firstGap": 82
+  }
+]

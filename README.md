@@ -2,7 +2,9 @@
 
 How do you track one end of a moving rigid body, identify its pointing direction and locate the corresponding point on a wall? This study follows one signal from a physical sensor to a rendered pixel. Its central question is whether the **maximum 3D tip error can stay below 20 mm** across a 10 m × 10 m room when other people or fabric interrupt the view.
 
-**27-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Interactive experiment · English, Русский, 中文](dist/index.html) · [Reproduction data](docs/peaks.csv) · [Field protocol](docs/fieldwork.md)
+[**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
+
+**28-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Field protocol](docs/fieldwork.md)
 
 ![Nine mounts and the oriented object in a room](docs/figures/room.png)
 
@@ -40,6 +42,12 @@ Under **Scene**, choose **Manual** and **Screen**, then open **Coverage**. Set t
 
 The printed maps sample 40 × 40 cells at each height. With a screen 6 m wide and 2.4 m high centred at (5, 3.4), the 1.5 m slice contains 558 exterior cells with fewer than six unobstructed sightlines. Twenty-four cell centres lie inside the material. The model does not measure field of view, marker-facing constraints, multipath or triangulation quality. Two clear views enable the synthetic IR stream, one clear upper mount enables Lighthouse, and four powered anchors enable UWB.
 
+### Share a failure frame
+
+Pause or select **Inspect peak**. **Copy scene** saves a URL that restores the frame, camera, mask, obstacle, controller pose, language, playback speed and sensor settings. It opens paused. The link contains numeric simulation parameters only. No device data is uploaded.
+
+The CSV has 6,001 rows at 2 ms intervals. Positions are in metres and angles in radians. The loss mask uses IR = 1, Lighthouse = 2, UWB = 4, IMU = 8. The powered and line-of-sight masks use bit 0 for N1 through bit 8 for N9. A clear line does not guarantee a usable optical measurement. Compare the last two columns to distinguish the optical age gate from a valid wall intersection.
+
 ## Three points and one direction
 
 ![Single active end, centre and wall hit](docs/figures/axis.png)
@@ -76,12 +84,20 @@ The model assumes a 3 m ceiling. The hardware layout needs a site survey. Coordi
 
 The bottom units need impact protection. Keep radio antennas clear of metal, isolate mounts from vibration, and survey the optical centre of each instrument. The centre point alone is insufficient for selecting optics. Validate the full height range, edges and corners with several actual grips and under occlusion.
 
-### Two optical paths
+### Two optical paths at the same mount
 
 ![Opposite optical paths](docs/figures/optics.png)
 
 * **Station to object.** [Valve](https://www.valvesoftware.com/en/index/base-stations) emits sweeping beams. [Tundra](https://tundra-labs.github.io/tundra-tracker-docs/tracker_hardware/) detects their passage on the moving body. Check [base station generation and range](https://business.vive.com/ca/support/vive-pro/faq/considerations-to-make-when-installing-more-than-two-base-stations.html) before extending an existing pair.
 * **Object to cameras.** An asymmetric array of active IR LEDs is observed from synchronized views. Start with [OptiTrack's active marker guide](https://docs.optitrack.com/virtual-reality/active-marker-tracking) and [PrimeX 22 specifications](https://www.optitrack.com/cameras/primex-22/specs). Confirm compatibility, optical interference and timing on a small rig first.
+
+The [Meta controller reference](https://developers.meta.com/vr/design/controllers-technology/) describes headset cameras observing IR LEDs on a moving controller. Here the cameras are fixed to the room. We implement the published optical principle with a dedicated marker set. No Meta or Valve firmware has been reverse engineered, and the demo has no direct device connection.
+
+At N1–N4, green solid arrows run **from each Lighthouse to Tundra**. Blue dashed arrows run **from the LED array to all nine IR cameras**. These are separate measurements. There is no optical handshake between them. UWB is purple, optional depth is ochre, and marker sync is teal. Signal directions and motion in the drawings are schematic.
+
+![Separate optical channels and simulated shielding trials](docs/figures/shielding.png)
+
+Use **Both**, **Valve → Tundra** or **LED → IR** to filter the drawing. These switches do not change the estimates. The [cover controls](https://romantrnt.github.io/object-tracking/#infrared) affect the full run. The timed input freezes under **Signals** affect just the selected interval. The [four trial records](docs/optical-trials.json) start with a known pose and are regenerated by the same WASM as the web application. The 80 ms output gate accepts the first 41 samples, including time zero, when both channels are covered.
 
 | Synchronization base | Active LED assembly | Example integrated marker |
 |:--:|:--:|:--:|
@@ -181,6 +197,6 @@ sh docs/reproduce.sh
 | [sources.json](sources.json) | Primary references linked in the web application |
 | [FONT-LICENSE.txt](FONT-LICENSE.txt) | Computer Modern Unicode attribution and OFL terms |
 
-The Chinese edition uses a subset of Noto Serif SC. See [OFL terms](fonts/NotoSerifSC-OFL.txt). For publishing on a static host, use the contents of `dist/`. The root index also forwards to the lab when serving this repository as a GitHub Pages source.
+The Chinese edition uses a subset of Noto Serif SC. See [OFL terms](fonts/NotoSerifSC-OFL.txt). For publishing on a static host, use the contents of `dist/`. The `gh-pages` branch serves the four built files from its root. The source and figure generator live on `main`.
 
 The explanatory format draws on [3Blue1Brown's introductory neural networks lesson](https://www.3blue1brown.com/lessons/neural-networks/). The diagrams here describe a different physical system.

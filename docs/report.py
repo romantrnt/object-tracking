@@ -112,11 +112,21 @@ def room(cy,scale,labels=True):
  a=P(5,3.5,1.5)
  for j,p in enumerate([(x,y,z) for z in [2.75,.65] for x,y in base]+[(5,5,2.9)]):
   u,v=P(*p)
-  if j in [0,1,2,7,8]:line([(u,v),a],('#62965f' if j<4 else '#7498c1'),.85,[3,4])
+  def beam(A0,A1,hue,delta,dash):
+   dx=A1[0]-A0[0];dy=A1[1]-A0[1];mag=hypot(dx,dy)
+   def point(t):return (A0[0]+t*dx-dy*delta/mag,A0[1]+t*dy+dx*delta/mag)
+   line([point(0),point(1)],hue,.75,dash)
+   if mag>30:arr(point(.39),point(.49),hue,1)
+  if j<4:beam((u,v),a,B,1.65,[])
+  beam(a,(u,v),M,1.65 if j<4 else 0,[3,3])
   dot(u,v,B if j<4 else M,3);dot(u,v,B if j<4 else M,6,True)
   if labels:
    xx=u+(34 if j==8 else 0); yy=v+(-11 if j<4 or j==8 else 18)
-   box(xx-35,yy-9,70,12,bg);ct(xx,yy,'N'+str(j+1)+'  '+('IR U L' if j<4 else 'IR U D* S' if j==8 else 'IR U D*'),9,B if j<4 else M,'b')
+   box(xx-38,yy-9,76,12,bg)
+   tags=[('N'+str(j+1),ink),('IR',M),('U',V),('L',B) if j<4 else ('D*',Y)]
+   if j==8:tags.append(('S','#00706d'))
+   widths=[pm.stringWidth(t,'b',9)+4 for t,hue in tags];left=xx-sum(widths)/2+2
+   for (t,hue),adv in zip(tags,widths):text(left,yy,t,9,hue,'b');left+=adv
  trail=[P(5+3.5*sin(i/40),10,1.5+sin(i/20)) for i in range(235)]
  line(trail,Y,2);line([a,trail[-1]],Y,1.4);dot(*trail[-1],Y,3.7)
  line([(a[0]-13,a[1]+22),a],white,6);dot(*a,M,4)
@@ -137,8 +147,8 @@ y=par(225,T(11),11.8)
 line([(44,292),(44,365)],M,1.4)
 par(310,T(12),11.1,476,60,white,h=1.38)
 text(44,414,T(13),18,white,'t')
-for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Installation','Монтаж','安装'),A('Equipment at each mount','Оснащение каждого узла','节点设备一览'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25)]):
- y=444+j*29;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-11,554,H-y+16),thickness=0)
+for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Installation','Монтаж','安装'),A('Equipment at each mount','Оснащение каждого узла','节点设备一览'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28)]):
+ y=443+j*27;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-11,554,H-y+16),thickness=0)
 page(T(34),T(35))
 box(44,180,508,186);o=(151,300)
 for dest,col,k in [((236,327),R,'x'),((82,332),M,'y'),((151,210),B,'z')]:
@@ -156,7 +166,7 @@ body(512,[(T(65),T(66)),
 (T(69),T(70))])
 page(T(71),T(72))
 room(302,29)
-ct(298,443,'IR   ·   U = UWB   ·   L = Valve 2.0   ·   D* = Orbbec   ·   S = Sync',10,mut)
+for cx,label,hue in [(99,'IR = '+A('camera','камера','相机'),M),(181,'U = UWB',V),(275,'L = Valve 2.0',B),(384,'D* = Orbbec',Y),(488,'S = Sync','#00706d')]:ct(cx,443,label,10,hue,'b')
 table(457,[T(73),T(74),'Z',T(75)],[['N1–N2','(0,6; 0,6)   (9,4; 0,6)','2,75',T(76)],['N3–N4','(9,4; 9,4)   (0,6; 9,4)','2,75',T(76)],['N5–N6',T(77),'0,65',T(78)],['N7–N8',T(79),'0,65',T(78)],['N9','(5; 5)','2,90',T(78)+' + Sync']],[79,175,60,194],25)
 body(641,[(T(80),T(81)),
 (T(82),T(83))])

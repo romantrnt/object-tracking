@@ -43,3 +43,24 @@ for k,g in enumerate(grids):
 table(386,[A('Rays','Лучей','视线数'),'0.65 m','1.50 m','2.50 m'],[[label]+[v[i] for v in counts] for i,label in enumerate(['1–5','6–8','9',A('Inside screen','Внутри ширмы','屏风内部')])],[145,121,121,121],24,11)
 body(544,[(A('Read one slice','Как читать срез','如何看切片'),A('At 1.5 m, 558 points have fewer than six clear paths outside the screen. Red cells lie inside the material and are excluded from the workspace. Above its top, the screen can still obscure a low camera.','На высоте 1,5 м у 558 точек вне ширмы осталось меньше шести открытых лучей. Красные ячейки внутри материала исключаем из рабочего объёма. Даже выше верхней кромки ширма способна перекрыть путь к нижней камере.','在 1.5 米高度，屏风外有 558 个点的可见节点少于六个。红色格子位于屏风内部，不计入工作区域。即使物体位于屏风上方，低位相机仍可能受阻。')),
 (A('Repeat the test','Как повторить','复现实验'),A('Select Screen, Coverage and Manual. Change Z, then disable a low mount. The maps count segment intersections only. Camera field of view, emitter direction, range and triangulation angle still need a physical survey.','Выбери «Ширма», «Обзор» и ручной режим. Измени Z и отключи один нижний узел. Карта проверяет пересечения отрезков. Поле зрения, диаграмму излучения, дальность и углы триангуляции ещё нужно проверить на месте.','依次选择屏风、覆盖、手动。调整 Z，再关闭一个低位节点。地图仅计算线段相交，视场角、发光方向、量程和三角测量夹角仍需实测。'))])
+
+page(A('Covering one channel at a time','Как разделить два ИК-канала','分别遮挡两条红外光路'),A('An upper mount holds two optical devices. A matching pair travels with the object. The green and blue arrows denote light propagation. Each receiver reports its own measurement.','На верхнем узле два оптических прибора. Ещё два движутся вместе с объектом. Зелёная и синяя стрелки показывают ход света. Каждый приёмник даёт собственное измерение.','上层节点安装两个光学设备，物体上另有两个。绿色和蓝色箭头表示光线传播方向。两个接收器分别输出各自的观测量。'))
+box(44,168,508,120)
+text(60,187,A('Room · N1','Комната · N1','房间 · N1'),11,ink,'b')
+text(535,187,A('Moving object','Подвижный объект','移动物体'),11,ink,'b','r')
+text(60,218,'Valve Lighthouse',12,B,'b');text(535,218,'Tundra',12,B,'b','r')
+text(60,260,A('IR camera','ИК-камера','红外相机'),12,M,'b');text(535,260,A('IR emitters','ИК-диоды','红外发光点'),12,M,'b','r')
+arr((171,215),(435,215),B,1.6)
+line([(435,257),(171,257)],M,1.5,[5,3]);arr((191,257),(171,257),M,1.5)
+ct(303,207,A('Time of crossing','Момент прохода','扫描时刻'),10.5,B)
+ct(303,249,A('Image point (u, v)','Точка в кадре (u, v)','图像点 (u, v)'),10.5,M)
+trials=json.load(open('docs/optical-trials.json'))
+names=[A('Neither','Ничего','均未遮挡'),'Tundra','LED',A('Both','Оба','两者')]
+channels=['IR + Valve','IR','Valve','—']
+rows=[]
+for idx,t in enumerate(trials):
+ rows.append([names[idx],channels[idx],dec(t['peak'])+' mm' if idx!=3 else '—',str(t['valid'])+' / 6001'])
+table(305,[A('Covered','Закрыто','遮挡'),A('Optical input','Оптический вход','光学输入'),A('Tip peak','Пик XYZ','尖端峰值'),A('Age up to 80 ms','До 80 мс вкл.','时龄 ≤ 80 毫秒')],rows,[108,145,115,140],25,10.8)
+body(468,[(A('Two different experiments','Два разных опыта','两种不同的实验'),A('Reset the loop, then open Infrared. Cover Tundra, then the LEDs. Here the cover lasts all 12 seconds. On page 17 the outage lasts only two seconds. Hiding arrows in the room changes the view alone.','Сбрось сцену и открой «ИК-свет». По очереди закрой Tundra и диоды. Здесь преграда действует все 12 секунд. На странице 17 отказ длится всего две секунды. Переключатель стрелок под комнатой меняет только вид.','重置场景后进入红外光，依次遮住 Tundra 和发光点。这里的遮挡持续整个 12 秒，第 17 页的中断仅持续两秒。房间下方的箭头开关只改变显示。')),
+(A('Why the last cell is blank','Почему стоит прочерк','为何不列最后一个峰值'),A('With both channels covered, initialization supplies the only known pose. At 82 ms the output gate closes. The internal estimate keeps drifting, reaching %.1f m in this synthetic case. That estimate is never displayed as a valid point.'%(trials[3]['peak']/1000),'Когда закрыто всё, известна лишь стартовая поза. На 82-й мс вывод прекращается. Внутренняя оценка продолжает уходить, в этом опыте ошибка доходит до 17,1 м. Выдавать такой пик за ошибку видимой точки нельзя.','同时遮挡时，只有初始位姿已知。到 82 毫秒，模型停止输出。内部估计仍然漂移，在本次模拟中误差达到 17.1 米。此时的估计不会作为有效点显示。')),
+(A('A bench test before installation','Проверка на стенде','安装前的台架测试'),A('Compare each subsystem alone and both together, with the same grip and path. Inspect dropped frames, false detections and timing offsets. Align both rigid transforms to one tip. A shared cover can defeat both.','Повтори один путь при одинаковом хвате сначала с каждой системой отдельно, затем с обеими. Сравни пропуски, ложные точки и сдвиги времени. Привяжи обе системы к одному концу. Общая преграда может отключить оба пути.','保持相同握法与运动路径，依次测试两个独立系统以及二者同时工作的情况。比较丢帧、误检和时间偏差，将两个刚体变换标定到同一尖端。相同的遮挡可能同时影响两条光路。'))])

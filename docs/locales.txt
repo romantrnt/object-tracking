@@ -115,7 +115,7 @@
 125|Active markers supply a second path [3, 4]|主动红外标记提供另一条光路 [3, 4]
 126|Every detected pixel defines a ray. Triangulate a marker from two or more synchronized views. Three identified, non-collinear 3D markers determine a rigid rotation. Add redundancy for fingers and inspect ray intersection angles. The marker base synchronizes flashes.|同步相机看到亮点，每个像素确定一条射线。结合两个及以上视角可三角测量标记的空间位置。确定刚体旋转至少需要三个已识别且不共线的三维点。手指会遮住标记，应增加冗余并检查射线夹角。主动标记的基站负责同步闪光。
 127|Comparison with a Quest controller [14]|与 Quest 控制器的关系 [14]
-128|The shared idea is fusion of optical and inertial data. Headset cameras move with the head, whereas the room cameras stay fixed. A smooth display behind the head says little about the worst error in millimetres. A complete cover can defeat both paths.|两种系统都结合了光学和惯性数据。头显摄像头随头部运动，这里的相机则固定在房间中。头后操作时画面流畅，不能说明最大位置误差是多少。全部遮住标记和感光器时，两条光路会同时失效。
+128|Touch Plus carries LEDs. Quest 3 cameras move with the headset. We use our own emitters and fixed cameras. The LEDs operate independently of Valve. Software aligns poses by time and coordinate frame. A common obstacle can interrupt both optical paths.|Touch Plus 上有红外发光点，Quest 3 的相机随头显移动。这里采用自有标记和固定相机。标记独立于 Valve 发光。软件按时间和坐标系对齐位姿。同一个障碍物可能同时遮挡两条光路。
 129|What a depth camera sees|深度相机看到了什么？
 130|Recognition, precise pose and wall geometry are different problems. A bounding box alone cannot place a fine mark on a surface.|识别物体、估计精确位姿和测量墙面形状是三个不同的问题。图像上的目标框不足以决定精细的落点。
 131|Colour and features|颜色与特征点
