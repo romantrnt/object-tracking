@@ -1,0 +1,355 @@
+0|Object Tracking. Position and orientation in a 10 × 10 m room|Object Tracking：10 米见方房间中的位置与姿态
+1|Position and orientation|位置与姿态
+2|Contents|目录
+3|Position, orientation and the intersection|物体的位置、姿态
+4|of a pointing ray with a surface|以及指向射线与表面的交点
+5|A 10 × 10 m room with nine mounts|10 米 × 10 米的房间，九个安装节点
+6|From a sensor on a rigid object to a moving point of light. This study develops a tracking architecture, examines a reproducible model and specifies a physical acceptance test.|从刚体上的传感器到墙面上移动的光点，本研究逐步说明如何构建跟踪系统、复现实验，并通过独立基准检验实际精度。
+7|December 2026|2026 年 12 月
+8|What must be measured?|需要测量什么？
+9|A handheld controller has one working end. A ray begins there and points along the long axis. The opposite end is passive. A person walking between the object and the cameras can obscure either end.|手持控制器是一个细长的刚体，只有一端参与交互。射线从工作端出发，沿着长轴向前延伸。另一端不发射射线。有人从摄像头前经过时，两端均可能被遮挡。
+10|Three independent questions|三个独立的问题
+11|Where is the tip? Which way is the object pointing? Where and when does the projected mark appear? Measure all three. The original maximum error of 20 mm applies to the first quantity.|尖端在房间的什么位置？物体朝向何方？投影光点在什么时候出现在墙面的什么位置？三者要分别测量。原始要求中的最大误差 20 毫米针对第一项。
+12|Synchronized IR cameras observe active markers. Lighthouse supplies a second optical path. The IMU propagates motion during short gaps and UWB provides a coarse external fix. The 20 mm limit remains unverified under full occlusion.|同步红外相机观察主动标记，Lighthouse 提供第二条光路。短暂遮挡时，惯性传感器推算运动，UWB 给出较粗的外部位置参考。完全遮挡时能否保持在 20 毫米以内，仍需实测。
+13|Reading guide|阅读指南
+14|Geometry|几何
+15|Coordinates, tip and ray intersection|坐标、工作端与射线交点
+16|Installation|安装
+17|Nine mounts and the equipment list|九个节点与设备配置
+18|Sensors|传感器
+19|Optical paths, radio and magnetic tracking|光路、无线电和磁场跟踪
+20|Time|时间
+21|Inertial updates, clocks and late packets|惯性更新、时钟与延迟数据包
+22|Pose estimation|位姿估计
+23|Measurement quality and loss of sight|测量质量和视线中断
+24|Rendering|渲染
+25|Filtering, extrapolation and TouchDesigner|滤波、外推与 TouchDesigner
+26|Experiment|实验
+27|The Rust model and simulated results|Rust 模型与仿真结果
+28|Validation|验证
+29|Calibration and on-site measurements|标定及现场测量
+30|Sources|资料
+31|Documentation and primary studies|技术文档和原始研究
+32|Appendices|附录
+33|Ray geometry, protocol and replication|射线几何、数据协议与复现方法
+34|Six degrees of freedom|六个自由度
+35|Hold the tip in a fixed socket and rotate the controller like a torch. Its tip has the same coordinates, but the spot of light moves across the wall.|把尖端固定在一个小凹槽中，像转动手电筒那样旋转控制器。尖端的三维坐标保持不变，墙上的光点却会随着指向移动。
+36|tracker centre|跟踪器中心
+37|tip|尖端
+38|The offset r rotates with the controller|偏移向量 r 随控制器旋转
+39|Position locates a point|位置确定一个点
+40|Set the origin at a corner of the floor. X runs to the right, Y towards the target wall and Z upwards. Three coordinates in metres specify one point. For interaction, choose the working end rather than an arbitrary point on the enclosure.|选地面一角作为原点。X 轴向右，Y 轴指向目标墙面，Z 轴竖直向上。三个以米为单位的坐标就能确定一个点。交互时需要的是工作端的位置，因此必须先明确设备给出的坐标对应外壳上的哪个点。
+41|Orientation describes rotation|姿态描述旋转
+42|Yaw turns the horizontal heading. Pitch raises or lowers the ray. Roll rotates the body about its axis and preserves the hit for an on-axis tip. Store orientation as a unit quaternion with four components. The rotation matrix R represents the same rotation.|偏航改变水平方向，俯仰让射线上下移动，横滚使外壳绕长轴旋转。若尖端位于轴线上，单纯横滚不会改变落点。系统以含有四个分量的单位四元数保存姿态，也可用旋转矩阵 R 表示同一旋转。
+43|Why measure the offset?|为什么要测偏移量？
+44|The tracker reports its centre t. Measure the local vector r from that centre to the tip, rotate it by R and add t. With an 18 cm lever arm, a 2° transverse error moves the tip about 6.3 mm. Play in the mount breaks the fixed-offset assumption.|跟踪器给出自身中心 t。在物体坐标系测出指向尖端的向量 r，将其乘以 R，再加上 t。力臂为 18 厘米时，横向角度误差 2° 就会使尖端偏移约 6.3 毫米。如果安装件松动，固定偏移的假设便不再成立。
+45|Where the ray meets the wall|射线落在墙面的哪里？
+46|Let D be perpendicular distance to a flat wall. Even with perfect tip coordinates, a small angular error can consume the entire tolerance at the wall.|设 D 为到平面墙壁的垂直距离。即使尖端坐标完全正确，微小的角度误差也可能耗尽墙面落点的全部容差。
+47|D = 5 m|D = 5 米
+48|angular error|角度误差
+49|Angular separation exaggerated|图中放大了两条射线的夹角
+50|Distance|距离
+51|Shift at 0.1°|偏差 0.1° 时
+52|At 1°|偏差 1° 时
+53|Angle for 20 mm|偏移 20 毫米对应角度
+65|Normal incidence|垂直入射
+66|The displacement equals D × tan(angular error). The last column allocates all 20 mm to pointing. Any translation, timing, survey or projection error reduces the available angular budget.|落点偏移等于 D 乘以角度误差的正切值。末列假定 20 毫米全部分配给指向误差。实际系统的平移误差、时间误差、墙面测量误差和投影标定误差都会占用一部分容差。
+67|Oblique incidence|斜向入射
+68|For incidence angle α and error δ in the same plane, Δ = D × [tan(α + δ) − tan(α)]. At 60° with a 1° error and D = 5 m, the shift is about 360 mm. Check the wall bounds as well.|在入射平面内，设原始角度为 α，误差为 δ，则 Δ = D × [tan(α + δ) − tan(α)]。当倾角为 60°、误差为 1°、垂直距离为 5 米时，偏移约 360 毫米。还要检查交点是否落在墙面范围内。
+69|Contact mode|接触模式
+70|For physical contact, use the calibrated tip position and a contact signal. Test pointing and contact separately.|直接接触墙面时，使用标定后的尖端坐标与接触信号。隔空指向与实际接触需要分别验证。
+71|Nine mounting positions|九个安装位置
+72|These initial coordinates assume a ceiling height of 3 m. Dimensions are in metres from one floor corner. Confirm actual fields of view before mounting hardware permanently.|初始布置假定层高为 3 米。坐标以地面一角为原点，单位为米。永久安装设备前，须在实际房间验证视场与遮挡。
+73|Mounts|节点
+74|XY pairs in order|按顺序列出 XY
+75|Equipment|设备
+76|IR, UWB, Valve 2.0|红外、UWB、Valve 2.0
+77|Same as N1 and N2|同 N1 和 N2
+78|IR, UWB, RGB-D*|红外、UWB、RGB-D*
+79|Same as N3 and N4|同 N3 和 N4
+80|Aiming the cameras|相机朝向
+81|Aim the upper units diagonally downwards, the low units upwards and the centre unit down. Seek two well-separated views of each required marker in every pose, with extra views for occlusions. Guard the lower units against impacts.|上方相机沿对角线向下，低位相机斜向上，中央相机垂直向下。各种姿态下，每个必要的标记都应由至少两个夹角合适的视角同时观察，并为遮挡预留额外视角。低位设备要防撞。
+82|* Add RGB-D after a coverage test|* 根据覆盖测试增设深度相机
+83|Start with one Orbbec. Reserve four locations for blind spots. Survey each optical centre separately.|先安装一台 Orbbec，再根据盲区决定是否使用另外四个预留位置。每台设备的光学中心都应单独测量。
+84|Equipment and integration|设备与系统集成
+85|Fit the hardware to one controller first. Keep optical windows clear and allow for a natural grip. Each mounting position has a different job.|先装配一支控制器，检查握持时手指是否挡住光学窗口。墙面和天花板上的各个节点分工不同，按实际任务选择设备。
+86|Component|部件
+87|Quantity|数量
+88|Prototype decision|样机方案
+89|Up to 4|最多 4 台
+90|Check both existing units for generation|确认现有两台基站的代际
+91|1 per object|每件 1 个
+92|Test one of four units and its dongle|从四个中选一个测试接收器
+93|IR cameras|红外相机
+94|Up to 9|最多 9 台
+95|Start with two, then try 3–4 views|先用两台，再测试三至四个视角
+96|Active markers|主动标记
+97|1 tag per unit|每件 1 个标签
+98|4 or 8 LEDs and a common sync base|4 或 8 个灯及共用同步基站
+99|1 to 5|1 至 5 台
+100|Test time-of-flight interference first|先检查飞行时间相机间的干扰
+101|Up to 9 anchors|最多 9 个基站
+102|One radio tag per object|每件一个无线标签
+103|IMU and MCU|惯性单元与微控制器
+104|1 set|1 套
+105|Raw data, clock, button and power|原始数据、时钟、按钮与供电
+106|1 survey unit|测量用 1 台
+107|Survey walls and corners|测量墙面及角落
+108|Network and host|网络与主机
+109|PoE, cabling, PC, clock and log|以太网供电、布线、主机、同步和日志
+110|Building the enclosure|外壳设计
+111|Place LEDs asymmetrically along and around the body. Keep Tundra windows exposed. Secure the IMU and keep the UWB antenna clear of the hand and battery metal. Protect the battery, provide charge and status indicators, and plan for repeatable replacement.|把灯沿着外壳纵向和周向不对称地排列，露出 Tundra 感光窗口。将惯性传感器刚性固定，UWB 天线避开手掌和电池金属。保护电池，设计充电和状态提示。更换控制器后应能恢复相同的几何关系。
+112|What to test before ordering|采购前的测试
+113|A candidate second optical system uses PrimeX 22, Motive, NatNet and compatible active markers [3–5]. Verify revisions, licensing, synchronization and interference before scaling up. Choose UWB modules that expose timestamps, ranges and quality diagnostics.|第二套光学系统可测试 PrimeX 22、Motive、NatNet 和配套主动标记 [3–5]。扩展前先核实硬件版本、许可、同步及同波段干扰。UWB 模块应能提供时间戳、原始距离和质量诊断信息。
+114|Installation requirements|安装要求
+115|Calculate network throughput and PoE power for the intended modes. Specify locking mounts, protected cables, calibration wand, surveyed wall points and a reference fixture. Keep SteamVR base stations within a compatible generation.|根据工作模式计算网络带宽与供电预算。准备角度锁定装置、受保护的线缆、标定杆、墙面基准点及参考夹具。SteamVR 基站必须使用兼容代际。
+116|Two optical paths|两条光路
+117|One receiver travels with the object. The other receivers stay in the room. Different views help until the object disappears from all relevant sightlines.|一条光路的接收器随物体运动，另一条光路的接收器固定在房间内。不同视角可以互补，前提是关键光路仍有一部分畅通。
+118|Valve station|Valve 基站
+119|Tundra on the object|物体上的 Tundra
+120|LEDs on the object|物体上的发光二极管
+121|time of laser sweep|激光扫过的时刻
+122|image coordinates of light points|光点的图像坐标
+123|Lighthouse and Tundra share one path [1, 2, 15]|Lighthouse 与 Tundra 属于同一通道 [1, 2, 15]
+124|A base station sweeps laser planes through the room. Tundra has 18 sensors. SteamVR uses their locations and crossing times to estimate pose. The service receives a processed pose. Two stations and four trackers cannot be counted as eight independent votes.|基站用激光平面扫描房间。Tundra 有 18 个传感器，SteamVR 利用各传感器的布局和激光经过的时刻估计位姿。服务端收到的位姿已经过处理。两座基站和四个跟踪器不能算作八份独立证据。
+125|Active markers supply a second path [3, 4]|主动红外标记提供另一条光路 [3, 4]
+126|Every detected pixel defines a ray. Triangulate a marker from two or more synchronized views. Three identified, non-collinear 3D markers determine a rigid rotation. Add redundancy for fingers and inspect ray intersection angles. The marker base synchronizes flashes.|同步相机看到亮点，每个像素确定一条射线。结合两个及以上视角可三角测量标记的空间位置。确定刚体旋转至少需要三个已识别且不共线的三维点。手指会遮住标记，应增加冗余并检查射线夹角。主动标记的基站负责同步闪光。
+127|Comparison with a Quest controller [14]|与 Quest 控制器的关系 [14]
+128|The shared idea is fusion of optical and inertial data. Headset cameras move with the head, whereas the room cameras stay fixed. A smooth display behind the head says little about the worst error in millimetres. A complete cover can defeat both paths.|两种系统都结合了光学和惯性数据。头显摄像头随头部运动，这里的相机则固定在房间中。头后操作时画面流畅，不能说明最大位置误差是多少。全部遮住标记和感光器时，两条光路会同时失效。
+129|What a depth camera sees|深度相机看到了什么？
+130|Recognition, precise pose and wall geometry are different problems. A bounding box alone cannot place a fine mark on a surface.|识别物体、估计精确位姿和测量墙面形状是三个不同的问题。图像上的目标框不足以决定精细的落点。
+131|Colour and features|颜色与特征点
+132|Depth map|深度图
+133|Surface mesh|表面网格
+134|Orbbec Femto Mega and vision [6, 7]|Orbbec Femto Mega 与计算机视觉 [6, 7]
+135|RGB records colour. ToF estimates distance from the returning infrared signal. An opaque screen returns its own surface. Use known keypoints and consistent depth to solve pose. Test geometric markers first. A trained detector may help with reacquisition.|RGB 记录颜色，ToF 由返回的红外信号估算距离。不透明屏风挡住物体时，返回的是屏风的深度。根据已知特征点的几何关系和深度一致性求位姿。先测试容易识别的几何标记，必要时再训练检测器辅助重新捕获。
+136|LiDAR and room geometry|激光雷达与房间几何
+137|Survey the walls, register the scan to fixed control points, then fit planes or triangles. Repeat after moving a wall. A moving textile requires its own real-time surface estimate if it is the projection target.|扫描墙体，将点云与固定控制点对齐，再拟合平面或三角网格。墙体移动后重新扫描。如果投影目标是随风摆动的布料，还需要实时估计布面的形状。
+138|Interference test|光学干扰试验
+139|Repeat one route with each emitter alone, in pairs, and together. Compare dropouts, false points and error. Synchronizing Femto cameras does not align the other emitters. Test reflective paint separately under suitable illumination.|沿同一路线分别测试单个发射器、两两组合和全部开启的情况，比较丢帧、假标记与误差。多台 Femto 之间的同步无法自动协调其他红外发射器。反光涂料要在合适的照明下单独验证。
+140|Tracking through fabric|隔着织物跟踪
+141|A radio tag replies to an anchor. A magnetic sensor measures a coil field. Both techniques use electromagnetism, but they measure different properties.|无线标签回复基站发来的信号，磁传感器则测量线圈所产生的场。虽然都利用电磁现象，两者测量的物理量和受到的限制各不相同。
+142|Time of flight|飞行时间
+143|Coil field|线圈磁场
+144|anchor|基站
+145|tag|标签
+146|reply|回复
+147|source and receiver|场源与接收器
+148|UWB as a stopwatch [8]|用 UWB 测量传播时间 [8]
+149|Two-way ranging exchanges timestamps, subtracts reply time and corrects for clock drift. A 5 m one-way flight takes about 16.7 ns. A change of 20 mm is about 67 ps. A 3D solution usually needs four or more anchors at different heights. TDoA compares arrivals at synchronized receivers.|双向测距通过交换时间戳、扣除应答等待并补偿时钟漂移来测量传播时间。单程 5 米约需 16.7 纳秒，20 毫米只对应约 67 皮秒。三维定位通常需要四个以上高度不同的基站。到达时间差法则比较同一信号抵达多个同步接收器的时刻。
+150|Limits of radio measurements [8, 9]|无线测量的局限 [8, 9]
+151|The body attenuates signals. Reflections travel longer paths. Qorvo quotes a 10 cm ranging figure for DW3110. A single tag cannot measure orientation. Phase methods such as UTrack3D warrant evaluation for relative motion, but absolute room coordinates require separate tests.|人体会衰减信号，反射波会走更长的路径。Qorvo 为 DW3110 标出的测距精度为 10 厘米。单个标签无法测量完整姿态。UTrack3D 等基于相位的方案适合研究相对运动，但绝对房间坐标仍需要独立验证。
+152|A local magnetic trial [10]|局部磁跟踪试验 [10]
+153|Coils generate a known alternating field. The receiver measures its components to solve position and orientation. Field strength falls sharply with distance and metal introduces distortion. Test the G4 volume and wearable cable near the actual wall before adding a subsystem.|线圈产生已知交变磁场，接收器通过各分量求取位置与姿态。磁场随距离迅速减弱，金属也会造成畸变。先在实际墙面附近检查 G4 的可用范围和连接到佩戴式主机的线缆，再决定是否加入系统。
+154|What remains without cameras?|失去相机后还能知道什么？
+155|Imagine a runner passing behind a screen. The photographers lose the view, but a recorder worn by the runner keeps measuring changes. A good initial position and velocity let us bridge a short gap.|想象一个跑步者经过屏风，摄影师暂时看不见他，但身上的运动记录仪仍在测量变化。只要遮挡前的位置和速度足够准确，就能推算短时间内的运动。
+156|Acceleration|加速度
+157|Velocity|速度
+158|Position|位置
+159|m/s²|米/秒²
+160|m/s|米/秒
+161|m|米
+162|A gyroscope measures angular velocity|陀螺仪测量角速度
+163|It measures how quickly orientation changes about each axis. Apply that change over the sample interval to the previous orientation. A small constant error accumulates into a false tilt.|陀螺仪测出物体绕各轴旋转的速度。根据采样间隔，把这段时间内的增量作用到上一次姿态上。微小的恒定误差也会随时间累积，变成错误的倾角。
+164|Acceleration contributes to translation|加速度也参与位置估计
+165|A sensor resting on a table measures support force per unit mass. Rotate its output to room axes and account for gravity. Integrate acceleration to update velocity, then velocity to update position. Constant-speed motion and rest give the same linear acceleration, so the starting velocity matters.|静置在桌面上的加速度计也会感受到支撑力。先把测量值旋转到房间坐标系，再补偿重力。将加速度对时间积分更新速度，随后由速度更新位置。匀速直线运动和静止的线加速度相同，因此需要可靠的初始速度。
+166|How fast does the error grow?|误差增长有多快？
+167|A 1° tilt error leaks about 0.17 m/s² of gravity into horizontal motion. Starting from zero error, this alone produces roughly 0.9 mm in 0.1 s, 21 mm in 0.5 s and 86 mm in one second. Establish the usable interval on the bench. Inertial propagation uses physical observations.|倾角误差 1° 会让重力在水平轴上留下约 0.17 米/秒² 的虚假加速度。从理想初始状态出发，这一项就会在 0.1 秒内造成约 0.9 毫米误差，0.5 秒后约 21 毫米，1 秒后约 86 毫米。可用时间应由台架试验确定。惯性推算依赖实际测量。
+168|Different rates, one time axis|不同频率，共用时间轴
+169|An IMU may produce 500 samples while the camera produces 125 frames per second. The problem is knowing when each observation was valid.|惯性单元每秒可以输出 500 次，相机每秒只拍摄 125 帧。关键在于每个观测值究竟对应哪个时刻。
+170|IR|红外
+171|time, ms|时间（毫秒）
+172|Which timestamps to retain|保留哪些时间戳
+173|Store device measurement time and server arrival time. Use mid-exposure for a camera and sampling time for an IMU. Verify which instant a SteamVR pose represents and whether it already includes prediction. Keep the sequence number and a boot identifier.|同时记录设备测量时间和服务端接收时间。相机以曝光中点为参考，惯性单元以实际采样时刻为参考。核实 SteamVR 位姿对应的时刻及是否包含预测。每个包还需记录序号和本次启动的标识。
+174|Aligning clocks [5, 7]|时钟对齐 [5, 7]
+175|Use hardware synchronization within a camera array. For other clocks estimate rate and offset from shared events, using host time = a × sensor time + b. Refit after reboot. Check exposure fields and clock conversion in the deployed NatNet SDK.|同一相机组使用硬件同步。其他设备通过一系列共同事件估算时钟速率与偏移，使用主机时间 = a × 设备时间 + b。设备重启后重新估计。针对实际使用的 NatNet SDK 核实曝光时间字段与时钟换算方法。
+176|Visible consequences of timing errors|时间误差如何影响落点
+177|At 2 m/s a 5 ms offset moves the estimate 10 mm. Rotation adds a projected displacement. Measure jitter under load through to emitted light. The plot shows the rates used in the model. Measure actual devices separately.|运动速度为 2 米/秒时，5 毫秒时间偏差对应 10 毫米的位移。旋转还会增加投影偏移。应在有负载时测量延迟波动，直到光点实际出现。图中频率是仿真参数，实际设备必须另行测量。
+178|How the past corrects the present|如何用过去的测量修正现在
+179|At 40 ms a packet arrives with a 23 mm measurement from 20 ms. The filter estimated 20 mm then. The object has since moved another 20 mm.|第 40 毫秒收到一份数据，记录的是第 20 毫秒时测得的 23 毫米。当时的估计为 20 毫米。此后物体又移动了 20 毫米。
+180| ms| 毫秒
+181|reading 23|测量值 23
+182|prior 20|原估计 20
+183|Correction magnified for clarity|图中放大了修正量
+184|Compare positions at the same instant|比较同一时刻的位置
+185|The residual was 23 − 20 = 3 mm. Give the measurement half weight. The earlier estimate becomes 20 + 0.5 × 3 = 21.5 mm. Keeping subsequent motion fixed for this example gives a present estimate of 21.5 + 20 = 41.5 mm.|当时的残差为 23 − 20 = 3 毫米。假设测量权重为一半，较早时刻的位置便修正为 20 + 0.5 × 3 = 21.5 毫米。本例假定之后的移动量不变，当前估计为 21.5 + 20 = 41.5 毫米。
+186|Replaying the history [11]|重放历史 [11]
+187|Buffer recent states, covariance, IMU increments and observations. Restore the state before the late reading. Insert the reading by event time, then repeat subsequent updates in order. Correcting a full state can change velocity and rotation too. Reject duplicate packets.|缓存近期状态、协方差、惯性增量与外部观测。恢复到迟到测量之前的状态，按事件发生时间插入测量，再依次重算后续更新。完整状态中的速度和姿态也可能随之变化。重复的数据包只处理一次。
+188|Pixels already displayed|已经显示的像素
+189|A correction affects future frames. Keep very old packets for diagnostics if their history has expired. Size the buffer from the measured delay distribution.|已投出的光无法撤回。修正将改变当前状态和后续画面。超过历史窗口的数据仅留作诊断。缓冲区长度应根据实测延迟分布确定。
+190|When sensors disagree|当传感器意见不一
+191|Two cameras can agree on the same reflection and both be wrong. A rule requiring two votes out of six cannot detect this failure.|两台相机有可能同时锁定同一个反射点，给出一致的错误结果。仅规定六个通道中有两个同意，无法发现这种故障。
+192|Bar width represents uncertainty|线段宽度表示不确定性
+193|Inputs to the estimator|估计器的输入
+194|Map observations to the same point and time. Check view count, triangulation angle and reprojection error for cameras. Check reflections and range consistency for radio. Avoid counting a processed pose and its internal IMU twice.|将观测值变换到相同的空间点和时刻。相机需检查视角数量、三角测量夹角和重投影误差。无线电需要检查反射迹象与距离一致性。处理过的位姿与已融合进其中的惯性数据不能被重复计作两份独立证据。
+195|Proposed physical estimator|实际系统的估计算法
+196|An error-state Kalman filter maintains position, velocity, orientation and inertial biases. The IMU propagates the state. New observations correct it. When a residual is unusually large for its uncertainty, check time, identity, calibration and visibility. Log the rejection reason.|误差状态卡尔曼滤波器保存位置、速度、姿态以及两类惯性传感器的零偏。用惯性数据推进状态，用新观测修正。若残差相对预期不确定度异常大，应检查时间、设备标识、标定和可见性。记录拒绝观测的原因。
+197|When to stop drawing|何时中断轨迹
+198|Allow a short continuation only within a tested interval and uncertainty bound. On recovery require several consistent poses and begin a new stroke. Never join the two sides of a lost interval. A pause protects the image but fails a continuous tracking specification.|在经过验证的时间和不确定度范围内，短暂遮挡时才允许继续绘制。恢复后需要多次一致的位姿，再开始新的轨迹。不要用直线跨过丢失区间。暂停可以保护图像，但对要求连续跟踪的系统而言仍属于故障。
+199|From samples to a smooth curve|从采样点到平滑曲线
+200|A tablet suppresses jitter and keeps the displayed line close to a moving tip. Those two objectives can conflict when a display frame takes time to appear.|数位板需要抑制噪声和抖动，同时让显示的轨迹尽量靠近移动的尖端。显示一帧需要时间，这两个目标有时互相冲突。
+201|Samples|采样
+202|Filter|滤波
+203|Curve|曲线
+204|Three representations of a single movement|同一次运动的三种表示
+205|Filtering observed points [12]|滤波处理已测得的点 [12]
+206|A One Euro Filter smooths slow movements strongly and follows fast ones more closely. Set the minimum cutoff with the object still, then adjust speed dependence during rapid strokes. Retain the original track for evaluation.|One Euro 滤波器在运动缓慢时加强平滑，在快速运动时提高响应速度。先用静止数据调整最低截止频率，再用快速轨迹调整速度依赖项。保留原始记录用于评价。
+207|Drawing a curve|曲线绘制
+208|Interpolate short cubic segments between cleaned points. Reduce tangent lengths at sharp corners to preserve intentional turns. End a segment at lift-off. Store curve commands and width for vector export.|在滤波后的点之间插入短小的三次曲线段。遇到明显拐角时缩短切向量，以保留有意画出的转折。离开接触面时结束当前曲线段。要导出矢量图，就保存曲线指令与线宽。
+209|Predicting the display instant|预测显示时刻的位姿
+210|Extrapolate position and rotation for the remaining display delay. At a sudden reversal the estimate overshoots. Reduce the horizon during braking or uncertainty. Compare any learned predictor with this baseline on unseen users and routes.|按当前线速度和角速度，将位姿外推到预计的显示时刻。突然反向会产生过冲。制动或不确定度增大时缩短预测时间。若使用学习模型，应与简单外推在未见过的用户和路线中比较。
+211|Sending a pose to TouchDesigner|将位姿传给 TouchDesigner
+212|The tracking service owns clocks, history and diagnostics. The visual scene consumes a consistent state. Replay a logged event without rebuilding the room.|跟踪服务管理时钟、历史状态和诊断记录。可视化场景接收统一的状态并决定如何显示。只需重放日志就能复现一次异常。
+213|IMU and UWB|惯性与 UWB
+214|history and clocks|历史与时钟
+215|ray and stroke|射线与轨迹
+216|input and decision log|输入和决策日志
+217|Message contract [13]|消息格式 [13]
+218|Send one packet per object per tick. In /object/1/pose the address identifies the device. Include sequence number, session seconds and microseconds, tip XYZ in metres, qx, qy, qz, qw, validity, button, stroke number and estimated error in mm. Time refers to the pose in this packet.|每次更新为每个物体发送一个包。地址 /object/1/pose 标识设备。字段依次为序号、从会话开始计的秒和微秒、以米为单位的尖端 XYZ、四元数 qx、qy、qz、qw、有效标志、按钮状态、轨迹编号与毫米误差估计。时间戳必须对应发送的位姿。
+219|Receiver responsibilities|接收端的职责
+220|Use OSC In CHOP and test field order with a known packet. OSC In DAT can help preserve integer timestamps. Discard stale sequence numbers and enforce a timeout. Convert axes, normalize the quaternion and avoid extrapolating an already predicted pose twice.|用 OSC In CHOP 接收，并用已知数据包检查字段类型和顺序。需要精确保留整数时间戳时可以用 OSC In DAT。丢弃过期序号，并设置超时。变换坐标轴、归一化四元数，避免对已有预测再做一次外推。
+221|From ray to pixel|从射线到像素
+222|For Y = 10 and unit direction d, compute λ = (10 − y) / dY and H = P + λd. Check positive distance, surface bounds and near-parallel rays. For a mesh take the nearest forward hit. Map the result to texture coordinates and apply projector calibration.|目标墙位于 Y = 10，单位方向向量为 d，则 λ = (10 − y) / dY，交点 H = P + λd。检查距离是否为正、交点是否越界、射线是否接近平行。网格取前方最近的交点，再转换为纹理坐标，应用投影标定。
+223|Controlled signal loss|可控的信号中断
+224|Rust runs in the browser through WebAssembly. The known trajectory provides a reference at every sample. All values on this page are simulation settings.|浏览器通过 WebAssembly 运行 Rust 模型。已知轨迹为每个采样时刻提供参考。此页数值均为模拟参数。
+225|Input|输入
+226|Rate|频率
+227|Delay|延迟
+228|Data supplied to the model|模型收到的数据
+229|500 Hz|500 Hz
+230|0 ms|0 毫秒
+231|Increments with drift|含漂移的惯性增量
+232|125 Hz|125 Hz
+233|8 ms|8 毫秒
+234|Position and three angles|位置和三个角度
+235|100 Hz|100 Hz
+236|12 ms|12 毫秒
+237|Second pose estimate|第二组位姿估计
+238|20 Hz|20 Hz
+239|48 ms*|48 毫秒*
+240|Position without orientation|只有位置，无姿态
+241|* Radio delay is adjustable from 0 to 200 ms in steps of 2 ms.|* 无线电延迟可从 0 至 200 毫秒调节，步长为 2 毫秒。
+242|Initial conditions|初始条件
+243|A run lasts 12 s at a 2 ms step. The default tip path is smooth and the pointing ray traces a figure eight. Position and velocity start exactly known. Synthetic inertial increments include an acceleration bias of (0.21, −0.08, 0.11) m/s² and a constant angular-rate bias.|每次实验持续 12 秒，步长 2 毫秒。默认轨迹平滑，射线在墙上画出八字。初始位置、姿态和速度设为准确值。由参考轨迹生成惯性增量，加入 (0.21, −0.08, 0.11) 米/秒² 的加速度偏差，以及代码中设定的角速度偏差。
+244|Replicating the interruption|复现中断
+245|Choose Loop with no barrier and 48 ms UWB delay. Select Hide for 2 s to block both optical inputs from 4 to 6 s. Pause at 5 s and compare the estimate with the diamond. One 20 ms step advances ten samples. Export CSV to inspect the full run.|选用默认环绕轨迹、无屏风和 48 毫秒无线延迟。点击“遮挡两秒”，第 4 至第 6 秒之间两条光路停止更新。暂停在第 5 秒，将估计点与菱形真值对比。每次前进 20 毫秒相当于十个采样点。可导出完整 CSV。
+246|Scope of the model|模型的边界
+247|The model uses fixed gains and deterministic errors. Delayed observations are replayed at capture time. The trace stops after 80 ms without optics. Screens test visibility geometrically. Real multipath, lens effects and projector delays are outside this model.|模型采用固定增益和可重复的误差，对迟到观测按采样时刻重放。光学数据中断超过 80 毫秒后停止绘制。屏风按几何相交测试可见性。真实多径、镜头效应和投影延迟不在模型中。
+248|What happens in two seconds?|两秒内发生了什么？
+249|Both optical inputs are frozen from 4 to 6 s. The evaluator keeps comparing the estimate and reference even when no stroke is displayed.|第 4 到第 6 秒冻结两条光路。即使停止绘制，评价程序仍会比较估计位姿和真值。
+250| s| 秒
+251|mm|毫米
+252|Tip|尖端
+253|Wall|墙面
+254|20 mm limit|20 毫米阈值
+255|Disabled inputs|停用通道
+256|Peak XYZ|三维位置峰值
+257|Peak plane error|墙面偏差峰值
+258| mm| 毫米
+259|All working|全部正常
+260|Both optical paths|两条光路
+261|Both paths and UWB|光路与 UWB
+262|All four inputs|四种输入
+263|Reading the log|日志读数
+264|Exactly five seconds into the run with both optical paths blocked and UWB enabled, the tip error is 122.0 mm and the hit error is 258.1 mm. Optical updates restore the estimate quickly in the model. Hardware recovery remains to be tested.|两条光路均失效但保留 UWB 时，第 5 秒的尖端误差为 122.0 毫米，墙面误差为 258.1 毫米。模型在光学数据恢复后很快修正估计，实际设备的恢复速度仍需测量。
+265|Interpreting the maximum|如何理解最大值
+266|Each maximum covers 6,001 samples over 12 s. The evaluator uses the infinite wall plane even when the calculated mark falls outside the screen. Suppressing output does not erase the error.|表中最大值来自 12 秒内的 6001 个采样。即使计算落点超出屏幕，评估仍使用无限延伸的墙面平面。停止显示期间的误差也计入统计。
+267|Calibration before operation|首次运行前的标定
+268|Trackers can disagree even when each measures its own point well. Register the room, object frames and display geometry independently.|即使每台跟踪器都准确测量了自身位置，如果参考点不同，也会产生分歧。应分别标定房间、物体与显示几何。
+269|Pivot about the tip|绕固定尖端旋转
+270|Check the pointing axis|检验指向轴
+271|Register the room|建立房间坐标系
+272|Survey floor and wall fiducials independently. Fit lens parameters and camera poses. Sweep a calibration wand through corners and heights. Reserve check points outside the fit. Register SteamVR, UWB and the scanned wall to the same control points.|用独立工具测定地面和墙面基准点。求取镜头参数与各相机位姿，标定杆需要覆盖不同高度和角落。留出不参加拟合的检查点。使 SteamVR、UWB 与扫描墙面共用同一组空间基准。
+273|Find the tip and direction|确定尖端与方向
+274|Seat the tip in a socket, rotate the body and fit the offset that minimizes tip motion. Sight known targets at different ranges. Check antenna geometry, IMU alignment, stationary bias and repeatability after warm-up.|将尖端抵在固定凹槽中，转动外壳，求出使尖端位移最小的偏移量。随后瞄准不同距离的已知目标，检查轴向误差。还要验证天线位置、惯性单元朝向、静态零偏与预热后的重复性。
+275|Synchronize and check the display|对齐时钟并验证显示
+276|Capture common abrupt movements across sensors. Estimate time offsets and skew. Record object and projected spot in one high-speed view to measure end-to-end latency. Version the calibration. Recheck after impacts, enclosure changes and projector moves.|用多种传感器记录同一组急促运动，估计时钟偏移与漂移。高速相机在同一画面中拍下物体与投影光点，测量端到端延迟。记录标定版本。安装件受到撞击、更换外壳或移动投影机后须复检。
+277|Testing the 20 mm requirement|如何验证 20 毫米的要求
+278|Measure the distance between estimated and true tip positions at the same instant. Three simultaneous 15 mm axis errors give about 26 mm in 3D and fail the limit.|要求针对同一时刻的估计尖端和真实尖端之间的距离。如果三条轴各偏差 15 毫米，三维误差约为 26 毫米，已经超过上限。
+279|Trial|试验
+280|What to vary|测试条件
+281|Static|静态
+282|Centre, edges, corners, heights and grip|中心、边界、各角点、不同高度和握持方式
+283|Motion|运动
+284|Straight sweep, figure eight, reversal, stop|直线、八字、急转和急停
+285|Occlusion|遮挡
+286|Fabric, hand, body, full cover and recovery|布料、手掌、人体、完全包裹和恢复
+287|Duration|持续时间
+288|20, 50, 100, 250, 500 ms, 1 s, 2 s and longer|20、50、100、250、500 毫秒，1 秒、2 秒及更久
+289|Interference|干扰
+290|Projector, IR emitters, metal, people and network|投影机、红外发射器、金属、人群与网络
+291|Multiple units|多设备
+292|Crossing paths, handover and identity swaps|轨迹交叉、换手、身份混淆
+293|The reference must survive the cover|基准必须能在遮挡下继续工作
+294|Use a calibrated mechanical fixture with encoders behind a screen. For free motion choose an independent reference with quantified uncertainty. Declare speed, angular rate, obstruction materials and durations in advance. Align time independently of the tracking result.|屏风后可采用带编码器的标定夹具。自由运动需要一个已知测量不确定度的独立基准。试验前明确最大速度、角速度、遮挡材料和持续时间。用独立依据进行时间同步，禁止为使误差最小而事后调整。
+295|What to record|应记录的内容
+296|Report peak and P95 position, angle and hit errors per trial. Include availability, longest gap, recovery jump and motion-to-light latency. Allow for reference and timing uncertainty. Any missed slot fails a continuous tracking contract.|每组分别报告三维位置、角度和墙面误差的峰值与第 95 百分位数。另列可用率、最长丢失时间、恢复跳变和动作到光点的延迟。误差上界应计入基准和时间测量的不确定度。连续跟踪要求下，任何缺失都属于失败。
+297|Decision before rollout|部署前的决策
+298|Start with one object and existing optics. Add channels individually and repeat the route. If complete concealment breaks the limit, narrow the operating envelope or test local magnetic tracking. A touch-sensitive wall can support contact but cannot recover free-space XYZ.|从一个物体和现有光学系统开始，每次增加一种通道并重复同一路线。若完全遮挡导致超限，应缩小工作范围或验证局部磁跟踪。触控墙可以处理接触交互，却无法提供自由空间中的三维位置。
+299|Evidence and limits|资料与结论边界
+300|Select a title to open the source. Component specifications guide pilot selection. Overall accuracy must be established in the installed system.|点击标题可打开原始资料。单件设备的参数可用于选择样机。整套系统的精度必须在安装现场测量。
+301|SteamVR base stations|SteamVR 基站原理
+302|Sensor placement and mounting limits|传感器布局和安装限制
+303|Camera rate, shutter and optics|帧率、快门与光学参数
+304|Tag synchronization and LED assemblies|标签同步和发光二极管组件
+305|Exposure, processing and latency|曝光、处理与延迟
+306|Depth modes and fields of view|深度模式与视场角
+307|Synchronizing multiple depth devices|多台深度设备同步
+308|Radio ranging specifications|无线测距指标
+309|Phase-based relative motion|基于相位的相对运动测量
+310|Magnetic tracker and mobile hub|磁跟踪器与随身主机
+311|Handling observations with different delays|处理不同延迟的数据
+312|Speed-adaptive smoothing|速度自适应平滑
+313|OSC input in TouchDesigner|TouchDesigner 接收 OSC
+314|VR controller design guidance|虚拟现实控制器设计
+315|Multiple 2.0 stations|多台 2.0 基站的安装
+316|VIVE specifies up to 7 m for a 2.0 station. A true corner is 7.07 m from the centre in plan alone. With a 0.6 m inset and a station at 2.75 m, the centre at 1.5 m is about 6.35 m away. One centre check cannot guarantee coverage at the edges.|VIVE 给出 2.0 基站的距离上限为 7 米。从房间几何角点到中心，仅水平距离就有 7.07 米。基站距两墙各 0.6 米、安装高度 2.75 米时，到高 1.5 米的中心点约为 6.35 米。这只验证了一个点，边缘区域仍可能缺少足够的可见基站。
+317|One active end|唯一工作端
+318|C is the body centre, P the working tip, d the unit direction and H the hit. Local +Y points towards the active end.|C 表示外壳中心，P 为工作尖端，d 为沿长轴的单位方向向量，H 为墙面交点。局部正 Y 轴始终指向工作端。
+319|Appendix. Geometry|附录：几何
+320|passive end|非工作端
+321|Translation and rotation|平移与旋转
+322|For body pose (C, q), take the matrix R(q). The point is P = C + R(q) r, where r is the local offset. Direction is d = R(q) e with e = (0, 1, 0). The website uses r = L e. For an off-axis tip, roll also changes P.|对外壳位姿 (C, q)，由四元数得到旋转矩阵 R(q)。尖端位置 P = C + R(q) r，r 是局部偏移量。方向 d = R(q) e，其中 e = (0, 1, 0)。网站使用 r = L e。若尖端偏离长轴，横滚也会改变 P。
+323|Distinguishing similar ends|区分外观相似的两端
+324|Symmetric markers can admit a 180° ambiguity. Break symmetry along and across the body. Verify the active end with a fixed target on a calibration stand. Never accept intersections behind the tip.|对称的标记布局可能导致 180° 的方向歧义。应同时在轴向与横向打破对称。用固定目标验证工作端。即使反方向与墙面相交，也不能接受尖端后方的交点。
+325|Check case|校验示例
+326|Set C = (5, 5, 1.5) m, L = 0.18 m and all angles to zero. Then P = (5, 5.18, 1.5) m, d = (0, 1, 0) and H = (5, 10, 1.5) m. A 180° yaw removes this hit. A 90° roll preserves it.|设 C = (5, 5, 1.5) 米、L = 0.18 米、各角度为零。则 P = (5, 5.18, 1.5) 米，d = (0, 1, 0)，H = (5, 10, 1.5) 米。偏航 180° 后失去这个交点，横滚 90° 则保持落点不变。
+327|Message and coordinate frame|数据包与坐标系
+328|Start integration with a known pose. This proposed application protocol is independent of the physical device driver, which the simulator does not supply.|先输入一组已知位姿验证通信。下面给出应用层协议示例。模拟器不包含实际硬件的驱动程序。
+329|Appendix. Interface|附录：接口
+330|Group|分组
+331|Fields|字段
+332|Example|示例
+333|Sequence|时间与序号
+334|index, seconds, microseconds|序号、秒、微秒
+335|Ray origin|射线原点
+336|P in metres|以米为单位的 P
+337|Rotation|旋转
+338|q in x, y, z, w order|顺序为 x、y、z、w 的四元数
+339|State|状态
+340|validity, trigger, stroke ID|有效标志、按钮、轨迹编号
+341|Quality|质量
+342|error estimate in mm|估计误差，单位为毫米
+343|Handling lost measurements|测量丢失时的处理
+344|In /object/1/pose use int32 for integer fields and float32 for coordinates, quaternion and error. On loss set validity to zero. If uncertainty is unavailable, use −1 and disable precision mode. Reset sequence tracking on both sides for each session. Enforce a timeout even if no packets arrive.|在 /object/1/pose 中，整数使用 int32，坐标、四元数和误差使用 float32。丢失时将有效标志置零。无法估计误差时填入 −1 并禁用精确模式。会话重启后两端重置序号。接收端超时应主动停止输出。
+345|Recovering the centre and the hit|恢复中心和交点
+346|From P and q recover C = P − R(q) r and d = R(q) e. For a plane through A with normal n, λ = n · (A − P) / (n · d). A small denominator amplifies errors. Test direction, distance and surface bounds.|接收端通过 P 和 q 计算 C = P − R(q) r 及 d = R(q) e。平面经过 A，法向量为 n，交距 λ = n · (A − P) / (n · d)。分母接近零时，误差会显著放大。必须检查方向、距离和表面边界。
+347|Axis conventions|坐标轴约定
+348|For column vectors, the demo uses Rz(−yaw) Rx(pitch) Ry(roll). Controls display degrees. CSV stores radians. A scene with vertical Y may use (x, z, −y). Apply the corresponding change of basis to rotations too.|对列向量，演示使用 Rz(−偏航) Rx(俯仰) Ry(横滚)。界面显示角度，CSV 记录弧度。如果场景以 Y 轴向上，可采用 (x, z, −y)。姿态也必须按同一基变换转换。
+349|Reproducing the calculation|复现计算
+350|The repository contains the trial settings. Errors are deterministic. Identical settings generate the same route and perturbations.|代码库包含全部实验配置。误差采用确定性序列，因此相同设置会生成相同的轨迹和扰动。
+351|Appendix. Method|附录：方法
+352|Mask|掩码
+353|Suspended input|暂停的输入
+354|Period|采样周期
+355|10 ms|10 毫秒
+356|50 ms|50 毫秒
+357|2 ms|2 毫秒
+358|What a freeze does|冻结的含义
+359|Add the bits to select a combination. Mask 3 removes both optical inputs from 4 s inclusive to 6 s exclusive by default. Packets already sent may arrive later. Reissuing a stale value with a fresh timestamp is a different fault.|将各位相加即可组合故障。默认情况下，掩码 3 在第 4 秒起至第 6 秒之前禁止两种新的光学观测。已发出的包仍可能稍后抵达。把旧值加上新时间戳重发属于另一种故障。
+360|Reproducing page 17|复现第 17 页的数值
+361|Run the Rust tests, build the WASM module and execute the analysis script. It runs six configurations and stores peak values and graph data. Export one configuration from the browser as CSV. Time and optical age are in milliseconds.|运行 Rust 测试，构建 WebAssembly 模块，再执行分析脚本。脚本计算六组试验，保存峰值和作图数据。浏览器可导出单个配置的 CSV。时间与光学数据时龄以毫秒为单位。
+362|Comparing real measurements|比较现场测量
+363|At each timestamp compute Euclidean distance between positions. For direction compare the arccosine of the dot product of unit vectors, clipped to the range −1 to 1. Check roll separately. Report measurement-time and display-time errors independently.|每个时刻计算两个位置向量之差的欧氏范数。对方向，将单位向量点积限制在 −1 至 1 之间，再计算反余弦。横滚应通过完整姿态单独检查。测量时刻和实际显示时刻的误差应分别报告。
+364|What can be transferred|哪些结论能够迁移
+365|The model exposes failure mechanisms and suggests useful trials. Predicting real performance requires measured noise, delay, bias, occlusion and recovery behaviour.|模型展示故障机制，有助于设计试验。预测实际精度还需要实测噪声、延迟、零偏、遮挡以及重新捕获后的响应。
