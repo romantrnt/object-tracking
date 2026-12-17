@@ -1,1 +1,0 @@
-run_id,object_id,scenario,sample_time_ns,arrival_time_ns,reference_x_m,reference_y_m,reference_z_m,tip_x_m,tip_y_m,tip_z_m,reference_hit_u_m,reference_hit_v_m,hit_u_m,hit_v_m,reference_qx,reference_qy,reference_qz,reference_qw,qx,qy,qz,qw,valid,stroke_id,occluder,calibration_id
