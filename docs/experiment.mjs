@@ -83,3 +83,17 @@ for(const [hz,lag] of [...[5,10,20,25,50,100].map(h=>[h,48]),...[0,8,24,96,160,2
 }
 fs.writeFileSync('docs/radio.csv',journal.join('\n')+'\n');
 fs.writeFileSync('docs/rates.json',JSON.stringify(tests,null,2)+'\n');
+
+import {stationSlice,gripTest,pattern} from '../web/layout.mjs';
+const slices=[0.65,1.5,2.5].map(z=>stationSlice(r,z));
+const grips=[4,8].flatMap(count=>[20,50,80].map(center=>({count,center,span:36,...gripTest(center,36,count)})));
+for(const z of slices){
+ assert.equal(z.cells.length,1600);
+ assert.ok(z.cells.every(pair=>pair===null||pair[1]>=pair[0]));
+ assert.equal(z.exterior,z.counts[1].reduce((a,b)=>a+b,0))
+}
+assert.deepEqual(slices[1].counts,[[0,1031,545],[0,0,558,946,72]]);
+assert.equal(slices[2].exterior,1600);
+assert.deepEqual(grips.map(g=>g.remaining),[2,3,3,4,5,5]);
+fs.writeFileSync('target/visibility.json',JSON.stringify(slices));
+fs.writeFileSync('docs/layouts.json',JSON.stringify({pattern,grips,slices:slices.map(({cells,...s})=>s)},null,2)+'\n');

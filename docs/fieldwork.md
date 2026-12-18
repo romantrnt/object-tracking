@@ -13,7 +13,7 @@ Use the same calibrated object in each run. Record the dimensions of the room, w
 
 ### Trial matrix
 
-| Variable | Example levels for a pilot |
+| Variable | Example conditions |
 |---|---|
 | Position | Centre, each wall, each corner and the vertical limits |
 | Grip | Normal, reversed, markers partly covered |
@@ -39,4 +39,4 @@ The helper reports the count of valid samples, the number of matched wall hits, 
 
 ### Decision rule
 
-For the full tested envelope, compare peak tip error plus reference uncertainty and timing allowance with 20 mm. In a continuous-tracking contract, any invalid or missing time slot fails the run independently of positional accuracy. Report worst-case hit error and roll separately. Publish unsuccessful trials alongside successful ones. A finite validation run cannot establish coverage for arbitrary occlusion duration or untested materials.
+For the full tested envelope, compare peak tip error plus reference uncertainty and timing allowance with 20 mm. For continuous tracking, any invalid or missing time slot fails the run independently of positional accuracy. Report worst-case hit error and roll separately. Publish unsuccessful trials alongside successful ones. A finite validation run cannot establish coverage for arbitrary occlusion duration or untested materials.

@@ -10,7 +10,7 @@
 
 在 10 × 10 米的房间里，当人或织物挡住视线时，能否持续跟踪刚体的工作端并确定它指向墙面上的哪一点？本研究要求**每个采样时刻的尖端三维误差均不超过 20 毫米**。
 
-[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 33 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
+[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 36 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
 
 ![九个节点的空间分布](docs/figures/room-ZH.png)
 
@@ -43,6 +43,22 @@
 
 [239 条无线数据包记录](docs/radio.csv) · [12 组实验](docs/rates.json) · [数据格式](docs/timing.md) · [Rust 实现](src/lib.rs)
 
+## 从物体结构到房间几何
+
+[剖面](https://romantrnt.github.io/object-tracking/?lang=zh#body) · [移动握持位置](https://romantrnt.github.io/object-tracking/?lang=zh#grip) · [比较高度](https://romantrnt.github.io/object-tracking/?lang=zh#layouts) · [数据](docs/layouts.json)
+
+![刚性内芯、光学窗口与工作尖端](docs/figures/body-ZH.png)
+
+把尖端抵在凹槽内并转动外壳时，估计出的 P 应保持不动。若出现圆弧，可能是偏移量标定有误，也可能是外壳变形使标记移动。改变握力重复实验有助于区分两种原因。
+
+![四个与八个发光点的表面展开图](docs/figures/grip-ZH.png)
+
+遮挡带沿整个圆周覆盖全长的 2% 至 38% 区间。四个发光点中有两个露出，八个中有四个露出。两个三维点不能确定绕连线的旋转。露出的发光点也未必能被每台相机看见。
+
+![高度 1.5 米处的基站可见性](docs/figures/stations-ZH.png)
+
+在 1.5 米高度，1600 个采样点中有 24 个落在屏风内。在剩余的 1576 个点中，对角两台基站有 **545 个点**具备两条畅通光路，四台基站则在 **全部 1576 个点**都有至少两条。在 2.5 米高度，两种配置都能越过屏风。此处比较几何冗余，量程、接收角和精度需单独验证。
+
 ## 两条红外光路
 
 ![基站发射与物体发射的区别](docs/figures/optics-ZH.png)
@@ -51,11 +67,11 @@
 
 | 节点 | 高度 | 建议配置 |
 |---|---:|---|
-| N1–N4 | 2.75 米 | 红外相机、UWB 锚点、Lighthouse。先在 N1 和 N3 测试现有两台基站，扩展到四台前确认 2.0 兼容性 |
-| N5–N8 | 0.65 米 | 红外相机、UWB 锚点，预留 RGB-D 安装位，需防撞 |
-| N9 | 2.90 米 | 房间中央上方，配置红外相机、UWB、标记同步，预留 Orbbec Femto Mega 安装位 |
+| N1–N4 | 2.75 米 | 红外相机与 UWB 锚点。比较 N1、N3 对角两台 Lighthouse 2.0 基站与 N1–N4 四台基站 |
+| N5–N8 | 0.65 米 | 红外相机、UWB 锚点和可选的 RGB-D 相机。低位节点需要防撞保护 |
+| N9 | 2.90 米 | 房间中央上方的红外相机、UWB 锚点、主动标记同步器和可选的俯视深度相机（如 Orbbec Femto Mega） |
 
-仿真假设天花板高 3 米。物体上固定一台 Tundra、红外标记、IMU 和 UWB 标签，其余三台跟踪器可用于对照实验。激光雷达用于测量静态墙面。点击[房间中的节点](https://romantrnt.github.io/object-tracking/?lang=zh#room)检查坐标和设备。在[红外实验](https://romantrnt.github.io/object-tracking/?lang=zh#infrared)中依次遮挡接收器和 LED。方向切换只影响示意图。
+仿真假设天花板高 3 米。物体上固定一台 Tundra、红外标记、IMU 和 UWB 标签。四台跟踪器可用于两种独立实验。固定在同一刚体上可比较标定后的位姿一致性，分装在四个物体上可研究多目标跟踪。同一遮挡物可能挡住多个跟踪器。激光雷达用于测量静态墙面。点击[房间中的节点](https://romantrnt.github.io/object-tracking/?lang=zh#room)检查坐标和设备。在[红外实验](https://romantrnt.github.io/object-tracking/?lang=zh#infrared)中依次遮挡接收器和 LED。方向切换只影响示意图。
 
 ## 两秒遮挡的影响
 
@@ -76,7 +92,7 @@
 
 ## 从位姿到墙面
 
-传感器位置 **t** 和旋转 **R** 决定尖端 **p = t + Rr**，其中 **r** 为标定得到的偏移。尝试[绕纵轴旋转](https://romantrnt.github.io/object-tracking/?lang=zh#geometry)，侧面标记会移动，但射线方向保持不变。垂直瞄准 2 米外的墙面时，1° 的角度误差可产生约 35 毫米的偏差。
+参考点位置 **C** 和旋转 **R** 决定尖端 **P = C + Rr**，其中 **r** 为标定得到的偏移。尝试[绕纵轴旋转](https://romantrnt.github.io/object-tracking/?lang=zh#geometry)，侧面标记会移动，但射线方向保持不变。垂直瞄准 2 米外的墙面时，1° 的角度误差可产生约 35 毫米的偏差。
 
 将[迟到的测量](https://romantrnt.github.io/object-tracking/?lang=zh#timing)应用到采样时刻的状态，再按时间顺序重放 IMU 记录。显示时刻预测与笔迹平滑是两个独立的步骤。中断后应另起一笔。第 22 页给出了传入 TouchDesigner 的 OSC 消息建议。此仓库不包含实际设备驱动程序。
 

@@ -25,11 +25,11 @@ function mountDetails(seen,mask){
    html+='<div class="device"><b class="k'+parts(j)[slot++]+'">'+label+'</b><small class="'+(state===ready?'ok':state===power||state===block||state===interrupted?'red':'')+'">'+state+'</small><span>'+role+'</span></div>'
  }
  function path(bit){return disabled?power:!clear&&bit!==4?block:mask&bit?interrupted:ready}
- row(tr('IR camera|ИК-камера|红外相机'),tr('Add a synchronized view of the LEDs.|Добавить синхронную камеру для наблюдения за диодами.|增设同步相机观测发光点。'),path(1));
- row(tr('UWB anchor|Якорь UWB|UWB 锚点'),tr('Add a fixed radio reference.|Добавить опорную точку для радиодальномера.|增设固定测距基准。'),path(4));
- if(high)row('Valve 2.0',j%2===0?tr('Existing pair N1 + N3. Check generation.|Имеющаяся пара N1 и N3. Сверить поколение.|现有两台放在 N1、N3，需确认版本。'):tr('Add a compatible station for Tundra.|Добавить совместимую базу для Tundra.|增设兼容的 Tundra 基站。'),path(2));
- else row('Orbbec Femto Mega',ceiling?tr('Try the existing depth camera here first.|Здесь сначала испытать имеющуюся камеру глубины.|先在此处试装现有深度相机。'):tr('Add only after checking blind spots.|Добавить после проверки слепых зон.|检查盲区后按需增设。'),ceiling?tr('Trial|Проба|试装'):tr('Optional|Резерв|预留'));
- if(ceiling)row('Sync',tr('Timing for coded IR emitters.|Синхронизация кодированных ИК-меток.|同步编码红外标记。'),tr('Proposed|В проекте|规划'));
+ row(tr('IR camera|ИК-камера|红外相机'),tr('One synchronized view of the LED pattern.|Один синхронный ракурс группы диодов.|发光点阵列的一个同步视角。'),path(1));
+ row(tr('UWB anchor|Якорь UWB|UWB 锚点'),tr('Fixed reference for radio ranging.|Опорная точка радиодальномера.|无线测距的固定参考点。'),path(4));
+ if(high)row('Valve 2.0',j%2===0?tr('Diagonal pair N1 and N3. Used in both layouts.|Диагональная пара N1 и N3. Входит в обе конфигурации.|对角基站 N1 和 N3，两种配置均有。'):tr('Second diagonal of the four-station layout.|Вторая диагональ схемы из четырёх баз.|四基站配置的另一条对角线。'),path(2));
+ else row('Orbbec Femto Mega',ceiling?tr('Example of a top-down depth view.|Пример измерения глубины сверху.|俯视深度观测示例。'):tr('Low depth view for comparison with N9.|Нижний ракурс глубины для сравнения с N9.|可与 N9 对比的低位深度视角。'),tr('Optional|Опция|可选'));
+ if(ceiling)row('Sync',tr('Timing for coded IR emitters.|Синхронизация кодированных ИК-меток.|同步编码红外标记。'),tr('Reference|Опорный|参考'));
  p.innerHTML=html;
  $('power').textContent=(disabled?tr('Enable|Включить|启用'):tr('Disable|Выключить|关闭'))+' N'+(j+1);
  group('picker',j)

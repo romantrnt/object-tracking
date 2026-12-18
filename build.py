@@ -2,9 +2,11 @@ import subprocess,base64,pathlib,json
 from pathlib import Path
 subprocess.run(['cargo','build','--target','wasm32-unknown-unknown','--release'],check=True)
 wasm=Path('target/wasm32-unknown-unknown/release/object_tracking.wasm').read_bytes()
-html=Path('web/page.html').read_text().replace('@@FUSION@@',Path('web/fusion.html').read_text())
-for key,value in [('STYLE',Path('web/style.css').read_text()),('APP',Path('web/app.js').read_text()),('LAB',Path('web/measure.mjs').read_text().replace('export ','')+'\n'+Path('web/results.js').read_text()+'\n'+Path('web/optics.js').read_text()+'\n'+Path('web/lab.js').read_text()+'\n'+Path('web/fusion.js').read_text()),('LINKS',Path('sources.json').read_text()),('WASM',base64.b64encode(wasm).decode())]:
+html=Path('web/page.html').read_text().replace('@@LAYOUT@@',Path('web/layout.html').read_text()).replace('@@FUSION@@',Path('web/fusion.html').read_text())
+for key,value in [('STYLE',Path('web/style.css').read_text()),('APP',Path('web/app.js').read_text()),('LAB',Path('web/measure.mjs').read_text().replace('export ','')+'\n'+Path('web/results.js').read_text()+'\n'+Path('web/optics.js').read_text()+'\n'+Path('web/lab.js').read_text()+'\n'+Path('web/fusion.js').read_text()+'\n'+Path('web/layout.mjs').read_text().replace('export ','')+'\n'+Path('web/layout.js').read_text()),('LINKS',Path('sources.json').read_text()),('WASM',base64.b64encode(wasm).decode())]:
  html=html.replace('@@'+key+'@@',value)
+plates=[base64.b64encode(Path('docs/figures/body'+suffix+'.png').read_bytes()).decode() for suffix in ('','-RU','-ZH')]
+html=html.replace('@@BODIES@@',json.dumps(plates))
 for pic in ('utrack','mobile'):
  html=html.replace('@@'+pic+'@@',base64.b64encode(Path('docs/evidence/'+pic+'.png').read_bytes()).decode())
 for font in ('rm','ti'):

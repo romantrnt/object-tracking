@@ -8,11 +8,11 @@
 [![Pages](https://img.shields.io/badge/GitHub_Pages-Live_experiment-386d52?style=flat-square&logo=github)](https://romantrnt.github.io/object-tracking/?lang=en)
 [![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](dist/)
 
-How do you track one end of a moving rigid body, identify its pointing direction and locate the corresponding point on a wall? This study follows one signal from a physical sensor to a rendered pixel. Its central question is whether the **maximum 3D tip error can stay below 20 mm** across a 10 m × 10 m room when other people or fabric interrupt the view.
+How do you track one end of a moving rigid body, identify its pointing direction and locate the corresponding point on a wall? This study follows one signal from a physical sensor to a rendered pixel. Its central question is whether the **maximum 3D tip error can remain at or below 20 mm** across a 10 m × 10 m room when other people or fabric interrupt the view.
 
 [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
 
-**33-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Field protocol](docs/fieldwork.md)
+**36-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
 
 ![Nine mounts and the oriented object in a room](docs/figures/room.png)
 
@@ -43,6 +43,22 @@ The live plot lets you change the radio rate from **5 to 100 Hz** independently 
 
 [239 radio deliveries](docs/radio.csv) · [12 rate and latency trials](docs/rates.json) · [How to inspect the trace](docs/timing.md) · [Rust implementation](src/lib.rs)
 
+## From the body to the room
+
+[Cross-section](https://romantrnt.github.io/object-tracking/?lang=en#body) · [Move the grip](https://romantrnt.github.io/object-tracking/?lang=en#grip) · [Compare heights](https://romantrnt.github.io/object-tracking/?lang=en#layouts) · [Data](docs/layouts.json)
+
+![Rigid core, optical windows and working tip](docs/figures/body.png)
+
+What if the body turns while the tip rests in a fixed socket? The reconstructed point P should remain there. A small arc can indicate an incorrect offset or a marker shifting as the shell flexes. Repeat with different grip pressures to distinguish these effects.
+
+![Unwrapped surface, four and eight emitters](docs/figures/grip.png)
+
+The shaded grip covers 2–38% of the length around the entire circumference. Two of four LEDs or four of eight remain exposed. Two known 3D points leave roll about their connecting line unresolved. An exposed LED may still be hidden from individual cameras.
+
+![Station visibility at 1.5 m](docs/figures/stations.png)
+
+At 1.5 m, 24 of 1,600 sample centres fall inside the screen. A diagonal pair leaves two clear paths at **545 of 1,576** exterior points. Four stations yield at least two at **1,576 of 1,576**. At 2.5 m both layouts clear the screen. This isolates geometric redundancy. Range, incidence angle and accuracy require separate tests.
+
 ## Try the experiment
 
 Download the repository and open [dist/index.html](dist/index.html) locally. It runs offline in a modern browser with WebAssembly. The PDF button follows the selected edition. One flag cycles through English, Russian and Chinese and the moon switches display modes.
@@ -55,17 +71,17 @@ Download the repository and open [dist/index.html](dist/index.html) locally. It 
 
 ### Find an instrument
 
-Pick any label in Orbit, Plan or Coverage. **Mount** opens the equipment list for that location. Green denotes a usable input under the current simulated conditions. It makes no claim about physical installation. Disable the mount and inspect the affected channels. The status changes independently of the equipment plan.
+Select a label in Orbit, Plan or Coverage. **Mount** lists the sensors assigned to a node. Green indicates which inputs are usable at this instant. Disabling a node changes the available observations while preserving its nominal configuration.
 
-| Mark | Part | Initial installation |
+| Mark | Part | Geometry and comparison conditions |
 |---|---|---|
-| IR | Synchronized infrared camera | Start with three or four views of a test volume, then evaluate coverage before extending to nine |
-| U | Ultra-wideband anchor | Survey all nine in the same world frame |
-| L | Valve Lighthouse | Verify the two existing stations at N1 and N3, add compatible 2.0 units at N2 and N4 for the proposed layout |
-| D* | Optional depth unit | Test the existing Femto Mega at N9 first. N5–N8 are reserve locations |
-| S | Active marker sync transmitter | Proposed at N9 for systems that require a separate sync signal |
+| IR | Synchronized infrared camera | Two views for triangulation, three or four to study occlusion, nine in the full model |
+| U | Ultra-wideband anchor | Nine positions measured in one reference frame |
+| L | Valve Lighthouse | Two 2.0 stations at N1 and N3 compared with four at N1–N4 |
+| D* | Optional depth unit | One overhead view at N9 (e.g. Orbbec Femto Mega), four low views at N5–N8, or both |
+| S | Active marker sync transmitter | N9 in a system requiring a separate synchronization signal |
 
-Fix one Tundra, an asymmetric set of IR emitters, a timestamped IMU and a UWB tag to the object. Three spare Tundras allow independent comparisons or additional objects. LiDAR surveys the stationary surface. The room diagram shows mounting points, while the actual calibration needs a separate transform per device.
+The reference body carries one Tundra, an asymmetric array of IR emitters, a timestamped IMU and a UWB tag. Four trackers allow two separate experiments. On one body they test agreement after alignment. On four objects they test simultaneous tracking. A shared obstruction can affect all four. LiDAR surveys the stationary surface. Each device requires its own calibrated transform, even at a shared node.
 
 ### Reproduce the visibility plates
 
@@ -105,9 +121,9 @@ Reject a near-zero denominator, nonpositive distance and hits outside the surfac
 
 At 5 m, a 1° pointing error displaces the hit by 87.3 mm at normal incidence. The allowed rotation for a full 20 mm angular budget would be about 0.229°. Translation, timing and projector calibration still consume part of the same budget. Moving at 2 m/s introduces another 10 mm per 5 ms of timing error.
 
-## Proposed room layout
+## Room geometry and sensor placement
 
-The model assumes a 3 m ceiling. The hardware layout needs a site survey. Coordinates below are in metres. The marks in the animated room indicate nominal mount positions, with a segment test against an adjustable 3D obstacle.
+Coordinates in metres describe a room with an assumed ceiling height of 3 m. The simulation tests each line of sight against a movable 3D obstacle. In a physical experiment the measured optical centres and antenna positions replace these nominal coordinates.
 
 | Mounts | XY in order | Z | Candidate equipment |
 |---|---|---:|---|
@@ -115,14 +131,14 @@ The model assumes a 3 m ceiling. The hardware layout needs a site survey. Coordi
 | N5–N8 | Same order | 0.65 | IR camera, UWB anchor, optional RGB-D |
 | N9 | (5, 5) | 2.90 | Downward IR camera, UWB anchor, provision for RGB-D and marker sync |
 
-The bottom units need impact protection. Keep radio antennas clear of metal, isolate mounts from vibration, and survey the optical centre of each instrument. The centre point alone is insufficient for selecting optics. Validate the full height range, edges and corners with several actual grips and under occlusion.
+Low sensors are vulnerable to impact. Vibration can change a calibrated pose and nearby metal can affect an antenna. A physical comparison therefore includes protected, vibration-isolated mounts, measured optical centres and antenna clearance. Coverage tests span the full height range, edges and corners, with several grips and occluders.
 
 ### Two optical paths at the same mount
 
 ![Opposite optical paths](docs/figures/optics.png)
 
-* **Station to object.** [Valve](https://www.valvesoftware.com/en/index/base-stations) emits sweeping beams. [Tundra](https://tundra-labs.github.io/tundra-tracker-docs/tracker_hardware/) detects their passage on the moving body. Check [base station generation and range](https://business.vive.com/ca/support/vive-pro/faq/considerations-to-make-when-installing-more-than-two-base-stations.html) before extending an existing pair.
-* **Object to cameras.** An asymmetric array of active IR LEDs is observed from synchronized views. Start with [OptiTrack's active marker guide](https://docs.optitrack.com/virtual-reality/active-marker-tracking) and [PrimeX 22 specifications](https://www.optitrack.com/cameras/primex-22/specs). Confirm compatibility, optical interference and timing on a small rig first.
+* **Station to object.** [Valve](https://www.valvesoftware.com/en/index/base-stations) emits sweeping beams. [Tundra](https://tundra-labs.github.io/tundra-tracker-docs/tracker_hardware/) detects their passage on the moving body. The [base station generation and range](https://business.vive.com/ca/support/vive-pro/faq/considerations-to-make-when-installing-more-than-two-base-stations.html) constrain which station layouts are feasible.
+* **Object to cameras.** An asymmetric array of active IR LEDs is observed from synchronized views. Two reference examples are [OptiTrack's active marker guide](https://docs.optitrack.com/virtual-reality/active-marker-tracking) and [PrimeX 22 specifications](https://www.optitrack.com/cameras/primex-22/specs). A controlled comparison isolates compatibility, optical interference and timing by switching each emitter group on separately.
 
 The [Meta controller reference](https://developers.meta.com/vr/design/controllers-technology/) describes headset cameras observing IR LEDs on a moving controller. Here the cameras are fixed to the room. We implement the published optical principle with a dedicated marker set. No Meta or Valve firmware has been reverse engineered, and the demo has no direct device connection.
 
