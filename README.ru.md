@@ -6,7 +6,7 @@
 
 [![Rust](https://img.shields.io/badge/Rust-WebAssembly-285e84?style=flat-square&logo=rust)](src/lib.rs)
 [![Pages](https://img.shields.io/badge/GitHub_Pages-Live_experiment-386d52?style=flat-square&logo=github)](https://romantrnt.github.io/object-tracking/?lang=ru)
-[![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](dist/)
+[![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf)
 
 Как восстановить положение и ориентацию предмета, если человек закрывает его собой? В комнате 10 × 10 м отслеживаем один рабочий конец и вычисляем, куда он указывает на стене. Проверяем жёсткий критерий. **Ошибка кончика по XYZ не должна превышать 20 мм ни в одном кадре.**
 
@@ -15,6 +15,19 @@
 ![Расположение девяти узлов](docs/figures/room-RU.png)
 
 Модель использует заданную траекторию. Все числа ниже получены в симуляции. При полном перекрытии на две секунды система **не выдерживает** допуск. Результат на реальном оборудовании ещё предстоит измерить.
+
+## Навигация по исследованию
+
+| Вопрос | Интерактивная схема | Отчёт | Данные и методика |
+|---|---|---|---|
+| Куда идёт ИК-свет? | [Два направления](https://romantrnt.github.io/object-tracking/?lang=ru#infrared) | [7](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=7), [28](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=28) | [optical-trials.json](docs/optical-trials.json) |
+| Что корректирует позицию за ширмой? | [Шкала времени](https://romantrnt.github.io/object-tracking/?lang=ru#fusion) | [31–33](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=31) | [timing.md](docs/timing.md) |
+| Когда возобновлять вывод? | [Первые шесть обновлений](https://romantrnt.github.io/object-tracking/?lang=ru#restart) | [39](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=39) | [restart.csv](docs/restart.csv) |
+| Что дают дополнительные ракурсы? | [Четыре луча](https://romantrnt.github.io/object-tracking/?lang=ru#rays) | [40–43](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=40) | [comparison.md](docs/comparison.md) |
+| Когда радио мешает? | [Смещение дальности](https://romantrnt.github.io/object-tracking/?lang=ru#nlos) | [44–46](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=44) | [inertial.md](docs/inertial.md) |
+| Как задержка влияет на попадание? | [Сдвиг часов](https://romantrnt.github.io/object-tracking/?lang=ru#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=47) | [trials.json](docs/trials.json) |
+
+[Цитирование](CITATION.cff) · [Методика физических измерений](docs/fieldwork.md)
 
 ## Если оставить ровно четыре луча, что дадут девять камер?
 

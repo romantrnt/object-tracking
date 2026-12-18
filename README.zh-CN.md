@@ -6,7 +6,7 @@
 
 [![Rust](https://img.shields.io/badge/Rust-WebAssembly-285e84?style=flat-square&logo=rust)](src/lib.rs)
 [![Pages](https://img.shields.io/badge/GitHub_Pages-Live_experiment-386d52?style=flat-square&logo=github)](https://romantrnt.github.io/object-tracking/?lang=zh)
-[![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](dist/)
+[![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf)
 
 在 10 × 10 米的房间里，当人或织物挡住视线时，能否持续跟踪刚体的工作端并确定它指向墙面上的哪一点？本研究要求**每个采样时刻的尖端三维误差均不超过 20 毫米**。
 
@@ -15,6 +15,19 @@
 ![九个节点的空间分布](docs/figures/room-ZH.png)
 
 以下结果来自已知轨迹的数值仿真。两条光路同时中断两秒时，模型未达到精度要求。实际设备仍需独立验证。
+
+## 阅读索引
+
+| 问题 | 交互图 | 报告 | 数据与方法 |
+|---|---|---|---|
+| 红外光如何传播？ | [两条光路](https://romantrnt.github.io/object-tracking/?lang=zh#infrared) | [7](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=7), [28](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=28) | [optical-trials.json](docs/optical-trials.json) |
+| 遮挡时如何校正位置？ | [时序](https://romantrnt.github.io/object-tracking/?lang=zh#fusion) | [31–33](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=31) | [timing.md](docs/timing.md) |
+| 何时恢复输出？ | [前六次更新](https://romantrnt.github.io/object-tracking/?lang=zh#restart) | [39](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=39) | [restart.csv](docs/restart.csv) |
+| 增加视角有何作用？ | [四条射线](https://romantrnt.github.io/object-tracking/?lang=zh#rays) | [40–43](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=40) | [comparison.md](docs/comparison.md) |
+| 测距何时产生负面影响？ | [测距偏差](https://romantrnt.github.io/object-tracking/?lang=zh#nlos) | [44–46](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=44) | [inertial.md](docs/inertial.md) |
+| 时间偏差如何影响落点？ | [时钟偏差](https://romantrnt.github.io/object-tracking/?lang=zh#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=47) | [trials.json](docs/trials.json) |
+
+[引用](CITATION.cff) · [实测方案](docs/fieldwork.md)
 
 ## 每次只用四条射线，九台相机有什么用？
 

@@ -20,9 +20,16 @@ def chinese(s):return lang=='ZH' and any('\u3400'<=v<='\u9fff' for v in s)
 def font(s,f):return 'zh' if chinese(s) else f
 if lang=='ZH':pm.registerFont(TTFont('zh','fonts/SC.ttf'))
 W,H=596,842
-c=canvas.Canvas(f'dist/Object-Tracking-{lang}.pdf',pagesize=(W,H),pageCompression=1)
+c=canvas.Canvas(f'dist/Object-Tracking-{lang}.pdf',pagesize=(W,H),pageCompression=1, lang=A('en','ru','zh-CN'))
 c.setTitle(T(0))
 c.setAuthor('Object Tracking')
+c.setSubject(T(6))
+c.setCreator('Object Tracking · github.com/romantrnt/object-tracking')
+c.setKeywords('6DoF, infrared tracking, sensor fusion, Lighthouse, UWB, IMU, ESKF, occlusion, Rust, WebAssembly')
+webroot='https://romantrnt.github.io/object-tracking/?lang='+lang.lower()
+paper_repo='https://github.com/romantrnt/object-tracking'
+route={3:'geometry',4:'geometry',5:'room',6:'fusion',7:'infrared',8:'guide',9:'fusion',10:'eskf',11:'fusion',12:'timing',13:'consistency',14:'draw',15:'forecast',16:'compare',17:'results',18:'calibration',19:'limits',20:'guide',21:'geometry',22:'guide',23:'study',24:'layouts',25:'guide',26:'guide',27:'layouts',28:'infrared',29:'restart',30:'phases',31:'fusion',32:'fusion',33:'fusion',34:'body',35:'grip',36:'layouts'}
+
 for k,file in [('t','rm'),('s','rm'),('i','ti'),('b','bx'),('m','rm')]:
  pm.registerFont(TTFont(k,'fonts/cmun'+file+'.ttf'))
 bg='#ffffff';panel='#fafafa';white='#141414';ink='#171717';mut='#454545';grey='#999999';dark='#dddddd';M='#1a5d95';B='#326e39';Y='#a36009';R='#b32e20';V='#553786'
@@ -75,8 +82,14 @@ def page(title,intro='',sec='Object Tracking'):
  if intro:
   y=par(121,intro,12.1,col=ink,h=1.4)
   if y>178:print('long intro',pg,y)
- line([(44,790),(552,790)],grey,.4);text(44,812,'Object Tracking',10,mut,'t');text(552,812,str(pg),10,ink,'s','r')
+ line([(44,790),(552,790)],grey,.4);text(44,812,T(2),10,M,'t');text(552,812,str(pg),10,ink,'s','r')
  c.linkRect(T(2),'p2',(40,18,155,48),relative=0,thickness=0)
+ if pg in route:
+  ct(298,812,A('Interactive figure','Интерактивная схема','交互图示'),10,M)
+  c.linkURL(webroot+'#'+route[pg],(201,18,395,47),thickness=0)
+ else:
+  ct(298,812,'GitHub',10,M)
+  c.linkURL(paper_repo,(260,18,336,47),thickness=0)
 def body(y,rows,end=776):
  start=y
  for n in [A(12.9,12.5,13.4),12.5,12.3,12.1,11.9,11.8,11.6,11.4,11.2,11,10.8,10.6,10.4,10.2,10,9.8]:
@@ -141,6 +154,11 @@ room(399,36,False)
 line([(175,598),(421,598)],grey,.5)
 ct(298,636,T(5),16,white,'t')
 par(682,T(6),12.1,col=mut)
+for x,caption,link in [(98,T(2),'p2'),(245,A('Interactive study','Открыть исследование','交互研究'),webroot+'#study'),(385,A('3D room','Комната 3D','三维房间'),webroot+'#room'),(504,'GitHub',paper_repo)]:
+ ct(x,758,caption,11.8,M)
+ area=(x-62,H-769,x+62,H-738)
+ if link=='p2':c.linkRect(caption,link,area,relative=0,thickness=0)
+ else:c.linkURL(link,area,thickness=0)
 text(44,802,'Object Tracking',12,white,'t');text(552,802,T(7),10,mut,'s','r')
 page(T(8),T(9))
 text(44,199,T(10),17,M,'t')

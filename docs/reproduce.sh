@@ -12,3 +12,4 @@ python3 docs/inertial.py
 for l in EN RU ZH; do python3 docs/report.py "$l"; done
 python3 docs/gallery.py
 python3 build.py
+python3 docs/check_publication.py

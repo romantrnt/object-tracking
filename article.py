@@ -34,10 +34,10 @@ controls=[
  '']
 def article():
     links=['subsets.csv','paired.csv','restart.csv','survey.md','survey.json','rays.py','rays.json','inertial.md','inertial.json','inertial.py','trials.json','fieldwork.md']
-    nav=['Channels|Каналы|通道','Recovery|Возврат|恢复','Maps|Карты|地图','Four rays|Четыре луча|四条射线','ESKF','Uncertainty|Неопределённость|不确定性','Timing|Время|时间']
+    nav=['Channels|Каналы|通道','Gap duration|Длительность|遮挡时长','Recovery|Возврат|恢复','Maps|Карты|地图','Ceiling|Потолок|顶部机位','Four rays|Четыре луча|四条射线','Calibration|Калибровка|标定','ESKF','Range bias|Ошибки дальности|测距偏差','Uncertainty|Неопределённость|不确定性','Timing|Время|时间','Limits|Ограничения|局限']
     h='<section id="study"><h2>Which measurements earn their place?|Какие измерения действительно нужны?|哪些测量真正有用？</h2>'
     h+='<p>Three independent numerical experiments isolate timing, geometry and sensor noise. Each comparison holds the other inputs fixed. The controls below leave the room playback untouched.|Три отдельных численных опыта исследуют время, геометрию и шум датчиков. Внутри каждой пары сохраняются остальные условия. Параметры основной сцены остаются прежними.|三项独立数值实验分别研究时序、几何和传感器噪声。每组比较固定其余条件。下方控件不改变主场景。</p>'
-    h+='<div class="books">'+''.join(f'<a href="#{anchors[i]}">{title}</a>' for i,title in zip([0,2,3,5,7,9,10],nav))+'</div></section>'
+    h+='<div class="books">'+''.join(f'<a href="#{anchors[i]}">{title}</a>' for i,title in enumerate(nav))+'</div></section>'
     for i,(key,(title,lead,a,b,d,e)) in enumerate(zip(anchors,chapters)):
         h+=f'<section class="research" id="{key}"><div><h2>{escape(title)}</h2><p>{escape(lead)}</p>{controls[i]}'
         h+=f'<div class="books"><a data-page="{i+37}">PDF · {i+37}</a><a href="{repo+links[i]}">{links[i]}</a><a href="#study">Index ↑|К опытам ↑|目录 ↑</a></div></div>'

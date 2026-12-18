@@ -2,6 +2,10 @@
 name = "object-tracking"
 version = "1.0.0"
 edition = "2021"
+description = "Reproducible 6DoF tracking experiments under optical occlusion"
+homepage = "https://romantrnt.github.io/object-tracking/"
+repository = "https://github.com/romantrnt/object-tracking"
+keywords = ["object-tracking", "sensor-fusion", "uwb", "imu", "wasm"]
 [lib]
 crate-type = ["cdylib","rlib"]
 [profile.release]

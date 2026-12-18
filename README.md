@@ -6,7 +6,7 @@
 
 [![Rust](https://img.shields.io/badge/Rust-WebAssembly-285e84?style=flat-square&logo=rust)](src/lib.rs)
 [![Pages](https://img.shields.io/badge/GitHub_Pages-Live_experiment-386d52?style=flat-square&logo=github)](https://romantrnt.github.io/object-tracking/?lang=en)
-[![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](dist/)
+[![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf)
 
 How do you track one end of a moving rigid body, identify its pointing direction and locate the corresponding point on a wall? This study follows one signal from a physical sensor to a rendered pixel. Its central question is whether the **maximum 3D tip error can remain at or below 20 mm** across a 10 m × 10 m room when other people or fabric interrupt the view.
 
@@ -16,11 +16,24 @@ How do you track one end of a moving rigid body, identify its pointing direction
 
 ![Nine mounts and the oriented object in a room](docs/figures/room.png)
 
-The study includes a working Rust/WebAssembly experiment, a proposed sensor layout and a field validation protocol. **No physical performance guarantee has been established.** All numerical tracking results below come from a synthetic trajectory. A single real-world excursion above the limit would fail the requirement.
+The study includes a working Rust/WebAssembly experiment, a proposed sensor layout and a field validation protocol. **No physical performance guarantee has been established.** The simulations use known synthetic motion and static test points. Published measurements from other studies are identified separately. A single real-world excursion above the limit would fail the requirement.
+
+## Where to start
+
+| Question | Interactive figure | Report | Data and method |
+|---|---|---|---|
+| Which way does infrared travel? | [Two paths](https://romantrnt.github.io/object-tracking/?lang=en#infrared) | [7](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=7), [28](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=28) | [optical-trials.json](docs/optical-trials.json) |
+| Who corrects the position behind the screen? | [Packet timeline](https://romantrnt.github.io/object-tracking/?lang=en#fusion) | [31–33](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=31) | [timing.md](docs/timing.md) |
+| When can output resume? | [First six updates](https://romantrnt.github.io/object-tracking/?lang=en#restart) | [39](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=39) | [restart.csv](docs/restart.csv) |
+| What do extra viewpoints buy? | [Four rays](https://romantrnt.github.io/object-tracking/?lang=en#rays) | [40–43](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=40) | [comparison.md](docs/comparison.md) |
+| When do ranges hurt? | [Biased ranges](https://romantrnt.github.io/object-tracking/?lang=en#nlos) | [44–46](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=44) | [inertial.md](docs/inertial.md) |
+| How does time affect the hit? | [Clock offset](https://romantrnt.github.io/object-tracking/?lang=en#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=47) | [trials.json](docs/trials.json) |
+
+[Citation](CITATION.cff) · [Physical validation protocol](docs/fieldwork.md)
 
 ## Does a better view help if the observation count stays fixed?
 
-[Compare the same four rays per estimate](https://romantrnt.github.io/object-tracking/?lang=en#rays) · [Move the ceiling camera](https://romantrnt.github.io/object-tracking/?lang=en#ceiling) · [Inspect the room](https://romantrnt.github.io/object-tracking/?lang=en#survey)
+[Compare two sets of four rays](https://romantrnt.github.io/object-tracking/?lang=en#rays) · [Move the ceiling camera](https://romantrnt.github.io/object-tracking/?lang=en#ceiling) · [Inspect the room](https://romantrnt.github.io/object-tracking/?lang=en#survey)
 
 Eight corner positions and one overhead view define a reference layout. A node groups nearby instruments for clarity. Real optical centres and antenna phase centres can differ. The layout gives the estimator a choice of views, with no assumption that nine is optimal.
 

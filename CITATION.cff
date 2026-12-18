@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this repository and record the commit used for the numerical experiments."
+title: "Object Tracking. Position and orientation in a 10 × 10 m room"
+type: software
+authors:
+  - name: "romantrnt"
+    website: "https://github.com/romantrnt"
+repository-code: "https://github.com/romantrnt/object-tracking"
+url: "https://romantrnt.github.io/object-tracking/"
+abstract: >-
+  Reproducible experiments in six-degree-of-freedom tracking under occlusion.
+  A Rust and WebAssembly simulator replays asynchronous measurements.
+  Paired numerical studies compare camera geometry, inertial propagation and
+  ultra-wideband ranging, distinguishing tip error from projection error.
+keywords:
+  - object tracking
+  - 6DoF
+  - sensor fusion
+  - optical tracking
+  - UWB
+  - inertial navigation
+  - occlusion
+  - error-state Kalman filter
