@@ -147,8 +147,8 @@ y=par(225,T(11),11.8)
 line([(44,292),(44,365)],M,1.4)
 par(310,T(12),11.1,476,60,white,h=1.38)
 text(44,414,T(13),18,white,'t')
-for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Installation','Монтаж','安装'),A('Equipment at each mount','Оснащение каждого узла','节点设备一览'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28)]):
- y=443+j*27;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-11,554,H-y+16),thickness=0)
+for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Installation','Монтаж','安装'),A('Equipment at each mount','Оснащение каждого узла','节点设备一览'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28),(A('Recovery','Возврат','恢复'),A('Error peaks and interruption length','Пики и длительность перекрытия','误差峰值与遮挡时长'),29)]):
+ y=440+j*25;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-11,554,H-y+13),thickness=0)
 page(T(34),T(35))
 box(44,180,508,186);o=(151,300)
 for dest,col,k in [((236,327),R,'x'),((82,332),M,'y'),((151,210),B,'z')]:
@@ -321,6 +321,10 @@ line([(90,Yv(20)),(520,Yv(20))],R,.85,[3,3])
 text(58,194,T(251),10,mut);text(144,194,T(252).replace(' ',''),10,M,'b');text(267,194,T(253),10,Y,'b');text(412,194,T(254),10,R,'b')
 def dec(a):return ('%.1f'%a).replace('.',',')
 table(386,[T(255),T(256),T(257)],[[name]+[dec(max(v[k] for v in rr))+T(258) for k in [0,1]] for name,rr in zip([T(259),T(93),'Lighthouse',T(260),T(261),T(262)],res)],[222,144,142],24,10.3)
+replay='https://romantrnt.github.io/object-tracking/?lang='+lang.lower()+'&case='
+for j,key in enumerate(['baseline','cameras','lighthouse','blackout','inertial','hold']):
+ y=410+j*24
+ c.linkURL(replay+key,(44,H-y-24,552,H-y),thickness=0)
 body(588,[(T(263),T(264)),
 (T(265),T(266))])
 page(T(267),T(268))

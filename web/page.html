@@ -2,10 +2,12 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Object Tracking</title><style>@@STYLE@@</style>
 <header><a class="brand" href="#room"><svg viewBox="0 0 32 32" width="33" height="33"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M16 1v16l14 8M16 17L2 25M2 13l14-8 14 8-14 8Z"/><circle cx="16" cy="17" r="3.5" fill="var(--m)"/></svg>Object Tracking</a>
-<nav><a href="#room">Experiment|Эксперимент|实验</a><a href="#infrared">Infrared|ИК-свет|红外光</a><a href="#geometry">Geometry|Геометрия|几何</a><a href="#timing">Timing|Время|时间</a><a href="#guide">Research|Исследования|研究</a></nav>
+<nav><a href="#room">Experiment|Эксперимент|实验</a><a href="#results">Results|Результаты|结果</a><a href="#infrared">Infrared|ИК-свет|红外光</a><a href="#geometry">Geometry|Геометрия|几何</a><a href="#timing">Timing|Время|时间</a><a href="#guide">Research|Исследования|研究</a></nav>
 <div class="choices"><button id="theme"></button><button id="flag"></button><a href="Object-Tracking-EN.pdf" id="pdf" download>PDF ↓</a></div></header><main>
 <section id="room">
-<div class="eyeline"><h1>Where does the tip point?|Куда направлен объект?|尖端指向哪里？</h1>
+<div class="abstract"><h1>Tracking through occlusion|Трекинг за преградой|遮挡下的空间跟踪</h1>
+<p>Can a moving tip stay within 20 mm when the cameras lose sight of it? This numerical experiment tracks position, orientation and a ray projected onto a wall in a 10 × 10 m room.|Можно ли удержать ошибку кончика в пределах 20 мм, когда камеры теряют объект? В численном эксперименте отслеживаем положение, ориентацию и точку на стене в комнате 10 × 10 м.|摄像头看不到物体时，尖端定位误差能否保持在 20 毫米内？本次数值实验在 10 × 10 米的房间中跟踪位置、姿态与墙面投影。</p></div>
+<div class="eyeline"><h2>Room model|Модель комнаты|房间模型</h2>
 <div class="tabs" id="cam"><button>Orbit|Орбита|环绕</button><button>Plan|Сверху|俯视</button><button>Wall|Стена|墙面</button><button>Coverage|Обзор|覆盖</button></div></div>
 <div class="lab"><div class="viewer">
 <div class="overlay"><div><strong id="status"></strong><span id="counts"></span></div><div class="zooms"><button id="less">−</button><button id="view">1×</button><button id="more">+</button></div></div>
@@ -37,12 +39,28 @@
 <h3>Estimated pose|Оценка позы|估计位姿</h3>
 <div id="telemetry"></div><canvas id="dial"></canvas>
 </div>
-<div class="pane" id="install" hidden><div id="picker"></div><div id="mountCard"></div><button id="power"></button></div><div class="metrics"><div><span>Tip error|Ошибка XYZ|尖端误差</span><output id="err"></output></div><div><span>Wall error|Промах|落点误差</span><output id="miss"></output></div></div>
+<div class="pane" id="install" hidden><div id="picker"></div><div id="mountCard"></div><button id="power"></button></div><div class="metrics"><div><span>Tip error|Ошибка XYZ|尖端误差</span><output id="err"></output></div><div><span>Plane error|Проекция|投影误差</span><output id="miss"></output></div></div>
 </aside></div>
 <div class="plot">
-<div class="line legend"><strong>Tracking error|Ошибка трекинга|跟踪误差</strong><div><span class="mint">● Tip|● Конец|● 尖端</span><span class="gold">● Wall|● Стена|● 墙面</span><span class="red">20 mm</span></div><button id="share">Copy scene|Ссылка на сцену|复制场景</button><button id="csv">CSV ↓</button></div>
-<canvas id="chart"></canvas>
-<div id="stats"></div><input id="linkOut" readonly hidden aria-label="URL"></div>
+<div class="line legend"><strong>Tracking error|Ошибка трекинга|跟踪误差</strong><div><span class="mint">● Tip|● Конец|● 尖端</span><span class="gold">● Plane|● Проекция|● 投影</span><span class="red">20 mm</span></div><button id="share">Copy scene|Ссылка на сцену|复制场景</button><button id="csv">CSV ↓</button></div>
+<div class="scope" id="scale"><button>Full run|Весь прогон|完整试验</button><button>XYZ peak|Пик XYZ|尖端峰值</button><button>Plane peak|Пик проекции|投影峰值</button><button>Reacquisition|Возврат оптики|光学恢复</button></div>
+<canvas id="chart" aria-label="Tracking error"></canvas>
+<div class="read" id="now"></div>
+<div class="ribbon" id="events"></div>
+<div id="stats"></div><input id="linkOut" readonly hidden aria-label="URL">
+<p class="fine">Shading marks the missing optical inputs. The dark bar below the curves marks suppressed output. The 20 mm limit applies to the tip. Select a timestamp to pause the room at that instant.|Заливка отмечает отсутствие обоих оптических входов, полоса под кривыми — паузу вывода. Порог 20 мм относится к кончику. Нажми на время события, чтобы остановить сцену на этом кадре.|阴影表示两路光学输入同时中断，图下横条表示停止输出。20 毫米阈值针对尖端。点击事件时间可暂停在对应帧。</p></div>
+<div id="results" class="paperblock">
+<h2>What happens behind the screen?|Что происходит за ширмой?|屏风后发生了什么？</h2>
+<p>In these repeatable trials the object follows the same loop. From 4 to 6 seconds, selected measurements stop at their source. All other parameters are fixed. Select a row to replay that case in the room.|В этих опытах объект каждый раз проходит одну и ту же петлю. С 4 до 6 с выбранные датчики перестают давать новые измерения. Остальные условия одинаковы. Нажми на строку, чтобы воспроизвести опыт в комнате.|各次试验均使用同一环形轨迹，所选传感器在第 4 至 6 秒停止产生新观测，其余参数保持不变。点击一行可在房间中重放。</p>
+<div id="cases"></div>
+<div class="paired"><div><h3>Which peak reaches the wall?|Какой промах увидит человек?|墙上能看到多大误差？</h3>
+<p>With both optical paths covered, the internal plane error peaks at 658.0 mm while output is suppressed. The largest error actually admitted on the wall is 192.9 mm. The first point after the pause already misses the XYZ target by a wide margin.|При перекрытии обоих каналов внутренняя ошибка проекции достигает 658,0 мм во время паузы. Максимальный промах среди показанных точек составляет 192,9 мм. Уже первая точка после паузы далеко выходит за пределы допуска XYZ.|两条光路中断时，内部投影误差在停止输出期间达到 658.0 毫米。实际允许显示的最大墙面误差为 192.9 毫米。恢复输出后的首个点已明显超出 XYZ 容差。</p></div>
+<div><h3>When is the pose reliable again?|Когда поза снова в допуске?|位姿何时重回容差？</h3>
+<p>The output gate reopens at 6.008 s with a tip error of 97.0 mm. At 6.016 s the tip starts a continuous 100 ms interval inside 20 mm. Only the simulator knows the true path. On hardware, validate recovery against an independent reference.|На 6,008 с вывод уже разрешён, хотя ошибка кончика ещё 97,0 мм. На 6,016 с начинается непрерывный интервал длиной 100 мс в пределах 20 мм. Симулятор знает истинную траекторию. На стенде для такой проверки нужен независимый эталон.|6.008 秒时恢复输出，尖端误差仍为 97.0 毫米。从 6.016 秒开始，误差连续 100 毫秒保持在 20 毫米内。模拟已知真实轨迹，硬件测试则需要独立基准。</p>
+<button id="recover">Inspect the first new frame →|Разобрать первый кадр после паузы →|检查恢复首帧 →</button></div></div>
+<h3>How long can the gap last?|Сколько может длиться перекрытие?|遮挡时长有何影响？</h3>
+<div id="durations"></div>
+<p class="fine">Each value restarts the standard loop with both optical paths interrupted at 4 s. The peak covers all 6,001 samples, including the hidden estimates. A single trajectory cannot set a safe timeout for real devices.|Каждая длительность запускает стандартную петлю с потерей обоих оптических каналов на 4-й секунде. Пик считается по всем 6001 отсчётам, включая скрытые. По одной траектории нельзя установить безопасный тайм-аут для реальных устройств.|每个时长对应一次从第 4 秒开始的双光路遮挡，峰值取自全部 6001 个样本，包括未显示的估计。单条轨迹无法确定真实设备的安全超时。</p></div>
 <div class="experiment"><div><h2>Which sensors can see it?|Какие датчики видят объект?|哪些传感器看得见？</h2><p>Choose a mount to inspect the optical path. D* marks a reserved depth camera position. S is the active marker sync base. The map counts unobstructed rays at the current tip height. Each mount is an ideal observer with no lens or range limit.|Выбери узел для разбора луча. D* — место для дополнительной камеры глубины. S — база синхронизации активных меток. Карта считает открытые направления на высоте наконечника. В этой модели у оптики нет ограничений по углу обзора и дальности.|选取节点检查光路。D* 是深度相机的预留位置，S 表示主动标记同步基站。覆盖图统计当前尖端高度的可见射线，暂不考虑镜头视场与量程。</p><canvas id="plan"></canvas></div><div><div id="sensorTable"></div><p id="explain"></p></div></div>
 <details><summary>Assumptions and limits|Условия и ограничения модели|模型假设与局限</summary>
 <p>Rust computes 6,001 samples. Dragging a manual pose sets the reference for the entire run. The screen is 7 cm thick, the block is 46 cm thick. Both obstruct optics only. Two views enable the IR channel, one upper mount enables Lighthouse and four powered nodes enable UWB. This optimistic rule tests occlusion only. It cannot certify actual pose quality.|Rust рассчитывает 6001 отсчёт. В ручном режиме выбранная поза задана на весь прогон. Толщина ширмы 7 см, блока 46 см. Они перекрывают только оптику. Для ИК в модели достаточно двух открытых лучей, для Lighthouse одного верхнего узла, для UWB четырёх включённых узлов. Это упрощённая проверка видимости. Реальная точность позы зависит ещё и от геометрии меток и помех.|Rust 计算 6001 个采样点。手动模式将给定姿态应用于整段实验。屏风厚 7 厘米，方块厚 46 厘米，两者仅阻断光学信号。模型假定红外需要两个视角，灯塔需要一个上方节点，UWB 需要四个通电节点。这只是可见性测试，不能验证真实位姿精度。</p>
@@ -114,6 +132,12 @@
 <p>Draw here. Grey dots show input samples. The ochre curve uses adaptive filtering and cubic interpolation. Try a sharp corner, then change the smoothing.|Рисуй прямо здесь. Серые точки показывают входные данные. Охристая кривая проходит через адаптивный фильтр и кубическую интерполяцию. Попробуй острый угол и меняй сглаживание.|在这里画一笔。灰点表示原始采样，金线表示自适应滤波和三次插值的结果。试画一个尖角，再调节平滑度。</p>
 <canvas id="pad"></canvas><div class="line tools"><label><span>Smoothing|Сглаживание|平滑</span> <input type="range" id="smooth" min="0" max="100" value="58"></label><button id="example">Example|Пример|示例</button><button id="erase">Clear|Очистить|清空</button></div></section>
 <section id="guide"><h2>Inside the room|Как устроена комната|房间设计</h2><div id="notes"></div>
+<div class="paperblock method">
+<h2>How to test the 20 mm limit|Как проверить допуск 20 мм|如何验证 20 毫米上限</h2>
+<p>Build a separate reference for the tip. Use a fixture with encoders so the reference keeps working behind fabric. Reserve several surveyed positions for checking the room transform. A point used for fitting cannot serve as an independent check.|Закрепите объект на стенде с энкодерами. Тогда за тканью по-прежнему будет известна истинная траектория кончика. Оставьте несколько измеренных точек в комнате только для проверки. Если использовать их при калибровке, независимой проверки уже не получится.|将物体固定在带编码器的试验装置上，这样即使有织物遮挡也能得到尖端参考轨迹。预留若干已测量的位置来检验房间坐标变换。参与标定的点不能用作独立验证。</p>
+<p>Repeat fast turns near each corner, at different heights and with different grips. Record the worst 3D error, longest gap and first projected point after each gap. At 2 m/s, a clock offset of 10 ms consumes the entire 20 mm budget. Include reference uncertainty before reporting a pass.|Повторите резкие развороты в каждом углу, на разных высотах и с разным хватом. Запишите максимальную ошибку XYZ, самую длинную паузу и первую точку на стене после каждой паузы. При скорости 2 м/с сдвиг часов на 10 мс съедает все 20 мм допуска. Перед выводом о точности учтите погрешность эталона.|在各个角落以不同高度和握姿重复快速转向。记录最大三维误差、最长中断和每次恢复后的第一个投影点。以每秒 2 米运动时，10 毫秒的时钟偏差就会耗尽 20 毫米的误差预算。判定达标前要计入参考系统的不确定度。</p>
+<div class="books"><a data-page="18">Calibration · 18|Калибровка · 18|标定 · 18</a><a data-page="22">OSC · 22</a><a data-page="24">Mounts · 24|Монтаж · 24|安装 · 24</a><a data-page="29">Recovery · 29|Возврат · 29|恢复 · 29</a></div>
+</div>
 <div class="papers">
 <article><a href="https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf" target="_blank" rel="noopener"><img src="data:image/png;base64,@@utrack@@" loading="lazy" alt="UTrack3D"><small>Cao, Dhekne &amp; Ammar · MobiSys 2024 · Fig. 10 ↗</small></a>
 <h3>What does 9 mm mean?|Что означают 9 мм?|9 毫米意味着什么？</h3>

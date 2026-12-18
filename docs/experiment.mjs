@@ -35,3 +35,21 @@ for(const covered of [0,2,1,3]){
  r.release(ptr);
 }
 fs.writeFileSync('docs/optical-trials.json',JSON.stringify(coverTrials,null,2)+'\n');
+import {standard,measure,scenarios} from '../web/measure.mjs';
+import assert from 'node:assert/strict';
+const reference=scenarios.map((mask,i)=>{
+ const d=standard(r,mask),m=measure(d);
+ for(let j=0;j<=6000;j++)assert.deepEqual(Array.from(d.slice(j*20+16,j*20+19)),raw[i][j]);
+ return {mask,...m}
+});
+const sweep=[0,50,100,250,500,1000,1500,2000,3000].map(duration=>{
+ const trial=measure(standard(r,3,duration));
+ const control=measure(standard(r,7,duration));
+ return {duration,...trial,imuMax:control.max};
+});
+assert.equal(reference[0].gap,-1);
+assert.deepEqual(sweep[7].spans,reference[3].spans);
+assert.equal(reference[3].release,3004);
+assert.ok(reference[3].stable>=reference[3].release);
+assert.equal(reference[3].drop,reference[3].release-reference[3].gap);
+fs.writeFileSync('docs/events.json',JSON.stringify({tick_ms:2,reference,sweep},null,2)+'\n');

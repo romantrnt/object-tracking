@@ -1,10 +1,18 @@
+[**English**](README.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
+
+<img src="docs/figures/mark.svg" align="right" width="93" alt="">
+
 # Object Tracking
+
+[![Rust](https://img.shields.io/badge/Rust-WebAssembly-285e84?style=flat-square&logo=rust)](src/lib.rs)
+[![Pages](https://img.shields.io/badge/GitHub_Pages-Live_experiment-386d52?style=flat-square&logo=github)](https://romantrnt.github.io/object-tracking/?lang=en)
+[![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](dist/)
 
 How do you track one end of a moving rigid body, identify its pointing direction and locate the corresponding point on a wall? This study follows one signal from a physical sensor to a rendered pixel. Its central question is whether the **maximum 3D tip error can stay below 20 mm** across a 10 m × 10 m room when other people or fabric interrupt the view.
 
 [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
 
-**28-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Field protocol](docs/fieldwork.md)
+**30-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Field protocol](docs/fieldwork.md)
 
 ![Nine mounts and the oriented object in a room](docs/figures/room.png)
 
@@ -44,7 +52,7 @@ The printed maps sample 40 × 40 cells at each height. With a screen 6 m wide an
 
 ### Share a failure frame
 
-Pause or select **Inspect peak**. **Copy scene** saves a URL that restores the frame, camera, mask, obstacle, controller pose, language, playback speed and sensor settings. It opens paused. The link contains numeric simulation parameters only. No device data is uploaded.
+Pause or select **XYZ peak** or **Plane peak**. **Copy scene** saves a URL that restores the frame, camera, mask, obstacle, controller pose, language, playback speed and sensor settings. It opens paused. The link contains numeric simulation parameters only. No device data is uploaded.
 
 The CSV has 6,001 rows at 2 ms intervals. Positions are in metres and angles in radians. The loss mask uses IR = 1, Lighthouse = 2, UWB = 4, IMU = 8. The powered and line-of-sight masks use bit 0 for N1 through bit 8 for N9. A clear line does not guarantee a usable optical measurement. Compare the last two columns to distinguish the optical age gate from a valid wall intersection.
 
@@ -153,7 +161,17 @@ The shaded interval removes fresh samples from both optical systems. The referen
 | Both optical paths and UWB | 7 | 605.9 mm | 1001.2 mm |
 | All inputs | 15 | 1231.5 mm | 6008.1 mm |
 
-These maxima cover 6,001 samples over 12 s. The example illustrates a distinction between a tip tolerance and a wall tolerance. Pausing output avoids a false stroke but still counts as a failure if continuous tracking is required. The simulated radio stream consists of position fixes. There is no physical propagation model. Fixed error patterns, initial state and gains are defined in [src/lib.rs](src/lib.rs).
+These maxima cover 6,001 samples over 12 s. The example illustrates a distinction between a tip tolerance and a wall tolerance. Suppressing stale points leaves a gap. It cannot guarantee the first point after the gap is correct. The simulated radio stream consists of position fixes. There is no physical propagation model. Fixed error patterns, initial state and gains are defined in [src/lib.rs](src/lib.rs).
+
+### The first point after a gap
+
+[Freeze at 6.008 s](https://romantrnt.github.io/object-tracking/?lang=en&case=blackout&focus=return) · [Replay without UWB](https://romantrnt.github.io/object-tracking/?lang=en&case=inertial) · [Inspect all event times](docs/events.json)
+
+![Two milliseconds between successive estimates near optical recovery](docs/figures/recovery.png)
+
+The worst internal plane error, **658.0 mm**, occurs while output is suppressed. At 6.008 s the first admitted point still misses the wall target by **192.9 mm**. By 6.016 s the tip error has fallen to 11.6 mm but the wall error remains 26.3 mm. The stable interval begins here, verified retrospectively across 51 samples spanning 100 ms. Its detection requires a known reference trajectory.
+
+For short gaps, compare 100 ms and 250 ms in [Results](https://romantrnt.github.io/object-tracking/?lang=en#results). One fails continuity alone. The other also fails the tip limit. The duration sweep holds trajectory, onset, gains and error patterns fixed. Each time index in the [event file](docs/events.json) represents 2 ms. A value of −1 denotes an event that never occurred. The same [analysis code](web/measure.mjs) serves the browser and the reproducible report.
 
 ## Rendering and validation
 

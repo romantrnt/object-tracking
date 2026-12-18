@@ -64,3 +64,45 @@ table(305,[A('Covered','Закрыто','遮挡'),A('Optical input','Оптич�
 body(468,[(A('Two different experiments','Два разных опыта','两种不同的实验'),A('Reset the loop, then open Infrared. Cover Tundra, then the LEDs. Here the cover lasts all 12 seconds. On page 17 the outage lasts only two seconds. Hiding arrows in the room changes the view alone.','Сбрось сцену и открой «ИК-свет». По очереди закрой Tundra и диоды. Здесь преграда действует все 12 секунд. На странице 17 отказ длится всего две секунды. Переключатель стрелок под комнатой меняет только вид.','重置场景后进入红外光，依次遮住 Tundra 和发光点。这里的遮挡持续整个 12 秒，第 17 页的中断仅持续两秒。房间下方的箭头开关只改变显示。')),
 (A('Why the last cell is blank','Почему стоит прочерк','为何不列最后一个峰值'),A('With both channels covered, initialization supplies the only known pose. At 82 ms the output gate closes. The internal estimate keeps drifting, reaching %.1f m in this synthetic case. That estimate is never displayed as a valid point.'%(trials[3]['peak']/1000),'Когда закрыто всё, известна лишь стартовая поза. На 82-й мс вывод прекращается. Внутренняя оценка продолжает уходить, в этом опыте ошибка доходит до 17,1 м. Выдавать такой пик за ошибку видимой точки нельзя.','同时遮挡时，只有初始位姿已知。到 82 毫秒，模型停止输出。内部估计仍然漂移，在本次模拟中误差达到 17.1 米。此时的估计不会作为有效点显示。')),
 (A('A bench test before installation','Проверка на стенде','安装前的台架测试'),A('Compare each subsystem alone and both together, with the same grip and path. Inspect dropped frames, false detections and timing offsets. Align both rigid transforms to one tip. A shared cover can defeat both.','Повтори один путь при одинаковом хвате сначала с каждой системой отдельно, затем с обеими. Сравни пропуски, ложные точки и сдвиги времени. Привяжи обе системы к одному концу. Общая преграда может отключить оба пути.','保持相同握法与运动路径，依次测试两个独立系统以及二者同时工作的情况。比较丢帧、误检和时间偏差，将两个刚体变换标定到同一尖端。相同的遮挡可能同时影响两条光路。'))])
+
+# The time labels correspond to samples, not the browser refresh rate.
+events=json.load(open('docs/events.json'))
+trial=events['reference'][3]
+frames=json.load(open('target/results.json'))[3]
+assert trial['stable']==3008 and trial['release']==3004
+assert round(frames[3004][0],1)==97 and round(frames[3004][1],1)==192.9
+page(A('The first point after a gap','Первая точка после паузы','中断后的第一个点'),A('Both optical paths are hidden from 4 to 6 s. To see the first corrections, enlarge the last 20 ms of occlusion and the next 40 ms. Each dot is a 2 ms sample.','Оба ИК-канала закрыты с 4 до 6 с. Увеличим последние 20 мс перекрытия и первые 40 мс после него. Каждая точка соответствует шагу 2 мс.','两条光路均在第 4 至第 6 秒被遮挡。下图放大了遮挡结束前的 20 毫秒和结束后的 40 毫秒，每个点对应 2 毫秒。'))
+box(44,168,508,210)
+xx=lambda i:88+14.5*(i-2990)
+yy=lambda v:340-v*.193
+box(xx(2990),200,145,140,'#f3eddf')
+for n in [0,200,400,600]:
+ line([(88,yy(n)),(523,yy(n))],dark,.5);text(79,yy(n)+3,str(n),9,mut,'s','r')
+for i,col in [(3000,mut),(3004,R),(3008,B)]:
+ line([(xx(i),200),(xx(i),341)],col,.75,[3,3])
+for i in [2990,3000,3004,3008,3014,3020]:ct(xx(i),360,('%.3f'%(i/500)).replace('.',','),9.2,ink)
+for k,col in [(1,Y),(0,M)]:
+ pts=[(xx(i),yy(frames[i][k])) for i in range(2990,3021)]
+ line(pts,col,1.35)
+ for a,b in pts:dot(a,b,col,1.65)
+line([(88,yy(20)),(523,yy(20))],R,.7,[2,3])
+text(56,187,'mm',10,mut);text(115,187,A('Tip','Кончик','尖端'),10,M,'b');text(212,187,A('Plane','Проекция','平面'),10,Y,'b')
+text(345,187,'20 mm',10,R);text(529,187,A('Time, s','Время, с','时间（秒）'),10,mut,'s','r')
+rows=[]
+for k,desc in [('gap',A('Output pauses','Вывод остановлен','暂停输出')),('firstOver',A('First XYZ error above 20 mm','Первый выход XYZ за 20 мм','尖端误差首次超过 20 毫米')),('worst',A('Peak error','Пик ошибки','误差峰值')),('end',A('Optical paths clear','Перекрытие снято','遮挡解除')),('release',A('Output resumes','Вывод возобновлён','恢复输出')),('stable',A('Start of 100 ms within tolerance','Начало 100 мс в допуске','连续达标 100 毫秒的起点'))]:
+ i=trial[k];rows.append([('%.3f'%(i/500)).replace('.',','),desc,dec(frames[i][0]),dec(frames[i][1])])
+table(392,['t, s',A('Event','Событие','事件'),'XYZ, mm',A('Plane, mm','Проекция, мм','平面误差, mm')],rows,[66,244,94,104],23,10.5)
+body(590,[(A('When the trace becomes visible','Что увидит человек','屏幕上的轨迹'),A('The 80 ms age test hides 967 samples. When output resumes, the tip is still 97.0 mm off and the wall point misses by 192.9 mm. Eight milliseconds later the tip passes, yet the projection still misses by 26.3 mm.','За паузу в 1,934 с пропущено 967 отсчётов. Возраст оптических данных уже 8 мс, но первая точка ошибается на 97,0 мм в XYZ и на 192,9 мм на стене. Ещё через 8 мс кончик в допуске, а промах на стене всё ещё 26,3 мм.','按 80 毫秒时龄门限，系统暂停输出 967 个采样点。恢复输出时，尖端误差仍为 97.0 毫米，墙面偏差为 192.9 毫米。再过 8 毫秒，尖端已经达标，投影误差仍有 26.3 毫米。')),
+(A('A separate check for recovery','Как проверять возврат','如何验证恢复'),A('Only the simulation knows the true path. On a bench, compare the first new points against an independent reference. Test a restart rule based on agreement across several observations. Begin a new stroke after a gap.','Истинная траектория известна в симуляции. На стенде сверяйте первые точки с независимым эталоном. Проверьте правило допуска по нескольким согласованным измерениям. После разрыва начинайте новый штрих.','仿真给出了真实轨迹。实测时用独立基准核对恢复后的首批点。测试多次观测一致后才恢复输出的策略。中断后另起一笔。'))],746)
+text(44,770,A('Open the first visible frame in the simulator','Открыть в симуляторе первый кадр после паузы','在仿真器中打开恢复输出的第一帧'),12,M,'b')
+c.linkURL(replay+'blackout&focus=return',(44,H-781,550,H-752),thickness=0)
+
+page(A('How long can the view be lost?','Как долго можно терять объект?','能容忍多长的遮挡？'),A('Repeat the same loop. At 4 s interrupt both optical channels and vary the duration. In the control run, interrupt radio updates for the same interval. Keep the IMU running.','Повторяем одну петлю. На 4-й секунде отключаем оба ИК-канала на разное время. В контрольном прогоне на тот же срок отключаем ещё и радио. IMU продолжает работать.','重复相同的环形轨迹。从第 4 秒开始，两条光路同时中断，逐次改变中断时长。对照组在同一时段内还停用无线电更新。IMU 始终工作。'))
+tabrows=[]
+for t in events['sweep']:
+ tabrows.append([str(t['duration']),dec(t['max']),dec(t['imuMax']),str(t['drop']*2),dec(t['maxWall'])])
+table(170,[A('Loss, ms','Потеря, мс','遮挡, ms'),'XYZ + UWB, mm',A('XYZ, IMU only*','XYZ, IMU*','仅 IMU*'),A('Pause, ms','Пауза, мс','暂停, ms'),A('Wall, mm','Стена, мм','墙面, mm')],tabrows,[85,119,107,94,103],24.5,10.5)
+par(438,A('* Peak tip error in mm without UWB updates during the gap. Pause and visible wall peak refer to the run with UWB. All maxima cover 12 s.','* Пик ошибки кончика в мм при потере UWB вместе с оптикой. Пауза и видимый пик на стене относятся к прогону с UWB. Максимумы взяты за 12 с.','* 遮挡期间同时停用 UWB 时的尖端误差峰值，单位为毫米。暂停时长和墙面可见误差峰值来自使用 UWB 的一组。所有峰值均取自完整的 12 秒。'),10.4,col=mut)
+body(503,[(A('A gap can fail in two ways','Два критерия отказа','两种失效方式'),A('At 100 ms the tip never exceeds 9.4 mm, but output pauses for 38 ms. At 250 ms the tip also crosses the 20 mm limit. Measure both accuracy and continuity.','При перекрытии на 100 мс ошибка кончика достигает всего 9,4 мм, но вывод пропадает на 38 мс. При 250 мс нарушен и допуск 20 мм. Точность и непрерывность проверяют отдельно.','遮挡 100 毫秒时，尖端误差最多为 9.4 毫米，输出却中断了 38 毫秒。遮挡 250 毫秒时，尖端误差也超过 20 毫米。精度与连续性要分别检验。')),
+(A('Does radio always help?','Всегда ли помогает радио?','无线电总能改善结果吗？'),A('At 250 ms the radio correction makes the maximum 1.9 mm worse. At 2 s it reduces the peak by about 275 mm. The sign depends on the errors and the timing of the correction.','При 250 мс радио увеличивает пик на 1,9 мм. При 2 с снижает его примерно на 275 мм. Результат зависит от ошибки измерения и момента, в который пришла поправка.','遮挡 250 毫秒时，加入无线电使峰值增加 1.9 毫米。遮挡 2 秒时，峰值降低了约 275 毫米。效果取决于测量误差和校正时刻。')),
+(A('What to vary next','Следующая проверка','下一步实验'),A('Repeat at different speeds, corners, grip angles and onset times. These deterministic data cannot establish a safe timeout. Select any row on page 17 to replay its scenario.','Повторите опыт с разной скоростью, в углах, с другим хватом и временем начала. По одной петле нельзя установить безопасный тайм-аут. Нажмите строку на с. 17 для повтора сценария.','改变速度、角落位置、握持角度和遮挡开始时刻后重复试验。单条确定性轨迹无法确定安全时限。点击第 17 页的任一数据行即可回放。'))])

@@ -93,4 +93,10 @@ let vals=[0,1,2].map(i=>rust.advance(pt,i?.06:0,i===2?dt:0));
 for(let i=0;i<3;i++){let y=35+65*i;line([[20,y],[w-20,y]],grid,1);dot([w/2+vals[i]*w*.39,y],7,[W,B,G][i])}
 let x=w/2+vals[0]*w*.39;line([[x,35],[x,177]],D,1,[3,4]);$('pe').textContent='Δ = '+mm(Math.abs(vals[0]-vals[2])*500)}
 let last=performance.now();function tick(t){if(playing){frame=(frame+Math.min(100,t-last)*.5*rate)%6001;render()}if(runP)pt+=Math.min(100,t-last)*.0005;predict();last=t;requestAnimationFrame(tick)}
-window.onresize=()=>{render();diagrams();paint()};group('sections',0);model();example();let initial=0;try{initial=Number(localStorage.getItem('otLanguage'))||0}catch{}translate(initial);restoreScene();requestAnimationFrame(tick);
+window.onresize=()=>{render();diagrams();paint()};group('sections',0);model();example();let initial=0;try{initial=Number(localStorage.getItem('otLanguage'))||0}catch{}const query=new URLSearchParams(location.search);
+const language=['en','ru','zh'].indexOf(query.get('lang'));
+translate(language>=0?language:initial);restoreScene();
+if(!query.has('scene')&&query.has('case')){
+ const i=names.indexOf(query.get('case'));
+ if(i>=0)replayCase(scenarios[i],2000,query.get('focus')==='return');
+}requestAnimationFrame(tick);

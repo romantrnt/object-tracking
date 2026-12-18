@@ -2,12 +2,12 @@ let lang=0,frozen=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matc
 const tr=s=>s.split('|')[lang], mm=n=>n.toFixed(1)+tr(' mm| мм| 毫米'),sin=Math.sin,cos=Math.cos;
 let badges=[],mode=0,ob=0,off=0,view=0,chosen=0,total,drag=null,proj,cache='',pending=false;
 const corner=[[.6,.6],[9.4,.6],[9.4,9.4],[.6,9.4]],nodes=[...corner.map(a=>[...a,2.75]),...corner.map(a=>[...a,.65]),[5,5,2.9]];
-const settings={manual:[['px','X',.2,9.8,.05,5],['py','Y',.2,9.8,.05,4],['pz','Z',.1,2.95,.05,1.5],['az','ψ',-65,65,1,16],['el','θ',-35,35,1,3],['bank','φ',-180,180,1,0]],obparams:[['bx','X',.2,9.8,.05,5],['by','Y',.2,9.8,.05,3.4],['bw','Width|Ширина|宽度',.3,10,.1,6],['bh','Height|Высота|高度',.2,3,.05,2.4]],signals:[['start','Start|Начало|开始',0,10.9,.1,4],['length','Duration|Длина|时长',.1,8,.1,2],['lag','UWB (ms)',0,200,2,48],['drift','IMU ×',0,4,.1,1],['noise','Noise ×|Шум ×|噪声 ×',0,6,.1,1]]};
+const settings={manual:[['px','X',.2,9.8,.05,5],['py','Y',.2,9.8,.05,4],['pz','Z',.1,2.95,.05,1.5],['az','ψ',-65,65,1,16],['el','θ',-35,35,1,3],['bank','φ',-180,180,1,0]],obparams:[['bx','X',.2,9.8,.05,5],['by','Y',.2,9.8,.05,3.4],['bw','Width|Ширина|宽度',.3,10,.1,6],['bh','Height|Высота|高度',.2,3,.05,2.4]],signals:[['start','Start|Начало|开始',0,10.9,.1,4],['length','Duration|Длина|时长',.05,8,.05,2],['lag','UWB (ms)',0,200,2,48],['drift','IMU ×',0,4,.1,1],['noise','Noise ×|Шум ×|噪声 ×',0,6,.1,1]]};
 for(let [key,opts] of Object.entries(settings))$(key).innerHTML=opts.map(([id,l,min,max,step,v])=>'<label><span>'+l+'</span><input type=range id="'+id+'" min="'+min+'" max="'+max+'" value="'+v+'" step="'+step+'"><output id="'+id+'O"></output></label>').join('');
 $('mounts').innerHTML=nodes.map((_,i)=>'<button>N'+(i+1)+'</button>').join('');
 const items=all('h1,h2,h3,p,a,summary,button,span,i,strong').filter(el=>!el.children.length&&el.textContent.includes('|')).map(el=>[el,el.textContent.split('|')]);
 const val=k=>+$(k).value,barrierParams=()=>['bx','by','bw','bh'].map(val),unit=Math.PI/180;
-function translate(i){lang=[0,1,2].includes(i)?i:0;i=lang;try{localStorage.setItem('otLanguage',i)}catch{}document.documentElement.lang=['en','ru','zh'][i];items.forEach(([e,t])=>e.textContent=t[i]);$('flag').innerHTML=icons[i];$('flag').title=['Русский','中文','English'][i];$('flag').setAttribute('aria-label',$('flag').title);$('pdf').href='Object-Tracking-'+['EN','RU','ZH'][i]+'.pdf';$('theme').title=night?tr('Light|Светлая|浅色'):tr('Dark|Тёмная|深色');$('theme').setAttribute('aria-label',$('theme').title);cache='';update();diagrams();paint()}
+function translate(i){lang=[0,1,2].includes(i)?i:0;i=lang;try{localStorage.setItem('otLanguage',i)}catch{}document.documentElement.lang=['en','ru','zh'][i];items.forEach(([e,t])=>e.textContent=t[i]);$('flag').innerHTML=icons[i];$('flag').title=['Русский','中文','English'][i];$('flag').setAttribute('aria-label',$('flag').title);$('pdf').href='Object-Tracking-'+['EN','RU','ZH'][i]+'.pdf';all('[data-page]').forEach(a=>a.href=$('pdf').getAttribute('href')+'#page='+a.dataset.page);$('theme').title=night?tr('Light|Светлая|浅色'):tr('Dark|Тёмная|深色');$('theme').setAttribute('aria-label',$('theme').title);cache='';update();diagrams();paint()}
 $('flag').onclick=()=>translate((lang+1)%3);
 function group(key,i){all('#'+key+' button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k))}
 function tab(i){group('sections',i);all('.pane').forEach((e,k)=>e.hidden=k!==i);render()}
@@ -47,15 +47,13 @@ $('studyGap').onclick=()=>{$('clear').click();$('hide').click();$('room').scroll
 $('studyRadio').onclick=()=>{$('clear').click();off=504;chosen=8;tab(3);model();$('room').scrollIntoView()};
 function queue(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;model()})}}
 for(let [key,opts] of Object.entries(settings))for(let [id] of opts)$(id).oninput=()=>{if(id==='start'||id==='length')frame=Math.min(6000,500*(val('start')+.05));queue()};
-$('clear').onclick=()=>{$('length').max=12;for(let opts of Object.values(settings))for(let [id,,,,v] of opts)$(id).value=v;covered=layer=chosen=ob=off=frozen=mode=view=0;zoom=1;yaw=.49;tilt=.46;frame=1750;rate=1;playing=true;model()};
+$('clear').onclick=()=>{$('length').max=12;for(let opts of Object.values(settings))for(let [id] of opts)$(id).value=$(id).defaultValue;covered=layer=chosen=ob=off=frozen=mode=view=0;zoom=1;yaw=.49;tilt=.46;frame=1750;rate=1;playing=true;model()};
 $('hide').onclick=()=>{frozen=3;$('length').max=12;$('start').value=4;$('length').value=2;frame=1900;playing=true;tab(1);model()};
 function model(){
  $("start").max=11.9;$("length").max=(12-val("start")).toFixed(1);
  let ptr=rust.lab(frozen,val('lag'),mode,off,ob,...barrierParams(),Math.round(val('start')*1000),Math.round((val('start')+val('length'))*1000),val('drift'),val('noise'),val('px'),val('py'),val('pz'),val('az')*unit,val('el')*unit,val('bank')*unit,0,covered);
  data=new Float64Array(rust.memory.buffer,ptr,120020).slice();rust.release(ptr);
- let e=[],peak=0,drop=0,within=0,worst=0;
- for(let i=0;i<=6000;i++){let d=data[i*20+16];e.push(d);peak=Math.max(peak,data[i*20+17]);if(d>e[worst])worst=i;if(data[i*20+18]>80)drop++;else if(d<=20)within++}
- e.sort((a,b)=>a-b);total={peak,worst,max:e[6000],p95:e[5700],drop,within};cache='';update()
+ total=measure(data);focusMode=0;cache='';update()
 }
 function update(){
  for(let [id] of Object.values(settings).flat())$(id+'O').textContent=val(id)+(['start','length'].includes(id)?' s':['az','el','bank'].includes(id)?'°':'');
@@ -69,8 +67,7 @@ function update(){
  if(!total)return;
  $('trialPeak').textContent=mm(total.max);
  $('trialDrop').textContent=(100*total.drop/6001).toFixed(1)+'%';
- $('stats').innerHTML=[[tr('Peak tip|Макс. XYZ|尖端峰值'),mm(total.max)],[tr('Tip P95|XYZ P95|尖端 P95'),mm(total.p95)],[tr('Peak on plane|Макс. на плоскости|平面峰值'),mm(total.peak)],[tr('Valid and ≤20 mm|В допуске и валидно|有效且达标'),(total.within/60.01).toFixed(1)+'%']].map(([l,v])=>'<div>'+l+'<strong>'+v+'</strong></div>').join('')+'<button id="worst">'+tr('Inspect peak|Пик XYZ|查看峰值')+'</button>';
- $('worst').onclick=()=>{frame=total.worst;playing=false;update()};render()
+ reportEvents();render()
 }
 const scene=$('scene'),clamp=(a,l,h)=>Math.max(l,Math.min(h,a));
 function scale(q){zoom=clamp(q,.65,2.8);update()}
@@ -90,7 +87,7 @@ scene.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-dra
  if(drag.tool==='orbit'){view=0;group('cam',0);yaw=drag.yaw+dx*.009;tilt=clamp(drag.tilt+dy*.008,.1,1.56);render()}
  else if(drag.tool!=='none'){let k=drag.tool,{s,t,a}=drag.proj;$(k+'x').value=drag[k][0]+(dx*cos(a)+dy*sin(a)/sin(t))/s;$(k+'y').value=drag[k][1]+(dx*sin(a)-dy*cos(a)/sin(t))/s;queue()}};
 scene.onlostpointercapture=()=>drag=null;
-function seek(e){let r=$('chart').getBoundingClientRect();frame=clamp(Math.round((e.clientX-r.x-34)/(r.width-52)*6000),0,6000);playing=false;update()}
+function seek(e){let r=$('chart').getBoundingClientRect();frame=clamp(Math.round(limits[0]+(e.clientX-r.x-42)/(r.width-64)*(limits[1]-limits[0])),...limits);playing=false;update()}
 $('chart').onpointerdown=e=>{$('chart').setPointerCapture(e.pointerId);seek(e)};$('chart').onpointermove=e=>{if($('chart').hasPointerCapture(e.pointerId))seek(e)};
 function screenP(w,h,a,t,s){
  return ([x,y,z])=>[w/2+s*((x-5)*cos(a)+(y-5)*sin(a)),h/2-s*(((y-5)*cos(a)-(x-5)*sin(a))*sin(t)+(z-1.5)*cos(t))]
@@ -107,7 +104,7 @@ function map(g,P,z){
 function render(){
  if(!data)return;
  let n=Math.min(6000,Math.round(frame)),d=data.subarray(n*20,n*20+20),lost=d[18]>80,mask=d[19],seen=visibility(d),count=pop(seen);
- opticalState(seen,mask);$('seek').value=n;$('time').textContent=(n/500).toFixed(2)+' s';
+ opticalState(seen,mask);$('seek').value=n;$('time').textContent=(n/500).toFixed(3)+' s';
  $('status').textContent=lost?tr('Output held|Вывод прерван|暂停输出'):mask?tr('Partial data|Часть данных|部分数据'):tr('Tracking|Отслеживание|跟踪中');$('status').style.color=lost?R:M;
  $('counts').textContent=count+'/9 '+tr('clear views|открытых лучей|可见视角')+'   ·   '+d[18]+' ms';
  $('err').textContent=mm(d[16]);$('miss').textContent=mm(d[17]);$('err').style.color=d[16]>20?R:M;
@@ -191,15 +188,6 @@ function render(){
    labelParts(g,b,w,mask)
  }
  chart(n);mountDetails(seen,mask);details(d,seen,n)
-}
-function chart(n){
- let {w,h,g,line,dot,txt}=canvas('chart'),mx=Math.max(25,Math.ceil(Math.max(total.max,total.peak)/5)*5),X=i=>34+(w-52)*i/6000,Y=v=>h-24-(h-35)*v/mx;
- if(frozen||covered){g.fillStyle=R+'18';g.fillRect(X(covered?0:val('start')*500),0,(w-52)*(covered?1:val('length')/12),h-24)}
- for(let i=0;i<=12;i+=w<600?2:1){line([[X(i*500),5],[X(i*500),h-24]],grid);txt(i+' s',X(i*500),h-4,D,13)}
- for(let t of [mx,0])txt(t>=10000?(t/1000).toFixed(0)+'k':t+'',32,Y(t)+4,D,12,'right');
- line([[34,Y(20)],[w-18,Y(20)]],R,1,[5,3]);
- for(let k of [17,16]){let p=[];for(let i=0;i<=6000;i+=3)p.push([X(i),Y(data[i*20+k])]);line(p,k===16?M:G,1.35);dot([X(n),Y(data[n*20+k])],4,k===16?M:G)}
- line([[X(n),0],[X(n),h-23]],W,1.2)
 }
 function details(d,seen,n){
  let coords=(a)=>Array.from(a,k=>k.toFixed(3)).join('   '),dir=[sin(d[9])*cos(d[10]),cos(d[9])*cos(d[10]),sin(d[10])];
