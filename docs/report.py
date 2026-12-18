@@ -5,6 +5,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from math import *
 import json,os
 import sys,re
+sys.path.insert(0,os.getcwd())
 from pathlib import Path
 lang=sys.argv[1].upper() if len(sys.argv)>1 else 'RU'
 assert lang in ('RU','EN','ZH')
@@ -147,8 +148,8 @@ y=par(225,T(11),11.8)
 line([(44,292),(44,365)],M,1.4)
 par(310,T(12),11.1,476,60,white,h=1.38)
 text(44,414,T(13),18,white,'t')
-for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Coordinates','Координаты','坐标'),A('Reference frames and sensor positions','Положение узлов и систем отсчёта','参考系与传感器位置'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28),(A('Recovery','Возврат','恢复'),A('Error peaks and interruption length','Пики и длительность перекрытия','误差峰值与遮挡时长'),29),(A('Sensor timing','Частоты','传感器时序'),A('Packets, corrections and prediction','Пакеты, поправки и прогноз','数据包、校正与预测'),31),(A('Geometry tests','Сравнение','几何实验'),A('Body, grip and station coverage','Корпус, хват и видимость станций','外壳、握持与基站可见性'),34)]):
- y=438+j*22;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-11,554,H-y+11),thickness=0)
+for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Coordinates','Координаты','坐标'),A('Reference frames and sensor positions','Положение узлов и систем отсчёта','参考系与传感器位置'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28),(A('Recovery','Возврат','恢复'),A('Error peaks and interruption length','Пики и длительность перекрытия','误差峰值与遮挡时长'),29),(A('Sensor timing','Частоты','传感器时序'),A('Packets, corrections and prediction','Пакеты, поправки и прогноз','数据包、校正与预测'),31),(A('Geometry tests','Сравнение','几何实验'),A('Body, grip and station coverage','Корпус, хват и видимость станций','外壳、握持与基站可见性'),34),(A('Comparisons','Опыты','对照'),A('Sensor subsets, geometry, ESKF and limits','Состав системы, геометрия, ESKF и границы','传感器组合、几何、ESKF 与局限'),37)]):
+ y=435+j*20.8;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-10,554,H-y+10),thickness=0)
 page(T(34),T(35))
 box(44,180,508,186);o=(151,300)
 for dest,col,k in [((236,327),R,'x'),((82,332),M,'y'),((151,210),B,'z')]:
@@ -390,4 +391,5 @@ body(337,[(T(358),T(359)),
 (T(362),T(363)),
 (T(364),T(365))])
 exec(Path('docs/appendix.py').read_text())
+exec(Path('docs/pages.py').read_text())
 c.save()

@@ -35,7 +35,13 @@ Copy [observations.csv](observations.csv) and supply one row per expected sample
 python3 docs/analysis.py measurements.csv
 ```
 
-The helper reports the count of valid samples, the number of matched wall hits, nearest-rank P95 and maxima for matched errors, sample intervals and arrival delays. It does not automatically certify a system. Calculate orientation, longest outage, time to recovery, identity swaps and first-frame jumps separately. Check the number of expected rows against the reference clock. An absent row must never count as a successful measurement.
+The helper groups by run, object, scenario and calibration. It reports nearest-rank P50, P95, P99 and maximum on matched values, geodesic orientation error (both signs of a unit quaternion are equivalent), count of tip violations and errors on first valid wall samples after gaps. The first valid sample may have no corresponding hit. A closed gap runs from the first invalid timestamp until the next valid one. A trailing gap has a lower bound only. Missing timestamps cannot be recovered from a sparse log. Compare with the independent reference cadence before interpreting availability.
+
+**Timing.** Use acquisition time for sample_time_ns. Record the arrival time separately. Leave light_time_ns empty unless an independent optical sensor can associate the actual displayed change with the sample. A TouchDesigner submission timestamp omits display buffering and scanout. To measure motion to light, establish the physical motion event on a common timebase and include the interval from that event to acquisition. Report clock fit residuals, offset, drift, frame rate and trigger uncertainty for each session. Repeat with fast turns and with motion reversals.
+
+**Calibration.** Estimate intrinsics first. Solve camera extrinsics on shared targets, refine reprojections jointly and reserve separate check points. Align Lighthouse through rigid poses, survey UWB antenna centres and test individual range offsets. Fit the body-to-tip vector with a fixed pivot over diverse rotations. Keep the residuals by device and position. A displaced node should be isolated and re-surveyed if its check residuals persist while others stay small. A common shift requires a fixed external reference. The simulator does not perform automatic recalibration.
+
+**Paired comparison.** Follow the [comparison design](comparison.md). Repeat static holds and dynamic paths after remounting. For each static check point record the mean signed XYZ error and spread about that mean separately. Stratify dynamic errors by translation speed, angular rate and acceleration using the independent reference. Repeat with each active infrared source alone and then together, with unchanged exposure and motion. Report dropout and false detection rates. Keep marker identity errors and new stroke IDs for direct inspection.
 
 ### Decision rule
 

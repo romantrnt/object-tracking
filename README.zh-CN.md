@@ -10,11 +10,39 @@
 
 在 10 × 10 米的房间里，当人或织物挡住视线时，能否持续跟踪刚体的工作端并确定它指向墙面上的哪一点？本研究要求**每个采样时刻的尖端三维误差均不超过 20 毫米**。
 
-[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 36 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
+[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 48 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
 
 ![九个节点的空间分布](docs/figures/room-ZH.png)
 
 以下结果来自已知轨迹的数值仿真。两条光路同时中断两秒时，模型未达到精度要求。实际设备仍需独立验证。
+
+## 每次只用四条射线，九台相机有什么用？
+
+[比较视角](https://romantrnt.github.io/object-tracking/?lang=zh#rays) · [移动顶部相机](https://romantrnt.github.io/object-tracking/?lang=zh#ceiling) · [查看房间截面](https://romantrnt.github.io/object-tracking/?lang=zh#survey)
+
+八个角和一个俯视位置构成参考布局。为便于说明，图中把相邻传感器归入同一节点。实际安装时可以分别标定相机光心和天线相位中心。最优节点数仍有待研究。
+
+在无遮挡的房间里，对 192 个位置重复 32 组噪声试验。两种方法共享同一粗略位置，每次只用四条射线。固定使用顶部四台相机时，所有点的误差第 95 百分位为 **12.06 毫米**。在当前测量前从九台相机中选取四台，该值降至 **7.97 毫米**。使用全部九条射线时为 6.47 毫米。
+
+![32 组配对试验中的位置误差](docs/figures/four-rays-ZH.png)
+
+把全部相机的[标定坐标](https://romantrnt.github.io/object-tracking/?lang=zh#calibration)平移 30 毫米。射线间的残差保持不变，但 6144 个位置估计全部超出 20 毫米。这说明需要独立的参考坐标。
+
+![单台相机与整个坐标系的偏移](docs/figures/bias-ZH.png)
+
+## 无线电何时有帮助？
+
+[切换四路输入](https://romantrnt.github.io/object-tracking/?lang=zh#compare) · [改变遮挡起点](https://romantrnt.github.io/object-tracking/?lang=zh#phases) · [逐帧查看恢复](https://romantrnt.github.io/object-tracking/?lang=zh#restart)
+
+在固定增益模型中，短时遮挡可能在无线电修正到达前就结束。沿同一轨迹选取 33 个起点。遮挡 250 毫秒时，无线电仅在 2 个起点降低尖端误差峰值。遮挡 2 秒时，全部 33 个起点均有改善。暂停输出的时间仍由光学数据的时龄决定。
+
+![五种遮挡时长与 33 个起点](docs/figures/phase-study-ZH.png)
+
+[另一项惯性滤波试验](https://romantrnt.github.io/object-tracking/?lang=zh#eskf)直接使用各基站的测距值。光学信号中断两秒时，无偏测距使误差峰值的中位数从 **59.27 降至 35.16 毫米**。32 次试验中仅有一次全程满足 20 毫米要求。两个基站的测距持续偏大 450 毫米时，中位数升至 314.02 毫米。在相同数据上使用三倍标准差门限后，该值降至 39.48 毫米。
+
+![六种测距处理方式的尖端误差](docs/figures/range-test-ZH.png)
+
+[测距偏差](https://romantrnt.github.io/object-tracking/?lang=zh#nlos) · [协方差检验](https://romantrnt.github.io/object-tracking/?lang=zh#consistency) · [时钟偏差](https://romantrnt.github.io/object-tracking/?lang=zh#skew) · [方法与数据](docs/comparison.md)
 
 ## 遮挡后的前 98 毫秒
 

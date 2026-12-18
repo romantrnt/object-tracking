@@ -1,6 +1,7 @@
 //! A deterministic teaching model. All positions in metres, angles in radians.
 //! The model uses a 2 ms step. It is intentionally simpler than an ESKF.
 mod room;
+mod studies;
 type V = [f64; 6]; // tip xyz and yaw, pitch, roll, relative to +Y
 const DT: f64 = 0.002;
 fn truth(t: f64) -> V {

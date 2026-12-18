@@ -174,3 +174,20 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
 .split .books,.method .books{display:flex;flex-wrap:wrap;gap:8px 18px}
 #slicesMap{height:clamp(222px,26vw,340px)}
 @media(max-width:830px){#slicesMap{height:clamp(212px,63vw,370px)}}
+
+#jumpR{display:block;color:var(--m);font-size:17px;margin-top:6px}
+#study,.research{border-bottom:1px solid var(--l);scroll-margin-top:40px;padding:48px 2%}
+#study{text-align:center}#study p{max-width:760px;margin:16px auto}#study .books{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+.research{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);align-items:center;gap:20px 6%}
+.research .books{display:flex;gap:8px 18px;flex-wrap:wrap;margin:15px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--l)}
+.research h2{margin:0 0 15px}.research p{line-height:1.45;margin:12px 0}
+.research label{display:grid;grid-template-columns:auto auto;gap:4px;margin:14px 0}.research output{text-align:right;font-size:17px;color:var(--m)}.research input{grid-column:1/-1;width:100%}
+.research canvas{height:282px;max-width:100%}
+#figure3,#figure4,#figure6{cursor:crosshair;height:330px}
+.research .reading{font-size:17px;margin:10px 0 0;color:var(--m);min-height:3em;font-variant-numeric:tabular-nums}
+.choicesR{flex-wrap:wrap;justify-content:space-between;gap:6px;margin:8px 0}
+.choicesR button{flex:0 1 auto;padding:6px 5px}
+.learnR{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:6%}
+.learnR details{margin:0;padding:8px 0;border:0;border-top:1px solid var(--l)}.learnR summary{cursor:pointer;color:var(--m);font-size:18px}.learnR p,.research .hintR{font-size:16px;color:var(--d)}
+#limits>div.books{display:grid;margin:0;padding:0;border:none;gap:12px;font-size:18px}
+@media(max-width:850px){.research,.learnR{display:block}.research,#study{padding:32px 0}.research canvas{margin-top:22px;height:246px}.learnR{margin-top:14px}#figure3,#figure4,#figure6{height:300px}#limits>div.books{margin-top:14px}.choicesR button{font-size:16px;padding:5px 3px}}

@@ -12,11 +12,39 @@ How do you track one end of a moving rigid body, identify its pointing direction
 
 [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
 
-**36-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
+**48-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
 
 ![Nine mounts and the oriented object in a room](docs/figures/room.png)
 
 The study includes a working Rust/WebAssembly experiment, a proposed sensor layout and a field validation protocol. **No physical performance guarantee has been established.** All numerical tracking results below come from a synthetic trajectory. A single real-world excursion above the limit would fail the requirement.
+
+## Does a better view help if the observation count stays fixed?
+
+[Compare the same four rays per estimate](https://romantrnt.github.io/object-tracking/?lang=en#rays) · [Move the ceiling camera](https://romantrnt.github.io/object-tracking/?lang=en#ceiling) · [Inspect the room](https://romantrnt.github.io/object-tracking/?lang=en#survey)
+
+Eight corner positions and one overhead view define a reference layout. A node groups nearby instruments for clarity. Real optical centres and antenna phase centres can differ. The layout gives the estimator a choice of views, with no assumption that nine is optimal.
+
+Across 192 positions and 32 noise realizations, the pooled 95th percentile of point error falls from **12.06 to 7.97 mm** when the estimator selects four of nine views instead of always using the upper four. Both get the same noisy prior. Selection happens before measuring the current bearings. Using all nine reduces P95 to 6.47 mm. These figures describe a single point in open view.
+
+![P95 of reconstruction error in 32 paired trials](docs/figures/four-rays.png)
+
+[Shift the calibration](https://romantrnt.github.io/object-tracking/?lang=en#calibration) of all nine cameras by 30 mm. The rays still agree just as well, yet all 6,144 position estimates exceed 20 mm. An independent reference can expose this failure.
+
+![Effect of shifting a single camera and the entire reference frame](docs/figures/bias.png)
+
+## When does radio help?
+
+[Disable any combination of four inputs](https://romantrnt.github.io/object-tracking/?lang=en#compare) · [Change the start of the gap](https://romantrnt.github.io/object-tracking/?lang=en#phases) · [Inspect recovery](https://romantrnt.github.io/object-tracking/?lang=en#restart)
+
+In the fixed-gain timing model a radio position fix can arrive after a short gap is almost over. Across 33 start times, radio lowers peak tip error in 2 cases at 250 ms and all 33 at 2 s. The output timer still follows optical age. The same trajectory underlies every start time.
+
+![Five gap durations at 33 different phases](docs/figures/phase-study.png)
+
+A [separate inertial filter](https://romantrnt.github.io/object-tracking/?lang=en#eskf) takes individual ranges. With two seconds of optical loss, clean ranges lower the median peak from **59.27 to 35.16 mm**. Only one of 32 runs with clean ranges stays inside 20 mm throughout the gap. Biasing two ranges by 450 mm raises the median peak to 314.02 mm. A three-sigma residual test brings it down to 39.48 mm on the same input.
+
+![Peak tip errors for six treatments of the range data](docs/figures/range-test.png)
+
+[Compare biased ranges](https://romantrnt.github.io/object-tracking/?lang=en#nlos) · [Check covariance](https://romantrnt.github.io/object-tracking/?lang=en#consistency) · [Shift the clock](https://romantrnt.github.io/object-tracking/?lang=en#skew) · [Methods and raw data](docs/comparison.md)
 
 ## The first 98 milliseconds behind a screen
 
@@ -176,7 +204,7 @@ The position estimate at 20 ms was 20 mm. At 40 ms it is 40 mm. A late observati
 
 ![Observation uncertainty](docs/figures/fusion.png)
 
-The proposed physical system would propagate an error-state Kalman filter and reject inconsistent observations. The educational implementation uses fixed gains, a synthetic IMU and delayed replay. Camera estimates and an already fused SteamVR pose can be correlated. Counting them as independent votes would lead to unjustified confidence.
+The timing experiment uses fixed gains, a synthetic IMU and delayed replay. The [range experiment](docs/inertial.md) uses an error-state Kalman filter with synchronized inputs. Camera estimates and an already fused SteamVR pose can be correlated. Counting them as independent votes would lead to unjustified confidence.
 
 ## Reading the published evidence
 
@@ -239,7 +267,7 @@ python3 build.py
 python3 -m http.server 8080 --directory dist
 ```
 
-For the six scenarios, report and figure exports, run the following from the repository root.
+For all simulations, reports and figure exports, run the following from the repository root.
 
 ```sh
 python3 -m pip install -r docs/requirements.txt

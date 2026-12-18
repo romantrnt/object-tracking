@@ -54,14 +54,14 @@ function geometry(){
 }
 all('#geometry input').forEach(e=>e.oninput=geometry);$('zero').onclick=()=>{for(let k of ['yaw','pitch','roll'])$(k).value=0;geometry()};
 
-function diagrams(){geometry();drawLayouts();
+function diagrams(){geometry();drawLayouts();research.draw();
 let {w,h,line,dot,txt}=canvas('history'),m=+$('meas').value,k=$('gain').value/100,v=rust.replay(40,20,m,k),X=t=>28+(w-90)*t/40,Y=p=>h-30-(h-54)*p/48;
 $('measVal').textContent=mm(m);$('gainVal').textContent=Math.round(k*100)+'%';
 for(let t of [0,20,40]){line([[X(t),10],[X(t),h-25]],grid);txt(t+' ms',X(t),h-4,D,13)}
 line([[X(0),Y(0)],[X(40),Y(40)]],D,1.5,[5,5]);line([[X(0),Y(0)],[X(20),Y(20)],[X(20),Y(v-20)],[X(40),Y(v)]],M,2.5);
 dot([X(20),Y(m)],4,G);txt(m+' mm',X(20)-13,Y(m)-15,G);dot([X(40),Y(v)],5,M);txt(v.toFixed(1),X(40)+30,Y(v)+5,M,16);txt('40',X(40)-6,Y(40)+27,D);
 $('result').textContent='40 + '+k.toFixed(2)+' × ('+m+' − 20) = '+mm(v);
-({w,h,line,dot,txt}=canvas('rays'));let dist=+$('dist').value,a=+$('angle').value,b=+$('incl').value;
+({w,h,line,dot,txt}=canvas('angularRays'));let dist=+$('dist').value,a=+$('angle').value,b=+$('incl').value;
 $('distVal').textContent=dist+' m';$('angleVal').textContent=a.toFixed(2)+'°';$('inclVal').textContent=b+'°';
 let end=w-80,sy=h-52,py=sy-b*1.6,ey=py-a*29;line([[end,10],[end,h-14]],D,2);line([[28,sy],[end,sy]],grid,1,[4,5]);line([[28,sy],[end,py]],M,2);line([[28,sy],[end,ey]],G,2);dot([28,sy],6,W);dot([end,py],4,M);dot([end,ey],4,G);txt(dist+' m',w*.44,h-22,D);txt('Δ',end+18,(py+ey)/2+4,G,19);$('hit').textContent='Δ = '+mm(rust.wall(dist,a,b));$('hit').style.color=rust.wall(dist,a,b)>20?G:M}
 all('.split input').forEach(el=>el.oninput=diagrams);
