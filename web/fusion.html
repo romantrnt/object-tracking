@@ -1,0 +1,35 @@
+<div id="fusion">
+<h2>How the sensors work together|Как датчики подхватывают друг друга|传感器如何协同跟踪</h2>
+<p class="leadF">The IMU advances the pose every 2 ms. Optical updates correct position and orientation. Behind a screen, UWB can still correct XYZ. The IMU continues to track rotation.|IMU каждые 2 мс переносит оценку вперёд. Оптика уточняет координаты и поворот. За ширмой радио может поправить XYZ, а поворот по-прежнему приходится считать по гироскопу.|IMU 每隔 2 毫秒推进一次位姿估计。光学观测校正位置和方向。遮挡期间 UWB 仍可校正三维位置，旋转则要靠陀螺仪推算。</p>
+<div class="scope" id="moments"><button>Before loss|До потери|遮挡前</button><button>First packet|Первый пакет|首个数据包</button><button>UWB correction|Поправка UWB|UWB 校正</button><button>Long gap|Долгая пауза|长时间遮挡</button><button>Optics return|Возврат оптики|光学恢复</button></div>
+<div class="combine"><div>
+<canvas id="pulses" aria-label="IMU, IR, Lighthouse, UWB"></canvas>
+<div class="fine"><span>● Used　○ Skipped　│ Now|● Принят　○ Пропущен　│ Сейчас|● 采用　○ 跳过　│ 当前</span></div>
+<div class="line" id="ride"><button id="runF"></button><button id="backF">−2 ms</button><input id="seekF" aria-label="t" type="range" min="0" max="6000" value="0"><button id="nextF">+2 ms</button><output id="clockF"></output></div>
+<div class="rateF"><span>UWB · Hz</span><div id="hzF" class="tabs"><button>5</button><button>10</button><button>20</button><button>25</button><button>50</button><button>100</button></div></div>
+<label id="delayF"><span>UWB delay|Задержка UWB|UWB 延迟</span><input id="lagF" aria-label="UWB ms" type="range" min="0" max="200" step="2" value="48"><output id="lagFO"></output></label>
+</div><div class="examine">
+<h3 id="flowTitle"></h3>
+<p id="flowPose"></p>
+<div class="radioTimes"><span>Last UWB packet|Последний пакет UWB|最近的 UWB 数据包</span><b id="lastF"></b></div>
+<p id="packetF"></p>
+<div id="deltaF"></div>
+<div id="gateF"></div>
+</div></div>
+<p class="fine">Marks show arrivals. Shading marks simultaneous optical loss. Presets restart the reference trial at the selected frame with a 48 ms radio delay. Frequencies are simulation settings.|Метки показывают приход данных. Заливка отмечает потерю обеих оптических систем. Вкладки открывают кадры контрольного опыта с задержкой UWB 48 мс. Частоты заданы в модели.|标记表示到达时间，阴影表示两条光路同时中断。点击标签会定位到参考实验的相应帧，UWB 延迟重置为 48 毫秒。频率均为仿真设定。</p>
+<div class="combine contrastF"><div>
+<h3>What does radio change?|Что изменило радио?|无线电带来什么变化？</h3>
+<canvas id="against"></canvas>
+<div class="pairF"><span class="k1" id="actualF"></span><span id="controlF"></span></div>
+</div><div>
+<p>Same motion, same errors, same clock. The grey curve removes UWB for the entire run. The purple curve uses your current inputs. Both include hidden estimates.|Движение, погрешности и часы одинаковы. Серая кривая показывает прогон без UWB. Фиолетовая использует текущие настройки. Обе учитывают скрытые оценки.|轨迹、误差和时钟保持一致。灰线在整个实验中停用 UWB，紫线使用当前输入。两条曲线都包含未显示的估计值。</p>
+<p id="comparisonF"></p><p id="countF"></p><p id="instantF"></p><p class="fine">Change 20 Hz to 10 Hz. The spacing doubles from 50 to 100 ms. The delay of each packet stays the same. A higher rate also applies the fixed correction more often.|Переключите 20 Гц на 10 Гц. Между замерами станет 100 мс вместо 50 мс. Задержка каждого пакета останется прежней. При большей частоте та же поправка применяется чаще.|从 20 Hz 切换到 10 Hz，采样间隔从 50 毫秒变为 100 毫秒，而每个包的延迟不变。提高频率也意味着更频繁地使用固定增益。</p>
+</div></div>
+<div class="reasonF">
+<h3>What counts as confirmation?|Что считается подтверждением?|怎样才算有效观测？</h3>
+<p>Each camera sees a pattern from a different angle. Those views form one pose estimate. The model requires two clear camera views, one upper station for Lighthouse and four powered UWB anchors. These are visibility shortcuts. Real systems also check marker geometry, clock error and whether a measurement agrees with predicted motion.|Камеры видят одну группу меток под разными углами. Из этих ракурсов получается одна оценка позы. В модели для неё достаточно двух открытых камер. Для Lighthouse нужен один видимый верхний узел, для UWB — четыре включённых якоря. На стенде ещё предстоит проверить геометрию меток, синхронизацию и согласие с ожидаемым движением.|多台相机从不同角度观察同一组标记，共同形成一次位姿观测。模型要求两台相机可见、一个上方基站可见才有各自的光学输入，UWB 需要四个通电锚点。实测还需检查标记几何、时钟误差和观测与预测运动的一致性。</p>
+<p>Corrections apply in sequence at capture time. Cameras take 68% of their residual, Lighthouse takes 39% of its own. UWB takes 5.5% per accepted coordinate after 24 ms without optics, skipping differences above 400 mm. These gains are not probabilities. They do not have to add up to 100%.|Поправки применяются по очереди на момент замера. Камеры убирают 68% расхождения со своей оценкой, Lighthouse — 39% расхождения со своей. После 24 мс без оптики UWB поправляет каждую принятую координату на 5,5% расхождения. Если по оси разница больше 400 мм, эту ось пропускаем. Это коэффициенты коррекции. Складывать их до 100% не нужно.|在采样时刻依次校正。相机采用自身残差的 68%，Lighthouse 采用自身残差的 39%。光学数据缺失至少 24 毫秒后，UWB 按各轴残差的 5.5% 校正，超过 400 毫米的轴跳过。这些增益不是概率，无需相加等于 100%。</p>
+<p>At 4.048 s the optical pose was just 8 ms old when radio sampled it. At delivery its age was 56 ms. Selecting the first packet above shows why we check the earlier value. A radio update can reduce drift while the display stays paused. The age gate closes after 80 ms without optics.|В 4,048 с пришёл пакет, снятый в 4,000 с. В момент замера оптической позе было 8 мс, при доставке — уже 56 мс. Переход «Первый пакет» показывает, почему проверяется первое число. Если оптика старше 80 мс, штрих прерывается. Радио продолжает уточнять положение даже в паузе.|4.048 秒送达的数据采于 4.000 秒。采样时光学数据时龄为 8 毫秒，送达时已达 56 毫秒。选择“首个数据包”即可了解为何检查前者。光学数据超过 80 毫秒时暂停输出，无线电仍可修正位置。</p>
+<p>Two agreeing optical paths can share the same calibration error. We never count them as two independent votes. Between fixes the IMU measures motion. Predicting a future display frame is a separate step.|Обе оптические системы могут одинаково ошибаться из-за общей калибровки. Правила «два голоса — точка верна» здесь нет. Между поправками IMU измеряет движение. Прогноз к будущему кадру проектора — отдельный этап.|两条光路可能共享同一标定误差，不能把它们当作独立投票。校正之间由 IMU 测量运动。预测未来的显示帧属于单独的步骤。</p>
+<div class="books"><a href="#timing">Replay a late fix|Пересчёт прошлого|迟到观测回放</a><a href="#forecast">Display prediction|Прогноз к показу|显示预测</a><a data-page="31">PDF · 31–33</a></div>
+</div></div>

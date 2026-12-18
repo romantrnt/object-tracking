@@ -85,6 +85,7 @@ function sceneLink(){
  const values=[lang,Math.round(frame),mode,ob,off,view,chosen,layer,covered,frozen,rate,yaw,tilt,zoom,tabIndex,...sceneFields().map(val)];
  const u=new URL(location.href);
  u.search='';u.hash='room';u.searchParams.set('scene',values.map(n=>+n.toFixed(6)).join('_'));
+ if(radioHz!==20)u.searchParams.set('hz',radioHz);
  return u.href
 }
 function restoreScene(){
@@ -92,13 +93,15 @@ function restoreScene(){
  if(!saved||saved.length>520)return;
  const v=saved.split('_').map(Number),keys=sceneFields();
  if(v.length!==15+keys.length||!v.every(Number.isFinite))return;
- const limits=[2,6000,3,2,511,3,8,2,3,15];
+ const limits=[2,6000,3,2,511,3,8,3,3,15];
  if(limits.some((m,i)=>v[i]<0||v[i]>m||!Number.isInteger(v[i])))return;
  [lang,frame,mode,ob,off,view,chosen,layer,covered,frozen]=v;
  rate=[.25,.5,1,2].includes(v[10])?v[10]:1;
  yaw=v[11]%(Math.PI*2);tilt=clamp(v[12],.1,1.56);zoom=clamp(v[13],.65,2.8);
  $('length').max=12;
  keys.forEach((k,i)=>$(k).value=v[i+15]);
+ const hz=Number(new URL(location.href).searchParams.get("hz"));
+ radioHz=radioRates.includes(hz)?hz:20;
  playing=false;model();tab(clamp(Math.round(v[14]),0,3));translate(lang)
 }
 function sharing(){

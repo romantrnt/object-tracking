@@ -25,9 +25,9 @@ $('step').onclick=()=>{playing=false;frame=Math.min(6000,Math.round(frame)+10);u
 $('seek').oninput=()=>{playing=false;frame=+$('seek').value;update()};
 $('speed').onclick=()=>{rate=rate==1?.25:rate==.25?.5:rate==.5?2:1;update()};
 window.onkeydown=e=>{if(e.code==='Space'&&!['INPUT','BUTTON','SUMMARY'].includes(e.target.tagName)){e.preventDefault();$('play').click()}};
-$('csv').onclick=()=>{let rows=['time_ms,true_x,true_y,true_z,true_yaw,true_pitch,true_roll,x,y,z,yaw,pitch,roll,real_u,real_v,u,v,tip_mm,wall_mm,optical_age_ms,loss_mask,covered_mask,powered_mask,geometric_view_mask,lighthouse_views,camera_views,age_ok,wall_output'];for(let i=0;i<=6000;i++){
+$('csv').onclick=()=>{let rows=['time_ms,true_x,true_y,true_z,true_yaw,true_pitch,true_roll,x,y,z,yaw,pitch,roll,real_u,real_v,u,v,tip_mm,wall_mm,optical_age_ms,loss_mask,covered_mask,powered_mask,geometric_view_mask,lighthouse_views,camera_views,age_ok,wall_output,arrivals_mask,uwb_axes_mask,uwb_capture_optical_age_ms,uwb_dx_mm,uwb_dy_mm,uwb_dz_mm,uwb_hz,uwb_lag_ms'];for(let i=0;i<=6000;i++){
  const d=data.subarray(i*20,i*20+20),seen=visibility(d),ok=d[18]<=80;
- rows.push([i*2,...d,covered,511&~off,seen,d[19]&2?0:pop(seen&15),d[19]&1?0:pop(seen),+ok,+(ok&&d[14]>=0&&d[14]<=10&&d[15]>=0&&d[15]<=3)].join(','))
+ rows.push([i*2,...d,covered,511&~off,seen,d[19]&2?0:pop(seen&15),d[19]&1?0:pop(seen),+ok,+(ok&&d[14]>=0&&d[14]<=10&&d[15]>=0&&d[15]<=3),...packets.subarray(6*i,6*i+6),radioHz,val("lag")].join(','))
 }let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='tracking-'+covered+'-'+frozen+'-'+off+'-'+$('lag').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 function canvas(id){let c=$(id),w=c.clientWidth,h=c.clientHeight,r=Math.min(2,devicePixelRatio),g=c.getContext('2d');if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.lineCap='round';g.lineJoin='round';
 function line(a,color,width=1,dash=[],fill=false){g.beginPath();a.forEach(([x,y])=>g.lineTo(x,y));g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke();if(fill){g.fillStyle=fill;g.fill()}}
@@ -96,7 +96,15 @@ let last=performance.now();function tick(t){if(playing){frame=(frame+Math.min(10
 window.onresize=()=>{render();diagrams();paint()};group('sections',0);model();example();let initial=0;try{initial=Number(localStorage.getItem('otLanguage'))||0}catch{}const query=new URLSearchParams(location.search);
 const language=['en','ru','zh'].indexOf(query.get('lang'));
 translate(language>=0?language:initial);restoreScene();
-if(!query.has('scene')&&query.has('case')){
+if(!query.has('scene')&&query.has('moment')&&['before','skip','radio','late','back'].includes(query.get('moment'))){
+ goMoment(['before','skip','radio','late','back'].indexOf(query.get('moment')));
+ requestAnimationFrame(()=>$('fusion').scrollIntoView({behavior:'instant'}))
+}else if(!query.has('scene')&&query.has('case')){
  const i=names.indexOf(query.get('case'));
  if(i>=0)replayCase(scenarios[i],2000,query.get('focus')==='return');
-}requestAnimationFrame(tick);
+}
+else if(!query.has('scene')&&['','#room','#fusion'].includes(location.hash)){
+ frozen=3;frame=playing?1850:2049;model();
+ if(location.hash==='#fusion')goMoment(2,true)
+}
+requestAnimationFrame(tick);

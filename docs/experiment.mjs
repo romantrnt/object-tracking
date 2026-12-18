@@ -53,3 +53,33 @@ assert.equal(reference[3].release,3004);
 assert.ok(reference[3].stable>=reference[3].release);
 assert.equal(reference[3].drop,reference[3].release-reference[3].gap);
 fs.writeFileSync('docs/events.json',JSON.stringify({tick_ms:2,reference,sweep},null,2)+'\n');
+
+// Separate the effects of scheduling rate and delivery latency. Independent
+// variables are deliberately changed one at a time around the 20 Hz / 48 ms run.
+const tests=[],journal=['capture_ms,receipt_ms,age_at_capture_ms,accepted_axes_mask,local_dx_mm,local_dy_mm,local_dz_mm'];
+for(const [hz,lag] of [...[5,10,20,25,50,100].map(h=>[h,48]),...[0,8,24,96,160,200].map(ms=>[20,ms])]){
+ const p=r.lab_with_rate(3,lag,0,0,0,5,3.4,6,2.4,4000,6000,1,1,5,4,1.5,0,0,0,0,0,hz);
+ const d=new Float64Array(r.memory.buffer,p,120020),log=new Float64Array(r.memory.buffer,r.arrivals(),36006);
+ const rows=[];
+ for(let i=0;i<6001;i++)if(log[i*6]&4){
+   const t=i*2;
+   assert.equal((t-lag)%(1000/hz),0);
+   const [,axes,age,...delta]=log.slice(i*6,i*6+6);
+   if(age<24)assert.equal(axes,0);
+   for(let j=0;j<3;j++)if(!(axes&1<<j))assert.equal(delta[j],0);
+   rows.push([t-lag,t,age,axes,...delta]);
+ }
+ assert.equal(rows.length,Math.floor((12000-lag)*hz/1000));
+ const accepted=rows.filter(v=>v[3]),m=measure(d);
+ tests.push({hz,lag,received:rows.length,accepted:accepted.length,first_ms:accepted[0][1],max_mm:m.max,wall_mm:m.maxWall});
+ if(hz===20&&lag===48){
+  assert.deepEqual(m.max,reference[3].max);
+  assert.deepEqual(accepted[0].slice(0,4),[4050,4098,58,7]);
+  assert.equal(accepted.length,39);
+  journal.push(...rows.map(v=>v.join(',')));
+  fs.writeFileSync('target/arrivals.json',JSON.stringify(Array.from({length:6001},(_,i)=>[log[i*6],log[i*6+1]])));
+ }
+ r.release(p);
+}
+fs.writeFileSync('docs/radio.csv',journal.join('\n')+'\n');
+fs.writeFileSync('docs/rates.json',JSON.stringify(tests,null,2)+'\n');

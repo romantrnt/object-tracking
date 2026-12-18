@@ -2,19 +2,19 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Object Tracking</title><style>@@STYLE@@</style>
 <header><a class="brand" href="#room"><svg viewBox="0 0 32 32" width="33" height="33"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M16 1v16l14 8M16 17L2 25M2 13l14-8 14 8-14 8Z"/><circle cx="16" cy="17" r="3.5" fill="var(--m)"/></svg>Object Tracking</a>
-<nav><a href="#room">Experiment|Эксперимент|实验</a><a href="#results">Results|Результаты|结果</a><a href="#infrared">Infrared|ИК-свет|红外光</a><a href="#geometry">Geometry|Геометрия|几何</a><a href="#timing">Timing|Время|时间</a><a href="#guide">Research|Исследования|研究</a></nav>
+<nav><a href="#room">Experiment|Эксперимент|实验</a><a href="#fusion">Sensors|Датчики|传感器</a><a href="#results">Results|Результаты|结果</a><a href="#infrared">Infrared|ИК-свет|红外光</a><a href="#geometry">Geometry|Геометрия|几何</a><a href="#timing">Timing|Время|时间</a><a href="#guide">Research|Исследования|研究</a></nav>
 <div class="choices"><button id="theme"></button><button id="flag"></button><a href="Object-Tracking-EN.pdf" id="pdf" download>PDF ↓</a></div></header><main>
 <section id="room">
 <div class="abstract"><h1>Tracking through occlusion|Трекинг за преградой|遮挡下的空间跟踪</h1>
-<p>Can a moving tip stay within 20 mm when the cameras lose sight of it? This numerical experiment tracks position, orientation and a ray projected onto a wall in a 10 × 10 m room.|Можно ли удержать ошибку кончика в пределах 20 мм, когда камеры теряют объект? В численном эксперименте отслеживаем положение, ориентацию и точку на стене в комнате 10 × 10 м.|摄像头看不到物体时，尖端定位误差能否保持在 20 毫米内？本次数值实验在 10 × 10 米的房间中跟踪位置、姿态与墙面投影。</p></div>
+<p>Can a moving tip stay within 20 mm when the cameras lose sight of it? This numerical experiment tracks position, orientation and a ray projected onto a wall in a 10 × 10 m room.|Можно ли удержать ошибку кончика в пределах 20 мм, когда камеры теряют объект? В численном эксперименте отслеживаем положение, ориентацию и точку на стене в комнате 10 × 10 м.|摄像头看不到物体时，尖端定位误差能否保持在 20 毫米内？本次数值实验在 10 × 10 米的房间中跟踪位置、姿态与墙面投影。</p><a id="jumpF" href="#fusion">See sensor rates and handover ↓|Частоты и подхват при перекрытии ↓|查看频率与遮挡时的协同跟踪 ↓</a></div>
 <div class="eyeline"><h2>Room model|Модель комнаты|房间模型</h2>
 <div class="tabs" id="cam"><button>Orbit|Орбита|环绕</button><button>Plan|Сверху|俯视</button><button>Wall|Стена|墙面</button><button>Coverage|Обзор|覆盖</button></div></div>
 <div class="lab"><div class="viewer">
 <div class="overlay"><div><strong id="status"></strong><span id="counts"></span></div><div class="zooms"><button id="less">−</button><button id="view">1×</button><button id="more">+</button></div></div>
 <canvas id="scene" aria-label="3D"></canvas>
-<div id="beams"><div id="routes" class="tabs"><button>Both|Оба|两路</button><button class="k2">Valve → Tundra</button><button class="k0">LED → IR</button></div><a href="#infrared">How it works ↓|Как это работает ↓|原理 ↓</a></div>
+<div id="beams"><div id="routes" class="tabs"><button>Auto|Авто|自动</button><button class="k2">Valve → Tundra</button><button class="k0">LED → IR</button><button class="k1">UWB</button></div><a href="#infrared">How it works ↓|Как это работает ↓|原理 ↓</a></div>
 <div id="beamStats"><span class="k2"><i>Laser sweeps|Развёртки Valve|激光扫描</i> <output id="down"></output></span><span class="k0"><i>LED views|Камеры с обзором|可见相机</i> <output id="up"></output></span></div>
-<div class="nodekey"><span><b class="k0">IR</b> <i>camera|камера|相机</i></span><span><b class="k1">U</b> UWB</span><span><b class="k2">L</b> Lighthouse</span><span><b class="k3">D*</b> Orbbec RGB-D</span><span><b class="k4">S</b> <i>sync|синхронизация|同步</i></span></div>
+<div id="rfView" class="k1"></div><div class="nodekey"><span><b class="k0">IR</b> <i>camera|камера|相机</i></span><span><b class="k1">U</b> UWB</span><span><b class="k2">L</b> Lighthouse</span><span><b class="k3">D*</b> Orbbec RGB-D</span><span><b class="k4">S</b> <i>sync|синхронизация|同步</i></span></div>
 <div id="inspector"></div><div id="hint"></div>
 <div class="line controls"><button id="play"></button><button id="step">+20 ms</button><input type="range" id="seek" min="0" max="6000" value="1600" aria-label="t"><output id="time"></output><button id="speed">1×</button></div>
 </div>
@@ -41,6 +41,7 @@
 </div>
 <div class="pane" id="install" hidden><div id="picker"></div><div id="mountCard"></div><button id="power"></button></div><div class="metrics"><div><span>Tip error|Ошибка XYZ|尖端误差</span><output id="err"></output></div><div><span>Plane error|Проекция|投影误差</span><output id="miss"></output></div></div>
 </aside></div>
+@@FUSION@@
 <div class="plot">
 <div class="line legend"><strong>Tracking error|Ошибка трекинга|跟踪误差</strong><div><span class="mint">● Tip|● Конец|● 尖端</span><span class="gold">● Plane|● Проекция|● 投影</span><span class="red">20 mm</span></div><button id="share">Copy scene|Ссылка на сцену|复制场景</button><button id="csv">CSV ↓</button></div>
 <div class="scope" id="scale"><button>Full run|Весь прогон|完整试验</button><button>XYZ peak|Пик XYZ|尖端峰值</button><button>Plane peak|Пик проекции|投影峰值</button><button>Reacquisition|Возврат оптики|光学恢复</button></div>
@@ -124,7 +125,7 @@
 <label><span>Angular error|Ошибка угла|角度误差</span><output id="angleVal"></output><input id="angle" type="range" min="0" max="2" step=".01" value="1"></label>
 <label><span>Tilt|Наклон|倾角</span><output id="inclVal"></output><input id="incl" type="range" min="0" max="60" value="0"></label></div>
 <div><canvas id="rays"></canvas><div class="eq" id="hit"></div></div></section>
-<section class="split"><div><h2>Aiming ahead|Прогноз к показу|显示时刻预测</h2>
+<section class="split" id="forecast"><div><h2>Aiming ahead|Прогноз к показу|显示时刻预测</h2>
 <p>The top point marks the current position. The middle point lags by 60 ms. Ochre continues at the last measured speed. Set the horizon to 60 ms and watch the overshoot at the turn.|Верхняя точка показывает текущее положение. Средняя запаздывает на 60 мс. Жёлтая продолжает движение с последней известной скоростью. Выставь прогноз 60 мс и посмотри, что случится на развороте.|上方点表示当前位置，中间点滞后 60 毫秒，金点按最近速度外推。将预测时长调到 60 毫秒，观察转向处的过冲。</p>
 <label><span>Prediction horizon|Горизонт прогноза|预测时长</span><output id="aheadV"></output><input id="ahead" type="range" min="0" max="160" value="60" step="5"></label><button id="freezeP"></button></div>
 <div><canvas id="prediction" style="height:200px"></canvas><div id="pe" class="eq"></div></div></section>

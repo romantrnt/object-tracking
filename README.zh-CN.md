@@ -10,11 +10,38 @@
 
 在 10 × 10 米的房间里，当人或织物挡住视线时，能否持续跟踪刚体的工作端并确定它指向墙面上的哪一点？本研究要求**每个采样时刻的尖端三维误差均不超过 20 毫米**。
 
-[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 30 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
+[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 33 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
 
 ![九个节点的空间分布](docs/figures/room-ZH.png)
 
 以下结果来自已知轨迹的数值仿真。两条光路同时中断两秒时，模型未达到精度要求。实际设备仍需独立验证。
+
+## 遮挡后的前 98 毫秒
+
+[遮挡前](https://romantrnt.github.io/object-tracking/?lang=zh&moment=before#fusion) · [跳过首个包](https://romantrnt.github.io/object-tracking/?lang=zh&moment=skip#fusion) · [首次校正](https://romantrnt.github.io/object-tracking/?lang=zh&moment=radio#fusion) · [长时间遮挡](https://romantrnt.github.io/object-tracking/?lang=zh&moment=late#fusion) · [光学恢复](https://romantrnt.github.io/object-tracking/?lang=zh&moment=back#fusion)
+
+![四路数据的到达时间](docs/figures/packets-ZH.png)
+
+标记代表数据送达时刻。阴影从 4.000 秒开始，此时两条光路均中断。最后一帧相机数据采于 3.992 秒。Lighthouse 的数据虽然在 4.002 秒才到达，却对应更早的 3.990 秒。
+
+| 模型输入 | 频率 | 周期 | 延迟 | 作用 |
+|---|---:|---:|---:|---|
+| IMU | 500 Hz | 2 ms | 0 ms | 推算运动与旋转 |
+| LED → 红外相机 | 125 Hz | 8 ms | 8 ms | 校正位置、速度与旋转 |
+| Lighthouse → Tundra | 100 Hz | 10 ms | 12 ms | 校正位置、速度与旋转 |
+| UWB | 20 Hz | 50 ms | 48 ms | 按轴校正三维位置 |
+
+**4.048 秒。** 收到 4.000 秒的 UWB 数据。采样时光学数据时龄只有 8 毫秒，尚未达到 24 毫秒的门限，因此跳过校正。
+
+**4.098 秒。** 收到 4.050 秒的测量，此时对应的光学数据时龄为 58 毫秒。将先前位置调整 (−5.8, −1.4, +4.2) 毫米，再重放 24 个 IMU 步长。当前光学数据已过去 106 毫秒，输出仍暂停。
+
+![有无无线电校正的尖端误差](docs/figures/radio-effect-ZH.png)
+
+首次校正使误差增加 0.4 毫米。到 5.748 秒时，累计校正使误差减少约 211 毫米。6.008 秒时收到恢复后的第一帧相机数据。
+
+在同一帧分别改变 **5 至 100 Hz 的更新频率**和 **0 至 200 毫秒的传输延迟**。停在无线数据包上改变延迟时，光标跟随同一次测量。重置可恢复无遮挡的轨迹。自动模式在光路同时中断时显示与锚点的紫色示意连线。切换显示图层不影响估计。
+
+[239 条无线数据包记录](docs/radio.csv) · [12 组实验](docs/rates.json) · [数据格式](docs/timing.md) · [Rust 实现](src/lib.rs)
 
 ## 两条红外光路
 

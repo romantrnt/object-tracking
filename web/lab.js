@@ -47,13 +47,14 @@ $('studyGap').onclick=()=>{$('clear').click();$('hide').click();$('room').scroll
 $('studyRadio').onclick=()=>{$('clear').click();off=504;chosen=8;tab(3);model();$('room').scrollIntoView()};
 function queue(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;model()})}}
 for(let [key,opts] of Object.entries(settings))for(let [id] of opts)$(id).oninput=()=>{if(id==='start'||id==='length')frame=Math.min(6000,500*(val('start')+.05));queue()};
-$('clear').onclick=()=>{$('length').max=12;for(let opts of Object.values(settings))for(let [id] of opts)$(id).value=$(id).defaultValue;covered=layer=chosen=ob=off=frozen=mode=view=0;zoom=1;yaw=.49;tilt=.46;frame=1750;rate=1;playing=true;model()};
+$('clear').onclick=()=>{radioHz=20;$('length').max=12;for(let opts of Object.values(settings))for(let [id] of opts)$(id).value=$(id).defaultValue;covered=layer=chosen=ob=off=frozen=mode=view=0;zoom=1;yaw=.49;tilt=.46;frame=1750;rate=1;playing=true;model()};
 $('hide').onclick=()=>{frozen=3;$('length').max=12;$('start').value=4;$('length').value=2;frame=1900;playing=true;tab(1);model()};
 function model(){
  $("start").max=11.9;$("length").max=(12-val("start")).toFixed(1);
- let ptr=rust.lab(frozen,val('lag'),mode,off,ob,...barrierParams(),Math.round(val('start')*1000),Math.round((val('start')+val('length'))*1000),val('drift'),val('noise'),val('px'),val('py'),val('pz'),val('az')*unit,val('el')*unit,val('bank')*unit,0,covered);
+ const args=[frozen,val('lag'),mode,off,ob,...barrierParams(),Math.round(val('start')*1000),Math.round((val('start')+val('length'))*1000),val('drift'),val('noise'),val('px'),val('py'),val('pz'),val('az')*unit,val('el')*unit,val('bank')*unit,0];
+ const ptr=rust.lab_with_rate(...args,covered,radioHz);
  data=new Float64Array(rust.memory.buffer,ptr,120020).slice();rust.release(ptr);
- total=measure(data);focusMode=0;cache='';update()
+ collectFusion(args);total=measure(data);focusMode=0;cache='';update()
 }
 function update(){
  for(let [id] of Object.values(settings).flat())$(id+'O').textContent=val(id)+(['start','length'].includes(id)?' s':['az','el','bank'].includes(id)?'°':'');
@@ -106,7 +107,7 @@ function render(){
  let n=Math.min(6000,Math.round(frame)),d=data.subarray(n*20,n*20+20),lost=d[18]>80,mask=d[19],seen=visibility(d),count=pop(seen);
  opticalState(seen,mask);$('seek').value=n;$('time').textContent=(n/500).toFixed(3)+' s';
  $('status').textContent=lost?tr('Output held|Вывод прерван|暂停输出'):mask?tr('Partial data|Часть данных|部分数据'):tr('Tracking|Отслеживание|跟踪中');$('status').style.color=lost?R:M;
- $('counts').textContent=count+'/9 '+tr('clear views|открытых лучей|可见视角')+'   ·   '+d[18]+' ms';
+ $('counts').textContent=count+'/9 '+tr('geometric views|по геометрии|几何可见')+'   ·   '+d[18]+' ms';
  $('err').textContent=mm(d[16]);$('miss').textContent=mm(d[17]);$('err').style.color=d[16]>20?R:M;
  $('hint').textContent=view===2?tr('Front elevation  ·  10 × 3 m|Вид на стену  ·  10 × 3 м|正视图  ·  10 × 3 米'):view===3?tr('Blue = more views. Tap to place the tip.|Синий — больше ракурсов. Нажми для установки точки.|蓝色代表更多视角，点击放置尖端。'):mode===3?tr('Drag the tip in XY|Перемещай точку по XY|拖动尖端调整 XY'):ob?tr('Drag the obstacle or orbit around it|Тяни преграду или вращай сцену|拖动遮挡物或旋转场景'):tr('Select a mount or drag to orbit  ·  10 × 10 × 3 m|Нажми на узел или тяни для поворота  ·  10 × 10 × 3 м|选择节点或拖动旋转  ·  10 × 10 × 3 米');
  const {w,h,g,line,dot,txt}=canvas('scene'),a=view===0?yaw:0,t=view===0?tilt:Math.PI/2,l=10*(Math.abs(cos(a))+Math.abs(sin(a))),s=zoom*Math.min((w-62)/l,(h-86)/(l*sin(t)+3*cos(t)));
@@ -138,14 +139,25 @@ function render(){
  for(let i=0;i<b;i+=.19)L([[u+i,y-o,0],[u+i,y-o,h1]],R+'60',.7);
  dot(P([x,y,h1/2]),5,R)
  }
- const [blue,,green]=colors();badges=[];if(view!==2)nodes.forEach((u,j)=>{
+ const [blue,violet,green]=colors();
+ const rf=layer===3||(layer===0&&(mask&3)===3);
+ const radioLabel=(!rf||view===2)?'':mask&4?tr('UWB offline|UWB отключён|UWB 已停用'):
+   tr('UWB · schematic links to powered anchors · |UWB · условные связи с включёнными якорями · |UWB · 通电锚点示意连线 · ')+pop(511&~off)+'/9';
+ if($('rfView').textContent!==radioLabel)$('rfView').textContent=radioLabel;
+ badges=[];if(view!==2)nodes.forEach((u,j)=>{
  let [x,y]=P(u),on=!(off&1<<j),active=!!(seen&1<<j),col=active?j<4?B:M:R;
  if(on){
    const pair=j<4&&layer===0, gap=pair?(j===chosen?4:2.7):0;
    const args=[j,d[0],d[1],d[2],ob,...barrierParams()],flow=(n%500)/500;
-   if(j<4&&layer!==2&&!(mask&2))ray(g,line,dot,[x,y],P(d),green,gap,true,rust.cut(...args),flow,j===chosen);
-   if(layer!==1&&!(mask&1))ray(g,line,dot,P(d),[x,y],blue,gap,false,rust.from_led(...args),flow,j===chosen);
-   if(!active&&mask%4===3&&!(covered===3)&&!(layer===1&&j>=4)){
+   if(rf&&!(mask&4)){
+     // Links only. We do not model per-anchor RF propagation.
+     const [a,b]=P(d),u=(n%250)/250,k=u<.5?2*u:2-2*u;
+     line([[x,y],[a,b]],violet+(j===chosen?'db':'75'),j===chosen?1.8:1,[2,4]);
+     dot([x+k*(a-x),y+k*(b-y)],j===chosen?3.2:2,violet);
+   }
+   if(j<4&&layer<2&&!(mask&2))ray(g,line,dot,[x,y],P(d),green,gap,true,rust.cut(...args),flow,j===chosen);
+   if(layer!==3&&layer!==1&&!(mask&1))ray(g,line,dot,P(d),[x,y],blue,gap,false,rust.from_led(...args),flow,j===chosen);
+   if(layer!==3&&!active&&mask%4===3&&!(covered===3)&&!(layer===1&&j>=4)){
     let f=rust.cut(...args),[X,Y]=P(u.map((v,i)=>v+f*(d[i]-v)));
     line([[X-4,Y-4],[X+4,Y+4]],R,2);line([[X-4,Y+4],[X+4,Y-4]],R,2)
    }
@@ -187,7 +199,7 @@ function render(){
    line([source,[x,y]],on?col:D,.75);
    labelParts(g,b,w,mask)
  }
- chart(n);mountDetails(seen,mask);details(d,seen,n)
+ fusion(n);chart(n);mountDetails(seen,mask);details(d,seen,n)
 }
 function details(d,seen,n){
  let coords=(a)=>Array.from(a,k=>k.toFixed(3)).join('   '),dir=[sin(d[9])*cos(d[10]),cos(d[9])*cos(d[10]),sin(d[10])];

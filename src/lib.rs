@@ -30,7 +30,20 @@ struct Frame {
     v: V,
     age: i32,
 }
-fn sample(f: &mut Frame, i: i32, k: i32, p: V, noise_scale: f64) {
+// One row per delivery tick. Keep diagnostics separate from the 20-value pose ABI.
+// Columns: arriving inputs (bits 1/2/4/8), accepted UWB axes (1/2/4),
+// optical age at the UWB timestamp in ms, and local position changes in mm.
+// Replaying history does not count as another packet arrival.
+thread_local! {
+    static ARRIVALS: std::cell::RefCell<Vec<[f64; 6]>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+/// Borrowed until the next lab()/simulate() on this thread. Copy before running another scenario.
+#[no_mangle]
+pub extern "C" fn arrivals() -> *const f64 {
+    ARRIVALS.with(|x| x.borrow().as_ptr().cast())
+}
+fn sample(f: &mut Frame, i: i32, k: i32, p: V, noise_scale: f64) -> u8 {
+    let mut accepted = 0;
     let (sigma, weight, rate) = match k {
         0 => (0.004, 0.68, 0.027),
         1 => (0.007, 0.39, 0.019),
@@ -45,6 +58,7 @@ fn sample(f: &mut Frame, i: i32, k: i32, p: V, noise_scale: f64) {
         if k == 2 && (f.age < 12 || r.abs() > 0.4) {
             continue;
         }
+        accepted |= 1 << j;
         f.p[j] += weight * r;
         if j < 3 {
             f.v[j] += rate * r / (if k == 0 { 0.008 } else { 0.010 });
@@ -53,6 +67,7 @@ fn sample(f: &mut Frame, i: i32, k: i32, p: V, noise_scale: f64) {
     if k != 2 {
         f.age = 0;
     }
+    accepted
 }
 // Each observation is inserted at capture time, without changing past output.
 // A short replay from the earliest delayed observation recomputes the live state.
@@ -86,8 +101,45 @@ pub extern "C" fn lab(
     scene: i32,
     covered: i32,
 ) -> *mut f64 {
+    lab_with_rate(
+        frozen, lag, mode, off, barrier, bx, by, bw, bh, begin, end, drift, noise, x, y, z,
+        yaw, pitch, roll, scene, covered, 20,
+    )
+}
+/// Integration stays at 500 Hz. Each permitted radio cadence spans an integer number of steps.
+/// covered bits mask the LED array, Tundra and UWB (the no-radio control run).
+#[no_mangle]
+pub extern "C" fn lab_with_rate(
+    frozen: i32,
+    lag: i32,
+    mode: i32,
+    off: i32,
+    barrier: i32,
+    bx: f64,
+    by: f64,
+    bw: f64,
+    bh: f64,
+    begin: i32,
+    end: i32,
+    drift: f64,
+    noise: f64,
+    x: f64,
+    y: f64,
+    z: f64,
+    yaw: f64,
+    pitch: f64,
+    roll: f64,
+    scene: i32,
+    covered: i32,
+    radio_hz: usize,
+) -> *mut f64 {
+    let radio_period = match radio_hz {
+        5 | 10 | 20 | 25 | 50 | 100 => 500 / radio_hz,
+        _ => 25,
+    };
     let n = 6001;
     let mut frames = vec![Frame::default(); n];
+    let mut log = vec![[0.; 6]; n];
     let mut received = vec![0; n];
     let mut data = Vec::<f64>::with_capacity(20 * n);
     let path: Vec<_> = (0..=n)
@@ -113,7 +165,7 @@ pub extern "C" fn lab(
             } else {
                 0
             };
-            mask |= room::optical_loss(views, covered);
+            mask |= room::optical_loss(views, covered) | (covered & 4);
             if (511 & !off).count_ones() < 4 {
                 mask |= 4
             }
@@ -123,7 +175,9 @@ pub extern "C" fn lab(
     let disabled = |i: usize| blocked[i];
     for i in 0..n {
         let mut start = i;
-        for (k, (period, delay)) in [(4, 4), (5, 6), (25, (lag.clamp(0, 200) / 2) as usize)]
+        let mut radio = None;
+        if i > 0 && disabled(i) & 8 == 0 { log[i][0] = 8.; }
+        for (k, (period, delay)) in [(4, 4), (5, 6), (radio_period, (lag.clamp(0, 200) / 2) as usize)]
             .iter()
             .copied()
             .enumerate()
@@ -131,6 +185,11 @@ pub extern "C" fn lab(
             if i >= delay {
                 let s = i - delay;
                 if s % period == 0 && disabled(s) & (1 << k) == 0 {
+                    // Frame zero is the known initial state, never corrected.
+                    if s > 0 {
+                        log[i][0] += (1 << k) as f64;
+                        if k == 2 { radio = Some(s); }
+                    }
                     received[s] |= 1 << k;
                     start = start.min(s);
                 }
@@ -157,7 +216,15 @@ pub extern "C" fn lab(
             }
             for k in 0..3 {
                 if received[s] & (1 << k) != 0 {
-                    sample(&mut f, s as i32, k, path[s], noise);
+                    let before = f;
+                    let axes = sample(&mut f, s as i32, k, path[s], noise);
+                    if k == 2 && radio == Some(s) {
+                        log[i][1] = axes as f64;
+                        log[i][2] = (2 * before.age) as f64;
+                        for j in 0..3 {
+                            log[i][3 + j] = (f.p[j] - before.p[j]) * 1000.;
+                        }
+                    }
                 }
             }
             frames[s] = f;
@@ -180,6 +247,7 @@ pub extern "C" fn lab(
             disabled(i) as f64,
         ]);
     }
+    ARRIVALS.with(|x| x.replace(log));
     let ptr = data.as_mut_ptr();
     std::mem::forget(data);
     ptr
@@ -293,4 +361,33 @@ fn one_tip() {
     assert!(f(6, 70., 0.).is_nan());
     let norm = (9..13).map(|i| f(i, 35., 66.).powi(2)).sum::<f64>();
     assert!((norm - 1.).abs() < 1e-8);
+}
+
+#[test]
+fn arrival_times_and_gate() {
+    let p = simulate(3, 0, 48);
+    ARRIVALS.with(|x| {
+        let log = x.borrow();
+        assert_eq!(log[0][0], 0.);
+        for (bit, count) in [(1, 1249), (2, 998), (4, 239), (8, 6000)] {
+            assert_eq!(log.iter().filter(|row| row[0] as i32 & bit != 0).count(), count);
+        }
+        let accepted = log.iter().position(|row| row[1] > 0.).unwrap();
+        assert_eq!(accepted * 2, 4098);
+        assert_eq!(log[2049][1..3], [7., 58.]);
+        assert_eq!(log[2024][1..3], [0., 8.]);
+        assert_eq!(log[3004][0] as i32 & 3, 1);
+        assert_eq!(log[3006][0] as i32 & 3, 2);
+    });
+    unsafe { release(p) };
+}
+#[test]
+fn radio_corrects_only_consistent_axes() {
+    let mut f = Frame { age: 12, ..Default::default() };
+    let bits = sample(&mut f, 50, 2, [0.41, -0.4, 0.1, 1., 1., 1.], 0.);
+    assert_eq!(bits, 6);
+    assert_eq!(f.p[0], 0.);
+    assert_eq!(f.p[3..], [0.; 3]);
+    assert_eq!(f.age, 12);
+    assert_eq!(f.v, [0.; 6]);
 }

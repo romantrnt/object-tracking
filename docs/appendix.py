@@ -106,3 +106,64 @@ par(438,A('* Peak tip error in mm without UWB updates during the gap. Pause and 
 body(503,[(A('A gap can fail in two ways','Два критерия отказа','两种失效方式'),A('At 100 ms the tip never exceeds 9.4 mm, but output pauses for 38 ms. At 250 ms the tip also crosses the 20 mm limit. Measure both accuracy and continuity.','При перекрытии на 100 мс ошибка кончика достигает всего 9,4 мм, но вывод пропадает на 38 мс. При 250 мс нарушен и допуск 20 мм. Точность и непрерывность проверяют отдельно.','遮挡 100 毫秒时，尖端误差最多为 9.4 毫米，输出却中断了 38 毫秒。遮挡 250 毫秒时，尖端误差也超过 20 毫米。精度与连续性要分别检验。')),
 (A('Does radio always help?','Всегда ли помогает радио?','无线电总能改善结果吗？'),A('At 250 ms the radio correction makes the maximum 1.9 mm worse. At 2 s it reduces the peak by about 275 mm. The sign depends on the errors and the timing of the correction.','При 250 мс радио увеличивает пик на 1,9 мм. При 2 с снижает его примерно на 275 мм. Результат зависит от ошибки измерения и момента, в который пришла поправка.','遮挡 250 毫秒时，加入无线电使峰值增加 1.9 毫米。遮挡 2 秒时，峰值降低了约 275 毫米。效果取决于测量误差和校正时刻。')),
 (A('What to vary next','Следующая проверка','下一步实验'),A('Repeat at different speeds, corners, grip angles and onset times. These deterministic data cannot establish a safe timeout. Select any row on page 17 to replay its scenario.','Повторите опыт с разной скоростью, в углах, с другим хватом и временем начала. По одной петле нельзя установить безопасный тайм-аут. Нажмите строку на с. 17 для повтора сценария.','改变速度、角落位置、握持角度和遮挡开始时刻后重复试验。单条确定性轨迹无法确定安全时限。点击第 17 页的任一数据行即可回放。'))])
+
+# Receipt-time diagnostics extracted from the same WebAssembly module as the site.
+trace=json.load(open('target/arrivals.json'))
+rates=json.load(open('docs/rates.json'))
+pair=json.load(open('target/results.json'))[3:5]
+moment='https://romantrnt.github.io/object-tracking/?lang='+lang.lower()+'&moment='
+def jump(y,label,key):
+ text(44,y,label,12,M,'b')
+ c.linkURL(moment+key+'#fusion',(44,H-y-10,552,H-y+14),thickness=0)
+page(A('Four streams on one clock','Четыре потока на одних часах','同一时钟上的四路数据'),A('Stop at 4.098 s. Read each line from left to right. Marks show when the estimator received data. At 4.000 s the object disappears from both optical systems.','Остановимся на 4,098 с. Читаем слева направо. Каждая отметка показывает момент получения данных. С 4,000 с обе оптические системы теряют объект.','暂停在 4.098 秒。从左向右阅读，标记表示估计器收到数据的时刻。从 4.000 秒起，两条光路均被遮挡。'))
+box(44,168,508,210)
+xx=lambda t:154+(t-3940)*2.34
+box(xx(4000),182,xx(4100)-xx(4000),158,'#f5efdf')
+for t in range(3940,4101,20):
+ line([(xx(t),182),(xx(t),342)],dark,.55)
+ ct(xx(t),357,str(t),9,mut)
+for j,(name,bit,hz,lag,col) in enumerate([('IMU',8,500,0,Y),('IR',1,125,8,M),('Lighthouse',2,100,12,B),('UWB',4,20,48,V)]):
+ y=203+35*j
+ text(55,y-1,name,11,col,'b');text(55,y+12,f'{hz} Hz / {lag} ms',9.2,mut)
+ line([(xx(3940),y),(xx(4100),y)],dark,.5)
+ for i in range(1970,2050):
+  if not int(trace[i][0])&bit:continue
+  x=xx(i*2)
+  if j==0:line([(x,y-3),(x,y+3)],col,1)
+  else:dot(x,y,col,3.2 if j==3 else 2.15,j==3 and not trace[i][1])
+line([(xx(4050),316),(xx(4050),332),(xx(4098),332),(xx(4098),316)],V,.9)
+ct(xx(4074),328,'48 ms',10,V)
+text(55,357,'t, ms',10,mut)
+body(409,[(A('Light is blocked, packets are still arriving','Почему после перекрытия ещё есть точки','遮挡后为何仍有数据'),A('The last camera measurement at 3.992 s arrives at 4.000 s. The last Lighthouse measurement from 3.990 s arrives at 4.002 s. These earlier observations correct earlier states. The IMU continues at 2 ms intervals.','Последний кадр камер снят в 3,992 с и получен в 4,000 с. Замер Lighthouse за 3,990 с приходит в 4,002 с. Оба уточняют прошлые состояния. IMU продолжает передавать движение с шагом 2 мс.','最后一帧相机数据在 3.992 秒采集，4.000 秒送达。Lighthouse 在 3.990 秒采集的数据于 4.002 秒到达。它们校正的是先前状态。IMU 仍每隔 2 毫秒推进一次。')),
+(A('An open circle at 4.048 s','Пустой кружок в 4,048 с','4.048 秒处的空心圆'),A('At capture, 4.000 s, the most recent optical pose was just 8 ms old. The model requires at least 24 ms before accepting UWB. At delivery its optical age is already 56 ms. Using that later age would change the decision.','В момент радиозамера 4,000 с последней оптической позе было 8 мс. Для поправки UWB нужно хотя бы 24 мс. К доставке прошло уже 56 мс с последнего кадра. Проверка по времени доставки дала бы другой ответ.','无线定位在 4.000 秒采集，当时最近的光学位姿仅过去 8 毫秒。模型要求至少 24 毫秒才采用 UWB。包到达时光学数据已过去 56 毫秒。按到达时刻判断，结果就会不同。')),
+(A('A filled circle at 4.098 s','Закрашенный кружок в 4,098 с','4.098 秒处的实心圆'),A('At 4.050 s the optical pose is 58 ms old. UWB adjusts X, Y and Z by −5.8, −1.4 and +4.2 mm. Replay 24 IMU steps to reach the present. The radio observation supplies no rotation and cannot reopen the optical output gate.','На 4,050 с оптической позе уже 58 мс. UWB поправляет X, Y и Z на −5,8, −1,4 и +4,2 мм. Затем повторяются 24 шага IMU до настоящего момента. Радио не даёт углов и не возобновляет вывод.','到 4.050 秒时，光学数据时龄为 58 毫秒。UWB 对 X、Y、Z 分别校正 −5.8、−1.4 和 +4.2 毫米。随后重放 24 个 IMU 步长。无线定位不提供旋转观测，也不会重新开放输出。'))],742)
+jump(768,A('Inspect the UWB correction','Разобрать радиопоправку в симуляторе','在仿真器中查看无线校正'),'radio')
+
+page(A('Does a correction always help?','Всегда ли поправка полезна?','校正一定有效吗？'),A('Compare two identical runs with both optical channels interrupted from 4 to 6 s. Only the purple run receives radio fixes during that gap. The vertical scale shows 3D tip error.','В обоих опытах оптика недоступна с 4 до 6 с. Фиолетовая линия показывает ошибку кончика с UWB, серая — с одной IMU во время перекрытия.','两次实验均从第 4 秒到第 6 秒中断光学输入。紫线表示遮挡时使用 UWB，灰线表示遮挡时仅使用 IMU。纵轴为尖端三维误差。'))
+box(44,168,508,200)
+xx=lambda t:90+(t-3.75)*174
+yy=lambda v:329-.195*v
+box(xx(4),199,348,130,'#f5efdf')
+for n in (0,200,400,600):
+ line([(90,yy(n)),(525,yy(n))],dark,.5);text(79,yy(n)+3,str(n),9,mut,'s','r')
+for t in (4,4.5,5,5.5,6):ct(xx(t),348,str(t).replace('.',',')+' s',10,mut)
+for k,col in [(1,mut),(0,V)]:
+ line([(xx(i/500),yy(pair[k][i][0])) for i in range(1875,3126)],col,1.35)
+ dot(xx(5.748),yy(pair[k][2874][0]),col,3)
+line([(90,yy(20)),(525,yy(20))],R,.7,[3,3])
+text(56,188,'mm',10,mut);text(148,188,'IMU + UWB',11,V,'b');text(300,188,'IMU',11,mut,'b');text(431,188,'20 mm',10,R)
+table(388,['t, s',A('Event','Событие','事件'),'IMU + UWB, mm','IMU, mm'],[[('%.3f'%(i/500)).replace('.',','),lab,dec(pair[0][i][0]),dec(pair[1][i][0])] for i,lab in [(2024,A('Skipped','Пропуск','跳过')),(2049,A('First correction','Первая поправка','首次校正')),(2874,A('During occlusion','Под перекрытием','遮挡期间')),(3004,A('Output resumes','Вывод возобновлён','恢复输出'))]],[80,176,139,113],24,10.5)
+body(547,[(A('A small local loss','Первая поправка увеличила ошибку','局部误差反而增加'),A('At 4.098 s the corrected result is 0.4 mm worse. The receiver cannot see ground truth. Its check only establishes that the residual on each accepted axis is no larger than 400 mm. It applies 5.5% of each accepted residual.','В 4,098 с после поправки стало хуже на 0,4 мм. Истинная точка устройству неизвестна. Фильтр проверяет каждую ось и принимает 5,5% расхождения, если оно не превышает 400 мм.','在 4.098 秒，校正后的误差反而大了 0.4 毫米。接收器无法看到真值。它按轴检查残差，仅当绝对值不超过 400 毫米时才应用该轴残差的 5.5%。')),
+(A('What changes over two seconds','Что меняется за две секунды','两秒内的变化'),A('At 5.748 s the correction history reduces tip error by about 211 mm. Both estimates still fail the limit. The gyroscope must carry rotation during the whole gap. A single radio tag cannot identify which way the tip points.','В 5,748 с накопленный эффект поправок уменьшает промах примерно на 211 мм. Обе оценки далеко за пределами допуска. Весь интервал поворот считается по гироскопу. Одной радиометки для направления недостаточно.','在 5.748 秒，历次校正使尖端误差减少约 211 毫米。两条曲线仍超出上限。遮挡期间陀螺仪持续推算旋转，单个无线标签无法确定尖端指向。'))],742)
+jump(768,A('Compare both paths at 5.748 s','Сравнить оба прогона в 5,748 с','在 5.748 秒比较两次实验'),'late')
+
+page(A('Rate and delay are different','Частота и задержка','频率与延迟'),A('Keep the motion and 2 s interruption fixed. First vary the spacing between radio fixes. Then return to 20 Hz and vary the time each packet spends in transit.','Движение и перекрытие на 2 с фиксированы. Сначала меняем интервал между радиозамерами. Затем возвращаем 20 Гц и меняем время доставки пакета.','固定运动轨迹和两秒遮挡。先改变无线采样间隔，再回到 20 Hz，改变每个数据包的传输延迟。'))
+def rateTable(y,group):
+ table(y,['Hz',A('Period, ms','Шаг, мс','周期, ms'),A('Delay, ms','Задержка, мс','延迟, ms'),A('First fix, ms','Поправка, мс','首次校正, ms'),A('Used / in','Принято / всего','采用 / 收到'),A('Peak, mm','Пик, мм','峰值, mm')],[[str(d['hz']),str(1000//d['hz']),str(d['lag']),str(d['first_ms']-4000),str(d['accepted'])+' / '+str(d['received']),dec(d['max_mm'])] for d in group],[48,75,83,98,118,86],20,10.3)
+text(44,179,A('Fixed delay','Фиксированная задержка','固定延迟'),14,ink,'b')
+rateTable(193,rates[:6])
+text(44,361,A('Fixed rate','Фиксированная частота','固定频率'),14,ink,'b')
+rateTable(375,sorted([rates[2]]+rates[6:],key=lambda d:d['lag']))
+par(561,A('First fix is measured from loss at 4 s. Counts include all 12 s. Any accepted axis counts once on arrival. The final column is the maximum tip error.','Время первой поправки отсчитывается от потери оптики. За 12 с считаем пакет один раз при получении, если принята хотя бы одна ось. Справа — пик ошибки кончика.','首次校正从光学中断算起。统计覆盖完整的 12 秒，到达时至少采用一个轴就计一次。最后一列为尖端误差峰值。'),10.4,col=mut)
+body(617,[(A('What limits this comparison','Границы сравнения','如何理解对比'),A('At 20 Hz a fix is taken every 50 ms, even when delivery takes 200 ms. Fixed gain per fix gives faster streams more influence. The simulated radio supplies synthetic XYZ values. No signal propagation, network congestion or timing jitter is modelled. Test the actual hardware before selecting a rate.','При 20 Гц замер происходит каждые 50 мс даже с доставкой за 200 мс. Вес каждой поправки фиксирован, поэтому частые пакеты сильнее влияют на результат. Радио в модели выдаёт готовые XYZ. Здесь нет отражений, перегрузки сети и разброса задержек. Частоту для стенда выбирают по измерениям.','即使传输需要 200 毫秒，20 Hz 仍表示每隔 50 毫秒采样。每次校正增益固定，频率越高影响越大。无线输入为合成的三维位置，未模拟反射、网络拥塞或时延抖动。应在实际硬件上测量后再决定频率。'))],741)
+jump(767,A('Try a different rate or delay','Изменить частоту и задержку','改变采样频率和延迟'),'skip')

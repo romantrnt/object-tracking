@@ -1,0 +1,110 @@
+[
+  {
+    "hz": 5,
+    "lag": 48,
+    "received": 59,
+    "accepted": 9,
+    "first_ms": 4248,
+    "max_mm": 515.2223105505971,
+    "wall_mm": 263.4013377882256
+  },
+  {
+    "hz": 10,
+    "lag": 48,
+    "received": 119,
+    "accepted": 19,
+    "first_ms": 4148,
+    "max_mm": 449.62806636893737,
+    "wall_mm": 239.58219328883385
+  },
+  {
+    "hz": 20,
+    "lag": 48,
+    "received": 239,
+    "accepted": 39,
+    "first_ms": 4098,
+    "max_mm": 330.9377901323282,
+    "wall_mm": 192.907737568631
+  },
+  {
+    "hz": 25,
+    "lag": 48,
+    "received": 298,
+    "accepted": 49,
+    "first_ms": 4088,
+    "max_mm": 295.0932992002683,
+    "wall_mm": 179.03502458805264
+  },
+  {
+    "hz": 50,
+    "lag": 48,
+    "received": 597,
+    "accepted": 99,
+    "first_ms": 4068,
+    "max_mm": 188.6142168424977,
+    "wall_mm": 142.48794045431947
+  },
+  {
+    "hz": 100,
+    "lag": 48,
+    "received": 1195,
+    "accepted": 198,
+    "first_ms": 4068,
+    "max_mm": 124.37283430126527,
+    "wall_mm": 116.45907411425846
+  },
+  {
+    "hz": 20,
+    "lag": 0,
+    "received": 240,
+    "accepted": 40,
+    "first_ms": 4050,
+    "max_mm": 312.88974305385676,
+    "wall_mm": 192.907737568631
+  },
+  {
+    "hz": 20,
+    "lag": 8,
+    "received": 239,
+    "accepted": 39,
+    "first_ms": 4058,
+    "max_mm": 317.30190366470424,
+    "wall_mm": 192.907737568631
+  },
+  {
+    "hz": 20,
+    "lag": 24,
+    "received": 239,
+    "accepted": 39,
+    "first_ms": 4074,
+    "max_mm": 317.8066422234185,
+    "wall_mm": 192.907737568631
+  },
+  {
+    "hz": 20,
+    "lag": 96,
+    "received": 238,
+    "accepted": 39,
+    "first_ms": 4146,
+    "max_mm": 348.0709180941235,
+    "wall_mm": 199.08346202930144
+  },
+  {
+    "hz": 20,
+    "lag": 160,
+    "received": 236,
+    "accepted": 39,
+    "first_ms": 4210,
+    "max_mm": 369.5576240876323,
+    "wall_mm": 212.0324773615136
+  },
+  {
+    "hz": 20,
+    "lag": 200,
+    "received": 236,
+    "accepted": 39,
+    "first_ms": 4250,
+    "max_mm": 377.6248785083657,
+    "wall_mm": 212.0324773615136
+  }
+]

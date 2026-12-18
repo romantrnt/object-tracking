@@ -12,11 +12,36 @@ How do you track one end of a moving rigid body, identify its pointing direction
 
 [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
 
-**30-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Field protocol](docs/fieldwork.md)
+**33-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Field protocol](docs/fieldwork.md)
 
 ![Nine mounts and the oriented object in a room](docs/figures/room.png)
 
 The study includes a working Rust/WebAssembly experiment, a proposed sensor layout and a field validation protocol. **No physical performance guarantee has been established.** All numerical tracking results below come from a synthetic trajectory. A single real-world excursion above the limit would fail the requirement.
+
+## The first 98 milliseconds behind a screen
+
+[Before loss](https://romantrnt.github.io/object-tracking/?lang=en&moment=before#fusion) · [Skipped packet](https://romantrnt.github.io/object-tracking/?lang=en&moment=skip#fusion) · [First correction](https://romantrnt.github.io/object-tracking/?lang=en&moment=radio#fusion) · [Long gap](https://romantrnt.github.io/object-tracking/?lang=en&moment=late#fusion) · [Optical return](https://romantrnt.github.io/object-tracking/?lang=en&moment=back#fusion)
+
+![Packets received on four different clocks](docs/figures/packets.png)
+
+Each mark is a delivery. Solid marks indicate use on arrival. The shaded interval starts when both optical paths are lost at 4.000 s. The last camera observation was captured at 3.992 s. Lighthouse delivers its last pre-loss reading at 4.002 s, but its capture time was 3.990 s. Earlier observations are inserted into history and the subsequent motion is replayed.
+
+| Model input | Rate | Interval | Delivery delay | What changes |
+|---|---:|---:|---:|---|
+| IMU increments | 500 Hz | 2 ms | 0 ms | Propagate velocity, position and rotation |
+| LED array → cameras | 125 Hz | 8 ms | 8 ms | Correct position, velocity and rotation |
+| Lighthouse → Tundra | 100 Hz | 10 ms | 12 ms | Correct position, velocity and rotation |
+| UWB position | 20 Hz | 50 ms | 48 ms | Correct individual position axes |
+
+At **4.048 s**, the radio fix from 4.000 s is skipped. Optical age was only 8 ms at capture. At **4.098 s**, the 4.050 s fix passes the 24 ms age test and all three residual checks. It changes the earlier position by (−5.8, −1.4, +4.2) mm. Replaying 24 steps recovers a present estimate. The output remains paused because the last optical measurement is now 106 ms old.
+
+![Tip error with and without radio during the same optical outage](docs/figures/radio-effect.png)
+
+The initial correction **increases** tip error by 0.4 mm. By 5.748 s, radio reduces it by roughly 211 mm. At 6.008 s the first post-gap camera update reaches the estimator. This is a deterministic stress test. Real-world signal propagation and timing jitter require a separate bench test.
+
+The live plot lets you change the radio rate from **5 to 100 Hz** independently of **0 to 200 ms** delivery delay. Open a bookmarked frame, then change the sliders. If paused on a radio packet, changing its delay follows the same measurement to its new delivery time. Use **Reset** for an uninterrupted loop. **Auto** displays the two optical directions and switches to schematic radio links during optical loss. Selecting a display layer never disables a sensor.
+
+[239 radio deliveries](docs/radio.csv) · [12 rate and latency trials](docs/rates.json) · [How to inspect the trace](docs/timing.md) · [Rust implementation](src/lib.rs)
 
 ## Try the experiment
 
@@ -54,7 +79,7 @@ The printed maps sample 40 × 40 cells at each height. With a screen 6 m wide an
 
 Pause or select **XYZ peak** or **Plane peak**. **Copy scene** saves a URL that restores the frame, camera, mask, obstacle, controller pose, language, playback speed and sensor settings. It opens paused. The link contains numeric simulation parameters only. No device data is uploaded.
 
-The CSV has 6,001 rows at 2 ms intervals. Positions are in metres and angles in radians. The loss mask uses IR = 1, Lighthouse = 2, UWB = 4, IMU = 8. The powered and line-of-sight masks use bit 0 for N1 through bit 8 for N9. A clear line does not guarantee a usable optical measurement. Compare the last two columns to distinguish the optical age gate from a valid wall intersection.
+The CSV has 6,001 data rows at 2 ms intervals. Positions are in metres and angles in radians. The loss mask uses IR = 1, Lighthouse = 2, UWB = 4, IMU = 8. The powered and line-of-sight masks use bit 0 for N1 through bit 8 for N9. A clear line does not guarantee a usable optical measurement. Compare the age_ok and wall_output columns to distinguish the optical age gate from a valid wall intersection.
 
 ## Three points and one direction
 
@@ -105,7 +130,7 @@ At N1–N4, green solid arrows run **from each Lighthouse to Tundra**. Blue dash
 
 ![Separate optical channels and simulated shielding trials](docs/figures/shielding.png)
 
-Use **Both**, **Valve → Tundra** or **LED → IR** to filter the drawing. These switches do not change the estimates. The [cover controls](https://romantrnt.github.io/object-tracking/#infrared) affect the full run. The timed input freezes under **Signals** affect just the selected interval. The [four trial records](docs/optical-trials.json) start with a known pose and are regenerated by the same WASM as the web application. The 80 ms output gate accepts the first 41 samples, including time zero, when both channels are covered.
+Use **Auto**, **Valve → Tundra**, **LED → IR** or **UWB** to filter the drawing. These switches do not change the estimates. The [cover controls](https://romantrnt.github.io/object-tracking/#infrared) affect the full run. The timed input freezes under **Signals** affect just the selected interval. The [four trial records](docs/optical-trials.json) start with a known pose and are regenerated by the same WASM as the web application. The 80 ms output gate accepts the first 41 samples, including time zero, when both channels are covered.
 
 | Synchronization base | Active LED assembly | Example integrated marker |
 |:--:|:--:|:--:|
