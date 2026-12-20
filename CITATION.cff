@@ -12,6 +12,8 @@ abstract: >-
   A Rust and WebAssembly simulator replays asynchronous measurements.
   Paired numerical studies compare camera geometry, inertial propagation and
   ultra-wideband ranging, distinguishing tip error from projection error.
+  A four-stream error-state filter tests delayed updates and display prediction
+  against known motion under clean and biased ranging.
 keywords:
   - object tracking
   - 6DoF
@@ -21,3 +23,6 @@ keywords:
   - inertial navigation
   - occlusion
   - error-state Kalman filter
+  - MEMS
+  - display prediction
+  - asynchronous measurements

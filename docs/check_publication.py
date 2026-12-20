@@ -30,7 +30,7 @@ html = Path('dist/index.html').read_text()
 site.feed(html)
 assert not re.search(r'@@[A-Z]+@@', html)
 assert all(n == 1 for n in site.ids.values()), site.ids.most_common(5)
-assert set(range(37, 49)) <= site.pages
+assert set(range(37, 57)) <= site.pages
 
 
 def check(url, base, lang=None):
@@ -51,7 +51,7 @@ def check(url, base, lang=None):
     if target:
         assert (base / target).exists(), (url, base)
     if u.fragment.startswith('page='):
-        assert 1 <= int(u.fragment[5:]) <= 48, url
+        assert 1 <= int(u.fragment[5:]) <= 56, url
     elif u.fragment and not target and base == Path('dist'):
         assert u.fragment in site.ids, url
 
@@ -63,9 +63,9 @@ for md in [*Path('.').glob('README*.md'), *Path('docs').rglob('*.md')]:
         check(href, md.parent)
 for lang in ('en', 'ru', 'zh'):
     with fitz.open(f'dist/Object-Tracking-{lang.upper()}.pdf') as doc:
-        assert len(doc) == 48
-        assert [x[2] for x in doc.get_toc()] == list(range(1, 49))
-        assert set(range(1, 49)) >= site.pages
+        assert len(doc) == 56
+        assert [x[2] for x in doc.get_toc()] == list(range(1, 57))
+        assert set(range(1, 57)) >= site.pages
         assert len(doc[0].get_links()) >= 4
         for page in doc:
             for item in page.get_links():

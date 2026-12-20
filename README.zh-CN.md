@@ -10,7 +10,7 @@
 
 在 10 × 10 米的房间里，当人或织物挡住视线时，能否持续跟踪刚体的工作端并确定它指向墙面上的哪一点？本研究要求**每个采样时刻的尖端三维误差均不超过 20 毫米**。
 
-[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 48 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
+[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 56 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
 
 ![九个节点的空间分布](docs/figures/room-ZH.png)
 
@@ -20,6 +20,10 @@
 
 | 问题 | 交互图 | 报告 | 数据与方法 |
 |---|---|---|---|
+| IMU 测到什么？ | [传感器内部](https://romantrnt.github.io/object-tracking/?lang=zh#imu) | [49–51](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=49) | [studies.rs](src/studies.rs) |
+| 零加速度时还能移动吗？ | [三条曲线](https://romantrnt.github.io/object-tracking/?lang=zh#integrate) | [52](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=52) | [chain.md](docs/chain.md) |
+| 遮挡后收到什么？ | [四路输入](https://romantrnt.github.io/object-tracking/?lang=zh#chain) | [53–54](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=53) | [chain.csv](docs/chain.csv) |
+| 预测何时会有害？ | [30 毫秒后的落点](https://romantrnt.github.io/object-tracking/?lang=zh#display) | [55–56](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=55) | [chain.json](docs/chain.json) |
 | 红外光如何传播？ | [两条光路](https://romantrnt.github.io/object-tracking/?lang=zh#infrared) | [7](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=7), [28](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=28) | [optical-trials.json](docs/optical-trials.json) |
 | 遮挡时如何校正位置？ | [时序](https://romantrnt.github.io/object-tracking/?lang=zh#fusion) | [31–33](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=31) | [timing.md](docs/timing.md) |
 | 何时恢复输出？ | [前六次更新](https://romantrnt.github.io/object-tracking/?lang=zh#restart) | [39](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=39) | [restart.csv](docs/restart.csv) |
@@ -28,6 +32,24 @@
 | 时间偏差如何影响落点？ | [时钟偏差](https://romantrnt.github.io/object-tracking/?lang=zh#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=47) | [trials.json](docs/trials.json) |
 
 [引用](CITATION.cff) · [实测方案](docs/fieldwork.md)
+
+## 两次测距之间发生了什么？
+
+先加速，再匀速，最后制动。中间一秒的水平加速度为零，尖端仍移动一米。IMU 测量比力和角速度。要恢复位移，还需知道先前的速度、姿态和重力。
+
+![加速度、速度与位置](docs/figures/integral-ZH.png)
+
+四路试验中，IMU 每 10 毫秒推进一次状态。1.50 秒时两条光路同时中断。1.55 秒时收到 1.50 秒测得的九个距离。滤波器先修正测量时刻的状态，再重放五步。逐帧移动时间轴，可看到迟到的数据如何改变当前估计。
+
+![采样时刻与接收时刻](docs/figures/capture-ZH.png)
+
+在同一条模拟轨迹的 **32 组配对噪声**中，正常测距使 28 组的尖端峰值误差下降。只有 **1 组**在两秒遮挡的所有采样时刻均满足 20 毫米要求。峰值中位数从仅用 IMU 的 53.11 毫米降至 31.00 毫米。若同样的数据全部按接收时间处理，则升至 174.78 毫米。
+
+墙面落点需单独评估。正常测距时，提前 30 毫秒预测将峰值中位数从 193.60 降至 40.01 毫米。若 N1 和 N5 的距离均偏大 450 毫米，预测会把速度估计误差也向前延伸，峰值中位数反而从 182.07 增至 222.57 毫米。
+
+![八种配对条件](docs/figures/combined-ZH.png)
+
+[重放数据包](https://romantrnt.github.io/object-tracking/?lang=zh#chain) · [方法与局限](docs/chain.md) · [Python](docs/chain.py) · [CSV](docs/chain.csv)
 
 ## 每次只用四条射线，九台相机有什么用？
 

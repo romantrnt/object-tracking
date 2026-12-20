@@ -12,7 +12,7 @@ How do you track one end of a moving rigid body, identify its pointing direction
 
 [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
 
-**48-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
+**56-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
 
 ![Nine mounts and the oriented object in a room](docs/figures/room.png)
 
@@ -22,6 +22,10 @@ The study includes a working Rust/WebAssembly experiment, a proposed sensor layo
 
 | Question | Interactive figure | Report | Data and method |
 |---|---|---|---|
+| What does the IMU feel? | [Inside the sensor](https://romantrnt.github.io/object-tracking/?lang=en#imu) | [49–51](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=49) | [studies.rs](src/studies.rs) |
+| Can we move with zero acceleration? | [Three curves](https://romantrnt.github.io/object-tracking/?lang=en#integrate) | [52](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=52) | [chain.md](docs/chain.md) |
+| What arrives behind the screen? | [Four streams](https://romantrnt.github.io/object-tracking/?lang=en#chain) | [53–54](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=53) | [chain.csv](docs/chain.csv) |
+| When does prediction hurt? | [Wall at +30 ms](https://romantrnt.github.io/object-tracking/?lang=en#display) | [55–56](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=55) | [chain.json](docs/chain.json) |
 | Which way does infrared travel? | [Two paths](https://romantrnt.github.io/object-tracking/?lang=en#infrared) | [7](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=7), [28](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=28) | [optical-trials.json](docs/optical-trials.json) |
 | Who corrects the position behind the screen? | [Packet timeline](https://romantrnt.github.io/object-tracking/?lang=en#fusion) | [31–33](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=31) | [timing.md](docs/timing.md) |
 | When can output resume? | [First six updates](https://romantrnt.github.io/object-tracking/?lang=en#restart) | [39](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=39) | [restart.csv](docs/restart.csv) |
@@ -30,6 +34,24 @@ The study includes a working Rust/WebAssembly experiment, a proposed sensor layo
 | How does time affect the hit? | [Clock offset](https://romantrnt.github.io/object-tracking/?lang=en#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=47) | [trials.json](docs/trials.json) |
 
 [Citation](CITATION.cff) · [Physical validation protocol](docs/fieldwork.md)
+
+## What happens between two radio bursts?
+
+Push the body, let it coast, then brake. During the middle second the horizontal acceleration is zero and the tip still travels a metre. The IMU measures specific force and angular rate. To recover displacement the estimator needs the previous velocity, attitude and gravity.
+
+![Acceleration, speed and position](docs/figures/integral.png)
+
+In the four-stream experiment the IMU advances every 10 ms. At 1.50 s both optical paths disappear. At 1.55 s the filter receives nine distances measured at 1.50 s. It corrects the earlier state and replays five increments. Step through the trace to see why a late packet still changes the present.
+
+![Capture time vs arrival time](docs/figures/capture.png)
+
+Across **32 paired noise draws** on one synthetic motion, clean ranges lowered the peak tip error in 28 runs. Only **one** stayed within 20 mm throughout the sampled two-second gap. The median peak was 53.11 mm with IMU alone, 31.00 mm with ranges and 174.78 mm when all the same delayed packets were applied at receipt.
+
+The wall is a separate test. A 30 ms forecast reduced the median peak from 193.60 to 40.01 mm with clean ranges. Adding 450 mm to the N1 and N5 ranges reversed the effect, from 182.07 to 222.57 mm. The forecast carries the error in the estimated velocity forward.
+
+![Eight paired conditions](docs/figures/combined.png)
+
+[Replay the packets](https://romantrnt.github.io/object-tracking/?lang=en#chain) · [Method and limits](docs/chain.md) · [Python](docs/chain.py) · [CSV](docs/chain.csv)
 
 ## Does a better view help if the observation count stays fixed?
 

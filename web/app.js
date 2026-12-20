@@ -54,7 +54,7 @@ function geometry(){
 }
 all('#geometry input').forEach(e=>e.oninput=geometry);$('zero').onclick=()=>{for(let k of ['yaw','pitch','roll'])$(k).value=0;geometry()};
 
-function diagrams(){geometry();drawLayouts();research.draw();
+function diagrams(){geometry();drawLayouts();research.draw();insideLab.draw();
 let {w,h,line,dot,txt}=canvas('history'),m=+$('meas').value,k=$('gain').value/100,v=rust.replay(40,20,m,k),X=t=>28+(w-90)*t/40,Y=p=>h-30-(h-54)*p/48;
 $('measVal').textContent=mm(m);$('gainVal').textContent=Math.round(k*100)+'%';
 for(let t of [0,20,40]){line([[X(t),10],[X(t),h-25]],grid);txt(t+' ms',X(t),h-4,D,13)}

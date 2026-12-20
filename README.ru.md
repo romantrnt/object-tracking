@@ -10,7 +10,7 @@
 
 Как восстановить положение и ориентацию предмета, если человек закрывает его собой? В комнате 10 × 10 м отслеживаем один рабочий конец и вычисляем, куда он указывает на стене. Проверяем жёсткий критерий. **Ошибка кончика по XYZ не должна превышать 20 мм ни в одном кадре.**
 
-[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Техдок, 48 страниц](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
+[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Техдок, 56 страниц](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
 
 ![Расположение девяти узлов](docs/figures/room-RU.png)
 
@@ -20,6 +20,10 @@
 
 | Вопрос | Интерактивная схема | Отчёт | Данные и методика |
 |---|---|---|---|
+| Что чувствует IMU? | [Внутри датчика](https://romantrnt.github.io/object-tracking/?lang=ru#imu) | [49–51](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=49) | [studies.rs](src/studies.rs) |
+| Как двигаться с нулевым ускорением? | [Три кривые](https://romantrnt.github.io/object-tracking/?lang=ru#integrate) | [52](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=52) | [chain.md](docs/chain.md) |
+| Что приходит за ширмой? | [Четыре потока](https://romantrnt.github.io/object-tracking/?lang=ru#chain) | [53–54](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=53) | [chain.csv](docs/chain.csv) |
+| Когда прогноз мешает? | [Стена через 30 мс](https://romantrnt.github.io/object-tracking/?lang=ru#display) | [55–56](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=55) | [chain.json](docs/chain.json) |
 | Куда идёт ИК-свет? | [Два направления](https://romantrnt.github.io/object-tracking/?lang=ru#infrared) | [7](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=7), [28](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=28) | [optical-trials.json](docs/optical-trials.json) |
 | Что корректирует позицию за ширмой? | [Шкала времени](https://romantrnt.github.io/object-tracking/?lang=ru#fusion) | [31–33](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=31) | [timing.md](docs/timing.md) |
 | Когда возобновлять вывод? | [Первые шесть обновлений](https://romantrnt.github.io/object-tracking/?lang=ru#restart) | [39](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=39) | [restart.csv](docs/restart.csv) |
@@ -28,6 +32,24 @@
 | Как задержка влияет на попадание? | [Сдвиг часов](https://romantrnt.github.io/object-tracking/?lang=ru#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=47) | [trials.json](docs/trials.json) |
 
 [Цитирование](CITATION.cff) · [Методика физических измерений](docs/fieldwork.md)
+
+## Что происходит между двумя пакетами UWB?
+
+Разгоните предмет, дайте ему двигаться по инерции и затормозите. В среднюю секунду горизонтальное ускорение равно нулю, а кончик проходит метр. IMU измеряет удельную силу и угловую скорость. Чтобы получить перемещение, фильтр учитывает предыдущую скорость, ориентацию и гравитацию.
+
+![Ускорение, скорость и положение](docs/figures/integral-RU.png)
+
+В опыте с четырьмя потоками IMU обновляет оценку каждые 10 мс. В 1,50 с перекрываются оба оптических пути. В 1,55 с приходят девять дальностей за 1,50 с. Фильтр поправляет состояние в момент замера и повторно обсчитывает пять шагов. На шкале можно пройти эти шаги вручную и увидеть, как запоздавший пакет меняет текущую координату.
+
+![Время измерения и время приёма](docs/figures/capture-RU.png)
+
+На одной расчётной траектории с **32 реализациями шума** чистые дальности снизили пик ошибки кончика в 28 случаях. Только **в одном** прогоне все отсчёты за две секунды перекрытия уложились в 20 мм. Медиана пиков составила 53,11 мм с одной IMU, 31,00 мм с дальностями и 174,78 мм при обработке тех же пакетов по времени получения.
+
+На стене результат другой. С чистыми дальностями прогноз на 30 мс снизил медиану пиков со 193,60 до 40,01 мм. Когда N1 и N5 завышали расстояния на 450 мм, прогноз увеличил ошибку со 182,07 до 222,57 мм. Вместе с движением он продолжил и ошибку в оценке скорости.
+
+![Восемь режимов одного опыта](docs/figures/combined-RU.png)
+
+[Пройти по пакетам](https://romantrnt.github.io/object-tracking/?lang=ru#chain) · [Методика и ограничения](docs/chain.md) · [Python](docs/chain.py) · [CSV](docs/chain.csv)
 
 ## Если оставить ровно четыре луча, что дадут девять камер?
 

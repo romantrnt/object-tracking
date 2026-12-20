@@ -9,6 +9,7 @@ python3 docs/check_analysis.py
 python3 docs/survey.py
 python3 docs/rays.py
 python3 docs/inertial.py
+python3 docs/chain.py
 for l in EN RU ZH; do python3 docs/report.py "$l"; done
 python3 docs/gallery.py
 python3 build.py
