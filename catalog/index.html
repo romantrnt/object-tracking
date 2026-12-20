@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Object Tracking · Research</title>
+<meta name="description" content="Read the experiments behind the tracking study. Follow linked notes and lab records, inspect recorded pose streams, run the calibration model and open the source data.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,@@MARK@@">
+<style>@@STYLE@@</style>
+<script>try{document.documentElement.classList.toggle('night',localStorage.getItem('objectTheme')==='dark')}catch{}</script>
+</head><body>
+@@NAV@@<a href="../" id="paper">Study ↗|Статья ↗|正文 ↗</a><a href="#experiments">Experiments|Опыты|实验</a><a href="#map">Graph|Граф|关系图</a><a href="#journal">Journal|Журнал|日志</a><a href="#books">Notebooks|Блокноты|笔记本</a><a href="#note/Sources">Sources|Источники|文献</a><a href="#files">Files|Файлы|文件</a>@@NAV@@
+<div id="topline">
+<button id="drawer" aria-expanded="true" aria-controls="rail"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1h18v16H1zM7 1v16M3 5h2m-2 3h2m-2 3h2"/></svg><span>Explorer|Проводник|浏览</span></button>
+<label id="find"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="8" cy="8" r="6.35"/><path d="m13 13 6 6"/></svg>
+<input type="search" id="search" autocomplete="off" spellcheck="false" placeholder="Find a note, experiment or file" aria-controls="work"><kbd>/</kbd></label>
+<div id="location"></div>
+</div>
+<div id="layout">
+<div id="rail">
+<div class="pin">
+<a href="#home">Research map|Карта исследования|研究地图</a>
+<a href="#note/Start%20Here">Start Here|С чего начать|从这里开始</a>
+<a href="#gallery">Screenshots and figures|Снимки и графики|截图与图表</a>
+<a href="#runs">Recorded runs|Запуски опытов|运行记录</a>
+<a href="#instruments">Scenes and recordings|Сцены и записи|场景与记录</a>
+<a href="#file/lab/README.md">Reproduce the results|Повторить расчёты|复现实验</a>
+</div>
+<div class="railSwitch"><button id="noteTab">Notes|Заметки|笔记</button><button id="fileTab">Files|Файлы|文件</button></div>
+<div id="tree"></div>
+</div>
+<main id="work" tabindex="-1">
+<noscript>Enable JavaScript to explore the note graph. The <a href="https://github.com/romantrnt/object-tracking/tree/@@PIN@@/vault">public vault</a> and <a href="../Object-Tracking-EN.pdf">report</a> can also be opened directly.</noscript>
+</main>
+</div>
+<footer><a href="../" id="article">Object Tracking</a>
+<a href="#file/lab/DATA.md">External data and licences|Внешние данные и лицензии|外部数据与许可</a>
+<a id="zip" href="https://github.com/romantrnt/object-tracking/archive/@@PIN@@.zip">Obsidian vault and code ↓|Архив Obsidian и код ↓|Obsidian 仓库与代码 ↓</a>
+<a id="version" href="https://github.com/romantrnt/object-tracking/tree/@@PIN@@">GitHub</a></footer>
+<script src="vault.js?v=@@PIN@@"></script>
+<script>@@SCRIPT@@</script>
+</body></html>

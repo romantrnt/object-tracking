@@ -52,7 +52,15 @@ def check(url, base, lang=None):
         return
     else:
         target = u.path
-    if target:
+    if base == Path('dist') and target == 'research/':
+        # The study can be built on its own. Check the reader's entry point
+        # and revision even without downloading the separate archive.
+        assert Path('catalog/index.html').is_file()
+        assert re.fullmatch('[a-f0-9]{40}', Path('catalog/research.rev').read_text().strip())
+        if (base / target).exists():
+            assert (base / target / 'index.html').is_file()
+            assert (base / target / 'vault.js').is_file()
+    elif target:
         assert (base / target).exists(), (url, base)
     if target and target.endswith('.md') and Path(target).stem.startswith('bounds') and u.fragment:
         assert f'id="{u.fragment}"' in (base/target).read_text(), url

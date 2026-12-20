@@ -7,7 +7,7 @@ for(let [key,opts] of Object.entries(settings))$(key).innerHTML=opts.map(([id,l,
 $('mounts').innerHTML=nodes.map((_,i)=>'<button>N'+(i+1)+'</button>').join('');
 const items=all('h1,h2,h3,p,a,summary,button,span,i,strong,option').filter(el=>!el.children.length&&el.textContent.includes('|')).map(el=>[el,el.textContent.split('|')]);
 const val=k=>+$(k).value,barrierParams=()=>['bx','by','bw','bh'].map(val),unit=Math.PI/180;
-function translate(i){lang=[0,1,2].includes(i)?i:0;i=lang;document.documentElement.lang=['en','ru','zh'][i];document.title='Object Tracking · '+tr('Tracking through occlusion|Трекинг за преградой|遮挡下的空间跟踪');items.forEach(([e,t])=>e.textContent=t[i]);drawControls(i,night);all('[data-page]').forEach(a=>a.href=$('pdf').getAttribute('href')+'#page='+a.dataset.page);cache='';update();diagrams();paint()}
+function translate(i){lang=[0,1,2].includes(i)?i:0;i=lang;document.documentElement.lang=['en','ru','zh'][i];document.title='Object Tracking · '+tr('Tracking through occlusion|Трекинг за преградой|遮挡下的空间跟踪');items.forEach(([e,t])=>e.textContent=t[i]);drawControls(i,night);all('[data-page]').forEach(a=>a.href=$('pdf').getAttribute('href')+'#page='+a.dataset.page);cache='';update();diagrams();paint();researchLinks()}
 const drawControls=readerControls($,()=>{
  const next=(lang+1)%3, u=new URL(location.href);
  translate(next);

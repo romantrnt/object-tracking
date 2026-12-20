@@ -12,7 +12,7 @@
 
 [打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 92 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
 
-[**回放两路输出**](https://romantrnt.github.io/object-tracking/lab.html?lang=zh&trial=visits-first&k=399) · [选择四个配准点](https://romantrnt.github.io/object-tracking/lab.html?lang=zh#fixture) · [实验室与 Obsidian](https://github.com/romantrnt/object-tracking/tree/research)
+[**回放两路输出**](https://romantrnt.github.io/object-tracking/?lang=zh#pair) · [选择四个配准点](https://romantrnt.github.io/object-tracking/?lang=zh#fixture) · [浏览研究资料](https://romantrnt.github.io/object-tracking/research/?lang=zh) · [Obsidian 仓库](https://github.com/romantrnt/object-tracking/tree/research)
 
 ![九个节点的空间分布](docs/figures/room-ZH.png)
 
@@ -52,7 +52,7 @@
 
 ## 3.99 秒时哪条笔画继续？
 
-相机重新看到 OT-42。模拟中，内部估计的尖端误差为 22.65 毫米，接收端收到的是不含坐标的 `unavailable`。4.00 秒时，新的笔画以 6.62 毫米误差开始。**OT-17 继续绘制。** 把[回放](https://romantrnt.github.io/object-tracking/lab.html?lang=zh&trial=visits-first&k=399)向前推进一帧，比较两条消息。决策仅使用观测历史，只有评分时使用真值。
+相机重新看到 OT-42。模拟中，内部估计的尖端误差为 22.65 毫米，接收端收到的是不含坐标的 `unavailable`。4.00 秒时，新的笔画以 6.62 毫米误差开始。**OT-17 继续绘制。** 把[回放](https://romantrnt.github.io/object-tracking/?lang=zh#pair)向前推进一帧，比较两条消息。决策仅使用观测历史，只有评分时使用真值。
 
 ![两条独立时间线和重新入场](docs/figures/visits-ZH.png)
 
@@ -62,11 +62,11 @@
 
 ### 配准检验
 
-中断后多等 20 毫秒，错误从 61,056 次输出中的 21 次降到 60,160 次中的零次，代价是少了 875 次正确输出。把全部控制点坐标平移 30 毫米后，**同样的 60,160 次中有 60,154 次**超限。在[试验台](https://romantrnt.github.io/object-tracking/lab.html?lang=zh#fixture)中，可对 120 份实测文件重新配准，并用其余 16 个点检验。试验台考察局部几何，双设备试验使用模拟数据。
+中断后多等 20 毫秒，错误从 61,056 次输出中的 21 次降到 60,160 次中的零次，代价是少了 875 次正确输出。把全部控制点坐标平移 30 毫米后，**同样的 60,160 次中有 60,154 次**超限。在[试验台](https://romantrnt.github.io/object-tracking/?lang=zh#fixture)中，可对 120 份实测文件重新配准，并用其余 16 个点检验。试验台考察局部几何，双设备试验使用模拟数据。
 
 ![配准检验](docs/figures/registration-ZH.png)
 
-从 [research 分支](https://github.com/romantrnt/object-tracking/tree/research)打开 [Start Here](https://github.com/romantrnt/object-tracking/blob/research/vault/Start%20Here.md)。知识库串联实验日志、可执行笔记本、MuJoCo 场景、Rerun 记录和[来源索引](https://github.com/romantrnt/object-tracking/blob/research/vault/Evidence/Sources.md)。[方法说明](docs/bounds.zh-CN.md#visits)给出用 48 个输入文件核对已发表表格的步骤。下方 Rust 实验单独分析一条轨迹。
+从[设备身份](https://romantrnt.github.io/object-tracking/research/?lang=zh#map/Device%20identity/1)可查阅[测试日志](https://romantrnt.github.io/object-tracking/research/?lang=zh#note/86%20Read%20the%20wire)、[接收端代码](https://romantrnt.github.io/object-tracking/research/?lang=zh#file/lab/experiments/paired/wire.py)和[来源索引](https://romantrnt.github.io/object-tracking/research/?lang=zh#note/Sources)。[方法说明](docs/bounds.zh-CN.md#visits)给出用 48 个输入文件核对已发表表格的步骤。[笔记本](https://romantrnt.github.io/object-tracking/research/?lang=zh#books)可查看保存的代码和结果。若要重跑 Python、回放 Rerun 记录或打开 MuJoCo 场景，请下载 [research 分支](https://github.com/romantrnt/object-tracking/tree/research)并打开 [Start Here](https://romantrnt.github.io/object-tracking/research/?lang=zh#note/Start%20Here)。
 
 ## 两次测距之间发生了什么？
 
@@ -260,7 +260,7 @@
 
 下载仓库并在本地打开 [dist/index.html](dist/index.html)。按空格暂停，点击事件时间定位到对应帧，复制场景链接或导出包含 6001 个采样点的 CSV。[事件文件](docs/events.json)内每个索引步长为 2 毫秒，−1 表示事件未发生。
 
-离线打开 [dist/lab.html](dist/lab.html)，检查设备消息或重新计算配准。使用 `python3 docs/room_trials.py` 核对数据。
+将 `index.html` 与 [lab.html](dist/lab.html) 放在同一目录即可离线使用嵌入式实验。也可单独打开后者，查看两台设备的消息并重新计算配准。使用 `python3 docs/room_trials.py` 核对原始数据。[在线研究目录](catalog/README.md)根据公开知识库的固定版本单独构建。
 
 重新构建需要 Rust、Node.js 和 Python 3。[测量方案](docs/fieldwork.md)列出了独立参考系统、角落测试和时钟误差检查。[英文详解](README.md)提供装置示意图和论文分析，另见[参考资料](sources.json)。
 

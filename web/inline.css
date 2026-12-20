@@ -1,0 +1,25 @@
+/* Inline instruments follow the same width and typography as the plates. */
+.runHere{padding:14px 0 20px;border-bottom:1px solid var(--l);scroll-margin-top:24px}
+.runHere summary{font-size:clamp(19px,2.1vw,25px);color:var(--m);line-height:1.35;cursor:pointer}
+.runHere summary:hover{text-decoration:underline;text-underline-offset:.25em}
+.runHere[open] summary{color:var(--ink)}
+.runHere .books{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0}
+.runHere .runSlot{position:relative;margin-top:10px}
+.runHere iframe{display:block;width:100%;height:900px;border:0;background:var(--bg);color-scheme:inherit}
+.runHere:not(.measured) .runSlot{min-height:880px}
+.runHere:not(.measured) iframe{height:880px}
+.runHere[data-view=pair]:not(.measured) .runSlot{min-height:1260px}
+.runHere[data-view=pair]:not(.measured) iframe{height:1260px}
+.runHere .pending{display:none}
+.runHere:not(.measured) .pending{display:block;color:var(--d);font-style:italic;margin:18px 0}
+@media(max-width:760px){
+ .runHere:not(.measured) .runSlot{min-height:1280px}
+ .runHere[data-view=pair]:not(.measured) .runSlot{min-height:1720px}
+}
+@media print{.runHere iframe,.runHere:not(.measured) .runSlot{display:none}}
+.runHere .rule{color:var(--d);font-size:17px;margin:12px 0}
+/* The masthead and the first menu entry both point to #room. Retain the
+   explicit room entry in the collapsible chapter list. */
+@media(min-width:1131px){
+ body:has(.runHere) #chapters a[href="#room"]{display:none}
+}

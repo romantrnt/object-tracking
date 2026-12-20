@@ -248,6 +248,31 @@ def controls():
     ]
 
 
+def inline_experiment(key):
+    # A linked note identifies the experiment underlying this particular result.
+    from urllib.parse import quote
+    names={
+        'visits':('pair','Replay both pose streams|Посмотреть оба потока поз|回放两路位姿','Device identity'),
+        'capacity':('exposures','Replay this exposure schedule|Проверить это расписание на записи|回放所选曝光时序','Shared radio'),
+        'assignment':('crossing','Follow both devices through the crossing|Проследить оба прибора на пересечении|查看交叉前后的设备标识','Two independent outputs'),
+        'bench':('fixture','Choose four points and test the fit|Выбрать четыре опоры и проверить привязку|选择四点并检验配准','Three touches'),
+        'clearance':('access-test','Inspect these seats and change the tilt|Проверить гнёзда и изменить наклон|检验这些孔位并调整倾角','Shaft clearance')
+    }
+    if key not in names:
+        return ''
+    anchor,title,note=names[key]
+    view='fixture' if key in ('bench','clearance') else 'pair'
+    reveal=' open' if key in ('visits','bench') else ''
+    path='note/'+quote(note)
+    rule='<p class="rule" hidden>When the method selects a different set for each record, the fixed geometry reference is shown first.|Если метод выбирает опоры для каждой записи отдельно, вначале показан постоянный набор для сравнения по геометрии.|当方法按记录分别选点时，这里先显示固定的几何参考点组。</p>' if key=='bench' else ''
+    return f'''<details class="runHere" id="{anchor}" data-from="{key}" data-view="{view}"{reveal}>
+<summary>{title}</summary>{rule}
+<div class="books"><a class="larger" href="lab.html?lang=en">Open separately ↗|Открыть отдельно ↗|单独打开 ↗</a>
+<a data-research="{path}" href="research/?lang=en#{path}">Experiment notes ↗|Запись опыта ↗|实验笔记 ↗</a></div>
+<p class="pending">Loading the recording and measurements…|Загрузка записи и измерений…|正在载入记录与测量数据…</p>
+<div class="runSlot"></div></details>'''
+
+
 def section():
     out = ['<section id="evidence" class="story">',
            '<h2>What can the measurements prove?|Что доказывают измерения?|测量能够证明什么？</h2>',
@@ -268,6 +293,7 @@ def section():
         <div><canvas id="plotQ{i}" role="img"></canvas><p class="reading" id="readQ{i}" aria-live="polite"></p></div>
         <div class="learnR"><details><summary>{a}</summary><p>{b}</p></details>
         <details><summary>{c}</summary><p>{d}</p></details></div></section>''')
+        out.append(inline_experiment(key))
     return ''.join(out)
 
 

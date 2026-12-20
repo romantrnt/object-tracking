@@ -12,7 +12,7 @@
 
 [Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Отчёт, 92 страницы](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
 
-[**Посмотреть оба потока**](https://romantrnt.github.io/object-tracking/lab.html?lang=ru&trial=visits-first&k=399) · [Выбрать четыре точки привязки](https://romantrnt.github.io/object-tracking/lab.html?lang=ru#fixture) · [Лаборатория и Obsidian](https://github.com/romantrnt/object-tracking/tree/research)
+[**Посмотреть оба потока**](https://romantrnt.github.io/object-tracking/?lang=ru#pair) · [Выбрать четыре точки привязки](https://romantrnt.github.io/object-tracking/?lang=ru#fixture) · [Открыть лабораторию](https://romantrnt.github.io/object-tracking/research/?lang=ru) · [Архив Obsidian](https://github.com/romantrnt/object-tracking/tree/research)
 
 ![Расположение девяти узлов](docs/figures/room-RU.png)
 
@@ -52,7 +52,7 @@
 
 ## Чей штрих продолжается на 3,99 с?
 
-Камера снова видит OT-42. Внутренняя оценка кончика в модели ошибается на 22,65 мм. Получателю приходит `unavailable` без координат. В 4,00 с начинается новый штрих с ошибкой 6,62 мм. **OT-17 продолжает рисовать.** Перейдите на один кадр вперёд в [записи](https://romantrnt.github.io/object-tracking/lab.html?lang=ru&trial=visits-first&k=399) и сравните оба сообщения. Решение принято по истории наблюдений. Истинную траекторию использует только проверка.
+Камера снова видит OT-42. Внутренняя оценка кончика в модели ошибается на 22,65 мм. Получателю приходит `unavailable` без координат. В 4,00 с начинается новый штрих с ошибкой 6,62 мм. **OT-17 продолжает рисовать.** Перейдите на один кадр вперёд в [записи](https://romantrnt.github.io/object-tracking/?lang=ru#pair) и сравните оба сообщения. Решение принято по истории наблюдений. Истинную траекторию использует только проверка.
 
 ![Две независимые шкалы времени и повторный вход](docs/figures/visits-RU.png)
 
@@ -62,11 +62,11 @@
 
 ### Проверка привязки
 
-Ещё 20 мс ожидания после разрыва сократили число ошибок с 21 на 61 056 выданных результатов до нуля на 60 160. Цена — 875 потерянных верных ответов. При общем сдвиге опорных координат на 30 мм **60 154 из тех же 60 160** выходят за допуск. На [стенде](https://romantrnt.github.io/object-tracking/lab.html?lang=ru#fixture) можно пересчитать привязку по 120 файлам измерений и проверить её на остальных 16 точках. Стенд проверяет локальную геометрию. Опыт с двумя приборами выполнен в модели.
+Ещё 20 мс ожидания после разрыва сократили число ошибок с 21 на 61 056 выданных результатов до нуля на 60 160. Цена — 875 потерянных верных ответов. При общем сдвиге опорных координат на 30 мм **60 154 из тех же 60 160** выходят за допуск. На [стенде](https://romantrnt.github.io/object-tracking/?lang=ru#fixture) можно пересчитать привязку по 120 файлам измерений и проверить её на остальных 16 точках. Стенд проверяет локальную геометрию. Опыт с двумя приборами выполнен в модели.
 
 ![Проверка привязки](docs/figures/registration-RU.png)
 
-Откройте [Start Here](https://github.com/romantrnt/object-tracking/blob/research/vault/Start%20Here.md) в [ветке research](https://github.com/romantrnt/object-tracking/tree/research). Внутри vault связаны журнал, исполняемые тетради, сцены MuJoCo, записи Rerun и [указатель источников](https://github.com/romantrnt/object-tracking/blob/research/vault/Evidence/Sources.md). В [методике](docs/bounds.ru.md#visits) описана сверка 48 входных файлов с опубликованными таблицами. В опыте на Rust ниже разбирается одна траектория.
+Из [заметки об идентификации](https://romantrnt.github.io/object-tracking/research/?lang=ru#map/Device%20identity/1) можно перейти в [журнал испытаний](https://romantrnt.github.io/object-tracking/research/?lang=ru#note/86%20Read%20the%20wire), открыть [код получателя](https://romantrnt.github.io/object-tracking/research/?lang=ru#file/lab/experiments/paired/wire.py) и [источники](https://romantrnt.github.io/object-tracking/research/?lang=ru#note/Sources). В [методике](docs/bounds.ru.md#visits) описана сверка 48 входных файлов с опубликованными таблицами. В [блокнотах](https://romantrnt.github.io/object-tracking/research/?lang=ru#books) видны сохранённые ячейки и результаты. Для запуска Python, просмотра записей Rerun и открытия сцен MuJoCo скачайте [ветку research](https://github.com/romantrnt/object-tracking/tree/research) и откройте [Start Here](https://romantrnt.github.io/object-tracking/research/?lang=ru#note/Start%20Here).
 
 ## Что происходит между двумя пакетами UWB?
 
@@ -260,7 +260,7 @@
 
 Скачайте репозиторий и откройте [dist/index.html](dist/index.html) локально. Клавиша пробела останавливает сцену. Нажмите на время события, скопируйте ссылку или скачайте CSV со всеми 6001 отсчётами. В [журнале](docs/events.json) единица индекса равна 2 мс, −1 означает отсутствие события.
 
-Для просмотра сообщений и пересчёта привязки откройте [dist/lab.html](dist/lab.html) без подключения к сети. Сверить данные можно командой `python3 docs/room_trials.py`.
+Для встроенных опытов сохраните `index.html` и [lab.html](dist/lab.html) в одной папке. Во втором файле можно отдельно посмотреть сообщения обоих приборов и пересчитать привязку без сети. Команда `python3 docs/room_trials.py` сверяет исходные данные. [Браузерный каталог](catalog/README.md) собирается отдельно из зафиксированной версии публичного vault.
 
 Для пересборки нужны Rust, Node.js и Python 3. [Протокол измерений](docs/fieldwork.md) описывает независимый эталон, проверку углов и погрешность часов. [Обзор со схемами и разбором статей](README.md) дополняет [библиографию](sources.json).
 

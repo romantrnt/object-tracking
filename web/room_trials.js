@@ -11,8 +11,11 @@ const roomFigures=(()=>{
  const word=(i,words)=>tr(words.split('/')[i]);
  const put=(n,...parts)=>read(n,counts(parts));
  function link(i,params,suffix=''){
-  const a=$('plotQ'+i).closest('section').querySelector('a[href^="lab.html"]');
-  if(a)a.href='lab.html?lang='+['en','ru','zh'][lang]+'&'+new URLSearchParams(params)+suffix
+  const page=$('plotQ'+i).closest('section'),a=page.querySelector('a[href^="lab.html"]');
+  const args=new URLSearchParams(params).toString();
+  if(a)a.href='lab.html?lang='+['en','ru','zh'][lang]+'&'+args+suffix;
+  const panel=$(page.id+'-run')||document.querySelector('details[data-from="'+page.id+'"]');
+  if(panel){panel.dataset.params=args;panel.sync?.()}
  }
  function chart(i,title){
   const p=plate(i),{w,h,label,line,dot,box}=p;
@@ -78,6 +81,7 @@ const roomFigures=(()=>{
  function slots(){
   const i=21,p=chart(i,tr('800 requests per instrument|800 запросов на прибор|每台设备 800 次请求'));
   let plan='clear-'+['reserved','phase','common'][val('slotsV')],rows=find('channels',{plan}),sample=find('air',{case:['one','two','cir'][val('airV')]});
+  link(i,{trial:plan,k:130});
   p.legend(46,[[tr('Current|Текущая|当前'),B],[tr('Preview|Прогноз|预测'),G],[gap(),D]]);
   rows.forEach((r,j)=>{
    const y=76+j*58; p.row(y,r.device_id,[r.current,r.predicted,r.unavailable].join(' / '),j?violet():M);
@@ -137,6 +141,11 @@ const roomFigures=(()=>{
   const i=26,system=tags.rigV?'RealSense':'HoloLens',policy=['geometry','median_geometry','smallest_fit_now','largest_predicted','trained_targets','transfer_targets','trained_residuals'][val('scoreV')];
   let p=chart(i,system+'   ·   '+tr('RMS error, mm|СКО, мм|均方根误差，毫米'));
   const a=one('bench',{system,policy:'geometry'}),b=one('bench',{system,policy}),rank=find('rank',{system}),scale=Math.max(5,a.test,b.test)*1.08;
+  const rule=$('fixture').querySelector('.rule');
+  rule.hidden=!['smallest_fit_now','trained_targets','transfer_targets','trained_residuals'].includes(policy);
+  // A different fit may be selected for each measurement. In that case the
+  // interactive comparison starts at the fixed geometry reference above.
+  link(i,{points:({median_geometry:'@@MEDIAN@@',largest_predicted:'@@WORST@@'})[policy]||'@@BEST@@'},'#fixture');
   p.legend(48,[[tr('4 controls|4 опоры|4 个控制点'),G],[tr('16 test seats|16 проверочных|16 个检验点'),M]]);
   [a,b].forEach((v,j)=>{
    let y=82+j*74;p.row(y,j?$('scoreV').selectedOptions[0].text:tr('Geometry|Геометрия|几何'),num(v.fit)+' / '+num(v.test));

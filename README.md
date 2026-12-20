@@ -12,7 +12,7 @@ Two identical instruments can enter a 10 × 10 m room in either order. Each must
 
 [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
 
-[**Replay both outputs**](https://romantrnt.github.io/object-tracking/lab.html?lang=en&trial=visits-first&k=399) · [Choose four survey points](https://romantrnt.github.io/object-tracking/lab.html?lang=en#fixture) · [Lab and Obsidian](https://github.com/romantrnt/object-tracking/tree/research)
+[**Replay both outputs**](https://romantrnt.github.io/object-tracking/?lang=en#pair) · [Choose four survey points](https://romantrnt.github.io/object-tracking/?lang=en#fixture) · [Browse the research](https://romantrnt.github.io/object-tracking/research/?lang=en) · [Obsidian vault](https://github.com/romantrnt/object-tracking/tree/research)
 
 **92-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
 
@@ -54,7 +54,7 @@ The study includes a working Rust/WebAssembly experiment, a proposed sensor layo
 
 ## Who owns the stroke at 3.99 s?
 
-The camera sees OT-42 again. Its internal tip estimate is 22.65 mm from the simulated truth. The receiver sees `unavailable` and no coordinates. At 4.00 s a fresh estimate starts a new stroke at 6.62 mm. **OT-17 keeps drawing.** Step forward one frame in the [recording](https://romantrnt.github.io/object-tracking/lab.html?lang=en&trial=visits-first&k=399) and compare both messages. The receiver uses measurement history. Only the scorer sees truth.
+The camera sees OT-42 again. Its internal tip estimate is 22.65 mm from the simulated truth. The receiver sees `unavailable` and no coordinates. At 4.00 s a fresh estimate starts a new stroke at 6.62 mm. **OT-17 keeps drawing.** Step forward one frame in the [recording](https://romantrnt.github.io/object-tracking/?lang=en#pair) and compare both messages. The receiver uses measurement history. Only the scorer sees truth.
 
 ![Two independent timelines and a new visit](docs/figures/visits.png)
 
@@ -64,11 +64,11 @@ Across **16 paired versus solo comparisons** the streams match exactly at fixed 
 
 ### The registration check
 
-A further 20 ms wait after a gap reduced failures from 21 of 61,056 issued results to 0 of 60,160, at the cost of 875 correct results. Shift all survey labels 30 mm together and **60,154 of the same 60,160** miss a limit. The [bench](https://romantrnt.github.io/object-tracking/lab.html?lang=en#fixture) lets you refit 120 measured files, with sixteen other points left for scoring. It tests local registration. The two-device trials use simulation.
+A further 20 ms wait after a gap reduced failures from 21 of 61,056 issued results to 0 of 60,160, at the cost of 875 correct results. Shift all survey labels 30 mm together and **60,154 of the same 60,160** miss a limit. The [bench](https://romantrnt.github.io/object-tracking/?lang=en#fixture) lets you refit 120 measured files, with sixteen other points left for scoring. It tests local registration. The two-device trials use simulation.
 
 ![The registration check](docs/figures/registration.png)
 
-Open [Start Here](https://github.com/romantrnt/object-tracking/blob/research/vault/Start%20Here.md) in the [research branch](https://github.com/romantrnt/object-tracking/tree/research). The vault connects the lab notebook, executable notebooks, MuJoCo scenes, Rerun recordings and [source index](https://github.com/romantrnt/object-tracking/blob/research/vault/Evidence/Sources.md). The [methods](docs/bounds.md#visits) show how to check 48 inputs against the published tables. The Rust experiment below isolates one trajectory.
+Follow [device identity](https://romantrnt.github.io/object-tracking/research/?lang=en#map/Device%20identity/1) to the [test log](https://romantrnt.github.io/object-tracking/research/?lang=en#note/86%20Read%20the%20wire), [pose reader](https://romantrnt.github.io/object-tracking/research/?lang=en#file/lab/experiments/paired/wire.py) and [source index](https://romantrnt.github.io/object-tracking/research/?lang=en#note/Sources). The [methods](docs/bounds.md#visits) trace 48 files to the published tables. The [notebooks](https://romantrnt.github.io/object-tracking/research/?lang=en#books) show the saved code and outputs. To rerun Python, play a Rerun recording or open a MuJoCo scene, download the [research branch](https://github.com/romantrnt/object-tracking/tree/research) and open [Start Here](https://romantrnt.github.io/object-tracking/research/?lang=en#note/Start%20Here).
 
 ## What happens between two radio bursts?
 
@@ -390,14 +390,16 @@ Record every expected time slot, including invalid ones. Use a reference that re
 
 ## Build and reproduce
 
-Both [the simulator](dist/index.html) and [the recorded lab](dist/lab.html) run offline after download. Use the second file to inspect a device packet or recompute a registration from measured points. To rebuild it, install Rust with the WebAssembly target and Python 3. The full report pipeline also needs Node.js and the Python packages listed in the repository.
+Keep [index.html](dist/index.html) and [lab.html](dist/lab.html) together to use the study and its embedded experiments offline. Open the second file by itself for the two-device replay and the registration solver. To rebuild the pages, install Rust with the WebAssembly target and Python 3. The full report pipeline also needs Node.js and the Python packages listed in the repository.
 
 ```sh
 rustup target add wasm32-unknown-unknown
 cargo test --locked
 python3 build.py
-python3 -m http.server 8080 --directory dist
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
+
+The [research reader](catalog/README.md) builds separately from a pinned public Git tree. Build it before serving the local `/research/` route. The notes remain in the Obsidian vault.
 
 For all simulations, reports and figure exports, run the following from the repository root.
 

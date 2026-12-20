@@ -2,6 +2,9 @@
 @@READER@@
 const corpus=@@PACKETS@@;
 const el=id=>document.getElementById(id),query=new URL(location.href).searchParams;
+const embedded=window.parent!==window&&['pair','fixture'].includes(query.get('embed'))?query.get('embed'):'';
+if(embedded)document.documentElement.dataset.plate=embedded;
+let sayWhere=u=>{try{history.replaceState(null,'',u)}catch{}};
 const languages=['en','ru','zh'];
 let language=languages.indexOf(query.get('lang'));
 if(language<0){try{language=Number(localStorage.getItem('otLanguage'))}catch{language=0}}
@@ -23,8 +26,9 @@ const home=relative?web:'./';
 const absolute=(id,value)=>el(id).href=value;
 const ref=(id,section)=>absolute(id,home+'?lang='+locale+'#'+section);
 
-const drawControls=readerControls(el,()=>{
- language=(language+1)%languages.length;
+const drawControls=readerControls(el,()=>switchLanguage((language+1)%3));
+function switchLanguage(to){
+ language=to;
  localize();
  if(timeline.length){
   updateCards=makeCards();setEvents(chosen);summary(corpus.trials[chosen]);
@@ -33,8 +37,8 @@ const drawControls=readerControls(el,()=>{
  }
  // Keep the playhead, packet view, camera and four calibration points intact.
  el('play').textContent=tr(run?'Pause|Пауза|暂停':'Play|Пуск|播放');
- translateFixture();
-});
+ if(embedded!=='pair')translateFixture();
+}
 function palette(dark){
  night=dark;
  document.documentElement.classList.toggle('night',dark);
@@ -59,7 +63,13 @@ function localize(){
  el('ahead').textContent='+'+ms(10);el('back').textContent='−'+ms(10);el('wallplane').textContent='Y = 10 '+metre;
  for(const o of el('speed').options)o.textContent=String(o.value).replace(/^\./,'0.').replace('.',language===1?',':'.')+' ×';
  for(const o of el('scenario').options)o.textContent=tr(trials[o.value][0]);
- directory();
+ const browser=(relative||location.protocol==='file:'?web:'')+'research/?lang='+locale;
+ absolute('browse',browser);
+ if(!relative){
+  absolute('start',browser+'#note/Start%20Here');absolute('journal',browser+'#journal');
+  absolute('sources',browser+'#note/Sources')
+ }
+ if(!embedded)directory();
 }
 const trials={
  'visits-first':['OT-42 leaves and returns|OT-42 уходит и возвращается|OT-42 离场与返回','OT-42 leaves at 3.87 s and returns 20 ms later. Its next stroke starts at 4.00 s. OT-17 keeps drawing.|В 3,87 с OT-42 уходит и через 20 мс возвращается. Новый штрих начинается в 4,00 с. OT-17 продолжает рисовать без перерыва.|OT-42 在 3.87 秒离场，20 毫秒后返回，4.00 秒开始新笔画。OT-17 持续绘制。'],
@@ -280,7 +290,7 @@ el('packets').ontoggle=messages;
 function address(){
  const u=new URL(location.href);u.searchParams.set('lang',locale);u.searchParams.set('trial',chosen);u.searchParams.set('k',String(idx));
  for(const [k,v] of [['truth',el('compare').checked],['plan',mode]]){if(!v)u.searchParams.delete(k);else u.searchParams.set(k,'1')}
- try{history.replaceState(null,'',u)}catch{}
+ sayWhere(u)
 }
 function pause(){
  run=false;cancelAnimationFrame(frame);
@@ -394,4 +404,4 @@ localize();
 mode=query.get('plan')==='1';el('compare').checked=query.get('truth')==='1';
 const initialKey=Object.hasOwn(trials,query.get('trial'))?query.get('trial'):'visits-first';
 const start=Number(query.get('k')??427);
-loadTrial(initialKey,Number.isInteger(start)?start:427);
+if(embedded!=='fixture')loadTrial(initialKey,Number.isInteger(start)?start:427);
