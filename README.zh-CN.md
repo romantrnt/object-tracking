@@ -8,9 +8,11 @@
 [![Pages](https://img.shields.io/badge/GitHub_Pages-Live_experiment-386d52?style=flat-square&logo=github)](https://romantrnt.github.io/object-tracking/?lang=zh)
 [![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf)
 
-在 10 × 10 米的房间里，当人或织物挡住视线时，能否持续跟踪刚体的工作端并确定它指向墙面上的哪一点？本研究要求**每个采样时刻的尖端三维误差均不超过 20 毫米**。
+两台同型设备可以任意顺序进入 10 × 10 米的房间。每台都要能独立工作，交叉时保持各自的射线，返回时也不能打断另一条笔画。当人或织物挡住视线时，能否让**每台设备的尖端三维最大误差保持在 20 毫米以内**？
 
-[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 76 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
+[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 92 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
+
+[**回放两路输出**](https://romantrnt.github.io/object-tracking/lab.html?lang=zh&trial=visits-first&k=399) · [选择四个配准点](https://romantrnt.github.io/object-tracking/lab.html?lang=zh#fixture) · [实验室与 Obsidian](https://github.com/romantrnt/object-tracking/tree/research)
 
 ![九个节点的空间分布](docs/figures/room-ZH.png)
 
@@ -40,8 +42,31 @@
 | 哪些错误绕过了屏蔽？ | [恢复](https://romantrnt.github.io/object-tracking/?lang=zh#reentry) | [72](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=72) | [reentry.csv](docs/reentry.csv) |
 | 换链路还能检测运动吗？ | [更换链路](https://romantrnt.github.io/object-tracking/?lang=zh#channel) | [73–74](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=73) | [links-csi.csv](docs/links-csi.csv) |
 | 空房间里 Wi-Fi 会给出什么位置？ | [四组阵列](https://romantrnt.github.io/object-tracking/?lang=zh#prism) | [75–76](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=75) | [prism.csv](docs/prism.csv) |
+| 只有一个设备返回时怎么办？ | [交叉与恢复](https://romantrnt.github.io/object-tracking/?lang=zh#visits) | [77–81](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=77) | [replay.csv](docs/replay.csv) |
+| 配准误差会传到多远？ | [房间与试验台](https://romantrnt.github.io/object-tracking/?lang=zh#registration) | [82–84](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=82) | [room_trials.csv](docs/room_trials.csv) |
+| 相机能否读出两个运动标记？ | [曝光与尺度](https://romantrnt.github.io/object-tracking/?lang=zh#symbols) | [85–88](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=85) | [room_trials.csv](docs/room_trials.csv) |
+| 失去视线两秒后还能知道什么？ | [偏置与方向](https://romantrnt.github.io/object-tracking/?lang=zh#stationary-noise) | [89–90](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=89) | [room_trials.csv](docs/room_trials.csv) |
+| 回波属于哪台设备？ | [身份与迁移](https://romantrnt.github.io/object-tracking/?lang=zh#echoes) | [91–92](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=91) | [room_trials.csv](docs/room_trials.csv) |
 
 [引用](CITATION.cff) · [实测方案](docs/fieldwork.md) · [方法、数据与许可](docs/bounds.zh-CN.md)
+
+## 3.99 秒时哪条笔画继续？
+
+相机重新看到 OT-42。模拟中，内部估计的尖端误差为 22.65 毫米，接收端收到的是不含坐标的 `unavailable`。4.00 秒时，新的笔画以 6.62 毫米误差开始。**OT-17 继续绘制。** 把[回放](https://romantrnt.github.io/object-tracking/lab.html?lang=zh&trial=visits-first&k=399)向前推进一帧，比较两条消息。决策仅使用观测历史，只有评分时使用真值。
+
+![两条独立时间线和重新入场](docs/figures/visits-ZH.png)
+
+[已验证的记录格式](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/wire.py)包含稳定的 `device_id`、入场编号、序号和位姿时间。每台设备分别标记中心、姿态、尖端、轴向和墙面落点的有效性。`predicted` 可移动预览光标。只有 `current`、有效交点和按下触发键同时成立时才绘制。上一次入场的迟到包不能续接旧笔画。第 15 和 22 页给出用 OSC 传输这些状态的示例。
+
+固定时隙后，**16 组双机与单机对照**的输出完全一致。地址正确仍可能对应错误的实物。在[交换标识的试验](https://romantrnt.github.io/object-tracking/?lang=zh#assignment)中，两路关联同时出错时，每台设备都接收了 66 条错误观测。实测还需独立身份参考、无线与相机容量测量、房间测量和显示端计时。
+
+### 配准检验
+
+中断后多等 20 毫秒，错误从 61,056 次输出中的 21 次降到 60,160 次中的零次，代价是少了 875 次正确输出。把全部控制点坐标平移 30 毫米后，**同样的 60,160 次中有 60,154 次**超限。在[试验台](https://romantrnt.github.io/object-tracking/lab.html?lang=zh#fixture)中，可对 120 份实测文件重新配准，并用其余 16 个点检验。试验台考察局部几何，双设备试验使用模拟数据。
+
+![配准检验](docs/figures/registration-ZH.png)
+
+从 [research 分支](https://github.com/romantrnt/object-tracking/tree/research)打开 [Start Here](https://github.com/romantrnt/object-tracking/blob/research/vault/Start%20Here.md)。知识库串联实验日志、可执行笔记本、MuJoCo 场景、Rerun 记录和[来源索引](https://github.com/romantrnt/object-tracking/blob/research/vault/Evidence/Sources.md)。[方法说明](docs/bounds.zh-CN.md#visits)给出用 48 个输入文件核对已发表表格的步骤。下方 Rust 实验单独分析一条轨迹。
 
 ## 两次测距之间发生了什么？
 
@@ -229,13 +254,15 @@
 
 参考点位置 **C** 和旋转 **R** 决定尖端 **P = C + Rr**，其中 **r** 为标定得到的偏移。尝试[绕纵轴旋转](https://romantrnt.github.io/object-tracking/?lang=zh#geometry)，侧面标记会移动，但射线方向保持不变。垂直瞄准 2 米外的墙面时，1° 的角度误差可产生约 35 毫米的偏差。
 
-将[迟到的测量](https://romantrnt.github.io/object-tracking/?lang=zh#timing)应用到采样时刻的状态，再按时间顺序重放 IMU 记录。显示时刻预测与笔迹平滑是两个独立的步骤。中断后应另起一笔。第 22 页给出了传入 TouchDesigner 的 OSC 消息建议。此仓库不包含实际设备驱动程序。
+将[迟到的测量](https://romantrnt.github.io/object-tracking/?lang=zh#timing)应用到采样时刻的状态，再按时间顺序重放 IMU 记录。显示时刻预测与笔迹平滑是两个独立的步骤。中断后应另起一笔。第 15 和 22 页给出了传入 TouchDesigner 的 OSC 消息建议。此仓库不包含实际设备驱动程序。
 
 ## 复现实验
 
 下载仓库并在本地打开 [dist/index.html](dist/index.html)。按空格暂停，点击事件时间定位到对应帧，复制场景链接或导出包含 6001 个采样点的 CSV。[事件文件](docs/events.json)内每个索引步长为 2 毫秒，−1 表示事件未发生。
 
-重新构建需要 Rust、Node.js 和 Python 3。[测量方案](docs/fieldwork.md)列出了独立参考系统、角落测试和时钟误差检查。[英文详解](README.md)提供硬件照片和论文图示，另见[参考资料](sources.json)。
+离线打开 [dist/lab.html](dist/lab.html)，检查设备消息或重新计算配准。使用 `python3 docs/room_trials.py` 核对数据。
+
+重新构建需要 Rust、Node.js 和 Python 3。[测量方案](docs/fieldwork.md)列出了独立参考系统、角落测试和时钟误差检查。[英文详解](README.md)提供装置示意图和论文分析，另见[参考资料](sources.json)。
 
 ```sh
 rustup target add wasm32-unknown-unknown

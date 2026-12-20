@@ -4,7 +4,9 @@
 
 The object moves in a 10 × 10 × 3 m room. Estimate its room-frame origin, full attitude, a physical tip 180 mm along body +Y and a forward ray to the wall at room Y = 10 m. **Keep the 20 mm limit on the tip at every requested instant. In the added tests, check a separate 20 mm maximum for absolute room XYZ of the body origin.** A missing pose prevents a complete pass. The 95% time budget, 100 mm excursions and 50 mm wall criterion below are alternative diagnostics. Neither a small RMS nor a small P95 proves the maximum.
 
-**Reproduction.** Follow the [build instructions](../README.md) and run `sh docs/reproduce.sh` from the project root. The individual steps below use [pinned Python packages](requirements.txt). Pages 60, 70–71 and 73–76 use open measurements. The other figures use models or interface examples. The standard build reads compact, attributed tables. The optional commands below regenerate the measured inputs from their public archives. No device connection or network traffic is needed for scoring.
+**Two independent outputs.** Give each instrument a permanent address. Compare both against solo runs with the other slots reserved. During overlap, check the binding of every observation as well as the ID on the output. For every requested device time keep separate counts of present, issued, wrong and withheld. A correct pose for the other device is a failure. The paired simulation uses its own schedule. The four rates on the opening simulator belong to its single trajectory.
+
+**Reproduction.** Follow the [build instructions](../README.md) and run `sh docs/reproduce.sh` from the project root. The individual steps below use [pinned Python packages](requirements.txt). Pages 60, 70–71, 73–76, 78, 83–84, 88–89 and 92 use open measurements. Pages 80 and 87 also use local processing times in simulated queues. The standard build reads compact, attributed tables. The optional commands below regenerate the measured inputs from their public archives. No device connection or network traffic is needed for scoring.
 
 ```sh
 python docs/boundaries.py
@@ -225,3 +227,148 @@ PYTHONPATH=data/parser/generated python docs/passive_import.py data/array
 ```
 
 Return to the report environment and rerun `python docs/order.py` and `python docs/radio_checks.py` before building. The [array importer](passive_import.py) checks record CRCs, dimensions and types. Solver rounding and platform-specific linear algebra can move a fit near an array. Compare distances and decisions alongside any file hashes. Embedded copies of adapted data in JSON, figures, PDFs and the site retain the cited dataset terms. No paper or original packet capture is bundled.
+
+<a id="visits"></a>
+
+## [77 · One wall, two instruments](https://romantrnt.github.io/object-tracking/?lang=en#visits)
+
+[Open the replay](https://romantrnt.github.io/object-tracking/lab.html?lang=en&trial=visits-first&k=399) or [choose four points](https://romantrnt.github.io/object-tracking/lab.html?lang=en#fixture). The [exporter](room_trials.py) checks [32 tables](room_trials.json) and their [long-form CSV](room_trials.csv). Compare against 48 sealed inputs in the separate [research tree](https://github.com/romantrnt/object-tracking/tree/bd62a004e52d2f9e13fe5d1e7745581ef6edb8fd) with the commands below. Run them at the publication root. The clone is optional for a normal build. See [data and licensing](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/DATA.md) for the original archives and conditions.
+
+```sh
+python3 docs/room_trials.py
+git clone --branch research --single-branch https://github.com/romantrnt/object-tracking.git ../object-tracking-research
+git -C ../object-tracking-research switch --detach bd62a004e52d2f9e13fe5d1e7745581ef6edb8fd
+python3 docs/room_trials.py --results ../object-tracking-research/vault/lab/results
+```
+
+For each route keep a distinct visit and sequence. Check the pose timestamp, last optical timestamp and component flags. Step from 399 to 400 in `visits-first`. At 3.99 s OT-17 appends to segment 2 while OT-42 withholds. At 4.00 s only OT-42 opens segment 3. Compare [wire tests](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/test_wire.py) with the [14 recorded scenarios](replay.csv). Thresholds of 30 and 80 ms belong to the test policy.
+
+[3.99 s](https://romantrnt.github.io/object-tracking/lab.html?lang=en&trial=visits-first&k=399) · [wire.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/wire.py) · [DP-001/parity.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DP-001/parity.csv)
+
+<a id="capacity"></a>
+
+## [78 · Can both tools use the same room?](https://romantrnt.github.io/object-tracking/?lang=en#capacity)
+
+Reserve the same 40 ms period for paired and solo schedules. Compare 16 streams and two traversal orders exactly. Count ranges per second only after matching exchanges recorded at both endpoints. The [MILUV flights](https://arxiv.org/abs/2504.14376) test that counting rule on real logs. They do not establish a controller capacity.
+
+[MILUV](https://doi.org/10.25452/figshare.plus.28386041.v1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [MT-002/transactions.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MT-002/transactions.csv)
+
+<a id="assignment"></a>
+
+## [79 · A valid ID on the wrong body](https://romantrnt.github.io/object-tracking/?lang=en#assignment)
+
+Swap the labels for 1.33 s at a crossing. Distinguish a missing code from a valid code on the wrong body. For the second test, compare agreement with independently identified sweeps and joint corruption. Count incorrect **input** assignments before scoring the published tip. A legal address alone cannot detect a swap.
+
+[4.27 s](https://romantrnt.github.io/object-tracking/lab.html?lang=en&trial=identity-swap&k=427) · [corroborate.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/corroborate.py) · [DC-002/streams.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DC-002/streams.csv)
+
+<a id="deadline"></a>
+
+## [80 · The pose at display time](https://romantrnt.github.io/object-tracking/?lang=en#deadline)
+
+Score both forecasts against the same display instant. The 10 ms comparison uses 30,528 current answers in 51,136 requests. The separate worker trace charges measured service times to a simulated queue. Read P50, P95 and P99 in `finish` alongside joint delivery in `cpu`. Neither trace includes projector scanout.
+
+[delivery.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/delivery.py) · [DT-001/latency.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DT-001/latency.csv) · [DX-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DX-001/summary.csv)
+
+<a id="veto"></a>
+
+## [81 · What should stop a stroke?](https://romantrnt.github.io/object-tracking/?lang=en#veto)
+
+The ideal blackout indicator is an oracle. All nine errors in the first set occur after it turns off. In fresh trials with exact registration, requiring another 20 ms drops 875 correct points. Of 102,272 requests with the instrument present, 60,160 pass and 42,112 are withheld. The zero errors among issued points do not meet the all-time target.
+
+[cue_pair.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/cue_pair.py) · [PC-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/PC-001/summary.csv) · [GR-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/GR-001/summary.csv)
+
+<a id="registration"></a>
+
+## [82 · Where is the room origin?](https://romantrnt.github.io/object-tracking/?lang=en#registration)
+
+Use the same perturbations for two four-point layouts. Compare fit residuals with displacements at 27 separate targets over 4,096 draws. A 30 mm translation applied to every survey label survives agreement between devices. Verify the frame with independent controls. See also [Fitzpatrick, West and Maurer](https://doi.org/10.1109/42.736021).
+
+[registration.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/registration.py) · [GH-001/registration.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/GH-001/registration.csv) · [GR-001/expected.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/GR-001/expected.csv)
+
+<a id="bench"></a>
+
+## [83 · Four points on the bench](https://romantrnt.github.io/object-tracking/?lang=en#bench)
+
+Evaluate all 4,845 sets of four seats. Fit a proper rotation and translation separately to each of 120 files. Compute error at the other sixteen seats. Sets reuse samples, so a layout count is not an independent trial count. The [browser solver](../web/geometry.js) and the Python calculation share input coordinates.
+
+[Federico Salerno · v2](https://doi.org/10.17632/jxww2xj2dr.2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [4 / 20](https://romantrnt.github.io/object-tracking/lab.html?lang=en#fixture) · [allsets.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/metrology/allsets.py) · [TG-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/TG-001/summary.csv)
+
+<a id="clearance"></a>
+
+## [84 · Will the shaft clear the fixture?](https://romantrnt.github.io/object-tracking/?lang=en#clearance)
+
+Hold the grip radius at 10 mm and shaft radius at 1.25 mm before adding clearance. At 10° compare 0, 0.25 and 0.5 mm radial allowance. Geometry alone admits a set containing seat 27 where the upright holder intersects the nominal surface. The drawing tests a proposed holder against a measured fixture design. There was no force or wear test.
+
+[Federico Salerno · v2](https://doi.org/10.17632/jxww2xj2dr.2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [10°](https://romantrnt.github.io/object-tracking/lab.html?lang=en&points=9-21-28-32&margin=0.25&cone=10#fixture) · [margin.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/metrology/margin.py) · [TR-001/robust.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/TR-001/robust.csv)
+
+<a id="symbols"></a>
+
+## [85 · Can the camera read both codes?](https://romantrnt.github.io/object-tracking/?lang=en#symbols)
+
+Keep camera intrinsics, raster phase, trajectories and detector fixed within each comparison. Exchange symbols across near and far paths and remove the second body as a control. Score both reads and incorrect IDs. A failed read is a gap even when another code is visible.
+
+[Wang & Olson](https://doi.org/10.1109/IROS.2016.7759617) · [OpenCV](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) · [MC-001/contrast.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MC-001/contrast.csv)
+
+<a id="exposure"></a>
+
+## [86 · The shutter stays open](https://romantrnt.github.io/object-tracking/?lang=en#exposure)
+
+Use synchronized synthetic exposures and hold the 2 m baseline fixed. For each setup aggregate over 400 device frames, including failed stereo pairs. Compare raw corners, edge refinement and fitting the whole pattern. The capture test excludes computation. A fitted pattern has access to the assumed marker geometry.
+
+[Kallwies et al.](https://doi.org/10.1109/ICRA40945.2020.9197427) · [photo.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/markers/photo.py) · [MF-001/scores.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MF-001/scores.csv)
+
+<a id="defocus"></a>
+
+## [87 · Defocus and motion](https://romantrnt.github.io/object-tracking/?lang=en#defocus)
+
+Compare a fixed edge width with a fitted one at equal delay. Separate defocus from motion. Then charge the reader its measured stereo service times. The 32 noise draws per condition reuse one image sequence. They cannot estimate between-camera variation.
+
+[focus.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/markers/focus.py) · [XE-003/counts.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/XE-003/counts.csv) · [YA-001/cost.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/YA-001/cost.csv)
+
+<a id="square"></a>
+
+## [88 · An 88 mm square](https://romantrnt.github.io/object-tracking/?lang=en#square)
+
+Triangulate each corner before consulting the nominal 88 mm side. Match stereo tags between methods and keep complete-frame counts. On the second sequence the P95 error rises from 1.401 to 1.445 mm. This reversal limits the generality of the first sequence’s gain.
+
+[Schubert et al. · TUM VI](https://arxiv.org/abs/1804.06120) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [grid_rays.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/markers/grid_rays.py) · [YG-001/matched.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/YG-001/matched.csv)
+
+<a id="stationary-noise"></a>
+
+## [89 · Two seconds at rest](https://romantrnt.github.io/object-tracking/?lang=en#stationary-noise)
+
+Fit overlapping Allan deviation on all 79,964,381 stationary samples. Change the slope constraint separately from the calibration time. For the integration test, reset all kinematic states exactly. Local calibration assumes ten preceding seconds of known rest. The 8.30 mm P95 peak after two seconds is conditional on those assumptions.
+
+[Schubert et al. · TUM VI](https://arxiv.org/abs/1804.06120) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [AV-001/fit.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/AV-001/fit.csv) · [BA-001/stats.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/BA-001/stats.csv)
+
+<a id="bearings"></a>
+
+## [90 · What does a bearing miss?](https://romantrnt.github.io/object-tracking/?lang=en#bearings)
+
+A vertical line of sight is invariant to yaw at rest. At ±1° the wall marks differ by 174.55 mm. For noisy directions fix the centre, draw four observations in two groups and vary only the included angle. This rank test isolates direct paths. [Wi-Drone](https://doi.org/10.1145/3498361.3538936) additionally uses an active array and reflected paths.
+
+[Markley](https://ntrs.nasa.gov/citations/19990052720) · [directions.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/directions.py) · [BR-001/bearings.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/BR-001/bearings.csv)
+
+<a id="echoes"></a>
+
+## [91 · Two echoes without names](https://romantrnt.github.io/object-tracking/?lang=en#echoes)
+
+Permute both physical names while retaining the labelled IMU streams. Compare the unordered length and Doppler pairs on each link. Even eight receivers can resolve paths while leaving both assignments feasible. The example assumes simultaneous entry and no prior. A trustworthy initial binding changes the test.
+
+[Widar2.0](https://doi.org/10.1145/3210240.3210314) · [Widar3.0](https://doi.org/10.1145/3307334.3326081) · [BR-001/anonymous.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/BR-001/anonymous.csv)
+
+<a id="actions"></a>
+
+## [92 · What transfers to a new room?](https://romantrnt.github.io/object-tracking/?lang=en#actions)
+
+Score the same 2,236 clips under a repetition split and a joint person-and-site exclusion. Fit the transform inside each training split. Compare trees, MiniRocket and temporally permuted recordings. The joint score of 55.55% is for seven activities. No clip labels a tip, beam or moment of optical failure.
+
+[Wen et al.](https://doi.org/10.1016/j.adhoc.2026.104192) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [MiniRocket](https://doi.org/10.1145/3447548.3467231) · [SQ-001/scores.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/SQ-001/scores.csv)
+
+### What counts as Wi-Fi evidence?
+
+**Different instruments.** [Wi-Vi](https://people.csail.mit.edu/fadel/papers/wivi-paper.pdf) uses synchronized software radios for motion and counting. [RF-Pose](https://doi.org/10.1109/CVPR.2018.00768) estimates human keypoints with a dedicated FMCW radio. [Person-in-WiFi](https://openaccess.thecvf.com/content_ICCV_2019/papers/Wang_Person-in-WiFi_Fine-Grained_Person_Perception_Using_WiFi_ICCV_2019_paper.pdf) and [DensePose From WiFi](https://arxiv.org/abs/2301.00250v1) use Wi-Fi channel measurements and image-based supervision. Their source material overlaps. In the DensePose preprint the unmasked surface score falls from 45.3 to 25.4 dpAP across layouts. It has no unit of length.
+
+**What was tested.** [SenseFi](https://pmc.ncbi.nlm.nih.gov/articles/PMC10028433/), [CSI-Bench](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7c68372b3d39e8d7a093eb2edaaad87-Abstract-Datasets_and_Benchmarks_Track.html) and [Widar3.0](https://doi.org/10.1145/3307334.3326081) help define transfer tests. The underlying data in the activity experiment come from [ESP-Fi HAR](https://github.com/AutoSmartGroup/ESP-Fi-HAR/tree/c8bf6aa0d680fa02695c85a82b05e79b3ebb10c4). The passive location and empty-room experiments on pages 75–76 use ESPARGOS. Pages 81 and 91 test two separate limits on using such signals to control a stroke. The first gives an ideal blackout alarm. The second gives exact anonymous paths.
+
+**Acquisition and applications.** [Intel 5300 CSI Tool](https://dhalperi.github.io/linux-80211n-csitool/installation.html), [Nexmon CSI](https://github.com/seemoo-lab/nexmon_csi/blob/master/README.md#L9-L14) and [esp-csi](https://github.com/espressif/esp-csi/tree/8633d67152db2808f141cc1595970aa9cf406045) expose different channel records on supported devices. [ESPectre](https://github.com/francescopace/espectre/blob/9da5532bdbd8885b368ab5c7f4316e9329417207/README.md) and [RuView](https://github.com/ruvnet/RuView/blob/ac573401e290f894bae13bf01d4b7cbda71b5995/README.md) illustrate application interfaces. Check chip, firmware, packet rate, timebase and independent labels before comparing deployments. We did not run these drivers or take a displayed skeleton as a metrology reference.

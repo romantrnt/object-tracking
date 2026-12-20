@@ -8,15 +8,17 @@
 [![Pages](https://img.shields.io/badge/GitHub_Pages-Live_experiment-386d52?style=flat-square&logo=github)](https://romantrnt.github.io/object-tracking/?lang=en)
 [![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf)
 
-How do you track one end of a moving rigid body, identify its pointing direction and locate the corresponding point on a wall? This study follows one signal from a physical sensor to a rendered pixel. Its central question is whether the **maximum 3D tip error can remain at or below 20 mm** across a 10 m × 10 m room when other people or fabric interrupt the view.
+Two identical instruments can enter a 10 × 10 m room in either order. Each must work alone, keep its own tip and ray through a crossing and resume without breaking the other stroke. Can the **maximum 3D error of each tip stay within 20 mm** when a person or fabric blocks the view?
 
 [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
 
-**76-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
+[**Replay both outputs**](https://romantrnt.github.io/object-tracking/lab.html?lang=en&trial=visits-first&k=399) · [Choose four survey points](https://romantrnt.github.io/object-tracking/lab.html?lang=en#fixture) · [Lab and Obsidian](https://github.com/romantrnt/object-tracking/tree/research)
+
+**92-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
 
 ![Nine mounts and the oriented object in a room](docs/figures/room.png)
 
-The study includes a working Rust/WebAssembly experiment, a proposed sensor layout and a field validation protocol. **No physical performance guarantee has been established.** The simulations use known synthetic motion and static test points. Published measurements from other studies are identified separately. A single real-world excursion above the limit would fail the requirement.
+The study includes a working Rust/WebAssembly experiment, a proposed sensor layout and a field validation protocol. **No physical performance guarantee has been established.** The paired trials use synthetic motion. Bench, camera, motion sensor and radio records from other studies are scored separately. A single real-world excursion above the limit would fail the requirement.
 
 ## Where to start
 
@@ -42,8 +44,31 @@ The study includes a working Rust/WebAssembly experiment, a proposed sensor layo
 | When do errors escape a veto? | [Reopening](https://romantrnt.github.io/object-tracking/?lang=en#reentry) | [72](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=72) | [reentry.csv](docs/reentry.csv) |
 | Does movement transfer to a new link? | [Link change](https://romantrnt.github.io/object-tracking/?lang=en#channel) | [73–74](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=73) | [links-csi.csv](docs/links-csi.csv) |
 | Where does Wi-Fi place a target in an empty room? | [Four arrays](https://romantrnt.github.io/object-tracking/?lang=en#prism) | [75–76](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=75) | [prism.csv](docs/prism.csv) |
+| What if only one tool returns? | [Crossing and recovery](https://romantrnt.github.io/object-tracking/?lang=en#visits) | [77–81](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=77) | [replay.csv](docs/replay.csv) |
+| How far does a registration error travel? | [Room and bench](https://romantrnt.github.io/object-tracking/?lang=en#registration) | [82–84](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=82) | [room_trials.csv](docs/room_trials.csv) |
+| Can a camera read two moving labels? | [Exposure and scale](https://romantrnt.github.io/object-tracking/?lang=en#symbols) | [85–88](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=85) | [room_trials.csv](docs/room_trials.csv) |
+| What survives two seconds without a view? | [Bias and direction](https://romantrnt.github.io/object-tracking/?lang=en#stationary-noise) | [89–90](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=89) | [room_trials.csv](docs/room_trials.csv) |
+| Who made a radio reflection? | [Identity and transfer](https://romantrnt.github.io/object-tracking/?lang=en#echoes) | [91–92](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=91) | [room_trials.csv](docs/room_trials.csv) |
 
 [Citation](CITATION.cff) · [Physical validation protocol](docs/fieldwork.md) · [Methods, data and licences](docs/bounds.md)
+
+## Who owns the stroke at 3.99 s?
+
+The camera sees OT-42 again. Its internal tip estimate is 22.65 mm from the simulated truth. The receiver sees `unavailable` and no coordinates. At 4.00 s a fresh estimate starts a new stroke at 6.62 mm. **OT-17 keeps drawing.** Step forward one frame in the [recording](https://romantrnt.github.io/object-tracking/lab.html?lang=en&trial=visits-first&k=399) and compare both messages. The receiver uses measurement history. Only the scorer sees truth.
+
+![Two independent timelines and a new visit](docs/figures/visits.png)
+
+The [tested record](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/wire.py) carries a stable `device_id`, visit, sequence and pose time. Each device has independent validity for centre, attitude, tip, axis and wall. A `predicted` pose can move a preview. Drawing requires a `current` pose, a valid hit and the trigger. A late packet from a closed visit cannot revive an old stroke. The OSC example on pages 15 and 22 maps these states to a renderer.
+
+Across **16 paired versus solo comparisons** the streams match exactly at fixed slots. An ID alone cannot verify a physical binding. In the [swap test](https://romantrnt.github.io/object-tracking/?lang=en#assignment), two corrupted bindings let 66 wrong inputs through per device. The next physical test needs independently identified references, measured radio and camera capacity, a surveyed room and a clock at the display.
+
+### The registration check
+
+A further 20 ms wait after a gap reduced failures from 21 of 61,056 issued results to 0 of 60,160, at the cost of 875 correct results. Shift all survey labels 30 mm together and **60,154 of the same 60,160** miss a limit. The [bench](https://romantrnt.github.io/object-tracking/lab.html?lang=en#fixture) lets you refit 120 measured files, with sixteen other points left for scoring. It tests local registration. The two-device trials use simulation.
+
+![The registration check](docs/figures/registration.png)
+
+Open [Start Here](https://github.com/romantrnt/object-tracking/blob/research/vault/Start%20Here.md) in the [research branch](https://github.com/romantrnt/object-tracking/tree/research). The vault connects the lab notebook, executable notebooks, MuJoCo scenes, Rerun recordings and [source index](https://github.com/romantrnt/object-tracking/blob/research/vault/Evidence/Sources.md). The [methods](docs/bounds.md#visits) show how to check 48 inputs against the published tables. The Rust experiment below isolates one trajectory.
 
 ## What happens between two radio bursts?
 
@@ -317,8 +342,8 @@ The timing experiment uses fixed gains, a synthetic IMU and delayed replay. The 
 
 | Phase tracking on a compact rig | Relative tracking with moving nodes |
 |---|---|
-| ![Robot, radio transmitter and optical reference](docs/evidence/utrack.png) | ![Inertial and UWB board with optical reference markers](docs/evidence/mobile.png) |
-| [Cao, Dhekne & Ammar, UTrack3D](https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf), Fig. 10 | [Armani & Holz, relative positioning](https://arxiv.org/abs/2409.12505), Fig. 5 |
+| ![Phase receivers around a moving point](docs/evidence/utrack.png) | ![Three inter-node distances](docs/evidence/mobile.png) |
+| [Cao, Dhekne & Ammar, UTrack3D](https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf), Table 3 | [Armani & Holz, relative positioning](https://arxiv.org/abs/2409.12505), Table I |
 
 The two papers answer different questions. One studies phase-based trajectory tracking. The other estimates relative position within a moving group. Neither establishes a worst-case room-frame tip error for this design. Pages 25–26 reproduce selected figures for discussion. [Image sources and credits](docs/evidence/README.md).
 
@@ -353,7 +378,7 @@ For short gaps, compare 100 ms and 250 ms in [Results](https://romantrnt.github.
 
 ![Data flow into TouchDesigner](docs/figures/pipeline.png)
 
-The [report](dist/Object-Tracking-EN.pdf) specifies a proposed OSC message on page 22. The receiver must handle stale packets, session resets and a validity flag. See the [OSC In CHOP reference](https://docs.derivative.ca/OSC_In_CHOP). This repository implements the simulation and analysis tools. Connecting physical devices and their SDKs is a separate integration step.
+The [report](dist/Object-Tracking-EN.pdf) specifies a proposed OSC mapping on pages 15 and 22. Track visits, sequence numbers, current or predicted status and expiry by physical device ID. See the [OSC In CHOP reference](https://docs.derivative.ca/OSC_In_CHOP). This repository implements the simulation and analysis tools. Connecting physical devices and their SDKs is a separate integration step.
 
 ![Filtering and curve reconstruction](docs/figures/curve.png)
 
@@ -365,7 +390,7 @@ Record every expected time slot, including invalid ones. Use a reference that re
 
 ## Build and reproduce
 
-The included web build is self-contained. To rebuild it, install Rust with the WebAssembly target and Python 3. The full report pipeline also needs Node.js and the Python packages listed in the repository.
+Both [the simulator](dist/index.html) and [the recorded lab](dist/lab.html) run offline after download. Use the second file to inspect a device packet or recompute a registration from measured points. To rebuild it, install Rust with the WebAssembly target and Python 3. The full report pipeline also needs Node.js and the Python packages listed in the repository.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -390,9 +415,11 @@ sh docs/reproduce.sh
 | [docs/report.py](docs/report.py) | Typesets all three editions using vector graphics |
 | [docs/bounds.md](docs/bounds.md) | Reproduce observation, coverage, moving-reference and radio tests |
 | [evidence.py](evidence.py) | Build the interactive figures with the same sources as the printed report |
+| [docs/room_trials.py](docs/room_trials.py) | Check the replay, tables, coverage counts and source hashes |
+| [replay.py](replay.py) | Build `lab.html` with the complete packet streams and registration solver |
 | [sources.json](sources.json) | Primary references linked in the web application |
 | [FONT-LICENSE.txt](FONT-LICENSE.txt) | Computer Modern Unicode attribution and OFL terms |
 
-The Chinese edition uses a subset of Noto Serif SC. See [OFL terms](fonts/NotoSerifSC-OFL.txt). For publishing on a static host, use the contents of `dist/`. The `gh-pages` branch serves the four built files from its root. The source and figure generator live on `main`.
+The Chinese edition uses a subset of Noto Serif SC. See [OFL terms](fonts/NotoSerifSC-OFL.txt). For publishing on a static host, use the contents of `dist/`. The `gh-pages` branch serves `index.html`, `lab.html` and three reports from its root. The source and figure generator live on `main`.
 
 The explanatory format draws on [3Blue1Brown's introductory neural networks lesson](https://www.3blue1brown.com/lessons/neural-networks/). The diagrams here describe a different physical system.

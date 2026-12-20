@@ -1,7 +1,7 @@
 // The same observations and conditioning choices feed the print figures.
 const evidenceLab=(()=>{
- const {boundaries:source,sight,returns:records,budgets,bridge,order,reentry,radio_checks}=@@WITNESSES@@;
- const tags={tagQ:1,beamQ:0,depthQ:0,surveyQ:1,metricQ:0,recordQ:0,reportsQ:6,sigmaQ:1,pathQ:1,traceQ:0,ageQ:1,frameQ:1,orderC:0,clockC:1,guardC:1,metricC:0,foldC:0,targetC:0,waitC:0};
+ const {boundaries:source,sight,returns:records,budgets,bridge,order,reentry,radio_checks,room_trials}=@@WITNESSES@@;
+ const tags={tagQ:1,beamQ:0,depthQ:0,surveyQ:1,metricQ:0,recordQ:0,reportsQ:6,sigmaQ:1,pathQ:1,traceQ:0,ageQ:1,frameQ:1,orderC:0,clockC:1,guardC:1,metricC:0,foldC:0,targetC:0,waitC:0,instrumentV:0,maskV:0,delayV:0,repeatV:1,waitV:1,rigV:0,marginV:0,bothV:0,costV:0,darkV:0,guardV:0,seqV:0,checkV:0,endV:3,jitterV:0,rxV:0,echoV:0,nameV:0,prefixV:0};
  const num=(x,d=2)=>(Math.abs(x)<.5*10**(-d)?0:+x).toFixed(d).replace('.',lang===1?',':'.');
  const mm=(x,d=2)=>num(x,d)+tr(' mm| мм| 毫米');
  const ms=x=>num(x,0)+tr(' ms| мс| 毫秒');
@@ -602,8 +602,13 @@ const evidenceLab=(()=>{
    '   ·   '+tr('Eligible seconds|Пригодных секунд|有效秒数')+' '+rows.map(r=>r[1]).join(' / ')+'. '+
    tr('Stronger colour means more repeats.|Насыщенность растёт с частотой.|颜色越浓，重复越多。'))
  }
- const renderers=[twins,incidence,pixels,returnsChart,poseQuery,dependence,gate,cycle,budget,coverage,referenceFrame,()=>bodyLink(false),()=>bodyLink(true),orderPlot,windingPlot,returnPlot,linkPlot,schedulePlot,prismPlot,quietPlot];
+ @@ROOM@@
+ const renderers=[twins,incidence,pixels,returnsChart,poseQuery,dependence,gate,cycle,budget,coverage,referenceFrame,()=>bodyLink(false),()=>bodyLink(true),orderPlot,windingPlot,returnPlot,linkPlot,schedulePlot,prismPlot,quietPlot,...roomFigures];
  function draw(){
+  all('a[href^="lab.html"]').forEach(a=>{
+   const href=a.getAttribute('href');
+   if(href.includes('lang='))a.href=href.replace(/lang=[a-z]+/,'lang='+['en','ru','zh'][lang])
+  });
   all('.methodQ').forEach(a=>{a.href='https://github.com/romantrnt/object-tracking/blob/main/docs/bounds'+['','.ru','.zh-CN'][lang]+'.md#'+a.dataset.part});
   for(const key of Object.keys(tags))group(key,tags[key]);
   renderers.forEach(fn=>fn())

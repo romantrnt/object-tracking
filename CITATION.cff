@@ -18,6 +18,9 @@ abstract: >-
   moving reference. Two open stationary records give bounds on return error.
   Radio recordings test phase continuity, schedule confounds, false alarms
   and the gap between localizing a person and tracking an instrument.
+  Two independent instruments share one room in a replay of crossings,
+  interruptions and new visits. Registration, optical decoding and recovery
+  are evaluated separately against synthetic motion and open measurements.
 keywords:
   - object tracking
   - 6DoF

@@ -8,9 +8,42 @@ for j in range(9):
 table(166,['','X','Y','Z',T(75),A('IR aim','Куда смотрит ИК','红外朝向')],rows,[41,46,46,46,211,118],25,11)
 body(452,[(A('Two or four optical stations','Две или четыре станции','两台与四台基站'),A('A diagonal pair occupies N1 and N3. The four-station comparison includes N2 and N4. Both cases use compatible 2.0 stations and hold all nine camera and UWB positions fixed. Page 36 compares line of sight alone.','Диагональная пара занимает N1 и N3. В конфигурацию из четырёх станций входят также N2 и N4. В обоих случаях базы поколения 2.0 совместимы между собой. Положения девяти синхронных ИК-камер и девяти якорей UWB неизменны. На с. 36 сравнивается прямая видимость.','对角配置采用 N1 和 N3，四台配置还包括 N2 和 N4。两种配置均采用兼容的 2.0 基站，并保持九台同步红外相机与九个 UWB 锚点的位置不变。第 36 页只比较直视路径。')),
 (A('Depth and synchronization','Глубина и синхронизация','深度与同步'),A('D* indicates an optional depth view. For a sensor such as the Femto Mega, compare N9 with N5–N8 for field of view, usable range and IR interference. S denotes synchronization of coded markers. LiDAR supplies a separate wall reference.','D* обозначает дополнительный ракурс глубины. Для камеры типа Femto Mega верхнюю позицию N9 и нижние N5–N8 сравнивают по полю зрения, рабочей дальности и ИК-помехам. S обозначает синхронизацию кодированных меток. LiDAR даёт независимую геометрию стены.','D* 表示可选深度视角。以 Femto Mega 为例，可比较 N9 与 N5–N8 的视场、有效距离和红外干扰。S 表示编码标记的同步信号。激光雷达独立测量墙面几何。')),
-(A('One rigid body or several','Один объект или несколько','单个与多个刚体'),A('One object carries one Tundra, an IMU with timestamps, a radio tag and an asymmetric LED array. Four trackers can represent four objects or provide repeated estimates on a common body. A single obstruction can hide them all.','Один объект несёт трекер Tundra, IMU с метками времени, радиометку и асимметричную группу диодов. Четыре трекера позволяют сравнить четыре объекта или несколько оценок позы одного тела. Общая преграда может закрыть их все.','单个物体携带一个 Tundra、带时间戳的 IMU、无线标签和非对称发光点阵列。四个跟踪器可用于四个物体，或比较同一刚体的多组位姿估计。共同的障碍物可能同时遮住所有跟踪器。'))])
+(A('Two independent instruments','Два независимых прибора','两台独立设备'),A('Each may carry its own tracker, IMU, radio tag and coded emitters. Both use the same room. A new visit resets only its own stroke. Pages 77–81 test crossings and late packets in simulation.','У каждого прибора могут быть свои трекер, IMU, радиометка и кодированные диоды. Комната общая. Повторный вход прерывает только свой штрих. На с. 77–81 проверяем в модели пересечения и задержки.','每台设备可配备跟踪器、IMU、无线标签与编码发光点，共用同一房间。重新进入只重置本设备的笔画。第 77–81 页模拟了路径交叉与数据延迟。'))])
 def picture(name,x,y,w,h,url):
- c.drawImage('docs/evidence/'+name+'.png',x,H-y-h,w,h,preserveAspectRatio=True,anchor='c')
+ # Geometric constructions. No digitised tracks or photographs.
+ def pt(u,v):return x+w*u,y+h*v
+ box(x,y,w,h,'#fafbfd')
+ for j in range(1,8):line([pt(j/8,.06),pt(j/8,.94)],'#e7ebef',.4)
+ for j in range(1,6):line([pt(.04,j/6),pt(.96,j/6)],'#e7ebef',.4)
+ if name=='utrack':
+  for i,(u,v) in enumerate([(.13,.77),(.16,.21),(.83,.17),(.88,.75)]):
+   a=pt(u,v)
+   line([a,pt(.55,.53+.14*sin(.27/.42*5))],V,1,[3,3])
+   dot(*a,V,4,True)
+   ct(*pt(u,v+.105),'R'+str(i+1),11,V,'i')
+  line([pt(.28+.42*t/90,.53+.14*sin(t/18)) for t in range(91)],M,1.6)
+  dot(*pt(.55,.53+.14*sin(.27/.42*5)),R,4)
+  ct(*pt(.55,.44),'p(t)',12,R,'i')
+ elif name=='tracking':
+  for j,col in [(0,M),(1,Y)]:
+   line([pt(.15+.55*t/110+.14*j,.59+.12*cos(t/19)-.25*j) for t in range(111)],col,1.7)
+  for t in (5,58,98):
+   u,v=.15+.55*t/110,.59+.12*cos(t/19)
+   arr(pt(u,v),pt(u+.14,v-.25),mut,.9)
+  ct(*pt(.3,.84),'p(t)',12,M,'i')
+  ct(*pt(.68,.18),'p(t) + b',12,Y,'i')
+ else:
+  for i,shift in enumerate([0,.32] if name=='nodes' else [0]):
+   tri=[pt(u+shift,v) for u,v in ([(.12,.72),(.24,.22),(.5,.61)] if name=='nodes' else [(.18,.74),(.41,.2),(.83,.6)])]
+   col=(M,Y)[i]
+   line(tri+[tri[0]],col,1.5)
+   for j,z in enumerate(tri):
+    dot(*z,col,3.6)
+    ct(z[0],z[1]+(-10 if j==1 else 18),'ABC'[j]+("'" if i else ''),12,col,'i')
+    if name=='nodes' and not i:arr(z,(z[0]+.32*w,z[1]),mut,.75)
+  if name=='mobile':
+   for u,v,s in [(.232,.42,'dAB'),(.69,.36,'dBC'),(.50,.78,'dAC')]:ct(*pt(u,v),s,11,mut,'i')
+  else:ct(*pt(.4,.15),'1 m',11,mut)
  c.linkURL(url,(x,H-y-h,x+w,H-y),thickness=0)
 def cite(s,url,y):
  ct(298,y,s,10.4,M,'i');c.linkURL(url,(44,H-y-4,552,H-y+12),thickness=0)
@@ -18,14 +51,14 @@ a='https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf'
 b='https://arxiv.org/abs/2409.12505'
 page(A('How far does a 9 mm result travel?','Где работают 9 миллиметров?','9 毫米的结果适用在哪里？'),A('Cao, Dhekne and Ammar compare UTrack3D with optical ground truth. The antenna layout, test volume and definition of error matter as much as the headline value.','Као, Декне и Аммар сравнили UTrack3D с оптическим эталоном. Чтобы понять результат, нужно посмотреть на размещение антенн, объём испытаний и определение ошибки.','Cao、Dhekne 和 Ammar 将 UTrack3D 与光学基准进行比较。解读结果时，需要同时看天线布局、测试体积以及误差定义。'))
 picture('utrack',44,164,286,161,a);picture('tracking',342,164,208,161,a)
-cite('Y. Cao, A. Dhekne, M. Ammar · UTrack3D · ACM MobiSys 2024 · Fig. 10, 12',a,343)
+cite(A('Phase and constant offset','Фаза и постоянный сдвиг','相位与恒定偏移')+'  ·  Cao, Dhekne & Ammar · UTrack3D · MobiSys 2024',a,343)
 table(369,[A('Barrier','Преграда','障碍物'),A('Acrylic','Акрил','亚克力'),A('Wood','Дерево','木材'),A('Body','Тело','人体'),A('Metal','Металл','金属')],[['P90','16 mm','13 mm','×','×']],[125,93,93,97,100],25,11.2)
 body(456,[(A('What was measured','Что именно измерили','实际测量的量'),A('The robot carries a radio transmitter. The receivers track phase changes. After removing bias, the reported 90th percentile of trajectory error is 9 mm in a small setup. A constant offset can move the entire trace on a wall without changing its shape.','Робот перемещает радиопередатчик. Приёмники следят за изменениями фазы. На компактном стенде после исключения смещения 90-й процентиль ошибки траектории составил 9 мм. Постоянное смещение способно сдвинуть весь след на стене, сохранив форму.','机器人携带无线发射端移动，接收端跟踪相位变化。在这个小型平台上，去掉偏置后轨迹误差的第 90 百分位为 9 毫米。恒定偏置可以让整条墙面轨迹平移，同时保持形状不变。')),
 (A('What stops the signal','Что происходит за преградой','遮挡试验'),A('In the separate blocking experiment in Table 3, × marks a failed track. Check both dry and folded cloth on a person. Record failures, including periods without a position. A percentile computed only from returned samples hides those gaps.','В отдельном опыте из таблицы 3 крест означает потерю трекинга. Для комнаты нужно проверить натянутую и сложенную ткань, затем повторить опыт на человеке. Записываем и интервалы без координат. В процентиле по успешным отсчётам эти провалы исчезают.','上表整理自论文表 3，叉号表示跟踪失败。先测试平展和折叠的织物，再让人穿着织物重复实验。没有坐标输出的时段也要记录，只对有效样本计算百分位会掩盖中断。')),
 (A('Limits of comparison','Границы сравнения','对比的边界'),A('Phase tracking requires a separate experiment. A conventional time-of-flight tag with nine anchors cannot inherit these figures.','Фазовый трекинг требует отдельного эксперимента. Приписывать эти цифры обычной UWB-метке с девятью якорями нельзя.','相位跟踪值得独立验证。常规飞行时间标签搭配九个锚点时，不能直接沿用这些数字。'))])
 page(A('Relative position and the wall','Где объект относительно стены?','相对位置与墙面坐标'),A('Armani and Holz let every radio node move. If the entire group shifts one metre together, pairwise distances do not change. The wall coordinate changes by a metre.','В опыте Армани и Хольца все радиоузлы могут двигаться. Если сдвинуть всю группу на метр, расстояния между узлами останутся прежними. Координата относительно стены изменится на метр.','Armani 和 Holz 允许所有无线节点移动。让整个群组一起平移一米，两两距离保持不变，而相对墙面的位置会改变一米。'))
 picture('mobile',44,165,247,183,b);picture('nodes',304,165,245,183,b)
-cite('R. Armani, C. Holz · arXiv 2409.12505 · Fig. 5, 1 · Table I',b,369)
+cite(A('Translation preserves distance','Перенос сохраняет расстояния','平移保持距离')+'  ·  Armani & Holz · arXiv 2409.12505 · Table I',b,369)
 table(392,[A('RMSE in cm','RMSE, см','均方根误差，厘米'),A('Cars, clear','Модели, обзор','模型车，无遮挡'),A('Cars, blocked','С преградой','模型车，遮挡'),A('Human, 3D','Человек, 3D','人体，三维')],[['EKF','39.6','42.8','66.7'],['EKF + MDS','9.3','10.2','21.7']],[135,126,126,121],26,11)
 body(505,[(A('How three distances help','Как помогают три расстояния','三条距离的作用'),A('Three ranges constrain a triangle. Multidimensional scaling (MDS) uses constraints across the whole group to refine individual extended Kalman filters (EKF). The table gives the root mean square error of relative positions for two vehicle trials and a six-node human trial.','Три расстояния задают форму треугольника. Многомерное шкалирование (MDS) использует связи всей группы, чтобы уточнить оценки отдельных расширенных фильтров Калмана (EKF). В таблице дана среднеквадратичная ошибка взаимного положения для моделей машин и шести узлов на человеке.','三条距离约束三角形。多维尺度分析（MDS）利用整个群组的几何关系来修正独立的扩展卡尔曼滤波器（EKF）。上表给出两次模型车试验和六节点人体试验中相对位置的均方根误差。')),
 (A('A useful check','Полезная проверка','可复现的检查'),A('Fix the tip on a surveyed wall point and rotate the body. Then move both the body and the fixture along a measured rail. The first test reveals an incorrect tip offset. The second checks scale and registration to the room.','Прижимаем конец к известной точке и вращаем корпус. Затем сдвигаем и корпус, и опору по измеренной направляющей. Первый опыт покажет ошибку привязки конца к корпусу. Второй проверит масштаб и привязку к комнате.','将工作端固定在已测量的墙面点上并转动机身。随后沿标定导轨同时移动机身和夹具。前一个试验检查尖端偏移，后一个试验检查尺度和房间配准。'))])

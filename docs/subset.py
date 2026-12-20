@@ -18,7 +18,7 @@ old = TTFont(Path(sys.argv[2]) if len(sys.argv) > 2 else target)
 codes = set(old.getBestCmap())
 extra = ''.join(s.split('|')[2] for s in Path('docs/boundaries.txt').read_text().splitlines() if s)
 # Include diagram and caption vocabulary, never an arbitrary set of other fonts.
-for name in ['docs/proof_plates.py', 'web/evidence.js', 'evidence.py', 'docs/report.py']:
+for name in ['docs/locales.txt','docs/plates_room.py','docs/appendix.py','docs/proof_plates.py', 'web/evidence.js', 'evidence.py', 'docs/report.py']:
     if Path(name).exists():
         extra += ''.join(c for c in Path(name).read_text() if '\u3400' <= c <= '\u9fff')
 extra += '°±λδθσω²≥≤×−Δ· →'

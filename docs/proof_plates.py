@@ -1,4 +1,4 @@
-"""Vector figures 57–76. Executed inside report.py with the same layout and type."""
+"""Vector figures 57–92. Executed inside report.py with the same layout and type."""
 import csv
 import evidence as proof
 from pathlib import Path as File
@@ -30,6 +30,10 @@ def startQ(index):
     if index>=10:section = A('An optional reference', 'Дополнительная привязка', '可选参考系')
     if index>=13:section = A('Radio timing', 'Время и фаза', '无线电时序')
     if index>=16:section = A('Wi-Fi sensing', 'Наблюдение Wi-Fi', 'Wi-Fi 感知')
+    if index>=20:section = A('Two instruments', 'Два прибора', '双设备')
+    if index>=25:section = A('Independent targets', 'Независимая проверка', '独立检验')
+    if index>=28:section = A('From pixels to strokes', 'От пикселя до штриха', '从像素到笔画')
+    if index>=32:section = A('What remains observable?', 'Что остаётся наблюдаемым?', '还能观测到什么？')
     page(*rowsQ[:2],section)
     assert pg == 57+index
     assert len(wrap(rowsQ[1], 12.1, 508, 's')) <= 3
@@ -48,6 +52,7 @@ def endQ():
     for s, url in links:
         width = pm.stringWidth(s, font(s, 's'), 10.7)
         text(x, 770, s, 10.7, M)
+        url=url.replace('lab.html?lang=en','lab.html?lang='+lang.lower())
         c.linkURL(url, (x-4, H-778, x+width+4, H-757), thickness=0)
         x += width+gap
 
@@ -621,3 +626,5 @@ noteQ(A('Grid at 1 m. Darker dots repeat more often. The bars use packet decorre
         'Сетка 1 м. Чем темнее точка, тем чаще она встречается. Справа тест декорреляции.',
         '网格间距 1 米。深色点出现更频繁。右侧用数据包去相关判定。'))
 endQ()
+
+exec(File('docs/plates_room.py').read_text())

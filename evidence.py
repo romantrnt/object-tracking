@@ -1,10 +1,11 @@
-"""Shared text, controls and data for the boundary experiments, figures 57–76."""
+"""Shared text, controls and data for the boundary experiments, figures 57–92."""
 from html import escape
 from pathlib import Path
 import json
 from inside import slider, buttons
 
 anchors = 'twins incidence centroids returns runtime dependence masking closure budgets availability relative bridge coast order winding reentry channel schedule prism quiet'.split()
+anchors += 'visits capacity assignment deadline veto registration bench clearance symbols exposure defocus square stationary-noise bearings echoes actions'.split()
 chapters = [s.splitlines() for s in Path('docs/boundaries.txt').read_text().strip().split('\n\n')]
 assert len(chapters) == len(anchors)
 assert all(len(c) == 6 and all(line.count('|') == 2 for line in c) for c in chapters)
@@ -48,6 +49,52 @@ nav = ['Two motions|Два движения|两种运动', 'Wall|Стена|墙�
        'Path order|Порядок точек|顺序', 'Phase|Фаза|相位', 'Reopening|После перекрытия|重获观测',
        'Wi-Fi links|Линии Wi-Fi|Wi-Fi 链路', 'Clock control|Тест времени|时间对照',
        'Reflection|Отражение|反射', 'Empty room|Пустая комната|空房间']
+archive = 'https://github.com/romantrnt/object-tracking/blob/research/vault/lab/'
+player = 'https://romantrnt.github.io/object-tracking/lab.html?lang=en'
+def routine(file):
+    return (file.split('/')[-1],archive+'experiments/'+file)
+def run_file(tag, file):
+    return (tag,archive+'results/'+tag+'/'+file)
+fixture = ('F. Salerno','https://doi.org/10.17632/jxww2xj2dr.2')
+tum = ('Schubert et al.', 'https://arxiv.org/abs/1804.06120')
+tag_paper = ('Wang & Olson','https://doi.org/10.1109/IROS.2016.7759617')
+papers.extend([
+    [('OT-17 · OT-42',player+'&trial=visits-first&k=399'),routine('paired/wire.py'),run_file('DP-001','parity.csv')],
+    [('MILUV','https://doi.org/10.25452/figshare.plus.28386041.v1'),licence,run_file('MT-002','transactions.csv')],
+    [('OT-17 · OT-42',player+'&trial=identity-swap&k=427'),routine('paired/corroborate.py'),run_file('DC-002','streams.csv')],
+    [routine('paired/delivery.py'),run_file('DT-001','latency.csv'),run_file('DX-001','summary.csv')],
+    [routine('paired/cue_pair.py'),run_file('PC-001','summary.csv'),run_file('GR-001','summary.csv')],
+    [('Fitzpatrick et al.','https://doi.org/10.1109/42.736021'),routine('paired/registration.py'),run_file('GR-001','expected.csv')],
+    [fixture,licence,('4 / 20',player+'#fixture'),routine('metrology/allsets.py')],
+    [fixture,licence,('10°',player+'&points=9-21-28-32&margin=0.25&cone=10#fixture'),routine('metrology/margin.py')],
+    [tag_paper,('OpenCV','https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html'),run_file('MC-001','contrast.csv')],
+    [('Kallwies et al.','https://doi.org/10.1109/ICRA40945.2020.9197427'),routine('markers/photo.py'),run_file('MF-001','scores.csv')],
+    [routine('markers/focus.py'),run_file('XE-003','counts.csv'),run_file('YA-001','cost.csv')],
+    [tum,licence,routine('markers/grid_rays.py'),run_file('YG-001','matched.csv')],
+    [tum,licence,run_file('AV-001','fit.csv'),run_file('BA-001','stats.csv')],
+    [('Markley','https://ntrs.nasa.gov/citations/19990052720'),('Wi-Drone','https://doi.org/10.1145/3498361.3538936'),routine('paired/directions.py')],
+    [('Widar2.0','https://doi.org/10.1145/3210240.3210314'),('Widar3.0','https://doi.org/10.1145/3307334.3326081'),run_file('BR-001','anonymous.csv')],
+    [('ESP-Fi HAR','https://github.com/AutoSmartGroup/ESP-Fi-HAR/tree/c8bf6aa0d680fa02695c85a82b05e79b3ebb10c4'),licence,
+     ('MiniRocket','https://doi.org/10.1145/3447548.3467231'),run_file('SQ-001','scores.csv')]])
+files.extend(['room_trials.csv']*16)
+nav.extend([
+    "Two IDs|Два адреса|双设备",
+    "Shared slots|Общие слоты|共享时隙",
+    "Crossing|Пересечение|交叉",
+    "Display time|Время показа|显示时刻",
+    "Pause|Пауза|暂停",
+    "Room frame|Система комнаты|房间坐标",
+    "Four points|Четыре точки|四点",
+    "Clearance|Зазор|间隙",
+    "Labels|Метки|标记",
+    "Shutter|Выдержка|曝光",
+    "Blur|Размытие|模糊",
+    "Side length|Длина стороны|边长",
+    "At rest|В покое|静止",
+    "Two directions|Два направления|两个方向",
+    "Echoes|Отражения|回波",
+    "New room|Новая комната|新房间"
+])
 assert len(papers)==len(nav)==len(files)==len(anchors)
 
 
@@ -159,14 +206,52 @@ def controls():
         select('detectorC','Criterion|Признак|指标',[
                'Decorrelation|Декорреляция|去相关','Residual power|Остаточная мощность|残余功率',
                'RSSI variation|Разброс RSSI|RSSI 波动']) +
-        buttons('waitC',['1 s|1 с|1 秒','2 s|2 с|2 秒','3 s|3 с|3 秒'])
+        buttons('waitC',['1 s|1 с|1 秒','2 s|2 с|2 秒','3 s|3 с|3 秒']),
+        select('visitV','Entry|Вход|进入', ['OT-17 → OT-42','OT-42 → OT-17','Alternating|По очереди|轮流','Together|Вместе|同时']) +
+        slider('tickV','Clock|Время|时刻',375,412,1,399),
+        select('slotsV','Exposure|Экспозиция|曝光',['Alternating|По очереди|交替','Shifted|Со сдвигом|错开','Shared|Общая|共享']) +
+        select('airV','MILUV',['1 × UWB','2 × UWB','CIR']),
+        select('crossV','Route by|Привязка|分配规则',['Code|Код|编码','X','Erasure|Код не прочитан|编码丢失','Swap|Подмена|对调'],3) +
+        buttons('instrumentV',['OT-17','OT-42']),
+        buttons('maskV',['With gaps|С перекрытием|有遮挡','Clear|Без помех|无遮挡']) +
+        buttons('delayV',['10 ms|10 мс|10 毫秒','20 ms|20 мс|20 毫秒']) +
+        select('queueV','Worker|Обработка|处理方式',['Shared|Общая|共享','Faster optics|Быстрая оптика|快速光学','Selective radio|Выборочный приём|选择性测距'],2),
+        buttons('repeatV',['32 × 2','64 × 2']) +
+        select('alarmV','Rule|Правило|规则',['Immediate|Сразу|立即','Device alarm|Сигнал прибора|单机警报','Room alarm|Общий сигнал|全室警报','Wait 20 ms|Ждать 20 мс|等 20 毫秒','7 mm|7 мм|7 毫米'],3),
+        select('originV','Survey|Обмер|标定',['Exact|Точная|准确','Cluster|В углу|集中','Spread|По комнате|分散','X + 30 mm|X + 30 мм|X + 30 毫米','Shift after survey|Сдвиг после обмера|标定后移动'],2) +
+        buttons('waitV',['Immediate|Сразу|立即','+20 ms|+20 мс|+20 毫秒']),
+        buttons('rigV',['HoloLens','RealSense']) +
+        select('scoreV','Choose four|Выбрать четыре|选取四点',['Geometry|Геометрия|几何','Median geometry|Медиана|几何中位','Smallest fit error|Лучший остаток|最小残差','Worst geometry|Худшая геометрия|最差几何','Learn on targets|По проверке|按检验点学习','Other system|По другой системе|另一系统','Learn on residuals|По невязке|按残差学习']),
+        slider('coneV','Tilt|Наклон|倾角',0,45,5,10) +
+        buttons('marginV',['0','+0.1 mm|+0,1 мм|+0.1 毫米','+0.25 mm|+0,25 мм|+0.25 毫米','+0.5 mm|+0,5 мм|+0.5 毫米']),
+        select('codesV','Reader|Декодер|解码器',['4 × 4 · OpenCV','36h11 · AprilTag','36h11 · OpenCV']) +
+        buttons('bothV',['Two tools|Два прибора|两台','One tool|Один прибор|一台']),
+        select('lensV','Code · px · ms|Код · пикс. · мс|编码 · 像素 · 毫秒',
+               ['36h11 · 1 800 · 1','4 × 4 · 1 800 · 1','36h11 · 900 · 1','36h11 · 3 600 · 1','36h11 · 1 800 · 8','36h11 · 3 600 · 8']) +
+        select('testV','Limit|Допуск|限值',['All three|Все три|全部三项','Centre|Центр|中心','Tip|Кончик|尖端','Wall|Стена|墙面']),
+        select('opticsV','Image|Кадр|图像',['Defocus|Расфокусировка|离焦','Motion|Движение|运动','JPEG','Delay|Задержка|延迟','Clean|Без помех|清晰','Room A|Комната A|房间 A','Room B|Комната B|房间 B']) +
+        buttons('costV',['10 ms|10 мс|10 毫秒','Measured|По замерам|实测']) +
+        buttons('darkV',['Clear|Видно|无遮挡','With gaps|С паузами|有遮挡']) +
+        buttons('guardV',['Current|Текущая|当前','Checked|С проверкой|附加检查']),
+        buttons('seqV',['IMU 4','Cam 3']) +
+        select('widthV','Width|Ширина|宽度',['Fixed|Фиксированная|固定','Fitted|По кадру|拟合','Two axes|По осям|双轴'],1) +
+        buttons('checkV',['All matches|Все пары|匹配','Checked|С проверкой|附加检查']),
+        select('restV','Offset|Поправка|偏置',['Initial|Начальная|初始','Early mean|Средняя|早期均值','Temperature|Температура|温度','Recent rest|Свежий покой|刚静止','Recent · 200 Hz|Покой · 200 Гц|静止 · 200 赫兹'],3) +
+        buttons('endV',['0.25 s|0,25 с|0.25 秒','0.5 s|0,5 с|0.5 秒','1 s|1 с|1 秒','2 s|2 с|2 秒']),
+        select('angleV','Separation|Угол|夹角',[str(n)+'°' for n in [0,1,2,5,10,15,30,45,60,75,90,105,120,150,165,175,178,179,180]],10) +
+        buttons('jitterV',['0.2°|0,2°|0.2°','1°']),
+        buttons('rxV',['Eight corners|Восемь углов|八个角点','Mirror plane|Симметрия|对称面']) +
+        buttons('echoV',['Length|Длина|路径长度','Doppler|Доплер|多普勒']) +
+        buttons('nameV',['OT-17 ←','OT-17 →']),
+        select('splitV','Test|Тест|测试',['New person and site|Новый человек и место|新人员与场地','New repetitions|Новые повторы|新重复动作']) +
+        buttons('prefixV',['741','100'])
     ]
 
 
 def section():
     out = ['<section id="evidence" class="story">',
            '<h2>What can the measurements prove?|Что доказывают измерения?|测量能够证明什么？</h2>',
-           '<p>Change one assumption at a time. Pages 60, 70–71 and 73–76 use open recordings. The other figures test models and interface contracts.|Меняйте по одному условию. На страницах 60, 70–71 и 73–76 использованы открытые записи. Остальные рисунки показывают модели и работу интерфейсов.|每次只改变一个条件。第 60、70–71 和 73–76 页使用公开记录。其余图示检验模型与接口约定。</p>',
+           '<p>Follow a measurement to the wall. Open recordings enter on pages 60, 70–71, 73–76, 78, 83–84, 88–89 and 92. Synthetic tests keep an exact reference. Timing tests combine recorded service times with a model.|Проследите путь измерения до стены. Открытые записи использованы на с. 60, 70–71, 73–76, 78, 83–84, 88–89 и 92. В моделях известна истинная траектория. Для расчёта задержек используются и замеры, и модель.|从测量一路追踪到墙面。第 60、70–71、73–76、78、83–84、88–89 和 92 页使用公开记录。仿真有准确参考值。时序试验结合了实测处理时间和模型。</p>',
            '<div class="books">']
     out.extend(f'<a href="#{key}">{name}</a>' for key, name in zip(anchors, nav))
     out.append('</div></section>')
@@ -174,7 +259,7 @@ def section():
     for i, (key, content, setting) in enumerate(zip(anchors, chapters, controls())):
         title, lead, a, b, c, d = map(escape, content)
         page = 57+i
-        refs = ''.join(f'<a href="{link}">{name} ↗</a>' for name, link in papers[i])
+        refs = ''.join(f'<a href="{escape(link.replace(player, "lab.html?lang=en"),quote=True)}">{escape(name)} ↗</a>' for name, link in papers[i])
         out.append(f'''<section class="research proofQ" id="{key}">
         <div><h2>{title}</h2><p>{lead}</p>{setting}
         <div class="books"><a data-page="{page}">PDF · {page}</a>{refs}
@@ -188,5 +273,5 @@ def section():
 
 def evidence_data():
     data = {k: json.loads(Path('docs/'+k+'.json').read_text())
-            for k in ('boundaries', 'sight', 'returns', 'budgets', 'bridge', 'order', 'reentry', 'radio_checks')}
+            for k in ('boundaries', 'sight', 'returns', 'budgets', 'bridge', 'order', 'reentry', 'radio_checks', 'room_trials')}
     return json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)

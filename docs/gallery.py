@@ -25,6 +25,7 @@ for code in ['RU','ZH']:
 plates = [(57,'opposite'),(59,'eight-points'),(60,'stationary'),(62,'dependence'),
           (63,'reject'),(65,'schedules'),(66,'withheld'),(67,'reference'),(68,'one-block'),(69,'two-gyros'),
           (70,'order'),(71,'winding'),(72,'after'),(73,'two-minutes'),(74,'clock-control'),(75,'prism'),(76,'empty')]
+plates.extend(enumerate('visits capacity assignment deadline veto registration bench clearance symbols exposure defocus square stationary-noise bearings echoes actions'.split(),77))
 for code in ('EN','RU','ZH'):
     with fitz.open(f'dist/Object-Tracking-{code}.pdf') as d:
         for n, name in plates:
@@ -36,3 +37,9 @@ for code in ('EN','RU','ZH'):
             else:
                 assert re.search('[А-Яа-яЁё]' if code=='RU' else '[一-鿿]',words),(name,code)
             d[n-1].get_pixmap(matrix=fitz.Matrix(2.3,2.3),clip=region).save(p/(name+suffix+'.png'))
+
+# The site embeds two language-neutral geometry drawings from the report.
+with fitz.open('dist/Object-Tracking-EN.pdf') as d:
+    for n, key, x,y,w,h in [(25,'utrack',44,164,286,161),(25,'tracking',342,164,208,161),
+                           (26,'mobile',44,165,247,183),(26,'nodes',304,165,245,183)]:
+        d[n-1].get_pixmap(matrix=fitz.Matrix(3,3),clip=fitz.Rect(x,y,x+w,y+h)).save('docs/evidence/'+key+'.png')

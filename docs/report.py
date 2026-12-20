@@ -37,7 +37,7 @@ for k,file in [('t','rm'),('s','rm'),('i','ti'),('b','bx'),('m','rm')]:
 bg='#ffffff';panel='#fafafa';white='#141414';ink='#171717';mut='#454545';grey='#999999';dark='#dddddd';M='#1a5d95';B='#326e39';Y='#a36009';R='#b32e20';V='#553786'
 def text(x,y,s,n=11,col=ink,f='s',a='l'):
  s=str(s);f=font(s,f)
- if lang!='RU':s=re.sub(r'(?<=\d),(?=\d)', '.',s)
+ if pg < 77 and lang!='RU':s=re.sub(r'(?<=\d),(?=\d)', '.',s)
  if pg>=57:
   glyphs=pm.getFont(f).face.charToGlyph
   missing={ch for ch in s if not glyphs.get(ord(ch))}
@@ -162,7 +162,8 @@ ct(298,636,T(5),16,white,'t')
 par(682,T(6),12.1,col=mut)
 for x,caption,link in [(98,T(2),'p2'),(245,A('Interactive study','Открыть исследование','交互研究'),webroot+'#study'),(385,A('3D room','Комната 3D','三维房间'),webroot+'#room'),(504,'GitHub',paper_repo)]:
  ct(x,758,caption,11.8,M)
- area=(x-62,H-769,x+62,H-738)
+ radius=70 if x==245 else 56
+ area=(x-radius,H-769,x+radius,H-738)
  if link=='p2':c.linkRect(caption,link,area,relative=0,thickness=0)
  else:c.linkURL(link,area,thickness=0)
 text(44,802,'Object Tracking',12,white,'t');text(552,802,T(7),10,mut,'s','r')
@@ -176,8 +177,12 @@ for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19)
     (A('Evidence','Проверки','证据'),A('Geometry, failures and coverage','Геометрия, отказы и пропуски','几何、失效与覆盖率'),57),
     (A('Moving reference','Подвижная опора','移动参考系'),A('What an optional block adds','Что даёт блок на теле','可穿戴模块带来的变化'),67),
     (A('Radio timing','Время и фаза','无线电时序'),A('Path order, phase and recovery','Порядок точек, фаза и возврат','路径顺序、相位与恢复'),70),
-    (A('Wi-Fi sensing','Наблюдение Wi-Fi','Wi-Fi 感知'),A('Motion, location and an empty room','Движение, координаты и пустая комната','运动、定位与空房间'),73)]):
- y=416+j*16.8;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-7.5,554,H-y+8.5),thickness=0)
+    (A('Wi-Fi sensing','Наблюдение Wi-Fi','Wi-Fi 感知'),A('Motion, location and an empty room','Движение, координаты и пустая комната','运动、定位与空房间'),73),
+    (A('Two instruments','Два прибора','双设备'),A('Identity, deadlines and a new stroke','Привязка, время и новый штрих','身份、时限与新笔画'),77),
+    (A('Registration','Привязка','配准'),A('Room controls, bench and clearance','Обмер, стенд и зазоры','房间控制点、试验台与间隙'),82),
+    (A('Camera pair','Пара камер','双相机'),A('Codes, exposure, blur and scale','Коды, выдержка, размытие и масштаб','编码、曝光、模糊与尺度'),85),
+    (A('Observations','Наблюдения','观测'),A('Drift, directions, reflections and transfer','Дрейф, направления, отражения и перенос','漂移、方向、反射与迁移'),89)]):
+ y=416+j*14.2;line([(44,y+5),(552,y+5)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-4,554,H-y+10),thickness=0)
 page(T(34),T(35))
 box(44,180,508,186);o=(151,300)
 for dest,col,k in [((236,327),R,'x'),((82,332),M,'y'),((151,210),B,'z')]:

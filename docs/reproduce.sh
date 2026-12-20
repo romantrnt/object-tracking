@@ -18,6 +18,7 @@ python3 docs/bridge.py
 python3 docs/order.py
 python3 docs/reentry.py
 python3 docs/radio_checks.py
+python3 docs/room_trials.py
 for l in EN RU ZH; do python3 docs/report.py "$l"; done
 python3 docs/gallery.py
 python3 build.py

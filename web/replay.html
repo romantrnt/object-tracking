@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Object Tracking · Laboratory</title>
+<meta name="description" content="Inspect a shared room, two instruments, optical interruptions and the individual messages behind each wall trace.">
+<link rel="icon" href="data:image/svg+xml;base64,@@MARK@@" type="image/svg+xml">
+<style>@@STYLES@@</style>
+<header>
+<a id="brand" href="./"><img width="33" height="33" alt="" src="data:image/svg+xml;base64,@@MARK@@">Object Tracking</a>
+<nav><a href="#record">Replay|Запись|回放</a><a href="#data">Messages|Пакеты|消息</a><a href="#fixture">Fixture|Стенд|夹具</a><a href="#directory">Catalogue|Каталог|目录</a></nav>
+<div id="choices">
+<button id="theme" type="button" aria-label="Theme"></button>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option><option value="zh">简体中文</option></select>
+</div></header>
+<main>
+<section id="record">
+<div class="chapter"><span>Laboratory   /   01|Лаборатория   /   01|实验室   /   01</span><div><a href="./" id="main">Main study|Исследование|主研究</a>  ·  <a href="Object-Tracking-EN.pdf#page=77" id="report">PDF ↗</a></div></div>
+<h1>One wall, two instruments|Два прибора у одной стены|一面墙，两台设备</h1>
+<p class="lead">At 3.87 s one instrument leaves the room for just 20 ms. Watch what continues, what stops and which stroke starts anew.|На отметке 3,87 с один прибор покидает комнату всего на 20 мс. Проследите, какой луч исчезает, какой остаётся и где начинается новый штрих.|第 3.87 秒，一台设备离场，仅 20 毫秒后就返回。观察哪条射线消失、哪条继续，以及哪一笔需要重新开始。</p>
+<div class="toolbar">
+<label for="scenario">Trial|Опыт|试验</label>
+<select id="scenario"></select>
+<span class="inline" id="idlabel">DP-001</span>
+<label class="check"><input type="checkbox" id="compare"><span>Scoring reference|Эталон для оценки|评分参考</span></label>
+</div>
+<div class="view" id="scene">
+<figure><div><span>A</span><span>Room coordinates|Привязка к комнате|房间坐标</span><button type="button" id="turn">Plan view|Вид сверху|俯视</button></div>
+<svg id="space" viewBox="0 0 644 334" role="img" aria-label="Room"></svg></figure>
+<figure><div><span>B</span><span>Trace on the wall|След на стене|墙上轨迹</span><span id="wallplane">Y = 10 m</span></div>
+<svg id="wall" viewBox="0 0 478 334" role="img" aria-label="Wall"></svg></figure>
+</div>
+<div class="lane">
+<div class="states"><b>C</b> <span>Output by device|Состояния приборов|各设备输出</span><div id="legend"><span class="current">Current|Текущая|当前</span><span class="predicted">Predicted|Прогноз|预测</span><span class="unavailable">Withheld|Нет позы|暂停输出</span><span class="absent">Absent|Вне комнаты|离场</span></div></div>
+<div id="history"><div id="names"></div><div id="bars"><svg id="timeplot" viewBox="0 0 800 42" role="img" preserveAspectRatio="none" aria-label="Timeline"></svg><div id="needle"></div><input type="range" min="0" max="799" step="1" value="427" id="cursor" aria-label="Producer time"></div></div>
+<div class="transport">
+<button id="play">Play|Пуск|播放</button><button id="back">−10 ms</button><button id="ahead">+10 ms</button>
+<select id="speed" aria-label="Speed"><option value=".1">0.1 ×</option><option value=".25" selected>0.25 ×</option><option value=".5">0.5 ×</option><option value="1">1 ×</option></select>
+<output for="cursor" id="stamp"></output>
+<div id="events"></div>
+</div>
+<div class="readout" id="status"></div>
+<p id="note" class="note" aria-live="polite"></p>
+<p class="caption"><i>Figure 1.|Рисунок 1.|图 1。</i> <span>Eight seconds of synthetic motion, draw 0. Only uninterrupted current samples with the trigger down leave ink. Dashed rays are previews. Hollow reference marks, when enabled, show scoring truth for present instruments.|Восемь секунд синтетического движения, реализация 0. Штрих оставляют только непрерывные текущие отсчёты с нажатой кнопкой. Пунктирный луч означает прогноз. По запросу полые метки показывают эталон для присутствующих приборов.|八秒合成运动，第 0 次实现。只有开关按下时连续的当前样本才留下笔迹。虚线表示预览。启用参考后，空心标记显示在场设备的评分真值。</span></p>
+</div>
+</section>
+<section id="data">
+<div class="chapter"><span>Laboratory   /   02|Лаборатория   /   02|实验室   /   02</span><a href="#record">Back to the trace ↑|Вернуться к записи ↑|返回轨迹 ↑</a></div>
+<h2>Which instrument sent this pose?|Чья это поза?|这个位姿来自哪台设备？</h2>
+<p>Errors at right use the synthetic reference. Each message carries a stable ID, a visit number and a sequence counter. The receiver checks the route before it touches a stroke. Change the trial above to test what a wrong physical binding does to a correctly addressed message.|Справа показаны ошибки относительно синтетического эталона. Каждое сообщение содержит постоянный ID, номер визита и счётчик. Приёмник сверяет адрес до изменения штриха. Переключите опыт выше и проверьте, что происходит с правильно адресованным сообщением при неверной физической привязке.|右侧误差按合成真值计算。每条消息都包含固定 ID、入场序号和消息计数。接收端先核对路由，再更新笔画。切换上方试验，查看物理绑定出错时，地址正确的消息会带来什么结果。</p>
+<div id="facts"></div>
+<details id="packets"><summary>Open both source messages|Открыть оба исходных сообщения|查看两条原始消息</summary>
+<div id="json"><pre id="one"></pre><pre id="two"></pre></div></details>
+<p class="caption">The time is the producer's pose time. Optical age uses the last accepted capture. Processor queues and display latency are scored separately. Here an error means over 20 mm at centre or tip, or a missing wall hit within 50 mm.|Время относится к оценке на выходе фильтра. Возраст оптики отсчитывается от последнего принятого наблюдения. Очередь и задержка экрана оценены отдельно. Ошибка здесь означает выход центра или кончика за 20 мм либо отсутствие попадания в радиусе 50 мм на стене.|此处显示估计器输出的位姿时刻。光学观测时龄从最近一次采用的采集时刻算起。队列与显示延迟另行评估。中心或尖端误差超过 20 毫米，或墙上没有半径 50 毫米内的交点，均计为错误。</p>
+<div class="links"><a id="save" download="poses.jsonl.gz">Original packets ↓|Исходные пакеты ↓|原始消息 ↓</a><a id="timeline" href="#">Scores ↗|Ошибки ↗|误差 ↗</a><a id="wire" href="#">Decoder ↗|Декодер ↗|解码器 ↗</a><a id="rerun" href="#">Rerun · 1.20–7.99 s ↗|Rerun · 1,20–7,99 с ↗|Rerun · 1.20–7.99 秒 ↗</a></div>
+<code id="hash"></code>
+</section>
+@@FIXTURE_PANEL@@
+<section id="directory"><div class="chapter"><span>Laboratory   /   04|Лаборатория   /   04|实验室   /   04</span><a href="#record">Replay ↑|Запись ↑|回放 ↑</a></div>
+<h2>Repeat a measurement|Повторить измерение|复核测量</h2>
+<div id="shelf"></div></section>
+<footer><a id="start" href="#">Obsidian · Start Here</a><a id="journal" href="#">Development log|Журнал разработки|开发日志</a><a id="sources" href="#">Sources|Источники|资料来源</a><a id="git" href="https://github.com/romantrnt/object-tracking/tree/research">GitHub ↗</a></footer>
+</main>
+<noscript>Enable JavaScript to play the recording. The linked research branch includes the original JSON Lines and CSV files.</noscript>
+<script>@@REPLAYAPP@@</script>
+</html>

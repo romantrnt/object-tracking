@@ -4,7 +4,9 @@
 
 Объект движется в комнате 10 × 10 × 3 м. Оцениваем положение центра в комнате, полный поворот, кончик в 180 мм вдоль оси +Y корпуса и направление луча к стене Y = 10 м. **Сохраняем предел ошибки кончика 20 мм в каждый запрошенный момент. В дополнительных опытах отдельно проверяем максимум 20 мм по абсолютной позиции центра в комнате.** Пропуск исключает полный зачёт. Доля времени 95%, выбросы за 100 мм и порог 50 мм на стене служат дополнительными проверками. Ни малое СКО, ни малый P95 не доказывают соблюдения максимума.
 
-**Воспроизведение.** Следуйте [инструкции](../README.ru.md) и запустите `sh docs/reproduce.sh` из корня проекта. Для отдельных расчётов ниже указаны [версии библиотек Python](requirements.txt). На страницах 60, 70–71 и 73–76 разобраны открытые измерения. Остальные рисунки используют модели и примеры работы интерфейсов. Стандартная сборка читает компактные таблицы с указанием источников. Дополнительные команды ниже восстанавливают входы из открытых архивов. Для расчёта не требуются устройства и сетевой доступ.
+**Два независимых выхода.** Назначьте каждому прибору постоянный адрес. Сравните с одиночным прогоном, сохранив слоты отсутствующего прибора. При пересечении проверяйте и источник наблюдения, и ID в ответе. Для каждого прибора считайте запрошенные такты в комнате, выданные результаты, ошибки и пропуски. Точная поза чужого прибора считается ошибкой. У парного опыта своё расписание. Четыре частоты в начальном симуляторе относятся к одной траектории.
+
+**Воспроизведение.** Следуйте [инструкции](../README.ru.md) и запустите `sh docs/reproduce.sh` из корня проекта. Для отдельных расчётов ниже указаны [версии библиотек Python](requirements.txt). На страницах 60, 70–71, 73–76, 78, 83–84, 88–89 и 92 разобраны открытые измерения. На с. 80 и 87 модели очередей учитывают замеры времени расчёта. Стандартная сборка читает компактные таблицы с указанием источников. Дополнительные команды ниже восстанавливают входы из открытых архивов. Для расчёта не требуются устройства и сетевой доступ.
 
 ```sh
 python docs/boundaries.py
@@ -225,3 +227,148 @@ PYTHONPATH=data/parser/generated python docs/passive_import.py data/array
 ```
 
 Перед сборкой вернитесь в среду отчёта и повторите `python docs/order.py` и `python docs/radio_checks.py`. [Импорт решёток](passive_import.py) проверяет CRC, размерности и типы. Округление и реализация линейной алгебры могут сдвинуть решение вблизи решётки. Сравнивайте расстояния и решения наряду с хешами файлов. Для производных данных в JSON, рисунках, PDF и на сайте действуют указанные условия исходных наборов. Исходные пакеты и тексты статей в поставку не входят.
+
+<a id="visits"></a>
+
+## [77 · Два прибора у одной стены](https://romantrnt.github.io/object-tracking/?lang=ru#visits)
+
+[Откройте запись](https://romantrnt.github.io/object-tracking/lab.html?lang=ru&trial=visits-first&k=399) или [выберите четыре точки](https://romantrnt.github.io/object-tracking/lab.html?lang=ru#fixture). [Скрипт](room_trials.py) проверяет [32 таблицы](room_trials.json) и [CSV в длинном формате](room_trials.csv). Для сверки с 48 исходными файлами из [архива research](https://github.com/romantrnt/object-tracking/tree/bd62a004e52d2f9e13fe5d1e7745581ef6edb8fd) выполните команды ниже в корне публикации. Для обычной сборки отдельный архив не нужен. [Источники и лицензии](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/DATA.md) указывают, откуда взять оригиналы.
+
+```sh
+python3 docs/room_trials.py
+git clone --branch research --single-branch https://github.com/romantrnt/object-tracking.git ../object-tracking-research
+git -C ../object-tracking-research switch --detach bd62a004e52d2f9e13fe5d1e7745581ef6edb8fd
+python3 docs/room_trials.py --results ../object-tracking-research/vault/lab/results
+```
+
+У каждого адреса свои номер входа и счётчик. Проверяйте время позы, время последнего оптического замера и флаги компонентов. Перейдите с кадра 399 на 400 в `visits-first`. В 3,99 с OT-17 продолжает штрих 2, OT-42 не выдаёт координаты. В 4,00 с только OT-42 открывает штрих 3. Сопоставьте [тесты протокола](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/test_wire.py) с [14 записями](replay.csv). Пороги 30 и 80 мс приняты в этом опыте.
+
+[3.99 s](https://romantrnt.github.io/object-tracking/lab.html?lang=ru&trial=visits-first&k=399) · [wire.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/wire.py) · [DP-001/parity.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DP-001/parity.csv)
+
+<a id="capacity"></a>
+
+## [78 · Хватит ли одной системы на двоих?](https://romantrnt.github.io/object-tracking/?lang=ru#capacity)
+
+Зафиксируйте период 40 мс для парного и одиночного расписания. Проверьте точное совпадение 16 потоков и двух порядков обхода. Перед расчётом числа дальностей в секунду объедините записи одного обмена на двух концах. [Полёты MILUV](https://arxiv.org/abs/2504.14376) проверяют метод подсчёта на реальных логах. Ёмкость системы в комнате ещё нужно измерить.
+
+[MILUV](https://doi.org/10.25452/figshare.plus.28386041.v1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [MT-002/transactions.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MT-002/transactions.csv)
+
+<a id="assignment"></a>
+
+## [79 · Верный ID на чужом приборе](https://romantrnt.github.io/object-tracking/?lang=ru#assignment)
+
+Поменяйте коды местами на 1,33 с при пересечении. Отделяйте стёртый код от допустимого кода чужого тела. Затем сравните независимое подтверждение по развёртке с общей подменой двух привязок. Сначала посчитайте чужие **входные** наблюдения, затем оцените кончик на выходе. Одного корректного адреса недостаточно.
+
+[4.27 s](https://romantrnt.github.io/object-tracking/lab.html?lang=ru&trial=identity-swap&k=427) · [corroborate.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/corroborate.py) · [DC-002/streams.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DC-002/streams.csv)
+
+<a id="deadline"></a>
+
+## [80 · Поза к моменту показа](https://romantrnt.github.io/object-tracking/?lang=ru#deadline)
+
+Сравните оба прогноза с одной и той же позой в момент показа. На горизонте 10 мс доступны 30 528 свежих ответов на 51 136 запросов. В отдельной модели очереди учтено измеренное время обработки. Сверьте P50, P95 и P99 в `finish` с совместной доставкой в `cpu`. Развёртка проектора не измерялась.
+
+[delivery.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/delivery.py) · [DT-001/latency.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DT-001/latency.csv) · [DX-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DX-001/summary.csv)
+
+<a id="veto"></a>
+
+## [81 · Когда прервать штрих?](https://romantrnt.github.io/object-tracking/?lang=ru#veto)
+
+Идеальному индикатору заранее известны интервалы перекрытия. Все девять ошибок первой серии возникли позже. В новой серии при точной привязке задержка ещё на 20 мс отсекает 875 верных точек. Из 102 272 запросов в присутствии прибора прошли 60 160, пропущены 42 112. Ноль ошибок среди выданных точек не подтверждает требование на всё время.
+
+[cue_pair.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/cue_pair.py) · [PC-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/PC-001/summary.csv) · [GR-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/GR-001/summary.csv)
+
+<a id="registration"></a>
+
+## [82 · Где начало координат комнаты?](https://romantrnt.github.io/object-tracking/?lang=ru#registration)
+
+Используйте одинаковые возмущения для двух четвёрок. В 4096 повторах сравните невязку подгонки со сдвигом в 27 отдельных точках. Общий перенос опор на 30 мм сохраняет согласие приборов. Проверьте систему координат независимыми точками. См. [Fitzpatrick, West и Maurer](https://doi.org/10.1109/42.736021).
+
+[registration.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/registration.py) · [GH-001/registration.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/GH-001/registration.csv) · [GR-001/expected.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/GR-001/expected.csv)
+
+<a id="bench"></a>
+
+## [83 · Четыре точки на стенде](https://romantrnt.github.io/object-tracking/?lang=ru#bench)
+
+Переберите 4845 четвёрок гнёзд. Для каждого из 120 файлов найдите поворот без отражения и перенос. Измерьте ошибку на остальных 16 гнёздах. Наборы используют одни и те же измерения. Число четвёрок нельзя считать числом независимых испытаний. [Браузерный расчёт](../web/geometry.js) и Python получают одни и те же координаты.
+
+[Federico Salerno · v2](https://doi.org/10.17632/jxww2xj2dr.2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [4 / 20](https://romantrnt.github.io/object-tracking/lab.html?lang=ru#fixture) · [allsets.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/metrology/allsets.py) · [TG-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/TG-001/summary.csv)
+
+<a id="clearance"></a>
+
+## [84 · Есть ли место для стержня?](https://romantrnt.github.io/object-tracking/?lang=ru#clearance)
+
+До добавки на зазор радиус рукоятки равен 10 мм, стержня — 1,25 мм. Для 10° сравните добавки 0, 0,25 и 0,5 мм. Выбор только по точности включает гнездо 27, где даже вертикальный держатель пересекает поверхность. Проверена расчётная форма держателя на номинальной сетке. Нагрузка и износ не измерялись.
+
+[Federico Salerno · v2](https://doi.org/10.17632/jxww2xj2dr.2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [10°](https://romantrnt.github.io/object-tracking/lab.html?lang=ru&points=9-21-28-32&margin=0.25&cone=10#fixture) · [margin.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/metrology/margin.py) · [TR-001/robust.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/TR-001/robust.csv)
+
+<a id="symbols"></a>
+
+## [85 · Видит ли камера оба кода?](https://romantrnt.github.io/object-tracking/?lang=ru#symbols)
+
+Сохраните оптику, фазу растра, траектории и детектор внутри сравнения. Поменяйте местами коды на ближней и дальней траекториях и повторите без второго тела. Считайте чтения и ошибки ID. Утрата кода остаётся пропуском, даже когда второй код виден.
+
+[Wang & Olson](https://doi.org/10.1109/IROS.2016.7759617) · [OpenCV](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) · [MC-001/contrast.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MC-001/contrast.csv)
+
+<a id="exposure"></a>
+
+## [86 · Пока открыт затвор](https://romantrnt.github.io/object-tracking/?lang=ru#exposure)
+
+Используйте синхронную модель экспозиции и стереобазу 2 м. По каждой конфигурации считайте все 400 кадров приборов, включая неудачные пары. Сравните исходные углы, уточнение границ и подгонку всего рисунка. Оценка на момент съёмки исключает время обработки. При подгонке известна геометрия метки.
+
+[Kallwies et al.](https://doi.org/10.1109/ICRA40945.2020.9197427) · [photo.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/markers/photo.py) · [MF-001/scores.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MF-001/scores.csv)
+
+<a id="defocus"></a>
+
+## [87 · Расфокусировка и движение](https://romantrnt.github.io/object-tracking/?lang=ru#defocus)
+
+При одинаковой задержке сравните фиксированную ширину края с подбираемой. Разделите расфокусировку и движение. Затем учтите фактическое время обработки стереопары. В каждом режиме 32 реализации шума используют один видеоряд. Различия между экземплярами камер здесь не измерены.
+
+[focus.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/markers/focus.py) · [XE-003/counts.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/XE-003/counts.csv) · [YA-001/cost.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/YA-001/cost.csv)
+
+<a id="square"></a>
+
+## [88 · Квадрат со стороной 88 мм](https://romantrnt.github.io/object-tracking/?lang=ru#square)
+
+Сначала восстановите каждый угол из пары лучей, затем сравните с номиналом 88 мм. Сопоставьте одинаковые метки обеих методик и сохраните полное число кадров. Во второй записи P95 растёт с 1,401 до 1,445 мм. Улучшение первой серии оказалось непереносимым на эту запись.
+
+[Schubert et al. · TUM VI](https://arxiv.org/abs/1804.06120) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [grid_rays.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/markers/grid_rays.py) · [YG-001/matched.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/YG-001/matched.csv)
+
+<a id="stationary-noise"></a>
+
+## [89 · Две секунды покоя](https://romantrnt.github.io/object-tracking/?lang=ru#stationary-noise)
+
+Оцените перекрывающееся отклонение Аллана на 79 964 381 отсчёте покоя. Отдельно изменяйте ограничение на наклон и момент калибровки. В начале интегрирования кинематическое состояние задано точно. Локальная калибровка требует десяти предыдущих секунд подтверждённого покоя. При этих условиях P95 пика за две секунды равен 8,30 мм.
+
+[Schubert et al. · TUM VI](https://arxiv.org/abs/1804.06120) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [AV-001/fit.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/AV-001/fit.csv) · [BA-001/stats.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/BA-001/stats.csv)
+
+<a id="bearings"></a>
+
+## [90 · Чего не даёт одно направление?](https://romantrnt.github.io/object-tracking/?lang=ru#bearings)
+
+Вертикальный луч в покое не различает поворот вокруг вертикали. При ±1° отметки расходятся на 174,55 мм. Для зашумлённых направлений зафиксируйте центр и четыре замера в двух группах. Меняйте угол между группами. Это проверка прямых путей. [Wi-Drone](https://doi.org/10.1145/3498361.3538936) дополнительно использует активную решётку и отражения.
+
+[Markley](https://ntrs.nasa.gov/citations/19990052720) · [directions.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/directions.py) · [BR-001/bearings.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/BR-001/bearings.csv)
+
+<a id="echoes"></a>
+
+## [91 · Два отражения без имени](https://romantrnt.github.io/object-tracking/?lang=ru#echoes)
+
+Поменяйте местами физические ID, сохранив подписанные записи IMU. На каждом канале сравните неупорядоченные пары длин и доплеровских сдвигов. Даже при восьми приёмниках различимые пути допускают обе привязки. Предполагается одновременный вход без начальной позиции. Надёжная исходная привязка меняет постановку.
+
+[Widar2.0](https://doi.org/10.1145/3210240.3210314) · [Widar3.0](https://doi.org/10.1145/3307334.3326081) · [BR-001/anonymous.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/BR-001/anonymous.csv)
+
+<a id="actions"></a>
+
+## [92 · Что переносится в другую комнату?](https://romantrnt.github.io/object-tracking/?lang=ru#actions)
+
+Оцените одни и те же 2236 клипов в двух случаях. Исключите повторы, затем одновременно исключите площадку и участника. Обучайте преобразование заново на каждой обучающей части. Сравните деревья, MiniRocket и перемешивание времени. Результат 55,55% относится к семи действиям. В записях нет разметки кончика, луча или момента потери оптики.
+
+[Wen et al.](https://doi.org/10.1016/j.adhoc.2026.104192) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [MiniRocket](https://doi.org/10.1145/3447548.3467231) · [SQ-001/scores.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/SQ-001/scores.csv)
+
+### Какие результаты относятся к Wi-Fi?
+
+**Разные приборы.** [Wi-Vi](https://people.csail.mit.edu/fadel/papers/wivi-paper.pdf) использует синхронные программно определяемые радиосистемы для обнаружения движения и подсчёта людей. [RF-Pose](https://doi.org/10.1109/CVPR.2018.00768) оценивает суставы по сигналу отдельного радара FMCW. [Person-in-WiFi](https://openaccess.thecvf.com/content_ICCV_2019/papers/Wang_Person-in-WiFi_Fine-Grained_Person_Perception_Using_WiFi_ICCV_2019_paper.pdf) и [DensePose From WiFi](https://arxiv.org/abs/2301.00250v1) используют измерения канала Wi-Fi и разметку по изображению. Их исходные данные пересекаются. В препринте DensePose при смене обстановки показатель поверхности без маски падает с 45,3 до 25,4 dpAP. Это безразмерная оценка.
+
+**Что проверено.** [SenseFi](https://pmc.ncbi.nlm.nih.gov/articles/PMC10028433/), [CSI-Bench](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7c68372b3d39e8d7a093eb2edaaad87-Abstract-Datasets_and_Benchmarks_Track.html) и [Widar3.0](https://doi.org/10.1145/3307334.3326081) помогают построить проверку переноса. Для опыта с действиями использованы записи [ESP-Fi HAR](https://github.com/AutoSmartGroup/ESP-Fi-HAR/tree/c8bf6aa0d680fa02695c85a82b05e79b3ebb10c4). Локализация и пустая комната на с. 75–76 проверены по ESPARGOS. Для управления штрихом отдельно проверены два предельных случая. На с. 81 точно известно время перекрытия, на с. 91 известны точные пути сигнала без подписей.
+
+**Запись и приложения.** [Intel 5300 CSI Tool](https://dhalperi.github.io/linux-80211n-csitool/installation.html), [Nexmon CSI](https://github.com/seemoo-lab/nexmon_csi/blob/master/README.md#L9-L14) и [esp-csi](https://github.com/espressif/esp-csi/tree/8633d67152db2808f141cc1595970aa9cf406045) выдают разные данные канала на совместимом оборудовании. [ESPectre](https://github.com/francescopace/espectre/blob/9da5532bdbd8885b368ab5c7f4316e9329417207/README.md) и [RuView](https://github.com/ruvnet/RuView/blob/ac573401e290f894bae13bf01d4b7cbda71b5995/README.md) показывают прикладные интерфейсы. До сравнения проверьте микросхему, прошивку, поток пакетов, часы и независимую разметку. Драйверы в этом опыте не запускались. Визуализация скелета не использовалась как эталон.

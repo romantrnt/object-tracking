@@ -4,7 +4,9 @@
 
 物体在 10 × 10 × 3 米的房间内运动。估计房间坐标系中的物体原点、完整姿态、沿物体 +Y 轴偏移 180 毫米的实体尖端以及指向 Y = 10 米墙面的射线。**尖端在每个请求时刻均须满足 20 毫米的误差上限。新增试验单独检验物体原点在房间中绝对位置误差的 20 毫米上限。** 缺失输出不能算作全程通过。95% 的时间占比、超过 100 毫米的偏差和墙面 50 毫米阈值只用于补充分析。较小的均方根误差和 P95 都不能证明满足最大误差要求。
 
-**复现。** 按[构建说明](../README.zh-CN.md)在项目根目录运行 `sh docs/reproduce.sh`。单项计算使用[指定版本的 Python 软件包](requirements.txt)。第 60、70–71 和 73–76 页使用公开实测记录。其余图示使用模型或接口示例。标准构建读取注明来源的紧凑表格。下方可选命令可从公开存档重新生成输入。评分无需连接设备或访问网络。
+**两路独立输出。** 每台设备分配固定地址。单机对照时保留另一台的空时隙。交叉时同时核对每次观测的归属与输出标识。按设备分别统计在场请求、输出、错误及未输出次数。即使数值准确，发给错误设备也算失败。双机模拟使用独立的时序。首页模拟器的四个频率仅用于单条轨迹。
+
+**复现。** 按[构建说明](../README.zh-CN.md)在项目根目录运行 `sh docs/reproduce.sh`。单项计算使用[指定版本的 Python 软件包](requirements.txt)。第 60、70–71、73–76、78、83–84、88–89 和 92 页使用公开实测记录。第 80 和 87 页在模拟队列中另用本地处理时间。标准构建读取注明来源的紧凑表格。下方可选命令可从公开存档重新生成输入。评分无需连接设备或访问网络。
 
 ```sh
 python docs/boundaries.py
@@ -225,3 +227,148 @@ PYTHONPATH=data/parser/generated python docs/passive_import.py data/array
 ```
 
 构建前切回报告环境，再次运行 `python docs/order.py` 和 `python docs/radio_checks.py`。[阵列导入脚本](passive_import.py)检查记录 CRC、维度和类型。浮点舍入与不同平台的线性代数实现可能改变靠近阵列的拟合点。除文件哈希外，还应比较距离和判定结果。JSON、图示、PDF 与网页中的派生数据均保留所引数据集条款。未附原始数据包或论文全文。
+
+<a id="visits"></a>
+
+## [77 · 一面墙，两台设备](https://romantrnt.github.io/object-tracking/?lang=zh#visits)
+
+[打开回放](https://romantrnt.github.io/object-tracking/lab.html?lang=zh&trial=visits-first&k=399)或[选择四个点](https://romantrnt.github.io/object-tracking/lab.html?lang=zh#fixture)。[导出脚本](room_trials.py)检查 [32 张表](room_trials.json)及其[长格式 CSV](room_trials.csv)。在出版目录根部运行以下命令，可对照独立的 [research 分支](https://github.com/romantrnt/object-tracking/tree/bd62a004e52d2f9e13fe5d1e7745581ef6edb8fd)中 48 份已校验的输入文件。常规构建不需要额外克隆。原始存档和条件见[数据与许可](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/DATA.md)。
+
+```sh
+python3 docs/room_trials.py
+git clone --branch research --single-branch https://github.com/romantrnt/object-tracking.git ../object-tracking-research
+git -C ../object-tracking-research switch --detach bd62a004e52d2f9e13fe5d1e7745581ef6edb8fd
+python3 docs/room_trials.py --results ../object-tracking-research/vault/lab/results
+```
+
+每个地址单独维护入场编号与序号。检查位姿时刻、最后一次光学观测时刻及各分量标志。在 `visits-first` 中从第 399 帧步进至 400 帧。3.99 秒时 OT-17 续画第 2 笔，OT-42 不发坐标。4.00 秒时只有 OT-42 开始第 3 笔。对照[协议测试](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/test_wire.py)与 [14 组记录](replay.csv)。30 和 80 毫秒阈值属于本试验策略。
+
+[3.99 s](https://romantrnt.github.io/object-tracking/lab.html?lang=zh&trial=visits-first&k=399) · [wire.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/wire.py) · [DP-001/parity.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DP-001/parity.csv)
+
+<a id="capacity"></a>
+
+## [78 · 两台设备能共用房间设施吗？](https://romantrnt.github.io/object-tracking/?lang=zh#capacity)
+
+双机与单机调度均采用相同的 40 毫秒周期。对 16 路结果和两种遍历顺序做精确对照。先合并两端记录的同一次通信，再计算每秒测距次数。[MILUV 飞行数据](https://arxiv.org/abs/2504.14376)用于核对计数方法。实际控制器容量仍需实测。
+
+[MILUV](https://doi.org/10.25452/figshare.plus.28386041.v1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [MT-002/transactions.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MT-002/transactions.csv)
+
+<a id="assignment"></a>
+
+## [79 · ID 正确，设备却错了](https://romantrnt.github.io/object-tracking/?lang=zh#assignment)
+
+交叉时交换编码 1.33 秒。区分无法读取和读到另一设备的合法编码。第二组试验比较独立识别的扫描观测与两路同时出错的情况。先统计**输入**错配，再评价输出尖端。仅凭合法地址无法发现调换。
+
+[4.27 s](https://romantrnt.github.io/object-tracking/lab.html?lang=zh&trial=identity-swap&k=427) · [corroborate.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/corroborate.py) · [DC-002/streams.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DC-002/streams.csv)
+
+<a id="deadline"></a>
+
+## [80 · 显示时刻的位姿](https://romantrnt.github.io/object-tracking/?lang=zh#deadline)
+
+将两种预测与同一显示时刻的真值对照。10 毫秒试验在 51,136 次请求中取得 30,528 次当前输出。另用实测处理时间驱动模拟队列。把 `finish` 中的 P50、P95 和 P99 与 `cpu` 的同时交付数一起读。两者均未计入投影扫描。
+
+[delivery.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/delivery.py) · [DT-001/latency.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DT-001/latency.csv) · [DX-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DX-001/summary.csv)
+
+<a id="veto"></a>
+
+## [81 · 何时应停笔？](https://romantrnt.github.io/object-tracking/?lang=zh#veto)
+
+理想指示器预先知道遮挡区间。首组九次错误都发生在其关闭之后。新一组使用精确配准，再等 20 毫秒会舍弃 875 个正确点。在场的 102,272 次请求中有 60,160 次输出，42,112 次未输出。已发结果零错误仍未达到全时目标。
+
+[cue_pair.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/cue_pair.py) · [PC-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/PC-001/summary.csv) · [GR-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/GR-001/summary.csv)
+
+<a id="registration"></a>
+
+## [82 · 房间原点在哪里？](https://romantrnt.github.io/object-tracking/?lang=zh#registration)
+
+对两组四点布局施加相同扰动。用 4,096 次抽样比较拟合残差与 27 个独立目标的位移。所有控制点共同平移 30 毫米时两台设备仍能一致。应当用独立控制点验证坐标系。参见 [Fitzpatrick、West 与 Maurer](https://doi.org/10.1109/42.736021)。
+
+[registration.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/registration.py) · [GH-001/registration.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/GH-001/registration.csv) · [GR-001/expected.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/GR-001/expected.csv)
+
+<a id="bench"></a>
+
+## [83 · 台架上的四个点](https://romantrnt.github.io/object-tracking/?lang=zh#bench)
+
+枚举全部 4,845 种四点组合。对 120 个文件分别拟合不含反射的旋转和平移，用其余 16 个点评分。组合复用测量数据，因此组合数不能当成独立试验数。[浏览器求解器](../web/geometry.js)与 Python 使用相同坐标。
+
+[Federico Salerno · v2](https://doi.org/10.17632/jxww2xj2dr.2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [4 / 20](https://romantrnt.github.io/object-tracking/lab.html?lang=zh#fixture) · [allsets.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/metrology/allsets.py) · [TG-001/summary.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/TG-001/summary.csv)
+
+<a id="clearance"></a>
+
+## [84 · 探杆会碰到夹具吗？](https://romantrnt.github.io/object-tracking/?lang=zh#clearance)
+
+初始握柄半径 10 毫米，杆半径 1.25 毫米。倾角 10° 时比较 0、0.25 和 0.5 毫米的径向余量。仅按精度选点会选中 27 号孔，竖直握柄也与标称表面相交。此处把假设握柄与夹具网格比较，尚未测试受力及磨损。
+
+[Federico Salerno · v2](https://doi.org/10.17632/jxww2xj2dr.2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [10°](https://romantrnt.github.io/object-tracking/lab.html?lang=zh&points=9-21-28-32&margin=0.25&cone=10#fixture) · [margin.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/metrology/margin.py) · [TR-001/robust.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/TR-001/robust.csv)
+
+<a id="symbols"></a>
+
+## [85 · 相机能读出两个编码吗？](https://romantrnt.github.io/object-tracking/?lang=zh#symbols)
+
+每组对照固定内参、栅格相位、轨迹与检测器。交换远近路径上的编码，再移走第二台作对照。统计读出数与错误标识数。另一编码可见也不能填补本设备的缺失。
+
+[Wang & Olson](https://doi.org/10.1109/IROS.2016.7759617) · [OpenCV](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) · [MC-001/contrast.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MC-001/contrast.csv)
+
+<a id="exposure"></a>
+
+## [86 · 快门开启期间](https://romantrnt.github.io/object-tracking/?lang=zh#exposure)
+
+模拟同步曝光并固定 2 米基线。每种配置统计 400 个设备帧，保留立体匹配失败的样本。比较原始角点、边缘优化和整体图案拟合。采集时刻的评分不含计算开销。图案拟合已知标记几何。
+
+[Kallwies et al.](https://doi.org/10.1109/ICRA40945.2020.9197427) · [photo.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/markers/photo.py) · [MF-001/scores.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MF-001/scores.csv)
+
+<a id="defocus"></a>
+
+## [87 · 离焦与运动](https://romantrnt.github.io/object-tracking/?lang=zh#defocus)
+
+在相同延时下比较固定与拟合边缘宽度，分开评估失焦和运动。再按实测双目处理时间计费。每个条件的 32 组噪声共用一个图像序列，无法估计不同相机之间的变异。
+
+[focus.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/markers/focus.py) · [XE-003/counts.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/XE-003/counts.csv) · [YA-001/cost.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/YA-001/cost.csv)
+
+<a id="square"></a>
+
+## [88 · 边长 88 毫米的方形](https://romantrnt.github.io/object-tracking/?lang=zh#square)
+
+先独立三角化各角点，再与标称 88 毫米边长比较。匹配两种算法共同检出的双目标记并保留总帧数。第二段记录中 P95 从 1.401 增至 1.445 毫米，第一段的改进无法直接推广。
+
+[Schubert et al. · TUM VI](https://arxiv.org/abs/1804.06120) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [grid_rays.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/markers/grid_rays.py) · [YG-001/matched.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/YG-001/matched.csv)
+
+<a id="stationary-noise"></a>
+
+## [89 · 静止两秒](https://romantrnt.github.io/object-tracking/?lang=zh#stationary-noise)
+
+对全部 79,964,381 个静止样本计算重叠 Allan 偏差。分开改变斜率约束和标定时刻。积分试验的运动学初值精确已知，局部标定还需此前十秒确定静止。在这些条件下，两秒峰值的 P95 为 8.30 毫米。
+
+[Schubert et al. · TUM VI](https://arxiv.org/abs/1804.06120) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [AV-001/fit.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/AV-001/fit.csv) · [BA-001/stats.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/BA-001/stats.csv)
+
+<a id="bearings"></a>
+
+## [90 · 一个方向缺少什么信息？](https://romantrnt.github.io/object-tracking/?lang=zh#bearings)
+
+静止时竖直视线对偏航不敏感。±1° 的两个姿态使落点相隔 174.55 毫米。加入噪声后固定中心，把四次观测分为两组，仅改变夹角。此处只考察直达路径。[Wi-Drone](https://doi.org/10.1145/3498361.3538936)还利用主动阵列及反射路径。
+
+[Markley](https://ntrs.nasa.gov/citations/19990052720) · [directions.py](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/directions.py) · [BR-001/bearings.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/BR-001/bearings.csv)
+
+<a id="echoes"></a>
+
+## [91 · 两个无名回波](https://romantrnt.github.io/object-tracking/?lang=zh#echoes)
+
+交换两台实物的名称并保留有标识的 IMU 流，逐链路比较无序的路径长度与多普勒对。即使八个接收端能区分路径，仍允许两种身份分配。这里假设同时入场且无先验。可靠的初始绑定会改变问题。
+
+[Widar2.0](https://doi.org/10.1145/3210240.3210314) · [Widar3.0](https://doi.org/10.1145/3307334.3326081) · [BR-001/anonymous.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/BR-001/anonymous.csv)
+
+<a id="actions"></a>
+
+## [92 · 换一个房间还能识别吗？](https://romantrnt.github.io/object-tracking/?lang=zh#actions)
+
+对同一批 2,236 段记录分别留出重复试次和同时留出人员与地点。每一折只在训练集拟合变换。对比树模型、MiniRocket 与时间打乱的记录。55.55% 对应七类动作。数据未标注尖端、射线或光学失效时刻。
+
+[Wen et al.](https://doi.org/10.1016/j.adhoc.2026.104192) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [MiniRocket](https://doi.org/10.1145/3447548.3467231) · [SQ-001/scores.csv](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/SQ-001/scores.csv)
+
+### 如何区分 Wi-Fi 证据？
+
+**测量装置不同。** [Wi-Vi](https://people.csail.mit.edu/fadel/papers/wivi-paper.pdf) 使用同步软件无线电检测运动并计数。[RF-Pose](https://doi.org/10.1109/CVPR.2018.00768) 用专用 FMCW 雷达估计人体关键点。[Person-in-WiFi](https://openaccess.thecvf.com/content_ICCV_2019/papers/Wang_Person-in-WiFi_Fine-Grained_Person_Perception_Using_WiFi_ICCV_2019_paper.pdf) 和 [DensePose From WiFi](https://arxiv.org/abs/2301.00250v1) 使用 Wi-Fi 信道信息和视觉监督，数据来源有重叠。DensePose 预印本的未掩膜表面指标在跨布局测试中从 45.3 降至 25.4 dpAP。该指标没有长度单位。
+
+**测试范围。** [SenseFi](https://pmc.ncbi.nlm.nih.gov/articles/PMC10028433/)、[CSI-Bench](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f7c68372b3d39e8d7a093eb2edaaad87-Abstract-Datasets_and_Benchmarks_Track.html) 和 [Widar3.0](https://doi.org/10.1145/3307334.3326081) 用于设计迁移测试。动作实验使用 [ESP-Fi HAR](https://github.com/AutoSmartGroup/ESP-Fi-HAR/tree/c8bf6aa0d680fa02695c85a82b05e79b3ebb10c4) 记录。第 75–76 页的位置与空房试验使用 ESPARGOS。第 81 和 91 页分别考察两种极限情况：完全准确的遮挡报警，以及路径完全已知但身份未知的回波。
+
+**采集与应用。** [Intel 5300 CSI Tool](https://dhalperi.github.io/linux-80211n-csitool/installation.html)、[Nexmon CSI](https://github.com/seemoo-lab/nexmon_csi/blob/master/README.md#L9-L14) 和 [esp-csi](https://github.com/espressif/esp-csi/tree/8633d67152db2808f141cc1595970aa9cf406045) 在支持的设备上导出不同的信道记录。[ESPectre](https://github.com/francescopace/espectre/blob/9da5532bdbd8885b368ab5c7f4316e9329417207/README.md) 和 [RuView](https://github.com/ruvnet/RuView/blob/ac573401e290f894bae13bf01d4b7cbda71b5995/README.md) 展示应用接口。比较前应核对芯片、固件、包速率、时钟和独立标注。未运行这些驱动，也未把显示的骨架用作计量参考。

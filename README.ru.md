@@ -8,9 +8,11 @@
 [![Pages](https://img.shields.io/badge/GitHub_Pages-Live_experiment-386d52?style=flat-square&logo=github)](https://romantrnt.github.io/object-tracking/?lang=ru)
 [![PDF](https://img.shields.io/badge/PDF-EN_%C2%B7_RU_%C2%B7_ZH-946328?style=flat-square)](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf)
 
-Как восстановить положение и ориентацию предмета, если человек закрывает его собой? В комнате 10 × 10 м отслеживаем один рабочий конец и вычисляем, куда он указывает на стене. Проверяем жёсткий критерий. **Ошибка кончика по XYZ не должна превышать 20 мм ни в одном кадре.**
+Два одинаковых прибора входят в комнату 10 × 10 м в любом порядке. Каждый должен работать и один, и в паре. При пересечении важно сохранить свой луч, а при возврате не прервать чужой штрих. Удастся ли удержать **максимальную ошибку каждого кончика по XYZ в пределах 20 мм**, когда обзор закрывает человек или ткань?
 
-[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Техдок, 76 страниц](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
+[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Отчёт, 92 страницы](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
+
+[**Посмотреть оба потока**](https://romantrnt.github.io/object-tracking/lab.html?lang=ru&trial=visits-first&k=399) · [Выбрать четыре точки привязки](https://romantrnt.github.io/object-tracking/lab.html?lang=ru#fixture) · [Лаборатория и Obsidian](https://github.com/romantrnt/object-tracking/tree/research)
 
 ![Расположение девяти узлов](docs/figures/room-RU.png)
 
@@ -40,8 +42,31 @@
 | Какие ошибки пропустит запрет? | [Возврат](https://romantrnt.github.io/object-tracking/?lang=ru#reentry) | [72](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=72) | [reentry.csv](docs/reentry.csv) |
 | Сохранится ли детекция при смене антенны? | [Смена линии](https://romantrnt.github.io/object-tracking/?lang=ru#channel) | [73–74](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=73) | [links-csi.csv](docs/links-csi.csv) |
 | Где Wi-Fi найдёт цель в пустой комнате? | [Четыре решётки](https://romantrnt.github.io/object-tracking/?lang=ru#prism) | [75–76](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=75) | [prism.csv](docs/prism.csv) |
+| Если вернулся только один прибор? | [Пересечение и возврат](https://romantrnt.github.io/object-tracking/?lang=ru#visits) | [77–81](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=77) | [replay.csv](docs/replay.csv) |
+| Как далеко переносится ошибка привязки? | [Комната и стенд](https://romantrnt.github.io/object-tracking/?lang=ru#registration) | [82–84](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=82) | [room_trials.csv](docs/room_trials.csv) |
+| Прочтёт ли камера обе метки в движении? | [Выдержка и масштаб](https://romantrnt.github.io/object-tracking/?lang=ru#symbols) | [85–88](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=85) | [room_trials.csv](docs/room_trials.csv) |
+| Что известно через две секунды без обзора? | [Смещение и направление](https://romantrnt.github.io/object-tracking/?lang=ru#stationary-noise) | [89–90](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=89) | [room_trials.csv](docs/room_trials.csv) |
+| Кому принадлежит отражение сигнала? | [Привязка и перенос](https://romantrnt.github.io/object-tracking/?lang=ru#echoes) | [91–92](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=91) | [room_trials.csv](docs/room_trials.csv) |
 
 [Цитирование](CITATION.cff) · [Методика физических измерений](docs/fieldwork.md) · [Методики, данные и лицензии](docs/bounds.ru.md)
+
+## Чей штрих продолжается на 3,99 с?
+
+Камера снова видит OT-42. Внутренняя оценка кончика в модели ошибается на 22,65 мм. Получателю приходит `unavailable` без координат. В 4,00 с начинается новый штрих с ошибкой 6,62 мм. **OT-17 продолжает рисовать.** Перейдите на один кадр вперёд в [записи](https://romantrnt.github.io/object-tracking/lab.html?lang=ru&trial=visits-first&k=399) и сравните оба сообщения. Решение принято по истории наблюдений. Истинную траекторию использует только проверка.
+
+![Две независимые шкалы времени и повторный вход](docs/figures/visits-RU.png)
+
+В [проверенном формате](https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/wire.py) передаются постоянный `device_id`, номер входа, порядковый номер и время позы. Для каждого прибора отдельно проверяются центр, ориентация, кончик, ось и точка на стене. Прогноз `predicted` можно показать в предпросмотре. Для штриха нужны статус `current`, допустимое пересечение и нажатая кнопка. Опоздавший пакет прошлого входа не возобновит линию. На с. 15 и 22 приведён пример передачи состояний по OSC.
+
+В **16 сравнениях с одиночной работой** при тех же слотах потоки совпали точно. Правильный адрес ещё не доказывает принадлежность измерения. В [опыте с подменой](https://romantrnt.github.io/object-tracking/?lang=ru#assignment) согласованная ошибка двух каналов пропустила по 66 чужих наблюдений на прибор. Для проверки на железе нужны независимые эталонные метки, замер пропускной способности радио и камер, обмер комнаты и время фактического показа.
+
+### Проверка привязки
+
+Ещё 20 мс ожидания после разрыва сократили число ошибок с 21 на 61 056 выданных результатов до нуля на 60 160. Цена — 875 потерянных верных ответов. При общем сдвиге опорных координат на 30 мм **60 154 из тех же 60 160** выходят за допуск. На [стенде](https://romantrnt.github.io/object-tracking/lab.html?lang=ru#fixture) можно пересчитать привязку по 120 файлам измерений и проверить её на остальных 16 точках. Стенд проверяет локальную геометрию. Опыт с двумя приборами выполнен в модели.
+
+![Проверка привязки](docs/figures/registration-RU.png)
+
+Откройте [Start Here](https://github.com/romantrnt/object-tracking/blob/research/vault/Start%20Here.md) в [ветке research](https://github.com/romantrnt/object-tracking/tree/research). Внутри vault связаны журнал, исполняемые тетради, сцены MuJoCo, записи Rerun и [указатель источников](https://github.com/romantrnt/object-tracking/blob/research/vault/Evidence/Sources.md). В [методике](docs/bounds.ru.md#visits) описана сверка 48 входных файлов с опубликованными таблицами. В опыте на Rust ниже разбирается одна траектория.
 
 ## Что происходит между двумя пакетами UWB?
 
@@ -229,13 +254,15 @@
 
 Положение опорной точки **C** и поворот **R** определяют кончик **P = C + Rr**, где **r** измеряют при калибровке. Поверните предмет [вокруг продольной оси](https://romantrnt.github.io/object-tracking/?lang=ru#geometry). Боковая метка перемещается, а луч сохраняет направление. Ошибка направления в 1° на расстоянии 2 м даёт около 35 мм промаха при перпендикулярном наведении.
 
-[Опоздавшую поправку](https://romantrnt.github.io/object-tracking/?lang=ru#timing) применяют к состоянию на момент замера. Затем повторяют записанные шаги IMU до настоящего времени. Прогноз к моменту показа и сглаживание штриха выполняют отдельно. При возобновлении вывода нужен новый штрих. Пример передачи в TouchDesigner по OSC описан на стр. 22. Симулятор воспроизводит поток данных программно. Для подключения физических датчиков нужны их драйверы.
+[Опоздавшую поправку](https://romantrnt.github.io/object-tracking/?lang=ru#timing) применяют к состоянию на момент замера. Затем повторяют записанные шаги IMU до настоящего времени. Прогноз к моменту показа и сглаживание штриха выполняют отдельно. При возобновлении вывода нужен новый штрих. Пример передачи в TouchDesigner по OSC описан на с. 15 и 22. Симулятор воспроизводит поток данных программно. Для подключения физических датчиков нужны их драйверы.
 
 ## Как повторить
 
 Скачайте репозиторий и откройте [dist/index.html](dist/index.html) локально. Клавиша пробела останавливает сцену. Нажмите на время события, скопируйте ссылку или скачайте CSV со всеми 6001 отсчётами. В [журнале](docs/events.json) единица индекса равна 2 мс, −1 означает отсутствие события.
 
-Для пересборки нужны Rust, Node.js и Python 3. [Протокол измерений](docs/fieldwork.md) описывает независимый эталон, проверку углов и погрешность часов. [Полный обзор с фотографиями оборудования и статьями](README.md) дополняет [библиографию](sources.json).
+Для просмотра сообщений и пересчёта привязки откройте [dist/lab.html](dist/lab.html) без подключения к сети. Сверить данные можно командой `python3 docs/room_trials.py`.
+
+Для пересборки нужны Rust, Node.js и Python 3. [Протокол измерений](docs/fieldwork.md) описывает независимый эталон, проверку углов и погрешность часов. [Обзор со схемами и разбором статей](README.md) дополняет [библиографию](sources.json).
 
 ```sh
 rustup target add wasm32-unknown-unknown

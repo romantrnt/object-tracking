@@ -4,12 +4,12 @@
 3|Position, orientation and the intersection|物体的位置、姿态
 4|of a pointing ray with a surface|以及指向射线与表面的交点
 5|Nine observation nodes in a 10 × 10 m room|10 米见方房间内的九个观测节点
-6|How does accuracy change when a moving object leaves the field of view? A reproducible numerical study of tip position, axis direction and projection onto a wall.|当运动物体离开视野时，精度会怎样变化？本研究通过可复现的数值实验分析尖端位置、轴向和墙面投影。
+6|Two instruments share a room. Can each keep its identity, tip and wall mark when the view breaks, the paths cross or one instrument returns?|两个设备共用一个房间。当视线中断、路径交叉或设备重新进入时，能否保持各自的身份、尖端坐标与墙面落点？
 7|December 2026|2026 年 12 月
 8|What must be measured?|需要测量什么？
-9|A handheld controller has one working end. A ray begins there and points along the long axis. The opposite end is passive. A person walking between the object and the cameras can obscure either end.|手持控制器是一个细长的刚体，只有一端参与交互。射线从工作端出发，沿着长轴向前延伸。另一端不发射射线。有人从摄像头前经过时，两端均可能被遮挡。
+9|Either instrument works alone. Both can move at once. The active tip defines the origin of a ray along the body axis. An obstruction can hide one tip while the other keeps drawing.|两个设备可单独使用，也可同时运动。射线从工作端沿刚体轴线发出。一个设备被挡住时，另一个仍应能继续绘制。
 10|Three independent questions|三个独立的问题
-11|Where is the tip? Which way is the object pointing? Where and when does the projected mark appear? Measure all three. The maximum error of 20 mm applies to the first quantity.|尖端在房间的什么位置？物体朝向何方？投影光点在什么时候出现在墙面的什么位置？三者要分别测量。模型中的最大误差 20 毫米针对第一项。
+11|For each physical ID, measure tip position, direction and wall hit at display time. The 20 mm target is a maximum for the tip. Report gaps and false assignments separately.|按物理设备标识分别评估显示时的尖端位置、指向与墙面落点。20 毫米是尖端最大误差目标。另计无输出时段与身份错配。
 12|Synchronized IR cameras observe active markers. Lighthouse supplies a second optical path. The IMU propagates motion during short gaps and UWB provides a coarse external fix. The 20 mm limit remains unverified under full occlusion.|同步红外相机观察主动标记，Lighthouse 提供第二条光路。短暂遮挡时，惯性传感器推算运动，UWB 给出较粗的外部位置参考。完全遮挡时能否保持在 20 毫米以内，仍需实测。
 13|Reading guide|阅读指南
 14|Geometry|几何
@@ -199,13 +199,13 @@
 209|Predicting the display instant|预测显示时刻的位姿
 210|Extrapolate position and rotation for the remaining display delay. At a sudden reversal the estimate overshoots. Reduce the horizon during braking or uncertainty. Compare any learned predictor with this baseline on unseen users and routes.|按当前线速度和角速度，将位姿外推到预计的显示时刻。突然反向会产生过冲。制动或不确定度增大时缩短预测时间。若使用学习模型，应与简单外推在未见过的用户和路线中比较。
 211|A visualization interface using OSC|以 OSC 为例的可视化接口
-212|The estimator maintains timestamps, history and diagnostics. A renderer consumes the aligned pose. TouchDesigner illustrates how a recorded event can be replayed independently of the sensors.|估计器维护时间戳、历史记录和诊断信息。可视化程序读取对齐后的位姿。以 TouchDesigner 为例，可以独立于传感器回放记录的事件。
+212|Each instrument has its own sequence, stroke and timeout. The example below maps state to OSC. The paired replay on page 77 uses a separate, tested JSON record.|每台设备独立维护序号、笔画与超时。下例说明如何用 OSC 表示状态。第 77 页的双设备回放另行验证 JSON 记录。
 213|IMU and UWB|惯性与 UWB
 214|history and clocks|历史与时钟
 215|ray and stroke|射线与轨迹
 216|input and decision log|输入和决策日志
 217|Message contract [13]|消息格式 [13]
-218|Send one packet per object per tick. In /object/1/pose the address identifies the device. Include sequence number, session seconds and microseconds, tip XYZ in metres, qx, qy, qz, qw, validity, button, stroke number and estimated error in mm. Time refers to the pose in this packet.|每次更新为每个物体发送一个包。地址 /object/1/pose 标识设备。字段依次为序号、从会话开始计的秒和微秒、以米为单位的尖端 XYZ、四元数 qx、qy、qz、qw、有效标志、按钮状态、轨迹编号与毫米误差估计。时间戳必须对应发送的位姿。
+218|Use a permanent ID in the address, e.g. /object/OT-17/pose. Send visit, sequence, pose seconds and microseconds, tip XYZ in metres, qx, qy, qz, qw, state, button, stroke and error in mm. State 0 hides the sample, 1 marks a current pose and 2 a prediction.|用永久标识指定地址，例如 /object/OT-17/pose。依次发送入场编号、序号、位姿时间的秒与微秒、尖端 XYZ（米）、qx、qy、qz、qw、状态、按钮、笔画编号及误差（毫米）。0 代表不可用，1 代表当前位姿，2 代表预测。
 219|Receiver responsibilities|接收端的职责
 220|Use OSC In CHOP and test field order with a known packet. OSC In DAT can help preserve integer timestamps. Discard stale sequence numbers and enforce a timeout. Convert axes, normalize the quaternion and avoid extrapolating an already predicted pose twice.|用 OSC In CHOP 接收，并用已知数据包检查字段类型和顺序。需要精确保留整数时间戳时可以用 OSC In DAT。丢弃过期序号，并设置超时。变换坐标轴、归一化四元数，避免对已有预测再做一次外推。
 221|From ray to pixel|从射线到像素
@@ -331,7 +331,7 @@
 341|Quality|质量
 342|error estimate in mm|估计误差，单位为毫米
 343|Handling lost measurements|测量丢失时的处理
-344|In /object/1/pose use int32 for integer fields and float32 for coordinates, quaternion and error. On loss set validity to zero. If uncertainty is unavailable, use −1 and disable precision mode. Reset sequence tracking on both sides for each session. Enforce a timeout even if no packets arrive.|在 /object/1/pose 中，整数使用 int32，坐标、四元数和误差使用 float32。丢失时将有效标志置零。无法估计误差时填入 −1 并禁用精确模式。会话重启后两端重置序号。接收端超时应主动停止输出。
+344|For /object/OT-17/pose use int32 for counters, time and state, float32 for pose and error. Use −1 for unknown error. Reject old visits and time out each ID separately. Begin a new stroke on return.|在 /object/OT-17/pose 中，计数、时间和状态用 int32，位姿与误差用 float32。未知误差记为 −1。拒收上次入场的数据，各设备单独计时，返回后另起一笔。
 345|Recovering the centre and the hit|恢复中心和交点
 346|From P and q recover C = P − R(q) r and d = R(q) e. For a plane through A with normal n, λ = n · (A − P) / (n · d). A small denominator amplifies errors. Test direction, distance and surface bounds.|接收端通过 P 和 q 计算 C = P − R(q) r 及 d = R(q) e。平面经过 A，法向量为 n，交距 λ = n · (A − P) / (n · d)。分母接近零时，误差会显著放大。必须检查方向、距离和表面边界。
 347|Axis conventions|坐标轴约定

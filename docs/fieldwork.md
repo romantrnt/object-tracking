@@ -2,7 +2,7 @@
 
 ### Define the envelope before testing
 
-Use the same calibrated object in each run. Record the dimensions of the room, working heights, supported speed and angular rate, illumination, simultaneous users and total permitted outage. State how far the working point may be from the wall. Label the 20 mm criterion as a maximum Euclidean tip error. Specify an independent tolerance for the surface hit.
+Calibrate two equivalent units separately. Keep each unit’s mounting and lever arm fixed between its solo and paired runs. Record the dimensions of the room, working heights, supported speed and angular rate, illumination, simultaneous users and total permitted outage. State how far the working point may be from the wall. Label the 20 mm criterion as a maximum Euclidean tip error. Specify an independent tolerance for the surface hit.
 
 ### Reference system
 
@@ -26,6 +26,15 @@ Use the same calibrated object in each run. Record the dimensions of the room, w
 | Identity | Two identical units crossing paths under partial occlusion |
 
 Repeat each relevant cell at the declared speed limits. Randomize the route order, retain a held-out route and log the calibration revision. Test the camera geometry near the floor where overhead coverage may be weakest.
+
+### Two instruments on one clock
+
+1. Give each physical unit an independent reference label outside the tracking system. Record the binding before the first capture. Compare the label at acquisition, association and display. A correctly formatted packet sent to the wrong device counts as a failure.
+2. Run A alone, B alone, both orders of entry, simultaneous entry and simultaneous return. Let each leave and re-enter while the other keeps drawing. Cross the image projections, cover one or both codes, delay a packet from a closed visit and repeat after swapping symbols between bodies.
+3. First leave the absent unit’s slots unused. Then let one unit use every slot to measure the cost of sharing. Log exposure indices, failed decodes, sweep timestamps, distinct radio exchanges, retries, queue depth and the time both outputs become visible. Count a transaction reported at two endpoints only once.
+4. Compare each device with its matched solo reference. Report track swaps, foreign inputs, gaps, restart delay, time until the first valid hit, changes to the uninterrupted stroke and requests where both were correct together. Preserve censored returns and use the full time each unit was present as the denominator. A device absent from the room still needs an explicit end to its last stroke.
+
+Use the [replay](https://romantrnt.github.io/object-tracking/lab.html?lang=en&trial=visits-first&k=399) to test the receiver before connecting hardware. Its records are simulated. Score the real data independently, including errors made by the device identification hardware.
 
 ### Log format
 
