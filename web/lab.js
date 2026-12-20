@@ -7,24 +7,13 @@ for(let [key,opts] of Object.entries(settings))$(key).innerHTML=opts.map(([id,l,
 $('mounts').innerHTML=nodes.map((_,i)=>'<button>N'+(i+1)+'</button>').join('');
 const items=all('h1,h2,h3,p,a,summary,button,span,i,strong,option').filter(el=>!el.children.length&&el.textContent.includes('|')).map(el=>[el,el.textContent.split('|')]);
 const val=k=>+$(k).value,barrierParams=()=>['bx','by','bw','bh'].map(val),unit=Math.PI/180;
-function translate(i){lang=[0,1,2].includes(i)?i:0;i=lang;try{localStorage.setItem('otLanguage',i)}catch{}document.documentElement.lang=['en','ru','zh'][i];document.title='Object Tracking · '+tr('Tracking through occlusion|Трекинг за преградой|遮挡下的空间跟踪');items.forEach(([e,t])=>e.textContent=t[i]);$('flag').innerHTML=icons[i];$('flag').title=['Русский','中文','English'][i];$('flag').setAttribute('aria-label',$('flag').title);$('pdf').href='Object-Tracking-'+['EN','RU','ZH'][i]+'.pdf';all('[data-page]').forEach(a=>a.href=$('pdf').getAttribute('href')+'#page='+a.dataset.page);$('theme').title=night?tr('Light|Светлая|浅色'):tr('Dark|Тёмная|深色');$('theme').setAttribute('aria-label',$('theme').title);cache='';update();diagrams();paint()}
-$('flag').onclick=()=>{
+function translate(i){lang=[0,1,2].includes(i)?i:0;i=lang;document.documentElement.lang=['en','ru','zh'][i];document.title='Object Tracking · '+tr('Tracking through occlusion|Трекинг за преградой|遮挡下的空间跟踪');items.forEach(([e,t])=>e.textContent=t[i]);drawControls(i,night);all('[data-page]').forEach(a=>a.href=$('pdf').getAttribute('href')+'#page='+a.dataset.page);cache='';update();diagrams();paint()}
+const drawControls=readerControls($,()=>{
  const next=(lang+1)%3, u=new URL(location.href);
  translate(next);
  u.searchParams.set('lang',['en','ru','zh'][next]);
  if(u.searchParams.has('scene'))u.searchParams.set('scene',u.searchParams.get('scene').replace(/^[012]_/ ,next+'_'));
  try{history.replaceState(null,'',u.href)}catch{}
-};
-function contents(open){
- $('toc').setAttribute('aria-expanded',String(open));
- $('chapters').classList.toggle('open',open)
-}
-$('toc').onclick=()=>contents($('toc').getAttribute('aria-expanded')!=='true');
-$('chapters').onclick=()=>contents(false);
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&$('toc').getAttribute('aria-expanded')==='true'){
-  contents(false);$('toc').focus()
- }
 });
 function group(key,i){all('#'+key+' button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k))}
 function tab(i){group('sections',i);all('.pane').forEach((e,k)=>e.hidden=k!==i);render()}

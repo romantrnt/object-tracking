@@ -175,7 +175,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
 #slicesMap{height:clamp(222px,26vw,340px)}
 @media(max-width:830px){#slicesMap{height:clamp(212px,63vw,370px)}}
 
-#jumpI,#jumpR{display:block;color:var(--m);font-size:17px;margin-top:6px}
+#jumpI,#jumpR,#jumpT{display:block;color:var(--m);font-size:17px;margin-top:6px}
 #study,.research{border-bottom:1px solid var(--l);scroll-margin-top:40px;padding:48px 2%}
 #study{text-align:center}#study p{max-width:760px;margin:16px auto}#study .books{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
 .research{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);align-items:center;gap:20px 6%}
@@ -193,8 +193,9 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
 @media(max-width:850px){.research,.learnR{display:block}.research,#study{padding:32px 0}.research canvas{margin-top:22px;height:246px}.learnR{margin-top:14px}#figure3,#figure4,#figure6{height:300px}#limits>div.books{margin-top:14px}.choicesR button{font-size:16px;padding:5px 3px}}
 
 #toc{display:none}
-@media(min-width:1051px) and (max-width:1220px){#chapters{gap:15px;font-size:16px}}
-@media(max-width:1050px){
+@media(min-width:1131px) and (max-width:1220px){#chapters{gap:15px;font-size:16px}}
+@media(max-width:1130px){
+ #chapters{display:none}
  header{height:auto;min-height:62px;flex-wrap:wrap;gap:0}
  #toc{display:inline;padding:5px 4px;color:var(--m);font-size:15px}
  #toc[aria-expanded=true]{text-decoration:underline;text-underline-offset:.25em}
@@ -242,7 +243,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
 @media(max-width:850px){.pairS{display:block}.pairS p{min-height:0}.story .choicesR{gap:4px 14px}.story .choicesR button{font-size:16px}#sensor3{height:306px}#sensor4,#roomS{height:234px}.timelineS{gap:5px 12px}}
 @media(max-width:540px){#outTable>*{grid-template-columns:1.25fr 1fr .82fr 1fr 1fr;font-size:14px;gap:2px}#outTable button span:first-child{overflow-wrap:anywhere}.miniClock{gap:9px}#outTable>div{font-size:13px}.timelineS label{font-size:15px}.timelineS label output{font-size:15px}}
 @media(max-width:365px){#outTable>*{font-size:12px}#outTable>div{font-size:11px}}
-@media(min-width:1051px) and (max-width:1220px){#chapters{gap:12px;font-size:15px}}
+@media(min-width:1131px) and (max-width:1220px){#chapters{gap:12px;font-size:15px}}
 
 #rawS{font-variant-numeric:tabular-nums;white-space:pre-wrap;font-size:16px;line-height:1.6;color:var(--d);margin:8px 0 16px}
 
@@ -266,6 +267,10 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
 @media(max-width:430px){.proofQ .chooseQ{grid-template-columns:minmax(0,1fr);gap:5px}.proofQ select{width:100%}.proofQ label{font-size:16px}}
 .proofQ .choicesR button[aria-pressed=true]{transform:scale(1.045)}
 
-.room-links{display:flex;align-items:baseline;justify-content:center;gap:6px 21px;flex-wrap:wrap;max-width:fit-content;border-top:1px solid var(--l);margin:16px auto 0;padding-top:12px;font-size:17px;color:var(--m)}
-.room-links a{color:inherit}
-@media(max-width:580px){.room-links{font-size:16px;gap:8px 16px}}
+/* Keep the title and the language controls together with the longest translation. */
+.brand,.choices,#chapters a{white-space:nowrap}
+@media(min-width:1131px){
+ #chapters{gap:clamp(9px,calc(7vw - 65px),24px)}
+ html[lang=ru] #chapters{gap:clamp(8px,calc(5.5vw - 51px),19px)}
+}
+@media(min-width:1221px) and (max-width:1279px){html[lang=ru] #chapters{font-size:16px}}
