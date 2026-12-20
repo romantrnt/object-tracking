@@ -2,7 +2,7 @@
 
 [[Start Here]] · [[Sources]]
 
-[Interactive study](https://romantrnt.github.io/object-tracking/?lang=en#study)   ·   [Report](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf)   ·   [Русский](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf)   ·   [中文](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf)   ·   [Data and methods](https://github.com/romantrnt/object-tracking/blob/55d8948f153398591bfaacbcddb11201b8139419/docs/bounds.md)
+[Interactive study](https://romantrnt.github.io/object-tracking/?lang=en#study)   ·   [Report](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf)   ·   [Русский](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf)   ·   [中文](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf)   ·   [Data and methods](https://github.com/romantrnt/object-tracking/blob/41bc5e1be083bea48205acc8b1382b198aefabbe/docs/bounds.md)
 
 The first [92-page edition](https://github.com/romantrnt/object-tracking/tree/55d8948f153398591bfaacbcddb11201b8139419) connects a single trajectory to two instruments on the same wall. [[Source record]] identifies the 56-page baseline. The intermediate 76-page edition remains pinned for older comparisons. Each experiment defines its own motion, units and denominator.
 
@@ -31,7 +31,7 @@ At 3.99 s the receiver must leave a gap for OT-42 while OT-17 draws. Advance 10 
 
 ### Offline replay and report files
 
-[Open the local player](../lab/replay/index.html) or download the [complete 92-page edition](https://github.com/romantrnt/object-tracking/tree/55d8948f153398591bfaacbcddb11201b8139419/dist). Use the [release procedure](https://github.com/romantrnt/object-tracking/blob/55d8948f153398591bfaacbcddb11201b8139419/docs/bounds.md#visits) to regenerate the tables. A result in this series belongs to a single experiment, schedule and scoring method.
+[Open the local player](../lab/replay/index.html) or download the [complete 92-page edition](https://github.com/romantrnt/object-tracking/tree/41bc5e1be083bea48205acc8b1382b198aefabbe/dist). Use the [release procedure](https://github.com/romantrnt/object-tracking/blob/41bc5e1be083bea48205acc8b1382b198aefabbe/docs/bounds.md#visits) to regenerate the tables. A result in this series belongs to a single experiment, schedule and scoring method.
 
 ### The 76-page comparison
 

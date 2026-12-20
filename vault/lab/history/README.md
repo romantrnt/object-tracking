@@ -10,7 +10,7 @@ A journal entry is a record of what ran and what changed at the time. It can con
 2. Follow the question to the source files in `development/`. The [change list](development/index.tsv), [publication changes](development/publication.tsv), [service study](development/retention.tsv), [dual study](development/paired.tsv) and [optical experiments](development/marker.tsv) identify incremental changes. A patch is historical evidence, not a patch to apply to this branch.
 3. [OT-001](runs/OT-001/execution.json) records the original failed integration. [OT-002](../provenance/OT-002.json) identifies the later 122-step reconstruction, exact hashes, substitutions and omissions. [The saved execution](../results/execution.json) and [validation report](../results/validation.json) belong to the original numbered run. [This branch's portable plan](../tools/plan.tsv) runs the numerical, browser and notebook stages independently of the original application sessions.
 4. Named extension runs sit beside the portable OT-002 outputs under `results/`. Each experiment records what it used. [The extension index](../provenance/extensions.json) lists their sizes and seals where available. Do not compare new wall-clock timings byte-for-byte.
-5. The `src/`, `tools/` and `experiments/` contain the runnable versions. A `source` folder inside a result identifies a historical snapshot. Its paths and dependencies describe that experiment. Use the portable directories to rerun.
+5. The `src/`, `tools/` and `experiments/` directories contain the runnable versions. A `source` folder inside a result identifies a historical snapshot. Its paths and dependencies describe that experiment. Use the portable directories to rerun.
 
 ## Portability
 

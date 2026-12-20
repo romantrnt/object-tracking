@@ -39,6 +39,12 @@ python3 run.py pair
 
 Use the [projection check](https://github.com/romantrnt/object-tracking/blob/55d8948f153398591bfaacbcddb11201b8139419/docs/bounds.md#visits) to match 48 files to 32 tables and 1,249 rows. The measured fixture and simulated device data have different denominators. The [browser test](https://github.com/romantrnt/object-tracking/blob/main/docs/check_replay.cjs) verifies file downloads, device state and registration. After regenerating the reports with the corrected colour scale, a separate clean build reproduced all three PDFs and the replay page byte for byte. The maximum absolute numerical difference in the main page was $8.39 \times 10^{-12}$ or less. All nonnumeric content matched.
 
+## Which files were served on 20 December?
+
+The [Pages build](https://github.com/romantrnt/object-tracking/actions/runs/50651211164) deployed [these five files](https://github.com/romantrnt/object-tracking/tree/8c02a540db06e3e429c2916fcc57d727280e211c) from the [study source](https://github.com/romantrnt/object-tracking/tree/41bc5e1be083bea48205acc8b1382b198aefabbe). A fresh download matched both HTML pages and all three reports byte for byte. The [offline replay](https://github.com/romantrnt/object-tracking/blob/8e9f3cce702dda8b0d731a13ddec7d8470159800/vault/lab/replay/index.html) and the deployed `lab.html` each contain 4,561,840 bytes. Their SHA-256 is `13de2733304ff161a04b31041691c0660dbd7f623a6d244a7e1e13b35e19c266`.
+
+At 3.99 s, switch languages with the flag and advance 10 ms. The two messages above stayed bound to their devices in all six desktop and mobile checks. A clean download of the research branch reproduced the four blackout medians and checked 25,600 status messages against the paired and solo trials.
+
 ## Corrections and limits
 
 Two duplicate page identifiers broke navigation during integration. A missing character in the Chinese font subset stopped the gallery build. A colour reset hid the heat scale on page 84 and two adjacent cover links overlapped. After correction, each language has 92 bookmarks and 453 links. The earlier numerical results and seeds were left in place. The first language selector reloaded the page. The live browser test sometimes read the previous document. The simulator and replay now share the same flag button and redraw in place. A first attempt cleared the four selected point labels. The regression test switches through all three languages and compares the raw message, time, camera mode, reference overlay, selected points and numerical fits.

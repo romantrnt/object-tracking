@@ -42,7 +42,7 @@ python run.py test
 bash open.sh index
 ```
 
-The [38 notebook series](notebooks/00-Index.ipynb) includes `00` and 37 chapters. Each saved notebook has outputs. Selecting **Restart Kernel and Run All Cells** recalculates that chapter. See [the data table](DATA.md) before a chapter that reopens measurements. Run JupyterLab from this environment so the `python3` kernel uses the installed libraries. To retain the hash of this edition, duplicate a notebook beside the original before editing it.
+The [notebook index](notebooks/00-Index.ipynb) links to 37 chapters with saved outputs. Open a chapter and choose **Restart Kernel and Run All Cells** to repeat its calculation. See [the data table](DATA.md) before a chapter that reopens measurements. Run JupyterLab from this environment so the `python3` kernel uses the installed libraries. To retain the hash of this edition, duplicate a notebook beside the original before editing it.
 
 For the entire [119-step plan](tools/plan.tsv), the external system tools are Git, Bash, tar, curl, Rust/Cargo with `wasm32-unknown-unknown`, Node.js, npm, Chromium, Poppler's `pdftotext`, GNU Octave CLI, 7-Zip (`7z`), UnRAR and Protocol Buffers (`protoc`). Chromium defaults to `/usr/bin/chromium`. Set `CHROMIUM` for another executable. Review [the source groups](DATA.md) and the UTrack3D source adapter before running the full plan. The pin is checked with Git, then rebuilt under a temporary directory.
 
