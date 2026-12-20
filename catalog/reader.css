@@ -314,4 +314,6 @@ footer #version,.bytes{color:var(--d)}
 #work .notebookTools{margin:10px 0 0;font-size:16px}
 #work .notebook.wrapped pre{white-space:pre-wrap;overflow-wrap:anywhere}
 #work .cell{scroll-margin-top:67px}
-#work .cell:target{outline:1px solid var(--m)}
+#work .cell[aria-current]{box-shadow:inset 2px 0 var(--m)}
+#work .pendingData{font:italic 18px/1.45 var(--serif);padding:12px 0;margin:12px 0;color:var(--d)}
+#work iframe[aria-busy]{visibility:hidden;height:180px}

@@ -116,6 +116,9 @@ async function test(browser,lang,width,night){
  await click('.chapters a[href="#book/01-Blackout"]');
  await L('#nb .result img').first().evaluate(n=>n.decode());
  assert.equal(await L('#nb .result').count(),4);assert(await L('#nb table').count()>0);await fit();
+ await click('#nb #section-cell-2 .exec a');
+ await L('#section-cell-2[aria-current]').waitFor();
+ assert(new URL(p.url()).hash.endsWith('@cell-2'));
  await visit('experiments');assert.equal(await L('.studyRows>div').count(),65);
  await click('.launch a[href^="#play/"]');await ready('play');
  const frame=p.frameLocator('#work iframe'),q=s=>frame.locator(s);

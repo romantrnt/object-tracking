@@ -1,14 +1,69 @@
 'use strict';
-(()=>{
-const D=researchVault,N=D.notes,F=D.files,B=D.books;
+(async()=>{
 const $=id=>document.getElementById(id),work=$('work'),search=$('search'),rail=$('rail');
-const repo='https://github.com/romantrnt/object-tracking/',dir=repo+'tree/'+D.rev+'/vault/';
-const gh=repo+'blob/'+D.rev+'/vault/',raw='https://raw.githubusercontent.com/romantrnt/object-tracking/'+D.rev+'/vault/';
 const locales=['en','ru','zh'],locale=()=>locales[language],query=new URL(location.href).searchParams;
 let language=locales.indexOf(query.get('lang')),night=document.documentElement.classList.contains('night');
 if(language<0){try{language=Number(localStorage.getItem('otLanguage'))}catch{}}
 if(![0,1,2].includes(language))language=0;
 const tr=t=>t.split('|')[language]??t.split('|')[0];
+const study=(key='',params='')=>'../?lang='+locale()+params+(key?'#'+key:'');
+let ready=false;
+const localUI=[];
+const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walk.nextNode()){
+ const n=walk.currentNode;if(n.parentElement?.tagName!=='SCRIPT'&&n.data.includes('|'))localUI.push([n,n.data])
+}
+let treeMode='notes',treeTarget='',onDispose=()=>{},epoch=0,graphViewState={scale:1,x:0,y:0},mapDepth=0;
+const small=matchMedia('(max-width:840px)');
+let drawerOpen=!small.matches,backrefs=false;
+function drawer(show){
+ drawerOpen=show;$('drawer').setAttribute('aria-expanded',String(show));$('layout').classList.toggle('shut',!show);
+ if(small.matches){document.body.classList.toggle('readerOpen',show)}
+ else document.body.classList.remove('readerOpen')
+}
+$('drawer').onclick=()=>drawer(!drawerOpen);
+document.addEventListener('click',ev=>{
+ if(small.matches&&drawerOpen&&!ev.target.closest('#rail,#drawer'))drawer(false)
+});
+small.addEventListener('change',()=>drawer(!small.matches));
+drawer(drawerOpen);
+const drawHeader=readerControls($,()=>{
+ language=(language+1)%3;
+ const u=new URL(location.href);u.searchParams.set('lang',locale());history.replaceState(history.state,'',u);
+ localize();if(ready)render({preserve:true})
+});
+function localize(){
+ document.documentElement.lang=language===2?'zh-CN':locale();
+ for(const [n,s] of localUI)n.data=tr(s);
+ drawHeader(language,night,'../');
+ $('paper').href=$('article').href=study();
+ $('version').textContent='GitHub · '+$('vaultBundle').dataset.rev.slice(0,7);
+ search.placeholder=tr('Find notes, code or files|Искать заметки, код или файлы|搜索笔记、代码和文件');search.setAttribute('aria-label',search.placeholder);
+ const field=$('find').querySelector('kbd');field.title=tr('Press / to search|Для поиска нажмите /|按 / 搜索');
+ $('tree').replaceChildren();
+}
+$('theme').onclick=()=>{
+ night=!night;document.documentElement.classList.toggle('night',night);
+ try{localStorage.setItem('objectTheme',night?'dark':'light')}catch{}
+ drawHeader(language,night,'../');if(ready)syncPlayer()
+};
+const starting=$('starting');
+starting.hidden=false;
+function lockIndex(value){
+ for(const key of ['search','fileTab','noteTab'])$(key).disabled=value
+}
+lockIndex(true);localize();
+// Paint the paper header and direct links while the public index loads.
+await new Promise(ok=>document.addEventListener('DOMContentLoaded',ok,{once:true}));
+if(typeof researchVault==='undefined'||researchVault.rev!==$('vaultBundle').dataset.rev){
+ const tell=()=>{$('loadingNotes').textContent=tr('The note index could not be loaded. Open the archive on GitHub or reload this page.|Не удалось загрузить указатель заметок. Откройте архив на GitHub или обновите страницу.|笔记索引未能加载。请在 GitHub 打开档案或刷新页面。')};
+ tell();$('flag').addEventListener('click',tell);
+ return
+}
+lockIndex(false);
+const D=researchVault,N=D.notes,F=D.files,B=D.books;
+const repo='https://github.com/romantrnt/object-tracking/',dir=repo+'tree/'+D.rev+'/vault/';
+const gh=repo+'blob/'+D.rev+'/vault/',raw='https://raw.githubusercontent.com/romantrnt/object-tracking/'+D.rev+'/vault/';
 const enc=x=>encodeURIComponent(x),path=x=>x.split('/').map(enc).join('/');
 const decode=s=>{try{return decodeURIComponent(s)}catch{return ''}};
 const own=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
@@ -18,7 +73,6 @@ const parentOf=s=>s.split('/').slice(0,-1).join('/');
 const el=(tag,attrs={},body='')=>{const n=document.createElement(tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);n.textContent=body;return n};
 const link=(href,text,cls='')=>'<a href="'+esc(href)+'"'+(cls?' class="'+cls+'"':'')+'>'+esc(text)+'</a>';
 const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(1)+' MiB';
-const study=(key='',params='')=>'../?lang='+locale()+params+(key?'#'+key:'');
 const player=p=>'../lab.html?lang='+locale()+p;
 const pdf=page=>'../Object-Tracking-'+locale().toUpperCase()+'.pdf#page='+page;
 const groups={overview:'Study design|Постановка задачи|研究设计',sensors:'Sensors|Датчики|传感器',methods:'Methods|Методы|方法',trials:'Trials|Опыты|试验',instruments:'Instruments|Инструменты|工具',evidence:'Evidence|Данные и источники|实证资料',journal:'Lab notebook|Ход работы|实验日志',reading:'Reading notes|Разборы работ|阅读笔记',documents:'Technical notes|Документация|技术文档'};
@@ -30,7 +84,6 @@ const page=k=>N[k]?.point?note(k):k.endsWith('.ipynb')?'#book/'+enc(stem(k)):'#f
 const folder=k=>k?'#files/'+path(k):'#files';
 const goNote=(key,caption)=>link(page(key),caption||N[key].name);
 const begin='Methods/Device identity.md';
-const headings=new Map(D.study.map(s=>[s[0],s]));
 const centre=k=>D.study.filter(x=>x[2]===k);
 const incoming={},near={},edges=[];
 for(const key of core){incoming[key]=[];near[key]=new Set()}
@@ -63,46 +116,6 @@ for(const [k,v]of Object.entries(N)){
  index.set(k,{title:v.title,body:v.excerpt,summary:[v.name,tr(groups[v.group]),k].join(' ')})
 }
 for(const b of B)index.set(b.file,{title:b.title,body:b.text,summary:b.file+' JupyterLab'});
-const count=(x,words)=>tr(words).replace('%',x);
-const localUI=[];
-const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-while(walk.nextNode()){
- const n=walk.currentNode;if(n.parentElement?.tagName!=='SCRIPT'&&n.data.includes('|'))localUI.push([n,n.data])
-}
-let treeMode='notes',treeTarget='',onDispose=()=>{},epoch=0,graphViewState={scale:1,x:0,y:0},mapDepth=0,selected=begin;
-const small=matchMedia('(max-width:840px)');
-let drawerOpen=!small.matches,backrefs=false;
-function drawer(show){
- drawerOpen=show;$('drawer').setAttribute('aria-expanded',String(show));$('layout').classList.toggle('shut',!show);
- if(small.matches){document.body.classList.toggle('readerOpen',show)}
- else document.body.classList.remove('readerOpen')
-}
-$('drawer').onclick=()=>drawer(!drawerOpen);
-document.addEventListener('click',ev=>{
- if(small.matches&&drawerOpen&&!ev.target.closest('#rail,#drawer'))drawer(false)
-});
-small.addEventListener('change',()=>drawer(!small.matches));
-drawer(drawerOpen);
-const drawHeader=readerControls($,()=>{
- language=(language+1)%3;
- const u=new URL(location.href);u.searchParams.set('lang',locale());history.replaceState(history.state,'',u);
- localize();render({preserve:true})
-});
-function localize(){
- document.documentElement.lang=language===2?'zh-CN':locale();
- for(const [n,s] of localUI)n.data=tr(s);
- drawHeader(language,night,'../');
- $('paper').href=$('article').href=study();
- $('version').textContent='GitHub · '+D.rev.slice(0,7);
- search.placeholder=tr('Find notes, code or files|Искать заметки, код или файлы|搜索笔记、代码和文件');search.setAttribute('aria-label',search.placeholder);
- const field=$('find').querySelector('kbd');field.title=tr('Press / to search|Для поиска нажмите /|按 / 搜索');
- $('tree').replaceChildren();
-}
-$('theme').onclick=()=>{
- night=!night;document.documentElement.classList.toggle('night',night);
- try{localStorage.setItem('objectTheme',night?'dark':'light')}catch{}
- drawHeader(language,night,'../');syncPlayer()
-};
 function pointTo(where){
  if(location.hash===where)render();else location.hash=where
 }
@@ -186,7 +199,7 @@ function map(where){
  const k=byName.get(name);
  if(!k){missing(name);return}
  const requested=Number(where.split('/')[1])||0;
- selected=k;mapDepth=[0,1,2].includes(requested)?requested:0;
+ mapDepth=[0,1,2].includes(requested)?requested:0;
  const heading=tr('Research map|Карта исследования|研究地图');
  title(heading);
  crumbs([['#home',heading],['',name]]);
@@ -422,6 +435,9 @@ function inspect(node,k,text,partial=false){
  }
  draw()
 }
+function pending(label){
+ return el('p',{class:'pendingData',role:'status'},label)
+}
 function previewFailure(node,k){
  node.innerHTML='<p>'+txt('This preview did not load. The original is available at|Предпросмотр не загрузился. Исходный файл доступен на|预览未能加载，可从以下位置获取原文件：')+' '+link(gh+path(k),'GitHub ↗')+'</p>'
 }
@@ -464,6 +480,7 @@ async function renderFile(k,token,section){
   return
  }
  if(preview.has(k)){
+  dest.append(pending(tr('Loading|Загрузка файла|正在加载')+' '+last(k)+'…'));
   try{
    const oid=F[k][1],prefix=oid.slice(0,2);
    if(!saved.has(prefix))saved.set(prefix,await json('text/'+prefix+'.json'));
@@ -553,6 +570,8 @@ async function notebook(k,token,section){
  work.innerHTML='<div class="docBar">'+navs+linkBar(p)+'</div><div class="hint">'+txt('Saved cells. Run locally in JupyterLab.|Сохранённые ячейки. Для пересчёта откройте в JupyterLab.|当前显示保存的单元格。在本地 JupyterLab 中可重新计算。')+' '+link('#file/lab/README.md',tr('Instructions|Инструкция|操作说明'))+'</div>'+
  '<article class="manuscript notebook" lang="en" id="nb"></article>'+resources(p)+navs;
  const target=$('nb');
+ const status=pending(tr('Loading saved cells from |Загружаются ячейки |正在加载已保存的单元格 ')+last(p)+'…');
+ target.append(status);
  try{
   const html=await json('notebooks/'+enc(k)+'.json');if(epoch!==token)return;
   target.innerHTML=html;
@@ -562,6 +581,8 @@ async function notebook(k,token,section){
     const anchor=cell.querySelector('.exec');
     anchor.innerHTML=link(page(p)+'@'+cell.id.slice(8),anchor.textContent)
    }
+   const selectedCell=section?$('section-'+section):null;
+   if(selectedCell?.classList.contains('cell'))selectedCell.setAttribute('aria-current','true');
    const wrap=wrapButton(target);
    const tools=el('div',{class:'actionLinks notebookTools'});
    tools.append(wrap);target.before(tools)
@@ -613,10 +634,19 @@ function play(type,route,old){
    nav([link(folder('lab/results/DP-001/'+chosen),'DP-001 · '+chosen),link('#file/lab/experiments/paired/wire.py','wire.py')])
  }
  sourceActions(key);
+ const status=pending(fixture?tr('Loading the control points and 120 measurement files…|Загружаются координаты опор и 120 файлов измерений…|正在加载控制点和 120 份测量文件…'):
+   tr('Loading recording|Загружается запись|正在加载记录')+' DP-001 / '+key+'…');
+ frameNode.setAttribute('aria-busy','true');
+ const slow=setTimeout(()=>{
+  status.textContent=tr('The experiment is taking longer to load. |Загрузка опыта занимает больше времени. |实验加载时间较长。');
+  status.append(el('a',{href:work.querySelector('.soloView').href},tr('Open separately ↗|Открыть отдельно ↗|单独打开 ↗')))
+ },25000);
  activePlayer=frameNode;
  function receive(e){
   if(e.origin!==location.origin||e.source!==frameNode.contentWindow||e.data?.ot!=='experiment')return;
-  if(e.data.ready)syncPlayer();
+  if(e.data.ready){
+   clearTimeout(slow);status.remove();frameNode.removeAttribute('aria-busy');syncPlayer()
+  }
   if(Number.isFinite(e.data.height)&&e.data.height>=80&&e.data.height<=9000)frameNode.style.height=e.data.height+'px';
   if(e.data.query){
    const q=new URLSearchParams(e.data.query),clean=new URLSearchParams();
@@ -635,8 +665,8 @@ function play(type,route,old){
   }
  }
  window.addEventListener('message',receive);
- work.append(frameNode);
- onDispose=()=>{window.removeEventListener('message',receive);activePlayer=null}
+ work.append(status,frameNode);
+ onDispose=()=>{clearTimeout(slow);window.removeEventListener('message',receive);activePlayer=null}
 }
 function results(term){
  const q=norm(term),words=q.split(/\s+/).filter(Boolean),hits=[];
@@ -748,5 +778,5 @@ function render(options={}){
 }
 window.addEventListener('popstate',()=>{goBack=true});
 window.addEventListener('hashchange',()=>render());
-localize();render()
+ready=true;render()
 })();
