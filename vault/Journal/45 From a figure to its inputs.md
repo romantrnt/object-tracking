@@ -1,6 +1,6 @@
-*45  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # From a figure to its inputs
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** Can the reader start from any of the thirteen added figures, identify the evidence class, find the exact inputs, and repeat the calculation without a private data directory?
 

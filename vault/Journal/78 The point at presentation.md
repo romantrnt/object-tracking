@@ -1,6 +1,6 @@
-*78  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Where do the current pairs disappear?
 
-## Where do the current pairs disappear?
+20 December 2026 · [[Lab Notebook]]
 
 I measured the local [serial path](../lab/experiments/paired/delivery.py) with the same two requests on every tick, even for a solo run. [DT-001](../lab/results/DT-001/assumptions.json) uses noise draw 0, a warm-up, four orders from permutations and their reverse, seed 520723. The 18 plans produced 57,600 requests. [Log](../lab/history/development/DT-001.log) · [all durations](../lab/results/DT-001/ticks.csv.gz) · [digests](../lab/results/DT-001/digests.json) · [seal](../lab/results/DT-001/manifest.json).
 

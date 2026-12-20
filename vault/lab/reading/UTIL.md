@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # W. Zhao, A. Goudar, X. Qiao and A. P. Schoellig. UTIL: An Ultra-Wideband Time-Difference-of-Arrival Indoor Localization Dataset. IJRR 43(10), 1443–1456. Preprint arXiv:2203.14471v6, 2024.
 
-[Source document](https://arxiv.org/pdf/2203.14471)    ·    12 pages    ·    10 highlights
+[Source document](https://arxiv.org/pdf/2203.14471)    ·    12 pages    ·    10 highlights · [Sources](../../Evidence/Sources.md)
 
 Open author preprint on arXiv, private annotated reading copy. Separate public dataset release, no redistribution licence assumed.
 

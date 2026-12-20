@@ -1,5 +1,3 @@
-*Optical sensing   /   Outside in*
-
 # From an emitting point to a camera pixel
 
 Each labelled LED sits at $l_j$ in the body. Its position in the room is $L_j=p+Rl_j$. A fixed camera at $a_i$ with world-to-camera rotation $C_i$ sees $s=C_i(L_j-a_i)$. Require $s_z>0$ before dividing by depth. In a lens with distortion operator $D$,

@@ -1,6 +1,6 @@
-*51  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Seven codes, two keys
+
+20 December 2026 · [[Lab Notebook]]
 
 **Why a second archive?**  [[50 A motion label]] has one building and no reliable person split. [[Sources#Device-free radio · packet and trial evidence|ESP-Fi HAR]] supplies four sites, eight participant keys, seven codes and ten repetitions. All 2,240 examples are actions. It cannot test false alarms on an empty room.
 

@@ -1,6 +1,6 @@
-*04  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # The peak comes 28 ms after release
+
+20 December 2026 · [[Lab Notebook]]
 
 **Hypothesis.** A third distinct optical delivery might protect the first 100 ms of output. [[03 Replay]] fixed the evaluation before the run. New phase samples share the same motion and error waves as the training set.
 

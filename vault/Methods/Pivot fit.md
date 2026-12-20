@@ -1,5 +1,3 @@
-*Calibration   /   Mechanical baseline*
-
 # Finding a point that does not move
 
 The tracker reports $p_i,R_i$ while a fixture constrains the tip to a single unknown world point $c$. The unknown body offset $r$ satisfies $p_i+R_i r=c$. Centre over the training samples and stack

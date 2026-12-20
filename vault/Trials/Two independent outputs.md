@@ -1,6 +1,6 @@
-*Synthetic experiments    /    DP-001 · DC-002 · DS-001*    ·    [[Device identity]]    ·    [[77 The crossing between exposures]]
-
 # Two independent outputs
+
+Synthetic experiments · DP-001 · DC-002 · DS-001 · [[Device identity]] · [[77 The crossing between exposures]]
 
 **One room, two histories.** The application receives a device ID on every response. An optical swap can leave that ID perfectly intact while moving the wrong body. Check the physical binding, the estimated geometry and the time of use separately.
 

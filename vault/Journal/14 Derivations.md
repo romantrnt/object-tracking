@@ -1,6 +1,6 @@
-*14  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Audit the drawings with another calculation
+
+20 December 2026 · [[Lab Notebook]]
 
 Each plot starts at a saved table or array. I kept the source website's blue, green, purple and amber assignments and the report's Roman typeface. The first [render](../lab/history/development/14-plates.log) failed because the installed Matplotlib freezes font descriptors. Replacing the descriptor instead of changing its weight in place fixed it. I then moved labels clear of the paired traces and raised contour contrast.
 

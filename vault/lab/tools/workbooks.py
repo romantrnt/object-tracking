@@ -25,12 +25,11 @@ if not run.is_dir() or run.resolve().parent not in (project, project / 'runs'):
 sys.path.insert(0, str(project / 'src'))
 os.environ['OT_RUN'] = run.name
 def figure(name, width=900):
-    display(Image(filename=str(run / 'figures' / (name + '.png')), width=width))
-print('Object Tracking  / ', run.name, ' /  see the chapter for the data source')""")
+    display(Image(filename=str(run / 'figures' / (name + '.png')), width=width))""")
 
 def chapter(num,slug,title,question,*cells):
-    return f'{num:02}-{slug}',[md(f'## Object Tracking  /  {num:02}  ·  {title}\n\n{question}'),base(),*cells,
-        md('[All experiments](00-Index.ipynb)  ·  Object Tracking R&D  /  Local numerical laboratory')]
+    return f'{num:02}-{slug}',[md(f'# {title}\n\n{question}'),base(),*cells,
+        md('[Notebook index](00-Index.ipynb) · [Data sources](../DATA.md)')]
 
 def first():
     yield chapter(1,'Blackout','The first 100 milliseconds',
@@ -78,10 +77,10 @@ def make():
         articles.extend(__import__(path.stem).chapters())
     articles.sort()
     assert len(set(k[:2] for k,_ in articles))==len(articles)
-    links=['## Object Tracking  /  Numerical laboratory',
+    links=['# Tracking experiments and datasets',
         'Open any experiment and choose **Run → Run All Cells** with Python 3. Each notebook uses local data. See [Data sources](../DATA.md) for the downloads required by individual chapters before recalculating. Most trials are synthetic. Chapters 18, 20, 21, 23, 27–30, 32–34 and 37 reanalyse public measurements. Each chapter identifies its inputs.']
     for name,cells in articles:
-        line=cells[0].source.split('\n')[0].split('·  ')[-1]
+        line=cells[0].source.split('\n')[0].removeprefix('# ')
         links.append(f'**{name[:2]}**   [{line}]({name}.ipynb)  \n{cells[0].source.splitlines()[2]}')
     links.append('The Obsidian vault **Object Tracking R&D** contains the study, working log and instrument gallery. Keep experimental changes in a copy.')
     articles.insert(0,('00-Index',[md('\n\n'.join(links)),base()]))

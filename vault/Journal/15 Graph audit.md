@@ -1,6 +1,6 @@
-*15  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a reader trace a failure without the index?
+
+20 December 2026 · [[Lab Notebook]]
 
 An earlier count during development found 19 notes and 53 unique links. The first saved [graph inventory](../lab/history/development/graph-before.json) was taken after the geometry chapter and entry 14. It contains 21 notes, 61 distinct undirected note pairs, just 23 pairs outside the two main indexes, and no groups. The observed zoom changed during this period. That saved snapshot was at 0.198 with link distance 250.
 

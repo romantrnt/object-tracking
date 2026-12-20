@@ -1,6 +1,6 @@
-*06  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Is the velocity estimate responsible?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Experiment.** At the third delivery after a 2.5 s blackout, substitute exact position, velocity, both or neither in the **synthetic** error state. Repeat that constraint when a delayed update revisits the same time. Keep all observations fixed. The use of exact truth makes this an oracle diagnostic, unsuitable for deployment.
 

@@ -1,6 +1,6 @@
-*Optical pose  /  synthetic observations   ·   [[38 Common labels]]*
-
 # Three pixels do not bound depth
+
+synthetic observations · [[38 Common labels]]
 
 For a projected length $\ell\simeq fL/Z$, an error $\delta\ell$ produces $|\delta Z|\simeq Z^2|\delta\ell|/(fL)$. This sensitivity grows with distance. A short projected marker array can fit well in an image and still miss the tip in 3D.
 

@@ -4,11 +4,13 @@
 
 # Object Tracking
 
-**研究实验室**    ·    [交互研究](https://romantrnt.github.io/object-tracking/?lang=zh)    ·    [技术报告](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf)    ·    [主版本](https://github.com/romantrnt/object-tracking/tree/main)
+[交互研究](https://romantrnt.github.io/object-tracking/?lang=zh)    ·    [技术报告](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf)    ·    [主版本](https://github.com/romantrnt/object-tracking/tree/main)
 
-两台设备指向同一面墙。第 3.87 秒，其中一台离开房间，仅 20 毫秒后就返回。哪一笔必须中断，何时才能继续？沿着观测、估计和输出消息，查看绘图程序实际收到的内容。
+仿真中，**OT-42** 在 3.87 秒离场，20 毫秒后返回。绘图程序直到 4.00 秒才再次收到它的坐标。**OT-17** 始终在绘制。记录每 10 毫秒保留两台设备各自的消息。
 
 [离线回放](vault/lab/replay/index.html) · [从这里开始](vault/Start%20Here.md) · [实验日志](vault/Lab%20Notebook.md) · [资料来源](vault/Evidence/Sources.md) · [复现实验](vault/lab/README.md) · [外部数据](vault/lab/DATA.md)
+
+[**回放两台设备的位姿**](https://romantrnt.github.io/object-tracking/lab.html?lang=zh&trial=visits-first&k=399) · [从 48 个文件到 32 张表](https://github.com/romantrnt/object-tracking/blob/55d8948f153398591bfaacbcddb11201b8139419/docs/bounds.zh-CN.md#visits) · [报告第 77–92 页及对应数据](vault/Evidence/Public%20edition.md)
 
 解压后在浏览器直接打开 **vault/lab/replay/index.html**。拖动时间轴经过 3.87 秒，查看两条消息，再交换离场和留场设备。全部 14 个记录均可离线查看。
 

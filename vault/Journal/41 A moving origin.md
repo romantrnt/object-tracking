@@ -1,6 +1,6 @@
-*41  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can one local reference improve the direction of a stroke?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** A tracked room can lose sight of the object. A single block might retain a short-range orientation link. It might also move, slip, lose its own room reference or provide stale data. Which quantity remains useful in each case?
 

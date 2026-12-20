@@ -1,6 +1,6 @@
-*Host measurements and simulated motion    /    DT-001 · DX-001*    ·    [[Replay cost]]    ·    [[Two independent outputs]]
-
 # How old is the point at the wall?
+
+Host measurements and simulated motion · DT-001 · DX-001 · [[Replay cost]] · [[Two independent outputs]]
 
 A filter can estimate the right pose for the wrong instant. In this test there are four clocks. The observation has a capture time. Its delivery puts it into one of two histories. The serial worker then finishes a request. The application consumes the result at a scheduled time. Only the worker service time was measured on a machine.
 

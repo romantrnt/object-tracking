@@ -1,6 +1,6 @@
-*Trial R   /   Additional onsets   ·   Seed 4108*
-
 # The first point back is too soon to score
+
+Trial R · Seed 4108
 
 Suppose the output is hidden until three distinct optical delivery epochs arrive. The 33 original two-second gaps all pass the 20 mm tip criterion at that instant. They share a single path. Extend the gap, move its onset and require 100 ms of subsequent estimates to pass too.
 

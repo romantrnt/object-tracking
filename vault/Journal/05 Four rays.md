@@ -1,6 +1,6 @@
-*05  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can four good views beat four convenient ones?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** The fixed-gain model has a visibility switch. An additional clear ray above that threshold cannot refine its estimate. Test geometry separately with an identified point.
 

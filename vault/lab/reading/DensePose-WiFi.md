@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # J. Geng, D. Huang and F. De la Torre. DensePose From WiFi. arXiv:2301.00250v1.
 
-[Source document](https://arxiv.org/pdf/2301.00250)    ·    13 pages    ·    9 highlights
+[Source document](https://arxiv.org/pdf/2301.00250)    ·    13 pages    ·    9 highlights · [Sources](../../Evidence/Sources.md)
 
 Author preprint via arXiv. Local annotations refer to v1. The illustrations and source recordings stay with the authors.
 

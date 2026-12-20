@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Jiang, Dellaert & Dhekne, ObjectTrack: 6DoF Object Tracking Through UWB-IMU Fusion, IPIN 2025. IEEE 11213306.
 
-[Source document](https://faculty.cc.gatech.edu/~dhekne/ObjectTrack_IPIN2025.pdf)    ·    6 pages    ·    8 highlights
+[Source document](https://faculty.cc.gatech.edu/~dhekne/ObjectTrack_IPIN2025.pdf)    ·    6 pages    ·    8 highlights · [Sources](../../Evidence/Sources.md)
 
 Public author-hosted manuscript. No redistribution licence assumed. Keep the working copy private.
 

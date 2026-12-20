@@ -1,6 +1,6 @@
-*Object Tracking  /  Local sessions*   ·   [[Start Here]]   ·   [[Lab Notebook]]
+# JupyterLab, MuJoCo Studio and Rerun recordings
 
-# Inside the instruments
+[[Start Here]] · [[Lab Notebook]]
 
 The archive includes new JupyterLab captures from the portable notebooks. The other screenshots on this page are captured from running applications. Each caption identifies its input. The plots in the study are generated separately from numerical records.
 
@@ -8,7 +8,7 @@ The archive includes new JupyterLab captures from the portable notebooks. The ot
 
 ![[rerun-pair.png]]
 
-*Rerun Viewer    /    [[Two independent outputs]]    ·    DP-001, visits-first, draw 0. Blue OT-17 and gold OT-42 show their own visit numbers. At 1.68 s both rays disappear after the preview. Scrub through 3.87–3.89 s to see OT-42 leave and return. The centre panel keeps diagnostic error through loss. The lower panel has only issued hits.* [Open the recording](lab/results/PL-002/rerun/pair.rrd) · [serialized data](lab/results/DP-001/visits-first/poses.jsonl.gz)
+*Rerun Viewer · [[Two independent outputs]]    ·    DP-001, visits-first, draw 0. Blue OT-17 and gold OT-42 show their own visit numbers. At 1.68 s both rays disappear after the preview. Scrub through 3.87–3.89 s to see OT-42 leave and return. The centre panel keeps diagnostic error through loss. The lower panel has only issued hits.* [Open the recording](lab/results/PL-002/rerun/pair.rrd) · [serialized data](lab/results/DP-001/visits-first/poses.jsonl.gz)
 
 ```bash
 cd vault/lab

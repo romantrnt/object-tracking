@@ -1,6 +1,6 @@
-*Trial S   /   Instant capture and update   ·   Seed 271828*
-
 # What changes when the ranges are wrong?
+
+Trial S · Seed 271828
 
 Generate 32 independent noise draws on one trajectory. Reuse the inertial data, prior errors, optical observations and underlying range noise across policies. Up to 1.5 s a 50 Hz pose constrains the [[Square root ESKF]]. Remove it for either 250 ms or 2 s. Only the selected range policies receive 10 Hz [[UWB]] bursts during this interval.
 

@@ -1,6 +1,6 @@
-*68  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # What does a result look like one sample later?
+
+20 December 2026 · [[Lab Notebook]]
 
 An aggregate can conceal the first failure. Recheck [[Five consecutive outputs]] in time order and [[Phase continuity]] at a single radio packet. The notebooks rebuild the tests without importing the decision functions from the study.
 

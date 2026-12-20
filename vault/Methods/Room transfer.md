@@ -1,6 +1,6 @@
-*Signals    /    ESP-Fi HAR    /    Public measurements*
-
 # A familiar room is a strong cue
+
+ESP-Fi HAR · Public measurements
 
 [[Device-free motion]] uses one office. A second dataset supplies four sites with repeat trials by eight participant IDs. We removed four duplicate-bearing records before any split and kept the numeric labels because of the [[51 Which movement|conflicting action key]].
 

@@ -1,6 +1,6 @@
-*22  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a file reproduce the filter without truth?
+
+20 December 2026 · [[Lab Notebook]]
 
 I wrote sensor-only MCAP files for draw zero of [[Delayed fusion]], [[Transfer test]] and an extra jittered delivery schedule. The new input path accepts a decoded event list instead of synthesizing its own delays. Capture is the immediate simulated publication time and receipt is the log time. Both are relative nanoseconds.
 

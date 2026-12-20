@@ -1,6 +1,6 @@
-*Object Tracking  /  Geometry*   ·   [[Study design]]   ·   [[Lab Notebook]]
-
 # Four cameras can mean two different things
+
+[[Study design]] · [[Lab Notebook]]
 
 Install four devices once, or choose four observations at each position from a room with nine devices. The latter can improve the estimate without increasing the number of rays processed. Its installation budget is larger.
 

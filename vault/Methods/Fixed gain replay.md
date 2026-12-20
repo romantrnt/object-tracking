@@ -1,5 +1,3 @@
-*Method   /   Rust, WebAssembly and Python*
-
 # A smaller peak can arrive too late
 
 The browser follows a **tip** along a prescribed twelve-second path. Its 2 ms state comprises six pose coordinates, six rates and optical age. The initial tip is known. Each channel can be suppressed separately. Use the [installed experiment](../lab/reference/simulator.html?lang=en&moment=radio#fusion) and the measured export procedure in [[02 WASM export]].

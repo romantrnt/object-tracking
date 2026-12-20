@@ -1,6 +1,6 @@
-*95  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Two costs of accepting a solution
 
-## Two costs of accepting a solution
+20 December 2026 · [[Lab Notebook]]
 
 The last job from [[91 Read the border]] and the receiver replay from [[93 Finding both plates]] have finished. Both start with a pose candidate. On real stereo the question is whether its geometric scale is credible. In the synthetic room the separate question is whether it arrives in time.
 

@@ -1,6 +1,6 @@
-*58  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does a second session protect the estimate?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** Can a null feature predict presence in a recording acquired separately? [[Wireless sensing]] distinguishes occupancy and motion. I wanted a still condition and a negative trace before treating either as an outage cue.
 

@@ -1,10 +1,10 @@
-*73  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # What survived the clean build?
+
+20 December 2026 · [[Lab Notebook]]
 
 The first attempt stopped at step 28. See [[69 A clean directory]]. The second began at 09:53:49 UTC and sealed at 10:19:15 UTC. **122 of 122 steps completed.** No earlier output folder served as its numerical input. The comparison set was frozen from [[Public edition]]. The source under test remained `5e98fcf`.
 
-[Commands and timestamps](../lab/results/execution.json) · [source snapshot](../lab/provenance/OT-002.json) · [seeds and data origins](../lab/results/inputs.json) · [versions](../lab/results/environment.json) · [ordered log](../lab/history/development/OT-002.log) · [step logs](../lab/results/logs) · [checks](../lab/results/validation.json) · [manifest](../lab/results/manifest.json).
+[Commands and timestamps](../lab/results/execution.json) · [source snapshot](../lab/provenance/OT-002.json) · [seeds and data origins](../lab/results/inputs.json) · [versions](../lab/results/environment.json) · [ordered log](../lab/history/development/OT-002.log) · [ablation log](../lab/results/logs/ablations.log) · [checks](../lab/results/validation.json) · [manifest](../lab/results/manifest.json).
 
 | Independent check | Evidence |
 |---|---|

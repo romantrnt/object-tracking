@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Cao, Dhekne & Ammar. UTrack3D. MobiSys 2024, pp. 345–358. DOI 10.1145/3643832.3661881
 
-[Source document](https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf)    ·    14 pages    ·    12 highlights
+[Source document](https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf)    ·    14 pages    ·    12 highlights · [Sources](../../Evidence/Sources.md)
 
 Georgia Tech author PDF. CC BY-NC 4.0 notice on p. 1. Personal annotated copy only. Separate Zenodo data licence.
 

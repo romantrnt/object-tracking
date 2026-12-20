@@ -75,6 +75,8 @@ async function inspect(p,k){
 }
 async function test(browser,lang,width,night,all){
  let p=await browser.newPage({viewport:{width,height:1000},colorScheme:night?'dark':'light',acceptDownloads:true});
+ if(target.startsWith("http"))p.setDefaultNavigationTimeout(90000);
+ await p.addInitScript(dark=>{try{localStorage.setItem('objectTheme',dark?'dark':'light')}catch{}},night);
  let errors=[],req=[];
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  p.on('request',r=>{if(/^https?:/.test(r.url()))req.push(r.url())});
@@ -83,6 +85,15 @@ async function test(browser,lang,width,night,all){
  assert.equal(await p.locator('html').getAttribute('lang'),lang==='zh'?'zh-CN':lang);
  const langIssue=await p.evaluate(()=>[...document.querySelectorAll('main,header')].map(n=>n.innerText.includes('|')));
  assert.deepEqual(langIssue,[false,false]);await shot(p,lang+'-'+width+'-'+Number(night));
+ assert.equal(await p.locator('#flag svg').count(),1);
+ assert.equal(await p.locator('#lang,.chapter,.number').count(),0);
+ assert.equal(await p.locator('html').evaluate(n=>n.classList.contains('night')),night);
+ if(width<=1050){
+  await p.locator('#toc').click();
+  assert.equal(await p.locator('#chapters').isVisible(),true);
+  await p.keyboard.press('Escape');
+  assert.equal(await p.locator('#chapters').isVisible(),false)
+ }
  await checkBench(p,lang,width,all);
  await p.locator('#packets > summary').click();
  const ss=await inspect(p,427);
@@ -117,10 +128,26 @@ async function test(browser,lang,width,night,all){
    for(const k of [0,127,230,260,389,532,700,799])await inspect(p,k);
   }
   await load(p,'identity-order');await inspect(p,262);await shot(p,lang+'-ordering');
-  await p.locator('#lang').selectOption('zh');
-  await p.waitForFunction(()=>document.documentElement.lang==='zh-CN'&&document.getElementById('hash').textContent.length>40);
-  assert.equal(await p.locator('#scenario').inputValue(),'identity-order');
-  assert.equal(await p.locator('#cursor').inputValue(),'262')
+  await p.locator('#speed').selectOption('.5');
+  await p.locator('#benchmark').evaluate(d=>d.open=true);
+  const hold=()=>p.evaluate(()=>({
+   time:performance.timeOrigin, pose:document.querySelector('#cursor').value,
+   scenario:document.querySelector('#scenario').value, speed:document.querySelector('#speed').value,
+   raw:document.querySelector('#one').textContent,expanded:[...document.querySelectorAll('details[open]')].map(e=>e.id),
+   query:[...new URL(location.href).searchParams].filter(([k])=>k!=='lang'),fragment:location.hash,
+   grid:[...document.querySelectorAll('#seatbox strong')].map(n=>n.textContent),
+   fits:[...document.querySelectorAll('#benchstats [data-value]')].map(n=>n.dataset.value),
+   theme:document.documentElement.classList.contains('night'),truth:document.querySelector('#compare').checked
+  }));
+  const old=await hold();assert.equal(old.scenario,'identity-order');assert.equal(old.pose,'262');
+  for(const next of ['ru','zh','en']){
+   await p.locator('#flag').click();
+   assert.equal(new URL(p.url()).searchParams.get('lang'),next);
+   assert.equal(await p.locator('html').getAttribute('lang'),next==='zh'?'zh-CN':next);
+   assert((await p.locator('#pdf').getAttribute('href')).endsWith('Object-Tracking-'+next.toUpperCase()+'.pdf'));
+   assert((await p.locator('#main').getAttribute('href')).endsWith('?lang='+next+'#visits'));
+   assert.deepEqual(await hold(),old);
+  }
  }
  assert.deepEqual(errors,[]);
  if(!target.startsWith('http'))assert.deepEqual(req,[]);

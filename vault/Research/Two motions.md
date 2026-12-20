@@ -1,6 +1,6 @@
-*Observability   /   Exact construction   ·   [[32 Opposite turns]]*
-
 # One sensor history, two wall hits
+
+[[32 Opposite turns]]
 
 With one range tag and an uncertain gyro bias, two physically possible motions can report **identical data** throughout a blackout. Their tips can be just 9.08 mm apart while their wall hits differ by **174.55 mm**. An algorithm that sees only this history must give the same answer in both worlds, or withhold it. At least one wall error is then 87.275 mm or greater if it emits a single point. See [[Axial roll]] for another ambiguity where the relevant bound is half a diameter.
 

@@ -1,6 +1,6 @@
-*16  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Are pose assumptions hiding a weak direction?
+
+20 December 2026 · [[Lab Notebook]]
 
 [Eight labelled LEDs](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/web/layout.mjs) and the [[11 Fixtures|MuJoCo carriage]] supply a known body and motion. A 1920 × 1200 synthetic camera observes centroids. I used a shared lens model and separate camera orientations to isolate the cost of the screen. A camera-specific unknown lens and blurred imagery remain outside this experiment.
 

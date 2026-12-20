@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Ana Moragrega, Datasets of Indoor UWB Measurements for Ranging and Positioning in Good and Challenging Scenarios, v2.0, 2022. DOI 10.5281/zenodo.5996710.
 
-[Source document](https://zenodo.org/api/records/5996710/files/README.pdf/content)    ·    5 pages    ·    7 highlights
+[Source document](https://zenodo.org/api/records/5996710/files/README.pdf/content)    ·    5 pages    ·    7 highlights · [Sources](../../Evidence/Sources.md)
 
 Zenodo public record and files CC BY 4.0. Working copy adds highlights and comments.
 

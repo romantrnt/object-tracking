@@ -1,6 +1,6 @@
-*32  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can an ideal tag solve the blackout?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** [[31 Pose reports]] showed a statistical trap. Could perfect ranges escape the geometry problem even with no runtime involved? Start from the static rotation in [[Room and rays]]. Put the moving pivot at the tag. Opposite turn rates with opposite gyro offsets leave the same body-frame centripetal term. A centred single-tag shortcut would hide the initial velocity condition.
 

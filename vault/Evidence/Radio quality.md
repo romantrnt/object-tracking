@@ -1,6 +1,6 @@
-*Secondary analysis   /   Static UWB   ·   [[Sources]]*
-
 # A score of 99 can accompany metres of error
+
+Secondary analysis · [[Sources]]
 
 An unobstructed layout put **10,989 of 19,087** logged results within 20 mm horizontally. Only **275** met the same radius in three dimensions. In a difficult layout, a median quality of 99 accompanied a median horizontal error of **4.756 m**. The score does not provide a transferable confidence radius.
 

@@ -1,6 +1,6 @@
-*91  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Why is the board visible without any decoded IDs?
 
-## Why is the board visible without any decoded IDs?
+20 December 2026 · [[Lab Notebook]]
 
 The public [TUM VI preprint](https://arxiv.org/abs/1804.06120) gives a synchronized stereo setup, slow camera calibration and more dynamic camera–IMU calibration. I took the 512 × 512 exports. [Plan and fetch](../lab/history/development/91a-external.patch) · [Published checksums and local SHA-256](../lab/history/development/91a-external.log) · [Ten annotations](../lab/reading/TUM-VI-2018.md) · [Reading log](../lab/history/development/91c-tum-sources.log). The grid and projection YAMLs were read directly from their ZIP archives. No pinhole approximation was substituted for the fisheye lenses.
 

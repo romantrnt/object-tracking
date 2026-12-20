@@ -1,6 +1,6 @@
-*Object Tracking   /   Architecture test*   ·   [[29 Matched budgets]]
-
 # Give the simpler design the same budget
+
+[[29 Matched budgets]]
 
 If two devices send independent poses, how much of the apparent gain comes from the number of corrections? If they fail together, how much independence remains?
 

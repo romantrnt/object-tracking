@@ -1,6 +1,6 @@
-*08  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a second estimator reproduce the covariance?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** A full-state trace is harder to fake with a matching headline number. Check the transition, lever-arm derivatives, conditional mean and covariance before comparing trials.
 

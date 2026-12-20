@@ -1,8 +1,4 @@
-*Object Tracking   /   Reading routes*
-
-# Choose a failure to investigate
-
-Start with one of the questions below. A method explains what the experiment can tell you. A numbered entry records what happened during development. Each result links to the actual stored data.
+# Tracking failures and diagnostic tests
 
 ## The screen closes
 

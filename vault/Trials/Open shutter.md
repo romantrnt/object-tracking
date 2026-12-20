@@ -1,6 +1,6 @@
-*Trial   /   Image formation   ·   [[Optical code budget]]   /   [[80 A small residual]]*
-
 # How long can the shutter stay open?
+
+[[Optical code budget]] · [[80 A small residual]]
 
 Two independently identified instruments cross in front of three synthetic cameras. The central camera tests single-view depth. The outer pair observes the same 60 mm black squares with a two-metre baseline. The wall stands at $Y=10$ m, about five metres behind the tools. At 1800 px those squares span about twenty pixels. A 1.64 m/s lateral velocity sweeps about 4.7 px in 8 ms at 5 m. That distance exceeds a typical module width.
 

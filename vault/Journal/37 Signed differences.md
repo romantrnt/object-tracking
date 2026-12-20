@@ -1,6 +1,6 @@
-*37  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # What survives a change of radio observable?
+
+20 December 2026 · [[Lab Notebook]]
 
 The [[Positive range mixture]] assigns excess delay to each simulated range. A difference can take either sign. Test that boundary with the public [UTIL measurements](https://learnsyslab.github.io/util-uwb-dataset/) from Zhao et al. and then estimate the moving antenna without using the optical trajectory as input. This is a secondary analysis of existing physical data.
 

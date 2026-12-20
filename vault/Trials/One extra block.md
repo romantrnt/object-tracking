@@ -1,6 +1,6 @@
-*Synthetic   /   64 paired draws   /   2.00 s   ·   [[42 Direction under cover]]*
-
 # What does the extra block buy?
+
+Synthetic · 64 paired draws · 2.00 s · [[42 Direction under cover]]
 
 The primary system uses the room to track the object. When direct optics are covered, the [[IMU]] continues and nine [[UWB]] ranges arrive every 100 ms. Here the room can still see **one worn block** and the block can still measure the object. No head tracking is assumed. [[Moving reference]] defines the two factors. [[Two gyroscopes]] removes the room view of the block as well.
 

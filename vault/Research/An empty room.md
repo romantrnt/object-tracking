@@ -1,6 +1,6 @@
-*Research   /   [[Passive position]]   /   Experimental controls*
-
 # A coordinate in an empty room
+
+[[Passive position]]
 
 **The four-source power scan returns XY in 2,605 of 2,605 empty seconds.** A maximizer always has a best point when data are available. Before treating it as a position, establish that a target exists and belongs to the requested track. No claim about people or optical blockage follows from winning the spatial search.
 

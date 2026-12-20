@@ -1,6 +1,6 @@
-*76  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# How much history fits before the next frame?
 
-## How much history fits before the next frame?
+20 December 2026 · [[Lab Notebook]]
 
 The [experiment plan](../lab/experiments/retention/design.md) called for timing after checking numerical equivalence. In [[71 One range burst]], retaining 280 ms let in all 20 bursts and improved the median peak during the two-second gap. That assumed free computation.
 

@@ -1,6 +1,6 @@
-*11  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does the IMU agree with a rigid-body solver?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Decision.** Build two new MuJoCo Studio fixtures. Prescribing the centre by hand would make the attitude and inertia checks circular. Instead a torsion spring rotates a 220 g body and a second scene adds a spring carriage. Use 1 ms RK4 integration. Sensors are evaluated with `mj_forward` at each state before stepping. The fixtures are simulated, including the rangefinder.
 

@@ -1,6 +1,6 @@
-*Decisions    /    Missing observations    /    Synthetic counterfactual*
-
 # A perfect blackout signal can miss every error
+
+Synthetic counterfactual
 
 [[Device-free motion]] carries no synchronized optical-loss labels. Give the receiver a stronger, idealized bit instead. It turns on at the exact moment both optical paths close and off when they reopen. This experiment **only suppresses output**. It introduces no correction, tracker hardware or recorded Wi-Fi input.
 

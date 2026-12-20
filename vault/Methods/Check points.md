@@ -1,6 +1,6 @@
-*Calibration    /    Four reference points · 27 independent targets*    ·    [[Sensor calibration]]    ·    [[One signal for two tools]]
-
 # Check points
+
+27 independent targets · [[Sensor calibration]] · [[One signal for two tools]]
 
 Two independent optical systems can share the same bad room transform. Can four external points establish the missing frame? This experiment deliberately distinguishes the points used to solve the transform from those used to score it.
 

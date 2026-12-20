@@ -1,6 +1,6 @@
-*92  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# How much of the process noise has a physical reference?
 
-## How much of the process noise has a physical reference?
+20 December 2026 · [[Lab Notebook]]
 
 The TUM VI paper gives a stationary experiment and a second, deliberately more conservative configuration for tracking. [[Square root ESKF]] has its own synthetic noise model. I wanted to compare all three in continuous units before attributing an outage tail to a particular IMU.
 

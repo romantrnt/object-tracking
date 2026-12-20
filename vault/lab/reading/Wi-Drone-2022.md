@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # G. Chi, Z. Yang, J. Xu, C. Wu, J. Zhang, J. Liang and Y. Liu. Wi-Drone: Wi-Fi-based 6-DoF Tracking for Indoor Drone Flight Control. MobiSys 2022. DOI 10.1145/3498361.3538936.
 
-[Source document](https://tns.thss.tsinghua.edu.cn/widar3.0/data/Wi-Drone_paper.pdf)    ·    13 pages    ·    14 highlights
+[Source document](https://tns.thss.tsinghua.edu.cn/widar3.0/data/Wi-Drone_paper.pdf)    ·    13 pages    ·    14 highlights · [Sources](../../Evidence/Sources.md)
 
 Public author-hosted paper. Copyright ACM. Retain original and marked copy privately. Link the paper and use original claim notes in the public archive.
 

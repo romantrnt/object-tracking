@@ -1,6 +1,6 @@
-*Method    /    Output contract v2*    ·    [[Study design]]    ·    [[75 A stroke belongs to one instrument]]
-
 # Two devices, one room
+
+Output contract v2 · [[Study design]] · [[75 A stroke belongs to one instrument]]
 
 Both instruments are equivalent. Either can be the only one present. A drawing application needs a durable answer to **which physical instrument owns this sample**, including when no pose can be issued. In this reference implementation every 10 ms request returns a record for each configured ID. OT-17 and OT-42 are synthetic examples.
 

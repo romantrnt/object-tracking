@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Roetenberg, Slycke & Veltink, Ambulatory position and orientation tracking fusing magnetic and inertial sensing. IEEE TBME 54(5), 883–890. DOI 10.1109/TBME.2006.889184
 
-[Source document](https://content.xsens.com/hubfs/Downloads/Research%20papers/Ambulatory-Position-and-Orientation-Tracking-Fusing.pdf)    ·    8 pages    ·    9 highlights
+[Source document](https://content.xsens.com/hubfs/Downloads/Research%20papers/Ambulatory-Position-and-Orientation-Tracking-Fusing.pdf)    ·    8 pages    ·    9 highlights · [Sources](../../Evidence/Sources.md)
 
 Public research copy on author affiliation Xsens server. Copyright IEEE. Private study, no redistribution.
 

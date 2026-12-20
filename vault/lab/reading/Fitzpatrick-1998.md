@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # J. M. Fitzpatrick, J. B. West and C. R. Maurer Jr. Predicting Error in Rigid-body, Point-based Registration. Revised manuscript for IEEE TMI, 1998. DOI 10.1109/42.736021.
 
-[Source document](https://rire.insight-journal.org/pubs/ieee_tmi_special.pdf)    ·    16 pages    ·    7 highlights
+[Source document](https://rire.insight-journal.org/pubs/ieee_tmi_special.pdf)    ·    16 pages    ·    7 highlights · [Sources](../../Evidence/Sources.md)
 
 Public RIRE project manuscript. Page references include its title page. No redistribution assumed. The original Type 3 glyphs have no usable text mapping. Read pages visually and register highlights in PDF points.
 

@@ -1,6 +1,6 @@
-*100  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Which information is absent from the packet?
 
-## Which information is absent from the packet?
+20 December 2026 · [[Lab Notebook]]
 
 [Primary texts and annotations](../lab/history/development/99a-directions.patch) · [Verification](../lab/history/development/99a-directions.log). The apparent counterexample to the single-tag argument in [[Room and rays]] is an active multi-antenna Wi-Fi receiver. The complete system uses extra path geometry and a trajectory prior. Test its direct term separately. Keep the passive gesture case separate again.
 

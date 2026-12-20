@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Euchner, Kellner, Stephan & ten Brink. Passive Channel Charting: Locating Passive Targets using Wi-Fi Channel State Information. arXiv:2504.09924v2 (2025).
 
-[Source document](https://arxiv.org/pdf/2504.09924)    ·    5 pages    ·    12 highlights
+[Source document](https://arxiv.org/pdf/2504.09924)    ·    5 pages    ·    12 highlights · [Sources](../../Evidence/Sources.md)
 
 Open author preprint. Local reading copies only. Data published separately at 10.18419/DARUS-4973 under CC BY 4.0.
 

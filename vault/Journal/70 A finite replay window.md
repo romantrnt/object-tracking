@@ -1,6 +1,6 @@
-*70  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # How old is too old to use?
+
+20 December 2026 · [[Lab Notebook]]
 
 [[Packet clocks]] uses full history. A finite replay window changes which packets can reach the present pose at all. A longer window may retain useful correction, allow a biased burst to displace the pose or increase service time enough to miss a display tick.
 

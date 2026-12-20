@@ -1,6 +1,6 @@
-*42  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does the block correct the direction or the position?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Test.** Extend [[41 A moving origin]] on the unchanged [[Delayed fusion]] path. Start with the existing 32 sensor draws and append 32 deterministic children of seed 6319. Use 192745 for block and correction noise, 192746 for the 20,000 paired resamples. All frames are synthetic. The block-to-object separation was 0.460–0.606 m during the 50 optional capture instants.
 

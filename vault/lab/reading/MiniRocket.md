@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # A. Dempster, D. F. Schmidt and G. I. Webb. MiniRocket: A Very Fast (Almost) Deterministic Transform for Time Series Classification. KDD 2021. doi:10.1145/3447548.3467231.
 
-[Source document](https://arxiv.org/pdf/2012.08791)    ·    10 pages    ·    7 highlights
+[Source document](https://arxiv.org/pdf/2012.08791)    ·    10 pages    ·    7 highlights · [Sources](../../Evidence/Sources.md)
 
 Author version, arXiv:2012.08791v2. The first page permits personal reading and rules out redistribution. Retain only the reference and annotation coordinates in the portable lab.
 

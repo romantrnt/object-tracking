@@ -1,6 +1,6 @@
-*48  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Is an accurate trace sufficient for a live cursor?
+
+20 December 2026 · [[Lab Notebook]]
 
 The measured performance in the tabletop phase study appears much tighter than the ordinary ranges in [[UWB]]. First establish what was observed and which kinds of error the metric can see. Test a trivial transformation of the stored result before changing the estimator.
 

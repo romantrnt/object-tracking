@@ -1,6 +1,6 @@
-*Object Tracking   /   Incoming optical path*   ·   [[26 Receiver timing]]
-
 # From crossing time to a rigid pose
+
+[[26 Receiver timing]]
 
 A rotating optical plane intersects a receiver at a particular instant. Treating that event as an angle is a useful abstraction. The [Bitcraze positioning note](https://www.bitcraze.io/documentation/repository/crazyflie-firmware/master/functional-areas/lighthouse/positioning_methods/) describes both plane constraints and crossing beams. The following geometry and all numerical assumptions belong to this experiment. It has no device-specific timing decoder.
 

@@ -1,16 +1,16 @@
-*Object Tracking   /   Evidence index*   ·   [[Start Here]]   ·   [[Lab Notebook]]
-
 # Sources
+
+[[Start Here]] · [[Lab Notebook]]
 
 **Reading copies.** Links marked as annotations lead to an evidence record with page locations. [Recreate local PDF annotations](../lab/DATA.md#papers) from a matching authorized original. [Fetch the data](../lab/DATA.md) to repeat source calculations.
 
-Use this index to distinguish a measurement from a model. Each link below points to the method, data or interface it informed. A product specification describes a component under its stated conditions. A new room, target, obstruction or clock path requires a new test.
+[[Public edition]] links the 92-page report to the recorded trials. [[102 The release check]] verifies the device packets and calibration data. [[Field protocol]] specifies the independent measurements still needed in a 10 × 10 m room.
 
 ## Reproducibility
 
 - [[Public edition]] indexes the twenty additions in [a1b4f0b](https://github.com/romantrnt/object-tracking/tree/a1b4f0b02a072add1b7d21f3f60de26fedce2664). See [[67 The public edition]] for file checksums and page tests. The 56-page reference remains separate.
 
-- [[Source record]] pins the [original repository](https://github.com/romantrnt/object-tracking/tree/5e98fcf37e4c6dd621b0ee91a004971c18347181), the three PDF editions and the earlier installation. [[Upstream chronology]] links the nine public changes visible at the baseline. [[01 Rebuild]] records the numerical rerun. The [local archive](../lab/history/development) records the independent work.
+- [[Source record]] pins the [original repository](https://github.com/romantrnt/object-tracking/tree/5e98fcf37e4c6dd621b0ee91a004971c18347181), the three PDF editions and the earlier installation. [[Upstream chronology]] links the nine public changes visible at the baseline. [[01 Rebuild]] records the numerical rerun. The [run archive](../lab/history/README.md) records the independent work.
 - [Public experiment](https://romantrnt.github.io/object-tracking/?lang=en#study) · [four streams](https://romantrnt.github.io/object-tracking/?lang=en#fusion) · [rays](https://romantrnt.github.io/object-tracking/?lang=en#rays) · [error state](https://romantrnt.github.io/object-tracking/?lang=en#eskf) · [comparisons](https://romantrnt.github.io/object-tracking/?lang=en#compare). The live edition can change. [[WASM bench]] tests the installed original.
 - [Measurement protocol](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/docs/fieldwork.md) and [empty observation schema](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/docs/observations.csv) informed [[Field protocol]]. Synthetic scorer inputs remain separate from external captures.
 

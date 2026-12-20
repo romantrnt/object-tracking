@@ -1,6 +1,6 @@
-*33  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Will the tag warn us before it is wrong?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** [[32 Opposite turns]] establishes a structural ambiguity. Before varying the simulated [[UWB]] bias, check whether a hardware quality flag can already protect position. Use a published fixed point. A solution aligned to its own mean would erase the very offset at issue.
 

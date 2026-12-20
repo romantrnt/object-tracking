@@ -1,6 +1,6 @@
-*29  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Is diversity doing work, or are there just more measurements?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Design A.** Reading [[Delayed fusion]] alone cannot decide this. Keep the inertial path, the marginal pose variance and the two-second scoring window fixed. Separate change of label, capture schedule, error correlation and coincidence of outages. Run 64 paired noise draws using `29643` and `29644`. Bootstrap by whole draw with seed `29645`.
 

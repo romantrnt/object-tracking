@@ -1,6 +1,6 @@
-*Object Tracking   /   Source records    ·    [Laboratory](README.md)   ·   [Sources](../Evidence/Sources.md)   ·   [Notebook index](notebooks/00-Index.ipynb)*
+# External datasets and access conditions
 
-# Rebuild a measurement
+[Laboratory](README.md) · [Sources](../Evidence/Sources.md) · [Notebook index](notebooks/00-Index.ipynb)
 
 The public archive contains experiment code, derived tables, notebooks with outputs, and first-party simulations. It does not mirror paper collections or external archives. A reader can inspect the published results and repeat the synthetic studies offline. For a measurement, fetch only the groups that the calculation reads. Run the commands here from `vault/lab` after setting up the [full Python environment](README.md#full-lab).
 
@@ -47,7 +47,7 @@ The `util` run creates a new `runs/util-data/tdoa` directory plus the recording.
 
 ## Shared receivers
 
-[Shalaby et al., MILUV](https://doi.org/10.25452/figshare.plus.28386041.v1), CC BY 4.0. Three constellation-zero recordings supply measured transaction timestamps. The paired study transfers a schedule and simulates its own ranges. The [frozen schedule](results/MT-002/schedule.csv) suffices to repeat the paired runs. To recreate the selection, use the following separate commands. Only selected ZIP ranges are requested. Each archive supplies 13 members. The [MIT devkit](https://github.com/decargroup/miluv/tree/399ad46f4e6e88c3c98b40aae33fe8e2c6719cff) provides the [calibration files and notice](experiments/paired-inputs).
+[Shalaby et al., MILUV](https://doi.org/10.25452/figshare.plus.28386041.v1), CC BY 4.0. Three constellation-zero recordings supply measured transaction timestamps. The paired study transfers a schedule and simulates its own ranges. The [frozen schedule](results/MT-002/schedule.csv) suffices to repeat the paired runs. To recreate the selection, use the following separate commands. Only selected ZIP ranges are requested. Each archive supplies 13 members. The [MIT devkit](https://github.com/decargroup/miluv/tree/399ad46f4e6e88c3c98b40aae33fe8e2c6719cff) provides the [calibration](experiments/paired-inputs/devkit-anchors.yaml) and [notice](experiments/paired-inputs/devkit-LICENSE).
 
 ```bash
 . tools/env.sh
@@ -76,7 +76,7 @@ python tools/data.py schema
 
 ## Papers
 
-Read the [English source index](../Evidence/Sources.md). Each [reading record](reading) gives the access basis, page or figure, interpretation and limitations. The [annotation index](provenance/reading-index.json) records hashes and rectangles, with no bundled articles. A permitted exact copy and PyMuPDF 1.26.6 can reproduce the annotations. Output is a separate file under `library/annotated`. A different PDF version or existing destination stops the operation.
+Read the [English source index](../Evidence/Sources.md). Each [reading record](reading/Aura-2019.md) gives the access basis, page or figure, interpretation and limitations. The [annotation index](provenance/reading-index.json) records hashes and rectangles, with no bundled articles. A permitted exact copy and PyMuPDF 1.26.6 can reproduce the annotations. Output is a separate file under `library/annotated`. A different PDF version or existing destination stops the operation.
 
 ```bash
 python tools/highlight.py

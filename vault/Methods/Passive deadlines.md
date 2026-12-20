@@ -1,6 +1,6 @@
-*Methods   /   [[Passive position]]   /   Wi-Fi, fixed frame*
-
 # What can be known at a deadline?
+
+[[Passive position]]
 
 **Changing the window changes the question.** A one-second batch can give a good location over a walk and still be too old for interaction. Rebuild the passive receiver with a fixed, separately acquired calibration. Predict the prism location at an exact scheduled time. Count the slots where estimation fails.
 

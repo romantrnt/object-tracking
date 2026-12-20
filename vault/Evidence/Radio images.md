@@ -1,6 +1,6 @@
-*Evidence   /   Human pose   /   [[Wireless sensing]]   ·   [[Sources#A person and an instrument|Primary sources]]*
-
 # What does a radio image measure?
+
+[[Wireless sensing]] · [[Sources#A person and an instrument|Primary sources]]
 
 A human has one visible wrist and a tool can rotate in that hand. Put a pin at every joint, suppose every pin is known exactly and hold the joints still. Turn the tool by one degree. At five metres a head-on beam moves **87.28 mm**. The skeleton score can remain perfect. Rebuild this control in [[Joint score]].
 

@@ -1,6 +1,6 @@
-*71  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # One range burst, two clocks
+
+20 December 2026 · [[Lab Notebook]]
 
 A packet can be correct about the past and have almost no value now. [[70 A finite replay window]] proposed testing the value of the same packet when optics are clean, missing or back. [[Display prediction]] separates present tip from a future wall hit.
 

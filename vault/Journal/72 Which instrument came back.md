@@ -1,6 +1,6 @@
-*72  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Which instrument came back?
+
+20 December 2026 · [[Lab Notebook]]
 
 The single-target [[OSC receiver]] accepts one address. The return of a pose cannot establish which physical instrument it belongs to. Extend [[Study design]] to two **equivalent** devices operating independently on the same infrastructure.
 

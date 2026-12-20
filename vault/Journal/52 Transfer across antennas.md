@@ -1,6 +1,6 @@
-*52  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does motion transfer better than a decision level?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Hypothesis**  Dividing inter-packet differences at two time scales could suppress a common amplitude scale. Compare against RSSI, spectral spread, a trained classifier and a separately calibrated classifier. Hold out both temporal suffixes and changed antennas. Pulse quality and restrictions come from [[50 A motion label]].
 

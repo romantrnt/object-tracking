@@ -1,6 +1,6 @@
-*03  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does a smaller peak buy a later failure?
+
+20 December 2026 · [[Lab Notebook]]
 
 The [Rust loop](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/src/lib.rs) integrates a trajectory with synthetic increments. I wrote a second solver in position, velocity and angle **errors**. The truth acceleration cancels with the reference when IMU increments arrive. During a freeze the missing reference change enters with the opposite sign. A short ring retains errors and optical age. At every publication, the known packet set follows from capture plus delay. This provides a different implementation of the same deterministic equations.
 

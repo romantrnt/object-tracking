@@ -1,6 +1,6 @@
-*63  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Can a reader reproduce the radio controls offline?
 
-## Can a reader reproduce the radio controls offline?
+20 December 2026 · [[Lab Notebook]]
 
 The [publication tree](https://github.com/romantrnt/object-tracking/tree/a1b4f0b02a072add1b7d21f3f60de26fedce2664) still has the public base revision `5e98fcf`. A fetch before these changes found the Pages branch at `622a68d`. These calculations are local. Keep the multi-gigabyte packet archives separate. Commit derived, attributed tables of sufficient observations and scores with an optional raw importer for each. Compare the outputs against the independent implementations before drawing a figure.
 

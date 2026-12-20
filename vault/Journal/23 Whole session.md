@@ -1,6 +1,6 @@
-*23  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does a missing sample count as a success?
+
+20 December 2026 · [[Lab Notebook]]
 
 I populated the [original schema](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/docs/observations.csv) with explicit synthetic rows from draw zero, then ran both [the source scorer](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/docs/analysis.py) and an independent validator. Six groups and 2,520 rows cover clear operation, clean radio, imposed suppression, positive range bias, an unfinished final gap and missing wall observations. I alternated quaternion signs to test geodesic invariance.
 

@@ -1,6 +1,6 @@
-*Information   /   Synthetic stress test   ·   [[31 Pose reports]]*
-
 # Can reporting faster add certainty?
+
+Synthetic stress test · [[31 Pose reports]]
 
 One initial 3D estimate and 60 subsequent position reports describe **one static point**. All components have 8 mm marginal standard deviation. In the shared-error test, the arithmetic mean has the variance of just **1.42** independent estimates. Its RMSE is 11.68 mm. Treating it as 61 independent estimates puts truth inside the nominal 95% region only **1.98%** of the time.
 

@@ -1,6 +1,6 @@
-*Trial C   /   OpenCV and MuJoCo   ·   Seed 440719*
-
 # A rigid body belongs in the image equation
+
+Trial C · Seed 440719
 
 The input is a synthetic centroid list sampled every 10 ms for six seconds including the initial frame. [MuJoCo](../lab/results/mujoco/rail.xml) supplies a moving wand. The lens model generates points in pixel space. No raw camera footage, optical detector, motion blur or decoding hardware is involved.
 

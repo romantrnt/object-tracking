@@ -1,6 +1,6 @@
-*Trial I   /   Label assignment after triangulation*
-
 # A correct coordinate under the wrong name
+
+Trial I
 
 First exchange the two visible labels farthest apart along the body over $2\le t<3$ s. This intervention operates after 3D reconstruction, so it tests association independently of spot detection. At 100 Hz exactly 100 slots are affected.
 

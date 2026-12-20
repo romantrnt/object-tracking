@@ -1,5 +1,3 @@
-*Measurement    /    Human keypoints    /    Metric control*
-
 # The same skeleton can point somewhere else
 
 A handheld tool is a rigid body. A set of human joint centres generally does not define the wrist orientation or the attachment transform. Before evaluating a neural model as a tracking aid, give its metric exact synthetic inputs. Does a perfect result constrain the wall?

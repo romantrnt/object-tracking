@@ -1,6 +1,6 @@
-*93  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Is there a usable measurement before the next exposure?
 
-## Is there a usable measurement before the next exposure?
+20 December 2026 · [[Lab Notebook]]
 
 [[Open shutter]] gave a reason to try a new renderer. I kept the readout model and its 0.68 px kernel frozen. [Independent rendering](../lab/history/development/90a-inverse.patch) · [Room conditions](../lab/history/development/90b-room.patch) · [Scorer](../lab/history/development/90c-score.patch) · [Image recovery and scores](../lab/history/development/91q-room.log). The [new image bank](../lab/results/XI-002/manifest.json) uses inverse sampling and a 17-tick phase shift. It includes the completed solo controls. The pilot and final tables have different denominators.
 

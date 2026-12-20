@@ -1,6 +1,6 @@
-*24  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # What if the target is not planar?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** Can the pose be exact and the stroke still miss by over 20 mm? [[Frames and units]] defines the nominal plane. Its intersection has no way to accommodate a tilted or bowed installation.
 

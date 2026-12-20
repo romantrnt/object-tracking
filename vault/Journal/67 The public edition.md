@@ -1,6 +1,6 @@
-*67  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Which version reached a reader?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** Can the same files be traced from a new worktree to a downloaded report and an interactive browser session? The independent runs stay pinned to [[Source record]]. [[66 Twelve outputs from raw files]] describes the upstream measurements and the release checks.
 

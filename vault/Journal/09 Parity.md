@@ -1,6 +1,6 @@
-*09  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Are the individual trajectories consistent?
+
+20 December 2026 · [[Lab Notebook]]
 
 I paired every condition by its noise draw, rebuilt only from the earliest changed measurement, and froze the published states. At ticks 155, 351 and 420 a separate full recomputation verified the clean-range history. The square-root factor from [[08 QR filter]] never reads the source filter.
 

@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # J. Wang and E. Olson. AprilTag 2: Efficient and robust fiducial detection. IROS 2016, doi:10.1109/IROS.2016.7759617.
 
-[Source document](https://april.eecs.umich.edu/pdfs/wang2016iros.pdf)    ·    6 pages    ·    6 highlights
+[Source document](https://april.eecs.umich.edu/pdfs/wang2016iros.pdf)    ·    6 pages    ·    6 highlights · [Sources](../../Evidence/Sources.md)
 
 Author-hosted paper, retained as a private reading copy. The AprilTag 3.4.5 detector used here has a separate BSD-2-Clause license.
 

@@ -1,6 +1,6 @@
-*36  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Should a correction carry its own uncertainty?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** [[35 Shared faults]] showed that a hard choice can remove the wrong face. Integrate the unknown extra distance analytically and then carry its variance into the state. Use the same raw measurements, single-epoch innovations and five-tick replay for all ten methods. Keep a no-face ablation and a correction treated as certain.
 

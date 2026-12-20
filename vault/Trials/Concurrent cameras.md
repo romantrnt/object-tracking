@@ -1,6 +1,6 @@
-*Two instruments    /    XR-001, XS-003 → XB-001 → XE-002*    ·    [[96 Two workers]]    ·    [[Device identity]]
-
 # Concurrent cameras
+
+XR-001, XS-003 → XB-001 → XE-002 · [[96 Two workers]] · [[Device identity]]
 
 **Question.** When a second instrument enters, can the first still use fresh optical evidence? The two cameras now read in parallel on the test host. Each has its own decoder. Within one pair all accepted corners still feed the original stereo pose solver. Camera inputs are synthetic. The compute times are measured. The transport, filtering deadline, display and other sensor paths are simulated.
 

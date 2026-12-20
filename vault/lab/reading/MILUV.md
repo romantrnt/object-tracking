@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # M. A. Shalaby et al. MILUV: A Multi-UAV Indoor Localization dataset with UWB and Vision. arXiv:2504.14376v1, April 2025.
 
-[Source document](https://arxiv.org/pdf/2504.14376)    ·    18 pages    ·    8 highlights
+[Source document](https://arxiv.org/pdf/2504.14376)    ·    18 pages    ·    8 highlights · [Sources](../../Evidence/Sources.md)
 
 Author preprint via arXiv. Reading copy only. Figshare+ data released separately under CC BY 4.0.
 

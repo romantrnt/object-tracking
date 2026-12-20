@@ -1,6 +1,6 @@
-*64  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# What counts as recovery?
 
-## What counts as recovery?
+20 December 2026 · [[Lab Notebook]]
 
 The first pose after an optical return can miss. Measure the fifth consecutive accurate emission offline. Do not feed the score into the receiver. Existing independent [traces](../lab/results/wifi/return-cue.npz) preserve all five schedules. Use them directly, with [the original settings](../lab/results/wifi/return-config.json). Keep the two implementations separate.
 

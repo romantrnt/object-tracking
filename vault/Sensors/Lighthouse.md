@@ -1,5 +1,3 @@
-*Optical sensing   /   Base station to moving receiver*
-
 # Where does the photodiode live?
 
 Here fixed stations send optical sweeps. Sensors attached to the moving tracker receive them. In [[IR cameras]] the moving body emits light and the stationary cameras receive it. Blocking a receiver on the wand and blocking a set of LEDs are distinct interventions. One opaque obstacle can affect both.

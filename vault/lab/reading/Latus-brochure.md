@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Polhemus, LIBERTY LATUS product brochure, revision November 2017.
 
-[Source document](https://files.polhemus.com/production/downloads/LIBERTY_LATUS_brochure_1.pdf)    ·    2 pages    ·    6 highlights
+[Source document](https://files.polhemus.com/production/downloads/LIBERTY_LATUS_brochure_1.pdf)    ·    2 pages    ·    6 highlights · [Sources](../../Evidence/Sources.md)
 
 Public vendor document, copyright retained. No republication.
 

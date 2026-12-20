@@ -1,6 +1,6 @@
-*34  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a steady hold hide a shifted frame?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** [[30 Stationary data]] lacked a simultaneous reference. Could repositioning alone explain the next experiment? Follow [Niehorster, Li and Lappe](https://doi.org/10.1177/2041669517708205) through their six comparisons in Figs. 8–13. The publisher endpoint was unavailable. The [open PMC copy](../lab/provenance/catalog/vive-oa.json) and [Zenodo archive](../lab/provenance/catalog/vive-data.json) give licensed originals. [Reading notes](../lab/history/development/34-vive-source.patch).
 

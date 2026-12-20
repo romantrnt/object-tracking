@@ -1,6 +1,6 @@
-*46  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Which part of the pose must the instrument supply?
+
+20 December 2026 · [[Lab Notebook]]
 
 A room ray consumes a tip and a **signed** direction. A three-axis orientation also describes what happens to a switch, an asymmetric footprint or an offset emitter. Test when these distinguishable outputs can be decoupled.
 

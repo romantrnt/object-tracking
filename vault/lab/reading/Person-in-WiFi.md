@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # F. Wang, S. Zhou, S. Panev, J. Han and D. Huang. Person-in-WiFi: Fine-grained Person Perception using WiFi. ICCV 2019, pp. 5452–5461.
 
-[Source document](https://openaccess.thecvf.com/content_ICCV_2019/papers/Wang_Person-in-WiFi_Fine-Grained_Person_Perception_Using_WiFi_ICCV_2019_paper.pdf)    ·    10 pages    ·    7 highlights
+[Source document](https://openaccess.thecvf.com/content_ICCV_2019/papers/Wang_Person-in-WiFi_Fine-Grained_Person_Perception_Using_WiFi_ICCV_2019_paper.pdf)    ·    10 pages    ·    7 highlights · [Sources](../../Evidence/Sources.md)
 
 CVF Open Access proceedings. Link to the paper and preserve the original in the local library. No source frames are redistributed.
 

@@ -1,6 +1,6 @@
-*61  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can the receiver say that nobody is there?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** [[Passive deadlines]] assumes a target. Try the same search with no target, then require a positive motion score. Compare a long quiet file, a standing person, four human paths and a robot. The hardware is the same array system, and the clocks place the files hours apart.
 

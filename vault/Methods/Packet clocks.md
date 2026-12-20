@@ -1,5 +1,3 @@
-*Timing   /   Information available at a deadline*
-
 # Three instants for one observation
 
 A sensor captures at $t_c$. The host receives the packet at $t_a$. The display exposes a spot at $t_l$. A packet can contribute to the state emitted at $t_k$ only if $t_a\le t_k$. Its measurement equation belongs to $t_c$.

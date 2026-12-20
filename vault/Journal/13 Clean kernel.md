@@ -1,6 +1,6 @@
-*13  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can the test be repeated in the user interface?
+
+20 December 2026 · [[Lab Notebook]]
 
 A notebook may open with old output even when its kernel cannot run the code. The first [builder](../lab/history/development/13-notebooks.patch) executed clean kernels with nbclient, then [JupyterLab](../lab/history/development/13b-jupyter.patch) ran a copy in Chromium. Its first screen showed literal line breaks in the Markdown headings and a notification partly covered the last cell.
 

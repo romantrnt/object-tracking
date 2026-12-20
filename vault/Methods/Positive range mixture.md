@@ -1,6 +1,6 @@
-*Synthetic model comparison   /   New motion rate   ·   [[36 Bias mixture]]*
-
 # When subtracting a bias helps
+
+Synthetic model comparison · [[36 Bias mixture]]
 
 [[Correlated faults]] found a reversal when the corruption spread from one side of the room to all nine anchors. Is it better to retain several possible explanations of a radio packet? Try a group with a positive excess on **one station**, **one face**, **all nine** or **none**. Preserve uncertainty about which explanation fits. The answer depends on the shape and sign of the fault.
 

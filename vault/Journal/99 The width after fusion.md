@@ -1,6 +1,6 @@
-*99  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Does a better camera model make the displayed ray safer?
 
-## Does a better camera model make the displayed ray safer?
+20 December 2026 · [[Lab Notebook]]
 
 [[98 A width the camera can see]] changed the image solver. A fit with lower pixel error could still create a persistent direction error or miss a service deadline. Keep one image sequence per condition and use the same independent noise draws. Compare on the display clock. [Camera patch](../lab/history/development/98e-pipeline.patch) · [Width solver](../lab/experiments/markers/focus.c).
 

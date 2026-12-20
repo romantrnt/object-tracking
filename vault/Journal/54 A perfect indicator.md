@@ -1,6 +1,6 @@
-*54  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can knowing the obstruction help the current output?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Hypothesis**  [[52 Transfer across antennas]] shows that a radio link detects motion in some conditions. Pairing its records with an unrelated drawing would invent synchronization. Instead give the existing filter a perfect simultaneous optical-loss bit at zero latency, then use it only at release.
 

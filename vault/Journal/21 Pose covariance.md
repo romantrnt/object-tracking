@@ -1,6 +1,6 @@
-*21  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Is correlation the missing correction?
+
+20 December 2026 · [[Lab Notebook]]
 
 [[20 Rail replay]] showed position X and local roll moving together. Fit a constant six-coordinate mean, subtract it in the appropriate tangent frame, then compare a diagonal factor with the Cholesky factor of the centred sample covariance. The optical training interval is 4.21–6.00 s, disjoint from the 0–4.20 s navigation trial and generated with different centroid noise.
 

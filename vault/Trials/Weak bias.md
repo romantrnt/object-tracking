@@ -1,6 +1,6 @@
-*Trial B   /   Extension   ·   Noise seed 910244   ·   Jitter seed 2477*
-
 # A gate can miss the harder fault
+
+Trial B · Noise seed 910244 · Jitter seed 2477
 
 The +450 mm intervention in [[Synchronous gap]] gives a tempting answer. A simple gate rejects every biased sample. To test the boundary I repeated the [[Delayed fusion]] trajectory with 64 fresh draws, adding one of twelve offsets to the N1 and N5 observations. Each draw saw plain, hard-gated and Cauchy updates. Another 16 conditions isolate capture timing, geometry and correlated errors.
 

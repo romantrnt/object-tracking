@@ -1,6 +1,6 @@
-*84  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # The discontinuity at 3.87 seconds
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** Could a plot accidentally reattach an old stroke after a quick return? An estimated position can survive as a number inside a filter even when the receiver has no authority to use it.
 
@@ -25,6 +25,6 @@ The encoded [stream](../lab/results/DP-001/visits-first/poses.jsonl.gz) alternat
 OT_RUN=PL-local python experiments/paired/cover.py
 ```
 
-Use `--font-sc` with a local Simplified Chinese font for the third language. No new seed. Source [cover.py](../lab/experiments/paired/cover.py) · [plate files](../lab/results/PL-005/figures) · [[Instrument gallery|Rerun session]].
+Use `--font-sc` with a local Simplified Chinese font for the third language. No new seed. Source [cover.py](../lab/experiments/paired/cover.py) · [two-device figure](../lab/results/PL-005/figures/room-pair-EN.svg) · [[Instrument gallery|Rerun session]].
 
 **Next.** Stop at the same instants in an interactive replay. Compare a room-wide suppression signal with device-specific evidence at the first isolated outage. See [[Two independent outputs]] and [[Radio images]].

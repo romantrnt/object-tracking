@@ -1,6 +1,6 @@
-*Trial M   /   From mechanics to optical processing and navigation*
-
 # Does the result survive a new motion?
+
+Trial M
 
 The source generates its trajectory on the same discrete grid as its propagation model. The [rail](../lab/results/mujoco/rail.xml) moves under spring and hinge dynamics integrated at 1 ms. It supplies independent body acceleration, angular rate, antenna position and LED geometry. [[Pixel reconstruction]] converts the synthetic pixels into poses. [[Square root ESKF]] sees only observations and a prior.
 

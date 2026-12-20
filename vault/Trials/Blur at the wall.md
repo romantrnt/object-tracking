@@ -1,6 +1,6 @@
-*Trials  /  Camera + sweep  ·  [[98 A width the camera can see]]  ·  [[99 The width after fusion]]*
-
 # When a better image fit reaches the wall
+
+[[98 A width the camera can see]] · [[99 The width after fusion]]
 
 A defocused square can give a precise but biased line of sight. Even with every optical service switched on, integrating a small error over many frames can leave a visible stroke in the wrong place. In this synthetic test a fitted blur width removes most of that error. The same change costs accuracy under motion blur.
 

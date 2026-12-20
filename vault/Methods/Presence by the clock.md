@@ -1,6 +1,6 @@
-*Methods   /   Empty, present, moving   /   [[Device-free motion]]*
-
 # What does the clock know?
+
+[[Device-free motion]]
 
 **Every second scored correctly without a single radio sample.** In [Dubal & Vispute’s ESP32 release](https://doi.org/10.17632/zycty7ksky.1), the two complete recordings repeat the sequence and its timing. A decision tree on session-relative time learns the schedule in one recording and transfers to the other. This is a deliberate negative control. It says nothing about which features the authors used.
 

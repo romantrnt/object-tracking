@@ -1,6 +1,6 @@
-*82  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Can a second working directory reproduce the release?
 
-## Can a second working directory reproduce the release?
+20 December 2026 · [[Lab Notebook]]
 
 The [original run](../lab/results/manifest.json) includes installed applications and a specific local layout. A portable lab should also work from relative paths, with the compiled reference and external acquisitions isolated. Test the numerical chain, the actual browser export and the receiver contract separately. This checks the same computer and toolchain with a second directory and matched data. Fresh acquisition on a different platform remains open.
 

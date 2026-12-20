@@ -1,6 +1,6 @@
-*57  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a standards badge supply measurements?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question**  The existing [[UWB]] channel returns tag-specific observations. What can a Wi-Fi implementation deliver on its own, and which reported results are relevant to a brush?
 

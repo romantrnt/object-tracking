@@ -1,14 +1,17 @@
-function fixturePage(D){
+function fixturePage(D,saved=null){
  const unit=tr('mm|мм|毫米'),num=i=>i.toLocaleString(locale);
  const fallback=[...D.ranks[1]],ids=query.get('points')?.split('-').map(Number)||[];
  let c=ids.length===4&&new Set(ids).size===4&&ids.every(i=>D.choices.includes(i))?ids:fallback;
- let focusSlot=2,possible=[],active=0;
+ if(saved)c=saved.c;
+ let focusSlot=saved?.focusSlot??2,possible=[],active=0;
  const control=el('seatbox'),tilt=el('tilt'),margin=el('allowance'),pool=el('seatplot');
  const mark=()=>c.slice().sort((x,y)=>x-y).join('-');
+ for(const item of [control,tilt,margin,pool])item.replaceChildren();
  for(let i=0;i<=50;i+=5)tilt.append(new Option(i+'°',i));
  for(const k of Object.keys(D.bounds))margin.append(new Option(number(+k,2)+' '+unit,k));
  tilt.value=[...tilt.options].some(o=>o.value===query.get('cone'))?query.get('cone'):'10';
  margin.value=Object.hasOwn(D.bounds,query.get('margin'))?query.get('margin'):'0.0';
+ if(saved){tilt.value=saved.cone;margin.value=saved.margin}
  pool.setAttribute('aria-label',tr('Choose a point on the fixture|Выберите гнездо на стенде|在夹具上选择一个点'));
  const axis=(x,y)=>[50+2.46*x,468-2.46*y];
  const C=tr('Control|Опора|控制点'),V=tr('Check|Проверка|检验点');
@@ -127,9 +130,12 @@ function fixturePage(D){
  el('geobest').onclick=()=>choose(0);
  el('usablefit').onclick=()=>choose(active);
  tilt.onchange=margin.onchange=()=>refresh(true);
- el('fixturefile').href=URL.createObjectURL(new Blob([JSON.stringify(D)+'\n'],{type:'application/json'}));
+ if(!saved)el('fixturefile').href=URL.createObjectURL(new Blob([JSON.stringify(D)+'\n'],{type:'application/json'}));
  absolute('allsets',sub+'results/TG-001/sets.csv');absolute('fitcode',sub+'experiments/metrology/register.py');
  absolute('conecheck',sub+'results/TR-001/bounds.csv');absolute('readbench',url+'Methods/Three%20touches.md');
- refresh()
+ refresh();
+ return ()=>({c:[...c],focusSlot,cone:tilt.value,margin:margin.value})
 }
-fixturePage(@@FIXTURE@@);
+const benchData=@@FIXTURE@@;
+let settingsAtBench=fixturePage(benchData);
+function translateFixture(){settingsAtBench=fixturePage(benchData,settingsAtBench())}

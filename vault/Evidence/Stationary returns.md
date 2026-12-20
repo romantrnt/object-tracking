@@ -1,6 +1,6 @@
-*Secondary analysis   /   External measurements   ·   [[Sources]]*
-
 # A quiet tip can return far away
+
+Secondary analysis · External measurements · [[Sources]]
 
 In a public stationary test, two positions reported after covering and uncovering the tracker were **195.221 mm apart**. If the physical point stayed fixed in one frame, at least one return missed it by **97.611 mm** or more. We can establish this result without knowing the point's absolute coordinates.
 

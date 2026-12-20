@@ -1,6 +1,6 @@
-*Independent reanalysis   /   External optical data   ·   [[Sources]]*
-
 # A moving return and a quiet hold
+
+Independent reanalysis · External optical data · [[Sources]]
 
 In two placements of a shared stand, a 2017 headset reported positions **817.35 mm** apart. A concurrent WorldViz system reported **5.41 mm** between the same trials. Both instruments had sub-2 mm within-hold P95 in that session. A release rule that sees only short-term stability could miss a frame change.
 

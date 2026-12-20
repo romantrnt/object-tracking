@@ -1,6 +1,6 @@
-*Observability   /   Finite-window experiment   ·   [[32 Opposite turns]]*
-
 # When does motion reveal attitude?
+
+[[32 Opposite turns]]
 
 An off-centre tag has angular sensitivity. At one instant, a body translation can exactly cancel it. In a sequence of samples, the dynamics and chosen excitation can remove some of that freedom. [[Two motions]] gives an exact case where the ambiguity remains.
 

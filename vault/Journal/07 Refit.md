@@ -1,6 +1,6 @@
-*07  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can the receiver estimate the missing velocity?
+
+20 December 2026 · [[Lab Notebook]]
 
 The ideal intervention in [[06 State test]] requires a reference. The new fit uses only received positions, capture times and the two nominal amplitudes. For each coordinate it minimizes $\sum_i (z_i-b-v(t_i-t_*))^2/a_i^2$. Distinct delivery times define epochs. Packets arriving together both enter the fit. The angular estimate stays untouched.
 

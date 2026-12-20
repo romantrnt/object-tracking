@@ -1,7 +1,6 @@
 <section id="fixture">
-<div class="chapter"><span>Laboratory   /   03|Лаборатория   /   03|实验室   /   03</span><a id="readbench" href="#">Registration study ↗|Исследование привязки ↗|配准研究 ↗</a></div>
-<h2>Four points set the frame|Четыре точки задают систему координат|用四个点确定坐标系</h2>
-<p>Choose four seats for calibration. The browser fits each of 120 bench recordings separately and tests the same 16 unused points. Try the tight cluster first. How far can a good fit travel?|Выберите четыре гнезда для привязки. Браузер пересчитает 120 стендовых записей по отдельности и проверит одни и те же 16 независимых точек. Начните с тесной группы. Как далеко можно доверять точной подгонке?|选择四个标定座。浏览器逐次配准 120 份实测记录，并始终用相同的 16 个独立点检验。先试试相距很近的一组点。拟合良好时，远处的误差有多大？</p>
+<h2>Four-point registration|Привязка по четырём точкам|四点配准</h2>
+<p>Choose four control points on the fixture. Each of the 120 measurement files gives a separate coordinate transform. The same 16 points stay out of every fit. Compare their errors with the residuals at the controls.|Выберите четыре опорные точки на стенде. Для каждой из 120 записей программа отдельно вычислит поворот и сдвиг. Сравните ошибку на опорах и в 16 контрольных точках, которые в расчёт привязки не входят.|在夹具上选取四个控制点。程序对 120 份实测记录分别求取旋转和平移。将控制点的残差和未参与配准的同一组 16 个检验点的误差作比较。</p>
 <div class="toolbar" id="presets">
 <button id="localfit">Tight cluster|Тесная группа|局部聚集</button>
 <button id="geobest">Best geometry|Лучшая геометрия|几何最优</button>
@@ -17,7 +16,7 @@
 <span class="chosen">●  Control|●  Опора|●  控制点</span>
 <span>○  Candidate|○  Кандидат|○  候选点</span>
 <span class="tester">◆  Check|◆  Проверка|◆  检验点</span>
-<span class="blocked">⊘  Blocked|⊘  Не пройти|⊘  干涉</span>
+<span class="blocked">⊘  Blocked|⊘  Помеха|⊘  干涉</span>
 </div>
 </div>
 <div class="outcomes">
@@ -32,10 +31,10 @@
 <div class="minihead" id="quant"><span>Check error by percentile|Ошибка по процентилям|各百分位的检验误差</span><span class="caption">mm|мм|毫米</span></div>
 <svg id="distribution" viewBox="0 0 556 164" role="img"></svg>
 </div></div>
-<details id="benchmark"><summary>What determines the ranking?|Как устроен рейтинг?|如何排序？</summary>
+<details id="benchmark"><summary>How the 4,845 sets are ranked|Как сравнивали 4 845 наборов опор|4,845 组控制点的排序方法</summary>
 <p>Each set of four fixes a rotation and a translation. Rank follows the expected error at the 16 check points under equal, independent, isotropic perturbations. The multiplier is dimensionless. Neither device’s measured errors influence the ranking. Each percentile pools the 16 × 60 distances, which share frames and are statistically dependent.|Четыре опоры задают поворот и перенос. Рейтинг задаёт ожидаемая ошибка в 16 точках при равных независимых изотропных возмущениях. Множитель безразмерен. Измерения обоих приборов на порядок мест не влияют. Процентили рассчитаны по 16 × 60 расстояниям. Внутри одной привязки ошибки зависимы.|四个控制点确定旋转和平移。排序依据是在等强、独立、各向同性扰动下，16 个检验点的预期误差。倍率无量纲。两套设备的实测误差都不参与排序。百分位基于 16 × 60 个距离。同一次配准中的误差相互关联。</p>
 <p>Mechanical access is a separate calculation on the nominal mesh. The model uses a shaft of radius 1.25 mm over 2.5–40 mm and a grip of radius 10 mm over 48–130 mm, both with hemispherical ends. Every azimuth must clear the specified tilt. The holder is hypothetical. It did not collect these data.|Доступ рассчитан отдельно по номинальной сетке. Радиус стержня 1,25 мм на участке 2,5–40 мм, радиус рукоятки 10 мм на участке 48–130 мм. Концы полусферические. Наклон должен быть возможен по всем азимутам. Держатель расчётный. Измерения получены другими приборами.|可达性根据标称网格单独计算。杆在 2.5–40 毫米段的半径为 1.25 毫米，握把在 48–130 毫米段的半径为 10 毫米，两端均为半球面。指定倾角必须在所有方位都无干涉。该手柄仅用于建模，实测记录由原研究设备采集。</p>
 </details>
 <p class="caption" id="attribution">Federico Salerno · <a href="https://doi.org/10.17632/jxww2xj2dr.2">Mendeley Data v2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span>Local axes, shuffled records, new fits and clearance model. Bench measurements have no room-scale accuracy implication.|Локальные оси, перемешанные записи, новая привязка и модель зазора. Стендовые ошибки нельзя переносить на комнату.|转换至局部坐标、打乱记录顺序，重新配准并计算间隙。台架结果无法直接说明房间尺度的精度。</span></p>
-<div class="links"><a id="fixturefile" download="fixture.json">Local coordinates ↓|Координаты ↓|局部坐标 ↓</a><a id="allsets" href="#">4,845 layouts ↗|4 845 наборов ↗|4,845 种布局 ↗</a><a id="fitcode" href="#">Solver ↗|Расчёт ↗|求解器 ↗</a><a id="conecheck" href="#">CAD bounds ↗|Пределы CAD ↗|CAD 界限 ↗</a></div>
+<div class="links"><a id="readbench" href="#">Measurements ↗|Методика измерений ↗|测量方法 ↗</a><a id="fixturefile" download="fixture.json">Local coordinates ↓|Координаты ↓|局部坐标 ↓</a><a id="allsets" href="#">4,845 layouts ↗|4 845 наборов ↗|4,845 种布局 ↗</a><a id="fitcode" href="#">Solver ↗|Расчёт ↗|求解器 ↗</a><a id="conecheck" href="#">CAD bounds ↗|Пределы CAD ↗|CAD 界限 ↗</a></div>
 </section>

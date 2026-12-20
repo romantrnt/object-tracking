@@ -1,6 +1,6 @@
-*Radio    /    Device-free sensing    /    Public measurements*
-
 # What moved in the room?
+
+Public measurements
 
 A receiver sees a sum of propagation paths. Even the simplest narrowband model contains a moving path length $\ell_j$ and a complex gain $\alpha_j$ for each reflection,
 

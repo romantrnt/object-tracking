@@ -1,12 +1,12 @@
-*87  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # An axis the distance cannot see
+
+[[Lab Notebook]]
 
 **20 December 2026**    ·    Experimental records from another laboratory    ·    [[Check points]]    ·    [[Sources]]
 
 A whole-room simulation predicts more error at points far from a compact reference set. Before extending that argument to measured data, can the exact frame and score be recovered on an independently qualified artifact?
 
-### 01   Establish the sample
+### Establish the sample
 
 Read Salerno et al. [article](https://doi.org/10.1016/j.compind.2025.104430) and [v2 release](https://doi.org/10.17632/jxww2xj2dr.2). The repository PDF adds one cover page. Fig. 8, printed p. 8, specifies a triangle followed by 36 target pickups. The [marked copy](../lab/reading/Tooltip-2026.md#page-9) has ten annotations. The initial [text search](../lab/history/development/87a-fixture-qualification.log) crossed a line ending. Narrow the mark to a physical line and [check it again](../lab/history/development/87b-layout.log).
 
@@ -14,7 +14,7 @@ The archive initially returned an unavailable response. Individual file requests
 
 The [design](../lab/experiments/metrology/plan.md) fixes the checks for registration and the held-out positions before the first score. [Diff](../lab/history/development/87c-plan.patch) · [data check](../lab/history/development/87c-plan.log).
 
-### 02   Three conventions
+### Three conventions
 
 Eq. 2 prints $y=x\times z$. The drawing, the right-hand rule, Algorithm 2 and the inspected [release](https://doi.org/10.17632/jxww2xj2dr.2) support $y=z\times x$. The former reflects one coordinate and gives a determinant of −1. An independent orthogonal projection of the third reference vector also gives the latter. With the same reflection on the two sets of points the Euclidean distance is unchanged. The rotation used to direct a beam must still have determinant +1.
 
@@ -22,7 +22,7 @@ Eq. 8 defines measured minus qualified. The actual release returns the opposite 
 
 `python experiments/metrology/paper.py TP-001`  ·  [Code](../lab/experiments/metrology/paper.py)  ·  [Edit](../lab/history/development/87d-datum.patch)  ·  [Log](../lab/history/development/87d-datum.log)  ·  [Per pickup](../lab/results/TP-001/triples.csv)  ·  [By geometry](../lab/results/TP-001/cells.csv).
 
-### 03   Where rounding enters
+### Where rounding enters
 
 Full precision produces small differences from the published table. Rounding each signed **qualified minus measured** result and each independently calculated distance to 0.01 mm before aggregation recovers all eight means and eight sample standard deviations in Table 4, plus all eight total sums of squares in Appendix A to the printed digits. Computing the distance from already rounded components fails this check. This reconstructs compatible arithmetic. The original statistical project is unavailable.
 

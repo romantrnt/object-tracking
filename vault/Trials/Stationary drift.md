@@ -1,6 +1,6 @@
-*INERTIAL   /   AV-001 + BA-001   /   Measured rates, computed displacement*
-
 # How long does a calibration last?
+
+AV-001 + BA-001 · Measured rates, computed displacement
 
 At rest the instrument does not go anywhere. Its computed position can. Keep the same measured rates and change how much information the calculation has about the preceding stationary period.
 

@@ -1,6 +1,6 @@
-*77  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Did the camera actually see an overlap?
 
-## Did the camera actually see an overlap?
+20 December 2026 · [[Lab Notebook]]
 
 I decoded the saved streams independently of the scorer. [Parser change](../lab/history/development/76a-parse.patch) · [log](../lab/history/development/76a-parse.log) · [by device](../lab/history/development/paired-stream-check.csv). All 25,600 requested packets in 16 first-draw scenarios carried the expected destination, including absent devices. That checks the envelope. In a deliberately unsafe camera-only control that sorts by position, **161 inputs per device went to the wrong history**. All 791 current samples per device failed the joint centre, tip and wall check. A plausible but transposed optical code produced 67 wrong inputs per device, despite valid packets.
 

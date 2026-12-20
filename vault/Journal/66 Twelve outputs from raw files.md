@@ -1,6 +1,6 @@
-*66  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can the compact evidence survive a fresh import?
+
+20 December 2026 · [[Lab Notebook]]
 
 The public tables would be of limited use if they could only be recreated with the development workspace. [[65 False certainty]] changed an inference from a phase gap, so the importer and the numerical experiment also need separate checks.
 

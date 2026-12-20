@@ -1,6 +1,6 @@
-*53  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does performance survive a new room and a new person?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Design**  Keep each clip whole. [[51 Which movement]] established the code conflict and duplicate records. Evaluate the same two feature families on identical disjoint test sets. A random window split would allow pieces of the same action into both training and test. The static comparator tests what the average channel already carries.
 

@@ -1,6 +1,6 @@
-*19  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can an independently fitted parameter survive another test?
+
+20 December 2026 · [[Lab Notebook]]
 
 The [first clock export](../lab/history/development/19-calibration.log) failed on a duplicate pulse column. I separated the observed pulse time from its model prediction and reran with the unchanged seed 203946. The three independent random children cover timing, sensor axes and radio surveying.
 

@@ -1,6 +1,6 @@
-*25  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can the source grip diagram predict a usable pose?
+
+20 December 2026 · [[Lab Notebook]]
 
 **First, establish the interface.** [[02 WASM export]] exercised one browser bookmark. Use the compiled module directly here to test engine calls on inputs away from the default. Seed `251120`. Recompute angles with rotation matrices and the pulse motion by piecewise integration. For a grip, evaluate the exact inclusive boundaries in the source page and check the mapping against the physical drawing in [[11 Fixtures]].
 

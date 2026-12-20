@@ -1,6 +1,6 @@
-*27  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # What gets drawn when tracking fails?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Contract.** Page 22 of the [English report](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/dist/Object-Tracking-EN.pdf#page=22) describes the proposed receiver message. Replaying local bytes makes the application boundary testable before connecting a device. Use the original example, then the first delayed range draw, seed `6319`. The timeout and quality thresholds in [[OSC receiver]] are local engineering choices. No network I/O.
 

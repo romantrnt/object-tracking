@@ -1,10 +1,10 @@
-*Object Tracking  /  Development record*    ·    [[Start Here]]
-
 # Lab Notebook
+
+[[Start Here]]
 
 *The dated commands describe their original environment. See [portable commands](lab/README.md) for this edition, [data access](lab/DATA.md) for external recordings and [the archive key](lab/history/README.md) for remapped paths and original checksums.*
 
-Read from the first question forward. Each entry separates an observation from a decision, gives the test to run again and points to the evidence available at that stage. The project uses UTC on the laptop for run times. Experimental clocks start at zero.
+Run logs use UTC. Simulated time starts at zero. [[01 Rebuild]] compares the first build with the pinned release. [[102 The release check]] follows two recorded packets into the report.
 
 [[Upstream chronology|17–20 December · Nine upstream changes]]
 
@@ -114,7 +114,8 @@ Read from the first question forward. Each entry separates an observation from a
 | 99 | [[99 The width after fusion]] | Measure wrong and withheld outputs on the display clock, then check real stereo scale. |
 | 100 | [[100 A direction and a name]] | Separate single-ray twist, multi-antenna increments and unresolved device names. |
 | 101 | [[101 A quiet instrument]] | Fit 111 h of measured rates. Test how calibration age changes drift in 3,198 later intervals. |
+| 102 | [[102 The release check]] | Verify both messages at 3.99 s, the 120-file bench and the 92-page edition. |
 
 ---
 
-The [development folder](lab/history/development) retains source changes for these investigations. A **source** statement refers to the pinned project. A **rerun** executes that code. A **replica** implements its assumptions again. An **extension** changes a condition. A **field** entry requires external measurements.
+The [change log](lab/history/README.md) identifies the source and command history for each investigation. A **source** statement refers to the pinned project. A **rerun** executes that code. A **replica** implements its assumptions again. An **extension** changes a condition. A **field** entry requires external measurements.

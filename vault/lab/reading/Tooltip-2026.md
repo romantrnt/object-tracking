@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # F. Salerno, L. Ulrich, G. Maculotti, S. Moos, G. Genta, E. Vezzetti and M. Galetto. A metrological approach for Augmented Reality tooltip tracking assessment. Computers in Industry 175 (2026) 104430. DOI 10.1016/j.compind.2025.104430.
 
-[Source document](https://iris.polito.it/retrieve/7ccc62b0-eb65-43a4-87b4-3834eb1cd15b/Salerno_ametrological_2026.pdf)    ·    25 pages    ·    10 highlights
+[Source document](https://iris.polito.it/retrieve/7ccc62b0-eb65-43a4-87b4-3834eb1cd15b/Salerno_ametrological_2026.pdf)    ·    25 pages    ·    10 highlights · [Sources](../../Evidence/Sources.md)
 
 CC BY 4.0. IRIS author institution copy with a dated cover. In this file printed page n is PDF page n+1. Added private study annotations on a separate working copy.
 

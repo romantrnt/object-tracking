@@ -1,6 +1,6 @@
-*49  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can the prior help choose a phase branch?
+
+20 December 2026 · [[Lab Notebook]]
 
 [Tracker code](https://github.com/yifeng361/UTrack3D/blob/d3e36b5bcde310cb2da8e06e4f2facb90016f7ee/utils/Tracker.py#L335-L408) and the elapsed-time audit in [[48 A path without time]] raised a question about the increment after a lost peak. Inspect the returned phase before judging XYZ. Fix all peak choices across algorithms. The experiments are exhaustive over eligible windows and need no random seed.
 

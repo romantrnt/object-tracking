@@ -1,6 +1,6 @@
-*Physical data    /    120 files  ·  4,320 test placements*    ·    [[87 An axis the distance cannot see]]    ·    [[Check points]]
-
 # Three touches set the frame
+
+120 files · 4,320 test placements · [[87 An axis the distance cannot see]] · [[Check points]]
 
 A technician uses the first three positions on a reference object to tell the system where every other position should be. Errors at those three touches travel together through the entire run. The same measurements support two defensible coordinate frames. How much does that choice matter?
 

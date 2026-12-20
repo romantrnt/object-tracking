@@ -4,11 +4,13 @@
 
 # Object Tracking
 
-**Исследовательская лаборатория**    ·    [Интерактивное исследование](https://romantrnt.github.io/object-tracking/?lang=ru)    ·    [Технический отчёт](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf)    ·    [Основная публикация](https://github.com/romantrnt/object-tracking/tree/main)
+[Интерактивное исследование](https://romantrnt.github.io/object-tracking/?lang=ru)    ·    [Технический отчёт](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf)    ·    [Основная публикация](https://github.com/romantrnt/object-tracking/tree/main)
 
-Два прибора направлены на одну стену. На отметке 3,87 с один из них покидает комнату всего на 20 мс. Какой штрих должен прерваться и когда его можно продолжить? Здесь можно проследить путь от наблюдения через фильтр до конкретного сообщения в приложении.
+В модели **OT-42** уходит в 3,87 с и возвращается через 20 мс. Координаты поступают в приложение только в 4,00 с. Всё это время **OT-17** продолжает рисовать. Оба сообщения можно посмотреть с шагом 10 мс.
 
 [Запись для браузера](vault/lab/replay/index.html) · [Начало работы](vault/Start%20Here.md) · [Лабораторный журнал](vault/Lab%20Notebook.md) · [Источники](vault/Evidence/Sources.md) · [Повторить расчёты](vault/lab/README.md) · [Внешние данные](vault/lab/DATA.md)
+
+[**Открыть оба потока**](https://romantrnt.github.io/object-tracking/lab.html?lang=ru&trial=visits-first&k=399) · [Как из 48 файлов получены 32 таблицы](https://github.com/romantrnt/object-tracking/blob/55d8948f153398591bfaacbcddb11201b8139419/docs/bounds.ru.md#visits) · [Данные к страницам 77–92 отчёта](vault/Evidence/Public%20edition.md)
 
 После распаковки откройте **vault/lab/replay/index.html** в браузере. Переместите курсор через 3,87 с, откройте оба сообщения и поменяйте местами уходящий и оставшийся прибор. Все 14 записей доступны без сети.
 

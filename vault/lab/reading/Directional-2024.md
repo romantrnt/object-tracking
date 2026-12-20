@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Strohmayer & Kampel. Directional Antenna Systems for Long-Range Through-Wall Human Activity Recognition. arXiv:2401.01388v1, 2024. ICIP 2024, DOI 10.1109/ICIP51287.2024.10647666.
 
-[Source document](https://arxiv.org/pdf/2401.01388)    ·    6 pages    ·    8 highlights
+[Source document](https://arxiv.org/pdf/2401.01388)    ·    6 pages    ·    8 highlights · [Sources](../../Evidence/Sources.md)
 
 Public author preprint on arXiv. Personal reading and annotations, no public PDF copy. Data record 10.5281/zenodo.13950918 has its own CC BY 4.0 terms.
 

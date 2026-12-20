@@ -1,6 +1,6 @@
-*Radio geometry  /  100 ms   ·   [[Signed radio data]]   ·   [[37 Signed differences]]*
-
 # Can a complete ring certify a position?
+
+100 ms · [[Signed radio data]] · [[37 Signed differences]]
 
 No. For synchronous measurements let $D_i=d_i+b_i$ be any eight apparent ranges, including different path delays. The loop sum cancels exactly.
 

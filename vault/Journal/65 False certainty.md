@@ -1,6 +1,6 @@
-*65  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Can a tighter condition make a bad answer look better?
 
-## Can a tighter condition make a bad answer look better?
+20 December 2026 · [[Lab Notebook]]
 
 In the first [[Phase continuity]] sweep even the slowest bound admitted no wrong unique answers on stored example 2. Try a deliberately too-low limit. With v = 0.10 m/s, 4 mm allowance and 12 lost packets, the median bound is 37.50 mm. Half the wavelength is 37.54 mm. Almost any shortest wrapped step will pass. Indeed **1,783 of 1,783** windows admit exactly one answer, of which **266** conflict with the full sequence. No physical speed is inferred. Counting overlapping windows does not supply 1,783 independent trials.
 

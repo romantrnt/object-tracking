@@ -1,6 +1,6 @@
-*81  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Recover geometry from the image, with the identity already fixed
 
-## Recover geometry from the image, with the identity already fixed
+20 December 2026 · [[Lab Notebook]]
 
 The very small IPPE residuals in [[80 A small residual]] did not predict wall accuracy. A corner may move coherently with the other three. A subpixel line fit can also be affected by the neighbouring modules. I compared the untouched corners, a published direct edge objective, and a fit to all black and white modules. The decision remains at capture time. No inertial or future pose resolves ambiguity here.
 

@@ -1,6 +1,6 @@
-*Object Tracking  /  Light time*   ·   [[27 Drawing test]]
-
 # A smoother trace can be farther away
+
+[[27 Drawing test]]
 
 The wall is evaluated at the instant the light should arrive. This study assumes 30 ms from publication to light. It does not estimate physical display lag. [[Delayed fusion]] measures the median of per-run **maxima** during a gap. Here the objective is per-run **P95** and the RMS of spatial second differences at 10 ms spacing.
 

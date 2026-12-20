@@ -1,6 +1,6 @@
-*60  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Is a faster output also a better one?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Test.** [[Passive position]] used all-file clutter and mean labels. I froze the projector on a separate NW–SE meander, fixed the plane at −0.50 m and required every reported fix to use only earlier packets. Compared a local single angle with an independently derived power scan, then reduced physical inputs and shortened the window. [Implementation](../lab/history/development/60a-fixed-calibration.patch) · [First run](../lab/history/development/60a-fixed-calibration.log). `python src/planar.py nw sw circle still walk`. The solver seed remains 12701.
 

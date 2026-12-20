@@ -1,6 +1,6 @@
-*Synthetic stereo    /    XI-002 → XS-002  ·  XR-001 → XS-003    /    Real contrast control GU-001*
-
 # The same camera can cost more when a second hand arrives
+
+Synthetic stereo · XI-002 → XS-002 · XR-001 → XS-003 · Real contrast control GU-001
 
 At 25 stereo exposures per second the worker has 40 ms to keep up. A second clock starts at capture. [[Presentation time]] allows at most 30 ms of age for a current output. A job can meet the first condition and still miss the second.
 

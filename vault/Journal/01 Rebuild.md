@@ -1,6 +1,6 @@
-*01  /  Baseline  /  20 December 2026*    ·    [[Lab Notebook]]   ·   [[Study design]]
-
 # Does a changed file change the result?
+
+20 December 2026 · Baseline · [[Lab Notebook]] · [[Study design]]
 
 **Question.** Four entries in [the previous checksum list](../lab/history/verify/reproduced-sha256.txt) passed for the installed build and failed for the published `dist` files. Could a version mismatch explain a tracking discrepancy?
 

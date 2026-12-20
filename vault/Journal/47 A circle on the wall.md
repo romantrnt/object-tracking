@@ -1,6 +1,6 @@
-*47  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a reader reproduce the wall circle in the browser?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Extension**   ·   A slider for incidence and a slider for roll describe distinct rotations. Share the distance control. Keep roll in a separate view so every wall error has a defined reference. Use the pivot rather than the contact point as the origin of the angle. [[Axial roll]] gives the derivation.
 

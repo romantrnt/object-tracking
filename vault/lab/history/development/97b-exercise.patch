@@ -83,7 +83,7 @@
 +++ b/web/fixture.html
 @@ -0,0 +1,41 @@
 +<section id="fixture">
-+<div class="chapter"><span>Laboratory   /   03|Лаборатория   /   03|实验室   /   03</span><a id="readbench" href="#">Registration study ↗|Исследование привязки ↗|配准研究 ↗</a></div>
++<a id="readbench" href="#">Registration study ↗|Исследование привязки ↗|配准研究 ↗</a>
 +<h2>Four points set the frame|Четыре точки задают систему координат|用四个点确定坐标系</h2>
 +<p>Choose four seats for calibration. The browser fits each of 120 bench recordings separately and tests the same 16 unused points. Try the tight cluster first. How far can a good fit travel?|Выберите четыре гнезда для привязки. Браузер пересчитает 120 стендовых записей по отдельности и проверит одни и те же 16 независимых точек. Начните с тесной группы. Как далеко можно доверять точной подгонке?|选择四个标定座。浏览器逐次配准 120 份实测记录，并始终用相同的 16 个独立点检验。先试试相距很近的一组点。拟合良好时，远处的误差有多大？</p>
 +<div class="toolbar" id="presets">

@@ -1,6 +1,6 @@
-*12  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can the timeline explain the peak?
+
+20 December 2026 · [[Lab Notebook]]
 
 A maximum alone cannot distinguish drift during darkness from a jump on receipt. I synchronized the mechanical and estimator channels on a `motion` duration axis in [Rerun](https://rerun.io/docs/concepts/logging-and-ingestion/timelines). I kept the experiments in three recordings because a 500 Hz demo state, 100 Hz navigation state and 1 kHz hinge sample are different observations. The 3D trails are decimated independently.
 

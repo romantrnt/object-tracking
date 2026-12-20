@@ -1,5 +1,3 @@
-*Instrument   /   Raw observations*
-
 # A file with two clocks
 
 The [MCAP format](https://mcap.dev/spec) stores a data source publication time, a recording time and an optional sequence number. This laboratory uses simulation-relative integer nanoseconds. The source publishes immediately at capture. The host logs on delivery. Sequence is the **capture tick** on a 10 ms grid. These conventions are stored in metadata.
@@ -23,4 +21,4 @@ export OT_RUN=results
 python -c 'from capture import play; from common import RUN; result,rows=play(RUN/"mcap/jitter.mcap"); print(len(rows),len(result[0]))'
 ```
 
-The numerical reader is intentionally scoped to the recorded 420-tick experiment. A live adapter needs the actual sampling grid and a policy for IMU loss. Keep the MCAP for computation and the [Rerun recordings](../lab/results/rerun) for visualization. [[22 Packet replay]] gives the equality test and [[Packet clocks]] the scheduling rule.
+The numerical reader is intentionally scoped to the recorded 420-tick experiment. A live adapter needs the actual sampling grid and a policy for IMU loss. Keep the MCAP for computation and the [four-stream recording](../lab/results/rerun/four-streams.rrd) for visualization. [[22 Packet replay]] gives the equality test and [[Packet clocks]] the scheduling rule.

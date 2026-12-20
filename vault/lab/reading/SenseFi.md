@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # J. Yang et al. SenseFi: A Library and Benchmark on Deep-Learning-Empowered WiFi Human Sensing. arXiv:2207.07859v3. Published in Patterns, 2023.
 
-[Source document](https://arxiv.org/pdf/2207.07859)    ·    15 pages    ·    7 highlights
+[Source document](https://arxiv.org/pdf/2207.07859)    ·    15 pages    ·    7 highlights · [Sources](../../Evidence/Sources.md)
 
 Author preprint via arXiv. The article and code release have separate terms. The reading notes refer to v3, the benchmark repository identifies MIT-licensed code.
 

@@ -1,6 +1,6 @@
-*40  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does the rendered experiment agree with its inputs?
+
+20 December 2026 · [[Lab Notebook]]
 
 The [first ten interactive plates](https://github.com/romantrnt/object-tracking/blob/a1b4f0b02a072add1b7d21f3f60de26fedce2664/web/evidence.js) carry [[Two motions]], [[Surface geometry]], [[Eight image points]], [[Stationary returns]], [[Runtime pose]], [[Dependent estimates]], [[Correlated faults]], [[Closure test]], [[Sensor diversity]] and [[When to publish a pose]] into a single document. [Source text](https://github.com/romantrnt/object-tracking/blob/a1b4f0b02a072add1b7d21f3f60de26fedce2664/docs/boundaries.txt) supplies three translations and the questions for the print edition. A [small Python module](https://github.com/romantrnt/object-tracking/blob/a1b4f0b02a072add1b7d21f3f60de26fedce2664/evidence.py) packs the recorded experiments alongside direct geometric calculations. This is a local browser test. Publication and live delivery require separate checks.
 

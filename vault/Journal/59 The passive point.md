@@ -1,6 +1,6 @@
-*59  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can passive Wi-Fi locate a person in a room frame?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Decision.** Start from the human test in [Euchner et al., Table I](../lab/reading/Passive-2025.md#page-5), which shares a scene and measured labels with the authors' baseline. Compare the planar physical model first. The supervised score uses hundreds of thousands of different robot samples. A chart aligned to the answers would address a different question.
 

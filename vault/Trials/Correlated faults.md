@@ -1,6 +1,6 @@
-*Synthetic validation   /   256 draws, then 192 fresh draws   ·   [[35 Shared faults]]*
-
 # The filter can reject the good side of the room
+
+Synthetic validation · 256 draws, then 192 fresh draws · [[35 Shared faults]]
 
 At a true centre $(5,5,1.5)$ m with identity rotation, give N1, N4, N5 and N8 the distances to a point **420 mm east** of the centre, retaining the −80 mm antenna lever. This adds between 296 and 304 mm to those four ranges. Keep the other five exact. With a centred prior a 3σ rule rejects all four bad ranges. Give it the displaced prior with the same 8 mm spatial deviation. It now retains **all four bad ranges** and rejects **four good ranges**. Its updated centre stays 419.7 mm east. This constructed test uses no random noise. It does not estimate the probability of that prior.
 

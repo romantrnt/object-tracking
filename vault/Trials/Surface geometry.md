@@ -1,6 +1,6 @@
-*Object Tracking  /  Target geometry*   ·   [[24 Surface survey]]
-
 # The ray has to reach the right surface
+
+[[24 Surface survey]]
 
 For a plane, a scalar depth solves the intersection. For a general wall, preserve the origin $p$, normalize the pointing direction $d$ and solve for the first positive $s$ such that $q=p+sd$ lies on the wall. A closer obstacle invalidates the stroke even when the tip is perfectly tracked. An occluded camera and an occluded target are separate events.
 

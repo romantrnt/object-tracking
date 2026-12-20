@@ -1,6 +1,6 @@
-*Experimental data    /    ESP-Fi HAR   ·   SQ-001*    ·    [[Radio images]]    ·    [[Room transfer]]
-
 # What does packet order buy?
+
+ESP-Fi HAR · SQ-001 · [[Radio images]] · [[Room transfer]]
 
 An activity can have a sequence as well as a spectrum. Try the same 2,236 clips twice, first keeping the order and then destroying it independently inside each clip. Refit on both versions. Which differences persist when the training data contain neither the test site nor the test participant?
 

@@ -1,6 +1,6 @@
-*62  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Which results can the reader reconstruct in one session?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Capability.** The reader should be able to change a threshold, swap a scoring time and test a proposed input without running the entire study. Seven linked chapters now span independent classifier fitting, measured data, synthetic inputs and the geometry of a score.
 

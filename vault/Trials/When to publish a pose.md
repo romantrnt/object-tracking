@@ -1,6 +1,6 @@
-*Matched schedules  /  simulation   ·   [[39 Portable experiments]]*
-
 # A lower error with half the timeline missing
+
+simulation · [[39 Portable experiments]]
 
 A filter sees one second without any absolute observation, then two simultaneous pose updates every 40 ms for a second. Demand an optical age at most 80 ms. Every retained tip meets 20 mm. The rule withholds **930 ms** out of two seconds per trial.
 

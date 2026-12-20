@@ -1,6 +1,6 @@
-*83  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Is a familiar room helping the classifier?
 
-## Is a familiar room helping the classifier?
+20 December 2026 · [[Lab Notebook]]
 
 [[Radio images]] follows two pose papers back to one acquisition. A camera-labelled surface score and a classified movement both depend on the physical layout and the split. [[Room transfer]] found a large change with an extremely randomized forest. Its features are designed by hand. Hold the records fixed and challenge that choice with a separate temporal representation.
 

@@ -1,6 +1,6 @@
-*TUM VI    /    TV-001 → GV-004, 005, 006 → GB-001*    ·    [[Printed border]]    ·    [[91 Read the border]]
-
 # The square has a known size
+
+TUM VI · TV-001 → GV-004, 005, 006 → GB-001 · [[Printed border]] · [[91 Read the border]]
 
 The two fisheye images let us test scale directly without estimating a board pose. Unproject each accepted corner with the supplied equidistant calibration. Express both bearing lines in camera 1 and take the midpoint of their closest points. Require positive range on both rays for all four corners. The 88 mm side and 114.4 mm spacing of adjacent codes are **scoring inputs only**. Absolute pose in a surveyed room remains unknown.
 

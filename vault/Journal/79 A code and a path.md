@@ -1,6 +1,6 @@
-*79  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Load a real detector before assuming every exposure has a code
 
-## Load a real detector before assuming every exposure has a code
+20 December 2026 · [[Lab Notebook]]
 
 Wang and Olson used much larger tags in the real mosaic test. [Page 5, Fig. 8](../lab/reading/AprilTag-2.md#page-5). The [first locator](../lab/history/development/79f-april.log) crossed a line break. After [narrowing the text anchors](../lab/history/development/79g-anchors.patch), the [copy check](../lab/history/development/79g-anchors.log) counted six new PDF highlights. [[Sources]] links the original and the implementation.
 

@@ -1,6 +1,6 @@
-*Evidence    /    Wi-Fi    ·    [[Radio images]]    ·    [[Device identity]]    ·    [[100 A direction and a name]]*
-
 # Anonymous motion
+
+[[Radio images]] · [[Device identity]] · [[100 A direction and a name]]
 
 A radio link can detect two moving reflectors without knowing which of two tools just entered. Test the most favourable version first. Suppose each link recovers **exact** lengths and Doppler readings for both paths, with the correct length and rate already paired. Keep body clocks and IMU signals perfect.
 

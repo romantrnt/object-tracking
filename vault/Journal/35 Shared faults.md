@@ -1,6 +1,6 @@
-*35  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a range agree with a bad prediction?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Hypothesis.** A gate can mask a plausible bad measurement and reject a good one when the prior is already displaced. [[Weak bias]] varied the amplitude of a fixed pair. Add an exact [counterexample](../lab/results/clusters/masking.csv). Then test six directional templates against shuffled and held-out faults.
 

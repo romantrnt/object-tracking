@@ -1,6 +1,6 @@
-*Object Tracking    /    Laboratory    ·    [Research branch](../../README.md)    ·    [Start Here](../Start%20Here.md)    ·    [Data access](DATA.md)    ·    [Provenance](history/README.md)*
+# Run the tracking experiments
 
-# What lands on the wall?
+[Research branch](../../README.md) · [Start Here](../Start%20Here.md) · [Data access](DATA.md) · [Provenance](history/README.md)
 
 Open [the notebooks](notebooks/00-Index.ipynb) for calculations or the [instrument gallery](../Instrument%20gallery.md) for actual sessions. Download the branch before opening binary files. All commands below start in **`vault/lab`**. Use an unmodified checkout for checksums and a new run ID for each new calculation. The shell examples target Linux. Python scripts require assertions enabled.
 
@@ -29,7 +29,7 @@ python run.py pair
 
 - `smoke` regenerates 128 peaks from synthetic disturbances, seed 6319, with a square-root error-state filter. The four archived medians are about 53.11, 31.00, 332.97 and 35.35 mm. These are per-run peak **tip** errors over the same blackout. Only one of 32 clean-range trials stayed within the 20 mm maximum. See [all draws](results/chain/draws.csv).
 - `core` repeats the onset, timing, recovery, geometry, fault, refit and navigation calculations and reuses the two browser exports. The full lab below regenerates the browser observations too.
-- `pair` checks the [protocol](experiments/paired/wire.py), both solo configurations, shared dispatch, and 25,600 addressed messages in [DP-001](results/DP-001). The [independent reader](experiments/paired/inspect_stream.py) reconstructs the axis, rigid tip and bounded wall hit. It also checks withheld geometry and stroke gaps against explicit device IDs, including negative controls with intentionally incorrect assignment.
+- `pair` checks the [protocol](experiments/paired/wire.py), both solo configurations, shared dispatch, and 25,600 addressed messages in [DP-001 device streams](results/DP-001/streams.csv). The [independent reader](experiments/paired/inspect_stream.py) reconstructs the axis, rigid tip and bounded wall hit. It also checks withheld geometry and stroke gaps against explicit device IDs, including negative controls with intentionally incorrect assignment.
 - `python run.py pair DP-repeat` generates all 66 paired and solo schedules, compares five tables and verifies the new stream. This is a longer calculation. Then use `python run.py check-run DP-repeat`. The frozen MILUV timing trace is sufficient. The radio values are synthetic.
 
 ## Full lab
@@ -96,7 +96,7 @@ python experiments/paired/render.py DX-repeat
 python experiments/paired/delivery.py DT-repeat
 ```
 
-The last command measures host service times. Use an otherwise quiet machine to interpret them. The [saved deadlines](results/DT-001) combine measured software cost with a modeled transport. No device was timed end-to-end. [Replay storage](experiments/retention/design.md) has a separate timing study.
+The last command measures host service times. Use an otherwise quiet machine to interpret them. The [saved deadlines](results/DT-001/delivery.csv) combine measured software cost with a modeled transport. No device was timed end-to-end. [Replay storage](experiments/retention/design.md) has a separate timing study.
 
 ## Image measurements
 
@@ -125,7 +125,7 @@ This compares ideal coded targets at timed synthetic poses. A small residual can
 
 ## Two devices and four controls
 
-Start with `bash open.sh replay` or [open the local player](replay/index.html) after extraction. At 3.99 s compare the missing wire coordinates with the internal estimate. The next eligible position begins a fresh stroke. The second panel recomputes rigid fits for a selected set of four seats. The browser reads the same [14 recordings](results/WB-001) and [fixture](results/TW-001/fixture.json) as these checks. Run in `vault/lab`.
+Start with `bash open.sh replay` or [open the local player](replay/index.html) after extraction. At 3.99 s compare the missing wire coordinates with the internal estimate. The next eligible position begins a fresh stroke. The second panel recomputes rigid fits for a selected set of four seats. The browser reads the same [14 recordings](results/WB-001/replay.csv) and [fixture](results/TW-001/fixture.json) as these checks. Run in `vault/lab`.
 
 ```bash
 python replay/build.py

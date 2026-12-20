@@ -1,6 +1,6 @@
-*10  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Is the radio delay the whole problem?
+
+20 December 2026 · [[Lab Notebook]]
 
 **New experiment.** Run 52 conditions × 64 paired draws with seed 910244 on the delayed motion. Keep clean ranges through the gap unless explicitly changed. The jitter arm adds 0–40 ms in 10 ms increments per packet, seed 2477, identical across draws. The streams share one clock. “Receipt” deliberately places selected updates at the wrong time.
 

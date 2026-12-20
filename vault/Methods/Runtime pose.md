@@ -1,5 +1,3 @@
-*Interface   /   Validity, tracking and evidence*
-
 # What does a pose call promise?
 
 An application can ask for a pose at a future display time. A runtime can answer using its best prediction. The application still does not know when a photodiode last saw a station. A second query can revise a historical pose using new information.

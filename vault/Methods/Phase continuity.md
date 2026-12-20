@@ -1,6 +1,6 @@
-*Radio   /   Phase continuity   ·   [[49 A missing cycle]]*
-
 # A prediction can be counted twice
+
+[[49 A missing cycle]]
 
 In a pair of cabled antennas, one packet supplies two peaks in the same channel response. Their phase difference removes a common phase offset. A new packet measures a change in the **difference of path lengths** modulo a wavelength. At 3.993 GHz the wavelength is 75.08 mm. This is a distance-difference experiment. It does not directly measure the tip or the beam.
 

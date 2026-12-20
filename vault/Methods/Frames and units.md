@@ -1,5 +1,3 @@
-*Kinematics   /   Shared notation*
-
 # Which point was measured?
 
 The room is right handed, in metres, with gravity $g=(0,0,-9.80665)^T$ m/s². Orient the object along body $+Y$. Define the centre IMU at $p$, the working tip at $P$ and the radio tag at $s$.

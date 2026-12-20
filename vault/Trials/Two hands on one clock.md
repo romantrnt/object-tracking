@@ -1,6 +1,6 @@
-*Two-device receiver    /    XE-001    /    synthetic measurements with recorded CPU service times*
-
 # Two hands on one clock
+
+XE-001 · synthetic measurements with recorded CPU service times
 
 [[Two independent outputs]] tested a fixed allocation. Here the same two arms pass through the image reader in [[Camera service]]. The number of visible objects now changes how long a shared exposure takes to process. This is a direct test of the difference between preserving an ID and preserving a service.
 

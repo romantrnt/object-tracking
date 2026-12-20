@@ -1,6 +1,6 @@
-*28  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can another reader reach the same evidence?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Problem.** A list of successful commands leaves order, dependencies and output locations implicit. A subsequent replay must preserve this working run. Create a fresh-ID recipe, snapshot the sources, write a step ledger, record package versions and reject collisions. The launch script targets the installed tools without replacing their demonstration files.
 

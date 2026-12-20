@@ -1,5 +1,3 @@
-*Architecture    /    Wi-Fi    /    Hardware and evidence*
-
 # Which signal reaches the application?
 
 A room link can react to a person without the person carrying a transmitter. A Wi-Fi connected sensor can also just send a result measured by another modality. The useful distinction is the source of the observation. [[Sources#Wi-Fi implementations and standards|Public specifications and pinned projects]] support this comparison.

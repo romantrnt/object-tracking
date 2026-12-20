@@ -1,6 +1,6 @@
-*Two instruments    /    PG-001 · PC-001 · GH-001*    ·    [[Presentation time]]    ·    [[Radio images]]
-
 # One signal for two tools
+
+PG-001 · PC-001 · GH-001 · [[Presentation time]] · [[Radio images]]
 
 **A room event has no device address.** Suppose a perfect observer announces when both optical paths to either tool are blocked. At the instant a pixel would be drawn, the application may stop one instrument, stop the room or ignore this signal. An alarm on motion or occupancy is less specific. The question here is how useful the more specific signal could be for a direct veto.
 

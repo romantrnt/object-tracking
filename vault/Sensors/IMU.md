@@ -1,6 +1,6 @@
-*Inertial sensing   /   100 Hz state   ·   1 kHz fixture*
-
 # What an accelerometer feels
+
+100 Hz state · 1 kHz fixture
 
 At rest with the body upright, an ideal centre accelerometer reads **+9.80665 m/s²** along body Z. Its specific force excludes the common acceleration of gravity. A motionless gyro reads zero. In the navigation experiment $R$ maps vectors from body to room, so
 

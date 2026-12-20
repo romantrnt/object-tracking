@@ -1,6 +1,6 @@
-*Control   /   [[Blackout indicator]]   /   [[64 Five good answers]]*
-
 # Five good answers in a row
+
+[[Blackout indicator]] · [[64 Five good answers]]
 
 A consumer can know its first returned pose. The first time that five consecutive **accurate** poses have arrived needs ground truth. Use it as a retrospective score only. Both quantities count from the first unblocked simulated capture opportunity. The fifth tick is at least 40 ms later than the first. No attempt is made to infer contact from radio motion.
 

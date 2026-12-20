@@ -1,6 +1,6 @@
-*44  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # The two medians
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** Does a change of medium change the statistic? A curve of the median at each time can hide different peak times in different trials. A table of median maxima answers a different question.
 

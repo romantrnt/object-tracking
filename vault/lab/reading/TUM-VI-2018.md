@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stückler and D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS 2018, arXiv:1804.06120v3.
 
-[Source document](https://arxiv.org/pdf/1804.06120)    ·    9 pages    ·    10 highlights
+[Source document](https://arxiv.org/pdf/1804.06120)    ·    9 pages    ·    10 highlights · [Sources](../../Evidence/Sources.md)
 
 Public author preprint. Local reading copy with annotations. The separate TUM VI dataset is CC BY 4.0.
 

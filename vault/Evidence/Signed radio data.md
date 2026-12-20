@@ -1,6 +1,6 @@
-*External measurements  /  UTIL v1.0   ·   [[Sources]]   ·   [[37 Signed differences]]*
-
 # Which path was late?
+
+External measurements · UTIL v1.0 · [[Sources]] · [[37 Signed differences]]
 
 When an obstacle lengthens path 1, the measured difference $d_2-d_1$ falls. In six static metal tests the median of the six medians was **−271.7 mm** when blocking anchor 1 to tag. Moving metal between anchors gave **+18.6 mm**. A delay on a synchronization link can also affect a difference. The placement and direction of a link belong in the measurement model.
 

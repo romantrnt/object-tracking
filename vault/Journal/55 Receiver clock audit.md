@@ -1,6 +1,6 @@
-*55  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does the decision transfer to another receiver?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question**  Can the higher vote in an empty test room be corrected by calibrating a scalar threshold alone? What happens if the same four models see another chip family? Re-open the raw records underneath [[51 Which movement]] before assuming a clock. No RF or optical measurements were taken locally.
 

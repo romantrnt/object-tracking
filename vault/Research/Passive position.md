@@ -1,6 +1,6 @@
-*Research   /   Measured radio   /   [[Wireless sensing]]*
-
 # Where is the scatterer?
+
+Measured radio · [[Wireless sensing]]
 
 **A four-array Wi-Fi system can recover a useful planar trajectory here. Its 95th-percentile error is 775 mm.** This is a measured, room-referenced point on a person. The receiver arrays share a clock and phase reference. The person carries an optical prism for scoring. Nobody in the dataset carries a tracked brush. No optical blackout or wall hit is labeled.
 

@@ -1,6 +1,6 @@
-*Image formation    /    MC-001    ·    Synthetic*    ·    [[79 A code and a path]]    ·    [[Sources]]
-
 # Are two printed identities equally visible?
+
+MC-001 · Synthetic · [[79 A code and a path]] · [[Sources]]
 
 A durable device ID has no reason to equal its optical code. Register them separately. A substitute marker must be calibrated against the complete imaging path. Keep a binding stable for the visit, and never learn it from who crossed first.
 

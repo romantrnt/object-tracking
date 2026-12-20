@@ -1,6 +1,6 @@
-*Geometry    /    BR-001    ·    [[Window rank]]    ·    [[Room and rays]]    ·    [[Sources#Directions and reflections]]*
-
 # The missing rotation
+
+BR-001 · [[Window rank]] · [[Room and rays]] · [[Sources#Directions and reflections]]
 
 A time of flight fixes a distance. A bearing at the room receiver fixes a line. Together they can fix the instrument's position. A reciprocal bearing observed on the instrument tells us which body direction lies along that line. **The instrument can still twist around it.**
 

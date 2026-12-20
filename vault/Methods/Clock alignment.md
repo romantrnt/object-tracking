@@ -1,5 +1,3 @@
-*Calibration   /   Host seconds and device ticks*
-
 # A delivery time can be precise and wrong
 
 Assume the device counts seconds with a 12 ms initial offset, 75 ppm rate error, 30 μs timestamp noise and 10 μs quantization. A separate synchronization edge every 5 s is timestamped by the host with 40 μs standard deviation. Fit $t_h=a\,t_d+b$ using 25 edges through 120 s, then test on 6,000 later samples.

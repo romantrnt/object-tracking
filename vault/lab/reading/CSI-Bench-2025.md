@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Zhu, Hu, Gao, Wang, Wang and Liu. CSI-Bench. NeurIPS 2025 Datasets and Benchmarks.
 
-[Source document](https://proceedings.neurips.cc/paper_files/paper/2025/file/f7c68372b3d39e8d7a093eb2edaaad87-Paper-Datasets_and_Benchmarks_Track.pdf)    ·    26 pages    ·    11 highlights
+[Source document](https://proceedings.neurips.cc/paper_files/paper/2025/file/f7c68372b3d39e8d7a093eb2edaaad87-Paper-Datasets_and_Benchmarks_Track.pdf)    ·    26 pages    ·    11 highlights · [Sources](../../Evidence/Sources.md)
 
 Public conference PDF, local study and highlights only. The separately hosted data release v12 is listed CC BY-NC-ND 4.0. No participant files downloaded.
 

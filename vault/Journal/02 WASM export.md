@@ -1,6 +1,6 @@
-*02  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does the local app export the same run?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Test.** Read the installed desktop entry, open its local HTML and the separate Git release in Chromium with network access disabled. A binary hash check alone cannot verify the controls. Use the bookmarked first UWB correction and the browser's own export button.
 

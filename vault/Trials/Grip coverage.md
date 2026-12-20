@@ -1,6 +1,6 @@
-*Object Tracking  /  Occlusion*   ·   [[25 Grip sweep]]
-
 # Which end of the object is still visible?
+
+[[25 Grip sweep]]
 
 Start with the [interactive grip](../lab/reference/simulator.html?lang=en#grip). A simulated hand covers a band of width 36% around a cylinder, including both edges. Compare the first four labels against all eight. Hold the cameras, survey fit, image noise and rail motion fixed. The 44% test in [[Pixel reconstruction]] is a separate experiment.
 

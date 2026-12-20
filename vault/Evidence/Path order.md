@@ -1,6 +1,6 @@
-*Secondary analysis   /   Phase differences   ·   [[48 A path without time]]*
-
 # The same curve can be eight seconds late
+
+Secondary analysis · [[48 A path without time]]
 
 An ink trace can have the right shape while the live point goes the wrong way. Consider UTrack3D example 2. At **13.013 s** the nearest optical point was at **21.025 s**. The two were only 5.02 mm apart. Pairing by elapsed time instead gives 9.31 mm at this sample. The eight-second discrepancy belongs to the choice of reference point. It is **not measured hardware latency**.
 

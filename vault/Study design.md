@@ -1,6 +1,6 @@
-*Object Tracking  /  Experimental contract*    ·    [[Start Here]]   ·   [[Lab Notebook]]
+# What each instrument must report
 
-# When would the design fail?
+[[Start Here]] · [[Lab Notebook]]
 
 Each of two equivalent instruments must work alone or together in the same room. Joining, leaving, losing sight or returning in any order must preserve the other instrument’s identity, state and stroke. [[Device identity]] defines the outputs. Score each device against its own solo run and score the time when both can operate. Earlier single-device trials establish the baseline.
 

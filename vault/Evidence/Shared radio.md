@@ -1,6 +1,6 @@
-*Measured telemetry    /    MILUV v1    /    MT-002*    ·    [[Sources]]    ·    [[74 One exchange in two files]]
-
 # What fits in 80 ms?
+
+MILUV v1 · MT-002 · [[Sources]] · [[74 One exchange in two files]]
 
 The rate that matters for an absolute update is the number of usable station observations of **this physical tag**, at their actual capture times. Two records from the same transaction provide one direct range. Observing another device is a relative constraint with its own uncertainties. A passive listener can contribute a different time-difference observation if its clock model is available.
 

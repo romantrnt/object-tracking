@@ -1,6 +1,6 @@
-*Trial F   /   Choosing a denominator*
-
 # The first optical packet arrives at 30 ms
+
+Trial F
 
 The headline [[Delayed fusion]] rows ask what happens during a specific two-second gap. Full-session scoring asks an additional question. At 10 and 20 ms a noisy prior and inertial observations already produce an answer, although neither optical pose has arrived.
 

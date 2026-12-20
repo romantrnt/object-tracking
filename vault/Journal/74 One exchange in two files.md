@@ -1,6 +1,6 @@
-*74  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# How many independent ranges were logged?
 
-## How many independent ranges were logged?
+20 December 2026 · [[Lab Notebook]]
 
 [[72 Which instrument came back]] raised a capacity question before the paired simulation. A direct test was available in multi-vehicle [[Shared radio|MILUV telemetry]]. I extracted only the UWB, reference and associated time records needed for the comparison, verified ZIP members and used the published antenna and anchor coordinates. No random draw enters this calculation.
 

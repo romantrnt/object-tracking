@@ -1,5 +1,3 @@
-*Calibration   /   Sensor axes and radio offsets*
-
 # Reserve an independent motion
 
 For an axis sensor, use $y=Mx+b+\epsilon$. The diagonal of $M$ is gain. Off-diagonal terms mix axes. Fit the intercept and all nine matrix entries from a known excitation, then evaluate $M^{-1}(y-b)$ on an independently generated motion.

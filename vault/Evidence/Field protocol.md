@@ -1,6 +1,6 @@
-*Field work   /   Proposed, unmeasured*
-
 # How to run the physical trial
+
+Proposed, unmeasured
 
 No hardware trial has been recorded. The files here are a rehearsal for a measurement campaign using the [original field procedure](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/docs/fieldwork.md). The [filled example](../lab/results/field/observations-SYNTHETIC.csv) contains simulated estimates and reference values only.
 

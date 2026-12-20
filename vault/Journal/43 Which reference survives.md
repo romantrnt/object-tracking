@@ -1,6 +1,6 @@
-*43  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Which reference survives?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question.** Can a reader audit the improvement in [[One extra block]] and the failure in [[Two gyroscopes]] without the instrumented laboratory? An extra reference is only useful while its relation to the room is known.
 

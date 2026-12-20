@@ -1,6 +1,6 @@
-*Synthetic   /   two attitudes, two biases   ·   [[42 Direction under cover]]*
-
 # Both references move
+
+Synthetic · [[42 Direction under cover]]
 
 A local angle $A=R_B^\mathsf T R_H$ is still available after the camera loses the moving block. The direct path to the object is already dark. Estimates of both room attitudes survive as uncertain initial conditions. The room's radio ranges remain available to the object in the main comparison. The block contributes a gyro and an independent 25 Hz relative attitude. There is no local position correction in this experiment.
 

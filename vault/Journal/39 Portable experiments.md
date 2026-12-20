@@ -1,6 +1,6 @@
-*39  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a compact implementation survive a change of tools?
+
+20 December 2026 · [[Lab Notebook]]
 
 The [baseline check](../lab/history/development/39-publication-base.log) identified the same source revision as [[Source record]] and a separate Pages revision. The following work took place in a [clean publication worktree](https://github.com/romantrnt/object-tracking/tree/a1b4f0b02a072add1b7d21f3f60de26fedce2664). This entry concerns local experiments. The [edit index](../lab/history/development/publication.tsv) records each publication stage, independently of the laboratory pipeline.
 

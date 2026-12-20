@@ -1,6 +1,6 @@
-*26  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Is a clear station enough to resolve a moving receiver?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Premise.** The room switch in [[Lighthouse]] accepts one clear upper station. [[25 Grip sweep]] tests the outgoing optical path. Replace the incoming pose abstraction with an idealized plane-crossing model to test the difference between a clear line and a stable solve. No commercial protocol is inferred.
 

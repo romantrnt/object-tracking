@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # F. Adib and D. Katabi. See Through Walls with Wi-Fi! ACM SIGCOMM 2013.
 
-[Source document](https://people.csail.mit.edu/fadel/papers/wivi-paper.pdf)    ·    12 pages    ·    6 highlights
+[Source document](https://people.csail.mit.edu/fadel/papers/wivi-paper.pdf)    ·    12 pages    ·    6 highlights · [Sources](../../Evidence/Sources.md)
 
 Author-hosted paper. Personal reading copy with publication notice preserved. The public record links to the original.
 

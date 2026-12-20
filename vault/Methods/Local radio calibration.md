@@ -1,6 +1,6 @@
-*Deployment    /    Public CSI recordings    /    New analysis*
-
 # Two minutes of local data
+
+Public CSI recordings
 
 ![[air-thresholds.svg]]
 

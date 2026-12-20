@@ -1,6 +1,6 @@
-*96  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# How much time belongs to the other instrument?
 
-## How much time belongs to the other instrument?
+20 December 2026 · [[Lab Notebook]]
 
 [[Two hands on one clock]] gave two different causes of a gap. The rear plate can be hidden, or a visible plate can cost enough CPU time to make both late. Keep every pixel and all pose weights fixed. [Plan](../lab/experiments/markers/concurrent.md).
 

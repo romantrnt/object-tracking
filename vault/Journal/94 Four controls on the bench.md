@@ -1,6 +1,6 @@
-*94  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Can four choices be changed outside the notebook?
 
-## Can four choices be changed outside the notebook?
+20 December 2026 · [[Lab Notebook]]
 
 [[Three touches]] and [[Shaft clearance]] describe the same physical points. A four-control exercise needs a fixed comparison set regardless of the controls chosen. The design therefore reserves four positions in each block of nine. None may become a control, even when an adverse result is shown.
 

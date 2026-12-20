@@ -1,6 +1,6 @@
-*18  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does a small fit residual certify a good calibration?
+
+20 December 2026 · [[Lab Notebook]]
 
 A yaw-only fixture has a hidden direction. I built [a three-axis cradle](../lab/results/mujoco/cradle.xml) with three orthogonal joints, passive torsional springs, damping and a brass-marked counterweight. Its tip is at the common centre of rotation. The nominal tracker site has a deliberate 3.2, 179.0, 1.7 mm vector to the working tip so a calibration must recover all components.
 

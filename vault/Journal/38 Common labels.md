@@ -1,6 +1,6 @@
-*38  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a solver rule double as a release rule?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Starting point.** [[Identity loss]] exchanges reconstructed labels. Test a swap earlier, at the actual image input. Preserve the [MIT solver excerpt](../lab/src/dpoint_solver.py) and keep the application outside the benchmark. [Paper pp. 5, 10, 12–14](../lab/reading/SQPnP-2020.md) distinguish back-projection cost, positive depth and the published image-error test. The local [annotation log](../lab/history/development/38c-sqpnp-criterion.log) records seven highlights.
 

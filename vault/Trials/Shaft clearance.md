@@ -1,6 +1,6 @@
-*Mechanics    /    Measured fixture, hypothetical handle*    ·    [[Three touches]]    ·    [[Sensor calibration]]
-
 # Shaft clearance
+
+Measured fixture, hypothetical handle · [[Three touches]] · [[Sensor calibration]]
 
 Four reference points can constrain a transform while one of them is hard to reach. This study asks a specific question about the **nominal fixture in the external dataset**. Can a ball tip remain seated while its holder pivots freely up to a given tilt, in every azimuth?
 

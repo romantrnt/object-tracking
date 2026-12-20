@@ -1,6 +1,6 @@
-*Instrument   /   Boundary to the renderer*   ·   [[27 Drawing test]]
-
 # A fresh message can still be unfit to draw
+
+[[27 Drawing test]]
 
 The pinned single-instrument example has no visit number. For simultaneous output use [[Device identity]] and [[Two independent outputs]].
 

@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # G. Terzakis and M. Lourakis. A Consistently Fast and Globally Optimal Solution to the Perspective-n-Point Problem. ECCV 2020, ECVA open proceedings.
 
-[Source document](https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123460460.pdf)    ·    17 pages    ·    7 highlights
+[Source document](https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123460460.pdf)    ·    17 pages    ·    7 highlights · [Sources](../../Evidence/Sources.md)
 
 Public conference copy. Private marked reading copy only. Cite the proceedings.
 

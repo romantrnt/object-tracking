@@ -1,5 +1,3 @@
-*Radio ranging   /   One antenna on the wand*
-
 # A range ends at the antenna
 
 Let $s=p+R\ell$ be the tag in room coordinates. For station $a_i$ the synthetic observable is

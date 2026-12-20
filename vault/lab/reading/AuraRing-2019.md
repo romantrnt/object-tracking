@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Salemi Parizi, Whitmire & Patel. AuraRing. Proc. ACM IMWUT 3(4), article 150, 2019. DOI 10.1145/3369831
 
-[Source document](https://ubicomplab.cs.washington.edu/pdfs/auraring.pdf)    ·    28 pages    ·    10 highlights
+[Source document](https://ubicomplab.cs.washington.edu/pdfs/auraring.pdf)    ·    28 pages    ·    10 highlights · [Sources](../../Evidence/Sources.md)
 
 University of Washington authors’ PDF for individual study under the p. 1 notice. Keep copyright and citation intact. No public copy.
 

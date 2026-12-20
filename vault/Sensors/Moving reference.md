@@ -1,6 +1,6 @@
-*Comparative design   /   reference frames   ·   [[41 A moving origin]]*
-
 # Whose frame is it?
+
+[[41 A moving origin]]
 
 The room observes the handheld object **H**. This remains the primary design. One optional block **B** worn on the body could measure motion between **B** and **H** during an optical interruption. There is no head-mounted component in this comparison. A short-range optical link would still need a sightline. An electromagnetic link needs a stable local field. Neither follows from an unobstructed radio path.
 

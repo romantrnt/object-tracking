@@ -1,6 +1,6 @@
-*Geometry   /   Direction and orientation   ·   [[46 Is roll needed]]*
-
 # What if rotation about the axis is invisible?
+
+[[46 Is roll needed]]
 
 A signed direction and a known point on that line define a beam. With a coaxial, centred tip, rotating the housing around the line leaves the point and ray unchanged. The housing orientation is still unknown. Keep its validity separate. See [[Frames and units]] for the ideal tip and [[Runtime pose]] for component validity.
 

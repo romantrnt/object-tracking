@@ -1,6 +1,6 @@
-*69  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can this laboratory run without last night's results?
+
+20 December 2026 · [[Lab Notebook]]
 
 The [source guide](../lab/README.md) gives an entry point for another investigator. The [fixed reference](https://github.com/romantrnt/object-tracking/tree/5e98fcf37e4c6dd621b0ee91a004971c18347181) and [[Public edition]] must remain independently identifiable. A new empty ID tests for accidental dependencies on development leftovers.
 
@@ -13,7 +13,7 @@ cd vault/lab
 bash run.sh OT-001
 ```
 
-**OT-001.** The first numerical step started at 09:48:12 UTC by the laptop clock. The [input inventory](../lab/history/runs/OT-001/inputs.json) fixes 372 file digests covering the data, catalogue and parser schemas. A catalogue entry can be present without its associated physical measurement entering the analysis. [Versions](../lab/history/runs/OT-001/environment.json) · [source snapshot](../lab/history/runs/OT-001/source) · [protocol](../lab/history/runs/OT-001/source/tools/protocol.py) · [execution ledger](../lab/history/runs/OT-001/execution.json) · [progress log](../lab/history/development/OT-001.log). The archived code is independent of edits made later.
+**OT-001.** The first numerical step started at 09:48:12 UTC by the laptop clock. The [input inventory](../lab/history/runs/OT-001/inputs.json) fixes 372 file digests covering the data, catalogue and parser schemas. A catalogue entry can be present without its associated physical measurement entering the analysis. [Versions](../lab/history/runs/OT-001/environment.json) · [original protocol](../lab/history/runs/OT-001/source/tools/protocol.py) · [execution ledger](../lab/history/runs/OT-001/execution.json) · [progress log](../lab/history/development/OT-001.log). The archived code is independent of edits made later.
 
 [Initial reference check](../lab/history/runs/OT-001/logs/reference.log) confirmed the freshly built WebAssembly module against the installed laboratory and the text of three 56-page reports against the pinned repository. The [browser session](../lab/history/runs/OT-001/logs/browser.log) completed. Check remaining command exits, viewer results, numerical comparisons and file hashes before drawing any conclusion about the entire run.
 

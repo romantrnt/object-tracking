@@ -1,6 +1,6 @@
-*Trial   /   External images   ·   [[Sources#Wide-angle stereo and inertial noise|Schubert et al.]]*
-
 # Count the black cells before counting measurements
+
+External images · [[Sources#Wide-angle stereo and inertial noise|Schubert et al.]]
 
 A board at rest and a moving pair of cameras reverse the optical arrangement of [[Open shutter]]. This still tests whether image corners can encode dimensions faithfully. [TUM VI](https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset) supplies physical stereo recordings and a fixed grid. No handheld tool is present. There are 36 codes in a 6 × 6 lattice. The black square is nominally 88 mm wide. A 30% gap gives a centre pitch of 114.4 mm.
 

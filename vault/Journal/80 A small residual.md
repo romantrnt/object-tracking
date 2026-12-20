@@ -1,6 +1,6 @@
-*80  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Can a good marker fit hide an unusable wall hit?
 
-## Can a good marker fit hide an unusable wall hit?
+20 December 2026 · [[Lab Notebook]]
 
 [[Optical code budget]] resolved a difference in detection rate. It gave no attitude or depth bound. I used the [OpenCV square convention](https://docs.opencv.org/4.x/d5/d1f/calib3d_solvePnP.html) and the [IPPE authors’ example](https://github.com/tobycollins/IPPE) to retain both planar solutions. The alternative SQPnP solver sees the same four central-camera points. A second control buys two viewpoints and fits a rigid body jointly to the outer cameras. The implementation sees only decoded IDs, calibrated cameras and corner coordinates. An ambiguous duplicate yields no pose. [[Pixel reconstruction]] · [[Identity loss]]
 

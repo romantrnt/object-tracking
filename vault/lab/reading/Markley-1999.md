@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # F. Landis Markley. Attitude Determination Using Two Vector Measurements. NASA Goddard, NTRS 19990052720 (1999).
 
-[Source document](https://ntrs.nasa.gov/api/citations/19990052720/downloads/19990052720.pdf)    ·    14 pages    ·    7 highlights
+[Source document](https://ntrs.nasa.gov/api/citations/19990052720/downloads/19990052720.pdf)    ·    14 pages    ·    7 highlights · [Sources](../../Evidence/Sources.md)
 
 NASA NTRS marks this as a US Government work, public use permitted. This copy is an OCR scan. Inspect the page images for mathematical symbols.
 

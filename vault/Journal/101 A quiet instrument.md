@@ -1,6 +1,6 @@
-*101  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Can one quiet log explain a two-second outage?
 
-## Can one quiet log explain a two-second outage?
+20 December 2026 · [[Lab Notebook]]
 
 [[92 Window boundaries]] defined the Allan test before the data finished transferring. A long stationary recording can check units and scales. It can also separate the effect of a stale initial correction from white noise, provided we keep the initial conditions explicit.
 

@@ -1,6 +1,6 @@
-*Timing    /    RT-001 + RT-002*    ·    [[Packet clocks]]    ·    [[76 How much history fits]]
-
 # A correction has a deadline
+
+RT-001 + RT-002 · [[Packet clocks]] · [[76 How much history fits]]
 
 An old range must be compared with the state at capture, then all affected increments and updates replayed to the present. The remaining time before the next output is finite. [[71 One range burst]] isolates the effect of changing just one burst.
 

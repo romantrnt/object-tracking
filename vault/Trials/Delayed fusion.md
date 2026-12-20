@@ -1,6 +1,6 @@
-*Trial D   /   Four asynchronous streams   ·   Seed 6319*
-
 # What could be known before the next frame?
+
+Trial D · Seed 6319
 
 The 4.2 s experiment publishes every 10 ms. Normally two optical poses constrain the inertial state. During $[1.50,3.50)$ s keep zero, one or both optical streams, or replace them with delayed radio bursts. The gaps are imposed on capture. [[Packet clocks]] shows why a pose can still arrive exactly at gap onset.
 

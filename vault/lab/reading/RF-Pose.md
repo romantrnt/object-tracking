@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # M. Zhao et al. Through-Wall Human Pose Estimation Using Radio Signals. CVPR 2018. doi:10.1109/CVPR.2018.00768.
 
-[Source document](https://openaccess.thecvf.com/content_cvpr_2018/papers/Zhao_Through-Wall_Human_Pose_CVPR_2018_paper.pdf)    ·    10 pages    ·    8 highlights
+[Source document](https://openaccess.thecvf.com/content_cvpr_2018/papers/Zhao_Through-Wall_Human_Pose_CVPR_2018_paper.pdf)    ·    10 pages    ·    8 highlights · [Sources](../../Evidence/Sources.md)
 
 CVF Open Access proceedings. Link at source. Original imagery stays outside the research copy.
 

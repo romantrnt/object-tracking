@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Euchner & ten Brink. ESPARGOS: Phase-Coherent WiFi CSI Datasets for Wireless Sensing Research. arXiv:2408.16377v1 (2024).
 
-[Source document](https://arxiv.org/pdf/2408.16377)    ·    4 pages    ·    7 highlights
+[Source document](https://arxiv.org/pdf/2408.16377)    ·    4 pages    ·    7 highlights · [Sources](../../Evidence/Sources.md)
 
 Open author preprint, private study and local annotations. Dataset licensing is separate.
 

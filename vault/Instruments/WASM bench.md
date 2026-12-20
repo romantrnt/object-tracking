@@ -1,6 +1,6 @@
-*Instrument   /   Compiled simulator*   ·   [[02 WASM export]]
-
 # Two ways to interrogate one model
+
+[[02 WASM export]]
 
 Use `bash open.sh simulator` from the lab folder to play the original engine in a browser. Two photographs are linked at source in this copy. [Offline file](../lab/reference/simulator.html?lang=en&moment=radio#fusion). It starts paused on a radio correction. At 4.098 s download the CSV, step once to 4.118 s, then increase radio lag by 2 ms at the original bookmark. A change in capture time and a change in delivery time produce different answers. See [[Fixed gain replay]] for the reconstructed state trajectory.
 

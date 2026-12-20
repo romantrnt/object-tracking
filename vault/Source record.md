@@ -1,6 +1,6 @@
-*00  /  Source audit  /  20 December 2026*    ·    [[Lab Notebook]]
+# The pinned source and its verification records
 
-# What survived in the archive?
+20 December 2026 · [[Lab Notebook]]
 
 The original [checkout](https://github.com/romantrnt/object-tracking/tree/5e98fcf37e4c6dd621b0ee91a004971c18347181) identifies [romantrnt/object-tracking at 5e98fcf](https://github.com/romantrnt/object-tracking/tree/5e98fcf37e4c6dd621b0ee91a004971c18347181). It was clean on inspection. The source title and author are in [CITATION.cff](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/CITATION.cff). The repository contains no field rows in [observations.csv](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/docs/observations.csv). The [installation summary](lab/history/README.md) and [verification log](lab/history/verify/reproduction.log) describe a prior local installation.
 

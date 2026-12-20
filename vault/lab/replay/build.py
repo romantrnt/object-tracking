@@ -3,6 +3,12 @@ from pathlib import Path
 from base64 import b64encode,b64decode
 import hashlib,gzip,json,os,sys
 os.chdir(Path(__file__).resolve().parent)
+def with_navigation(template):
+    begin,links=template.split('<nav id="chapters">',1)
+    links,end=links.split('</nav>',1)
+    header=Path('web/header.html').read_text().strip().replace('@@NAVIGATION@@',links)
+    return begin+header+end
+
 def build_player():
     data=Path('../results/WB-001/replay.json').read_text().strip()
     assert '</' not in data
@@ -19,7 +25,7 @@ def build_player():
             assert k not in seen and k[0] in bundle['ids'] and k[1] in range(0,8000000,10000)
             seen.add(k)
     def b64(name):return b64encode(Path(name).read_bytes()).decode('ascii')
-    script=Path('web/replay.js').read_text().replace('@@PACKETS@@',data)
+    script=Path('web/replay.js').read_text().replace('@@READER@@',Path('web/header.js').read_text()).replace('@@PACKETS@@',data)
     fixture=Path("../results/TW-001/fixture.json").read_text().strip()
     bench=json.loads(fixture)
     assert '</' not in fixture and len(bench["target"])==36 and len(bench["ranks"])==4845
@@ -27,7 +33,7 @@ def build_player():
     assert all(len(rows)==60 and all(len(series)==36 for series in rows) for rows in bench['systems'].values())
     script+='\n'+Path('web/geometry.js').read_text()+'\n'+Path('web/fixture.js').read_text().replace('@@FIXTURE@@',fixture)
     assert '</script' not in script.lower()
-    html=Path('web/replay.html').read_text().replace('@@FIXTURE_PANEL@@',Path('web/fixture.html').read_text()).replace('@@STYLES@@',Path('web/replay.css').read_text()+'\n'+Path('web/fixture.css').read_text()).replace('@@REPLAYAPP@@',script)
+    html=with_navigation(Path('web/replay.html').read_text()).replace('@@FIXTURE_PANEL@@',Path('web/fixture.html').read_text()).replace('@@STYLES@@',Path('web/style.css').read_text()+'\n'+Path('web/replay.css').read_text()+'\n'+Path('web/fixture.css').read_text()).replace('@@REPLAYAPP@@',script)
     html=html.replace('@@MARK@@',b64('../../../docs/figures/mark.svg'))
     for f in ('rm','ti'):html=html.replace('@@'+f+'@@',b64('../reference/fonts/'+f+'.woff'))
     html=html.replace('</html>','<!--\n'+Path('../reference/FONT-LICENSE.txt').read_text().replace('--','–')+'\n--></html>')

@@ -1,6 +1,6 @@
-*50  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Can a radio link tell us when optical tracking will fail?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Question · extension on public measurements**  An instrumented radio tag supplies a range or a phase in [[Phase continuity]]. A device-free link measures changes in the propagation channel. Before using those changes for any decision, test the much narrower claim that they distinguish moving people from the recorded empty room.
 

@@ -1,6 +1,6 @@
-*Archive  /  December 2026*    ·    [[Source record]]   ·   [[Lab Notebook]]
-
 # From a room to a delayed estimate
+
+December 2026 · [[Source record]] · [[Lab Notebook]]
 
 The local checkout stops after one commit. A read-only GitHub query returned nine commits for `romantrnt/object-tracking`. The dates and files come from those records. Each link opens the original change. The short descriptions below summarize the visible work.
 

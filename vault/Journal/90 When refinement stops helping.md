@@ -1,6 +1,6 @@
-*90  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Does a better corner estimator replace a faster exposure?
 
-## Does a better corner estimator replace a faster exposure?
+20 December 2026 · [[Lab Notebook]]
 
 The early discovery run in [[81 Read the whole square]] used a short shutter and a known blur. To avoid a comparison built around that choice I kept the loss, blur, iteration limit and rejection tests fixed for the remaining [conditions](../lab/experiments/markers/transfer.md). The main measurements ran while the later analyses were in progress. This entry closes the unfinished series from [[80 A small residual]]. No earlier frames were regenerated to supply a date.
 

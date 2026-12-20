@@ -1,6 +1,6 @@
-*Optical geometry  /  matched observation count   ·   [[38 Common labels]]*
-
 # Spend the second exposure on a new view
+
+[[38 Common labels]]
 
 Hold the budget at eight measured image points, or sixteen scalar coordinates. Compare two independent samples from the same camera at one instant with two cameras observing four points each. Each sample has 0.18 px Gaussian noise per coordinate. Both draws share the same lens and survey errors. Instant repetition is deliberately favourable to the repeated view.
 

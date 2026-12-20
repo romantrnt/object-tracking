@@ -1,6 +1,6 @@
-*98  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Let the image estimate its own width
 
-## Let the image estimate its own width
+20 December 2026 · [[Lab Notebook]]
 
 A 1.10 px blur broke the physical ray criterion in [[Concurrent cameras]]. The previous module model had an effective standard deviation of 0.68 px. Changing that constant to the renderer value would give the receiver a label it cannot have. [Plan](../lab/experiments/markers/width.md). Estimate one width or two, indexed by the printed axes, together with the inverse warp. Keep both the original solver and a full-derivative, fixed-width control. The latter isolates the Jacobian change.
 

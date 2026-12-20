@@ -4,11 +4,13 @@
 
 # Object Tracking
 
-**Research laboratory**    ·    [Interactive study](https://romantrnt.github.io/object-tracking/?lang=en)    ·    [Technical report](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf)    ·    [Main edition](https://github.com/romantrnt/object-tracking/tree/main)
+[Interactive study](https://romantrnt.github.io/object-tracking/?lang=en)    ·    [Technical report](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf)    ·    [Main edition](https://github.com/romantrnt/object-tracking/tree/main)
 
-Two instruments point at the same wall. At 3.87 s one leaves the room for just 20 ms. Which stroke must break, and when can it resume? Follow the observations through the estimator to the exact messages that reach the drawing application.
+In the two-device simulation, **OT-42** leaves at 3.87 s. It returns 20 ms later, but the drawing application receives no coordinates until 4.00 s. **OT-17** keeps drawing. The recording includes both pose messages at each 10 ms step.
 
 [Offline replay](vault/lab/replay/index.html) · [Start Here](vault/Start%20Here.md) · [Laboratory journal](vault/Lab%20Notebook.md) · [Sources](vault/Evidence/Sources.md) · [Reproduce](vault/lab/README.md) · [External data](vault/lab/DATA.md)
+
+[**Replay both pose streams**](https://romantrnt.github.io/object-tracking/lab.html?lang=en&trial=visits-first&k=399) · [How 48 inputs become 32 tables](https://github.com/romantrnt/object-tracking/blob/55d8948f153398591bfaacbcddb11201b8139419/docs/bounds.md#visits) · [Report pages 77–92 and their data](vault/Evidence/Public%20edition.md)
 
 After extraction open **vault/lab/replay/index.html** directly. Drag the clock across 3.87 s, open both messages and reverse which instrument leaves. All fourteen recordings work offline.
 

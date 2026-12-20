@@ -1,8 +1,6 @@
-*Object Tracking    /    Reading record    ·    [Sources](../../Evidence/Sources.md)*
-
 # Nguyen, Gian and Nguyen. SemPose-Fi. arXiv:2612.22460v1, 14 Dec 2026.
 
-[Source document](https://arxiv.org/pdf/2612.22460v1)    ·    10 pages    ·    10 highlights
+[Source document](https://arxiv.org/pdf/2612.22460v1)    ·    10 pages    ·    10 highlights · [Sources](../../Evidence/Sources.md)
 
 Public author preprint. Local reading and annotations only. The accompanying implementation uses MIT terms. No MM-Fi participant data or weights used.
 

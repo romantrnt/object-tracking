@@ -1,6 +1,6 @@
-*17  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Which part of the optical pipeline lost precision?
+
+20 December 2026 · [[Lab Notebook]]
 
 Rigid registration of independently triangulated LEDs weights a poorly intersected point like a well-constrained one. I retained that solution as the initializer and formed a second objective on the actual synthetic pixel coordinates. A central-difference test checks all six Jacobian columns. The largest discrepancy is below $4.4\times10^{-7}$ in pixel derivatives.
 

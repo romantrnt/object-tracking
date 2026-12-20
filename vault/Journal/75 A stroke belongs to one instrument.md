@@ -1,6 +1,6 @@
-*75  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
+# Does the second device interrupt the first?
 
-## Does the second device interrupt the first?
+20 December 2026 · [[Lab Notebook]]
 
 [[72 Which instrument came back]] defined the test. I first wired a versioned, device-keyed [consumer](../lab/experiments/paired/wire.py) and tested missing, reordered and stale packets through it. Two weaknesses appeared before the room calculation. A packet could pass a message age check with evidence that was already too old on arrival. A closed visit could be reopened by data. [First test](../lab/history/development/72b-stream.log) · [next test](../lab/history/development/72c-consumer.log) · [visit fix](../lab/history/development/72d-visit.patch) · [receiver retest](../lab/history/development/72d-visit.log). Apply age at consumption and let only an explicit control event change the visit. Keep timeouts local. See [[Device identity]].
 

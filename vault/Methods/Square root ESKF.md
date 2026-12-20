@@ -1,5 +1,3 @@
-*Method   /   Inertial navigation*
-
 # Fifteen small errors around a moving body
 
 The nominal state is $(p,v,R,b_a,b_g)$. Its uncertainty lives in the 15-vector $(\delta p,\delta v,\delta\theta,\delta b_a,\delta b_g)$ with $R_{\rm true}=R\exp([\delta\theta]_\times)$. Keep a lower factor $L$ with $P=LL^T$. This reconstruction propagates and conditions the factor using QR. The [source implementation](https://github.com/romantrnt/object-tracking/blob/5e98fcf37e4c6dd621b0ee91a004971c18347181/docs/inertial.py) propagates a covariance and uses a Joseph update.

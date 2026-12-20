@@ -1,6 +1,6 @@
-*20  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does the estimator transfer to physical dynamics in simulation?
+
+20 December 2026 · [[Lab Notebook]]
 
 I replaced the analytic trajectory with [rail samples](../lab/results/mujoco/rail.csv) from [[11 Fixtures]]. Radio now measures nine noisy antenna distances on the carriage. The external camera poses come from [[Pixel reconstruction]] with 32 new pixel draws. Lighthouse retains its pose-level model. Sensor noise seed 100347, centroid seed 570006. The timing plan and 1.5–3.5 s gap follow [[Delayed fusion]].
 

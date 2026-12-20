@@ -1,6 +1,6 @@
-*56  /  20 December 2026  /  Reconstruction*    ·    [[Lab Notebook]]
-
 # Does a pose benchmark test the endpoint?
+
+20 December 2026 · [[Lab Notebook]]
 
 **Motivation**  [[Room transfer]] concerns action codes. Newer cross-environment work reports 3D keypoints. Check the evaluation contract before treating a percentage or millimetre value as tool accuracy.
 
