@@ -4,9 +4,13 @@
 
 # Object Tracking
 
-[交互研究](https://romantrnt.github.io/object-tracking/?lang=zh)    ·    [技术报告](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf)    ·    [主版本](https://github.com/romantrnt/object-tracking/tree/main)
+[交互研究](https://romantrnt.github.io/object-tracking/?lang=zh)    ·    [技术报告](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf)    ·    [主版本](https://github.com/romantrnt/object-tracking/tree/main)    ·    [浏览研究资料](https://romantrnt.github.io/object-tracking/research/?lang=zh)
 
 仿真中，**OT-42** 在 3.87 秒离场，20 毫秒后返回。绘图程序直到 4.00 秒才再次收到它的坐标。**OT-17** 始终在绘制。记录每 10 毫秒保留两台设备各自的消息。
+
+在浏览器中从实验日志进入数据文件，查看源代码和已保存的笔记本输出。在正文中回放两台设备的消息或重新计算配准。运行 Python 和打开 Rerun 记录需要本地环境。
+
+[笔记关系图](https://romantrnt.github.io/object-tracking/research/?lang=zh#map) · [笔记本](https://romantrnt.github.io/object-tracking/research/?lang=zh#books) · [文件](https://romantrnt.github.io/object-tracking/research/?lang=zh#files)
 
 [离线回放](vault/lab/replay/index.html) · [从这里开始](vault/Start%20Here.md) · [实验日志](vault/Lab%20Notebook.md) · [资料来源](vault/Evidence/Sources.md) · [复现实验](vault/lab/README.md) · [外部数据](vault/lab/DATA.md)
 

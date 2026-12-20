@@ -28,9 +28,9 @@ Both aim along $+Y$. Acceleration and orientation match exactly. Assign OT-17 to
 
 ## Compare the experiments
 
-**Widar2.0.** Qian et al. estimate horizontal human position from one link with a three-element receive array. Their video reference assumes a fixed height. Sections 1 and 8 call the 0.75 m result a median, `5.2 calls it an average. Preserve that ambiguity. The more decisive point for [[Two independent outputs]] is [`6, p. 11](../lab/reading/Widar2-2018.md#page-11). The authors detect motion from two people yet report failure of accurate joint localization.
+**Widar2.0.** Qian et al. estimate horizontal human position from one link with a three-element receive array. Their video reference assumes a fixed height. Sections 1 and 8 call the 0.75 m result a median, §5.2 calls it an average. Preserve that ambiguity. The more decisive point for [[Two independent outputs]] is [§6, p. 11](../lab/reading/Widar2-2018.md#page-11). The authors detect motion from two people yet report failure of accurate joint localization.
 
-**Widar3.0.** Zheng et al. project velocities onto links, then infer a body-frame power distribution for classifying gestures. The correspondence problem in [`4.3](../lab/reading/Widar3-2019.md#page-5) is related but distinct. Extra links can disambiguate which Doppler peaks describe the same velocity. Our control already grants those associations within each path. Assigning a physical device at entry is an extra constraint.
+**Widar3.0.** Zheng et al. project velocities onto links, then infer a body-frame power distribution for classifying gestures. The correspondence problem in [§4.3](../lab/reading/Widar3-2019.md#page-5) is related but distinct. Extra links can disambiguate which Doppler peaks describe the same velocity. Our control already grants those associations within each path. Assigning a physical device at entry is an extra constraint.
 
 The study uses a single performer in a 2 m square, six receivers and ground-truth location and orientation in most tests. Figure 13 reports 92.4% across environments and 82.6% across orientation for six gestures. It varies one factor at a time. [[Room transfer]] withholds a site and a person together. The data, task and inputs preclude a ranking by percentage.
 

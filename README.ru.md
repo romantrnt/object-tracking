@@ -4,9 +4,13 @@
 
 # Object Tracking
 
-[Интерактивное исследование](https://romantrnt.github.io/object-tracking/?lang=ru)    ·    [Технический отчёт](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf)    ·    [Основная публикация](https://github.com/romantrnt/object-tracking/tree/main)
+[Интерактивное исследование](https://romantrnt.github.io/object-tracking/?lang=ru)    ·    [Технический отчёт](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf)    ·    [Основная публикация](https://github.com/romantrnt/object-tracking/tree/main)    ·    [Открыть лабораторию](https://romantrnt.github.io/object-tracking/research/?lang=ru)
 
 В модели **OT-42** уходит в 3,87 с и возвращается через 20 мс. Координаты поступают в приложение только в 4,00 с. Всё это время **OT-17** продолжает рисовать. Оба сообщения можно посмотреть с шагом 10 мс.
+
+В браузере можно перейти от записи опыта к данным, открыть код и посмотреть сохранённые результаты расчётов. В основном исследовании можно воспроизвести оба потока и пересчитать привязку. Python и просмотр записей в Rerun требуют локального запуска.
+
+[Граф заметок](https://romantrnt.github.io/object-tracking/research/?lang=ru#map) · [Блокноты](https://romantrnt.github.io/object-tracking/research/?lang=ru#books) · [Файлы](https://romantrnt.github.io/object-tracking/research/?lang=ru#files)
 
 [Запись для браузера](vault/lab/replay/index.html) · [Начало работы](vault/Start%20Here.md) · [Лабораторный журнал](vault/Lab%20Notebook.md) · [Источники](vault/Evidence/Sources.md) · [Повторить расчёты](vault/lab/README.md) · [Внешние данные](vault/lab/DATA.md)
 

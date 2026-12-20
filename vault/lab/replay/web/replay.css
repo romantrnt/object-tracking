@@ -64,3 +64,22 @@ footer{padding:24px 0 54px}
 @media(max-width:600px){#record{padding-top:17px}#note{min-height:4.35em}}
 @media(max-width:420px){#turn{padding:6px}.toolbar{gap:6px}#events{gap:1px}#stamp{font-size:15px}#legend{gap:4px 8px}}
 @media print{header,button,nav,select,input,#packets,#legend{display:none}.view{grid-template-columns:1.35fr 1fr}.device>div{display:block}.readout{grid-template-columns:1fr 1fr}section,article,figure{break-inside:avoid}}
+
+
+/* Selected by the parent study only. Standalone lab.html retains the full page. */
+html[data-plate]{scroll-behavior:auto;overflow:hidden}
+html[data-plate] body{width:100%;margin:0}
+html[data-plate] header,html[data-plate] footer,html[data-plate] #directory,
+html[data-plate=pair] #fixture,html[data-plate=fixture] #record,html[data-plate=fixture] #data,
+html[data-plate] #record h1,html[data-plate] #fixture h2{display:none}
+html[data-plate] main{display:flow-root}
+html[data-plate] section{padding:6px 0 14px;border:0}
+html[data-plate] #data{border-top:1px solid var(--l);padding-top:18px}
+html[data-plate] #data h2{font-size:26px}
+html[data-plate] #data p,html[data-plate] #fixture>p{font-size:17px;max-width:92ch}
+html[data-plate] #fixture>p:first-of-type{margin:0 0 15px}
+html[data-plate] .abstract{margin:0 auto 13px;text-align:left}
+html[data-plate] #note{font-size:18px;min-height:0;margin:0;max-width:90ch;text-wrap:pretty}
+html[data-plate] #facts{overflow-x:auto}
+html[data-plate] #json pre{max-height:30em;overflow:auto}
+html[data-plate] :focus-visible{outline-offset:-2px}

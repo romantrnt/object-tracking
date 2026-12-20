@@ -6,7 +6,7 @@ The measured performance in the tabletop phase study appears much tighter than t
 
 ## Paper and implementation
 
-Read the [14-page paper](https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf). A two-line search initially selected disjoint boxes on [page 10](../lab/history/development/48a-phase-paper.log). Narrow the [anchors](../lab/history/development/48b-phase-marks.patch) to one line and check [twelve highlights](../lab/history/development/48b-phase-marks.log), including the [occlusion test](../lab/reading/UTrack3D-MobiSys24.md#page-11). The PRE and JIT numbers in `6.2.6 conflict with the ordering implied by the prose. No ranking was taken from that passage.
+Read the [14-page paper](https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf). A two-line search initially selected disjoint boxes on [page 10](../lab/history/development/48a-phase-paper.log). Narrow the [anchors](../lab/history/development/48b-phase-marks.patch) to one line and check [twelve highlights](../lab/history/development/48b-phase-marks.log), including the [occlusion test](../lab/reading/UTrack3D-MobiSys24.md#page-11). The PRE and JIT numbers in §6.2.6 conflict with the ordering implied by the prose. No ranking was taken from that passage.
 
 Follow the data release in [[Sources]]. Its [metadata](https://zenodo.org/records/11496545) gives a separate licence. Validate the 9,194,830-byte ZIP against the published checksum. SHA-256 and every selected input hash are in the [staging record](../lab/results/channel/test2.json). The source archive is unchanged. The tracker and MATLAB score files match the public Git blobs at `d3e36b5`.
 

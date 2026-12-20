@@ -4,9 +4,13 @@
 
 # Object Tracking
 
-[Interactive study](https://romantrnt.github.io/object-tracking/?lang=en)    ·    [Technical report](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf)    ·    [Main edition](https://github.com/romantrnt/object-tracking/tree/main)
+[Interactive study](https://romantrnt.github.io/object-tracking/?lang=en)    ·    [Technical report](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf)    ·    [Main edition](https://github.com/romantrnt/object-tracking/tree/main)    ·    [Browse the research](https://romantrnt.github.io/object-tracking/research/?lang=en)
 
 In the two-device simulation, **OT-42** leaves at 3.87 s. It returns 20 ms later, but the drawing application receives no coordinates until 4.00 s. **OT-17** keeps drawing. The recording includes both pose messages at each 10 ms step.
+
+Use the browser to follow a run from the journal to its data, read code and inspect saved notebook outputs. Replay both devices or recompute registration in the study. Run Python and open native recordings locally.
+
+[Note graph](https://romantrnt.github.io/object-tracking/research/?lang=en#map) · [Notebooks](https://romantrnt.github.io/object-tracking/research/?lang=en#books) · [Files](https://romantrnt.github.io/object-tracking/research/?lang=en#files)
 
 [Offline replay](vault/lab/replay/index.html) · [Start Here](vault/Start%20Here.md) · [Laboratory journal](vault/Lab%20Notebook.md) · [Sources](vault/Evidence/Sources.md) · [Reproduce](vault/lab/README.md) · [External data](vault/lab/DATA.md)
 

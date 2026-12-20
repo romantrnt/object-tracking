@@ -10,7 +10,7 @@ function fixturePage(D,saved=null){
  for(let i=0;i<=50;i+=5)tilt.append(new Option(i+'°',i));
  for(const k of Object.keys(D.bounds))margin.append(new Option(number(+k,2)+' '+unit,k));
  tilt.value=[...tilt.options].some(o=>o.value===query.get('cone'))?query.get('cone'):'10';
- margin.value=Object.hasOwn(D.bounds,query.get('margin'))?query.get('margin'):'0.0';
+ margin.value=Object.keys(D.bounds).find(v=>Number(v)===Number(query.get('margin')))??'0.0';
  if(saved){tilt.value=saved.cone;margin.value=saved.margin}
  pool.setAttribute('aria-label',tr('Choose a point on the fixture|Выберите гнездо на стенде|在夹具上选择一个点'));
  const axis=(x,y)=>[50+2.46*x,468-2.46*y];
@@ -123,19 +123,67 @@ function fixturePage(D,saved=null){
   if(share){
    const u=new URL(location.href);
    for(const [k,v] of [['points',c.join('-')],['cone',tilt.value],['margin',margin.value],['lang',locale]])u.searchParams.set(k,v);
-   u.hash='fixture';try{history.replaceState(null,'',u)}catch{}
+   u.hash='fixture';sayWhere(u)
   }
  }
  el('localfit').onclick=()=>choose(D.ranks.length-1);
  el('geobest').onclick=()=>choose(0);
  el('usablefit').onclick=()=>choose(active);
  tilt.onchange=margin.onchange=()=>refresh(true);
- if(!saved)el('fixturefile').href=URL.createObjectURL(new Blob([JSON.stringify(D)+'\n'],{type:'application/json'}));
+ if(!el('fixturefile').hasAttribute('href'))el('fixturefile').href=URL.createObjectURL(new Blob([JSON.stringify(D)+'\n'],{type:'application/json'}));
  absolute('allsets',sub+'results/TG-001/sets.csv');absolute('fitcode',sub+'experiments/metrology/register.py');
  absolute('conecheck',sub+'results/TR-001/bounds.csv');absolute('readbench',url+'Methods/Three%20touches.md');
  refresh();
  return ()=>({c:[...c],focusSlot,cone:tilt.value,margin:margin.value})
 }
 const benchData=@@FIXTURE@@;
-let settingsAtBench=fixturePage(benchData);
+let settingsAtBench=embedded==='pair'?null:fixturePage(benchData);
 function translateFixture(){settingsAtBench=fixturePage(benchData,settingsAtBench())}
+
+
+// One document can also act as either interactive plate in the study.
+// Only the embedding study, from the same origin, can send control changes.
+function installPlate(){
+ if(!embedded)return;
+ const origin=location.origin,local=location.protocol==='file:';
+ const report=values=>parent.postMessage({ot:'experiment',...values},local?'*':origin);
+ const content=document.querySelector('main');
+ for(const a of content.querySelectorAll('a:not([download])'))a.target='_top';
+ let seen=queryForPlate(),size=0;
+ function queryForPlate(){
+  const q=new URLSearchParams(query);q.delete('lang');q.delete('embed');return q.toString()
+ }
+ function resize(){
+  const height=Math.ceil(content.getBoundingClientRect().height)+3;
+  if(height!==size&&height>80){size=height;report({height})}
+ }
+ sayWhere=u=>report({query:u.search});
+ addEventListener('message',e=>{
+  if(e.source!==parent||e.origin!==(local?'null':origin)||e.data?.ot!=='study')return;
+  const {action,lang,night:dark,params}=e.data;
+  if(action==='pause'){if(run)pause();return}
+  if(action==='prefs'){
+   if([0,1,2].includes(lang)&&lang!==language)switchLanguage(lang);
+   if(typeof dark==='boolean'&&dark!==night)palette(dark);
+   return
+  }
+  if(action!=='follow'||typeof params!=='string'||params.length>220||params===seen)return;
+  seen=params;
+  const values=new URLSearchParams(params);
+  if(embedded==='pair'){
+   const key=values.get('trial'),k=Number(values.get('k'));
+   if(!Object.hasOwn(trials,key)||!Number.isInteger(k)||k<0||k>=corpus.n)return;
+   if(key===chosen&&el('scenario').value===key&&timeline.length)jump(k);
+   else loadTrial(key,k)
+  }else{
+   for(const name of ['points','cone','margin']){
+    if(values.has(name))query.set(name,values.get(name));else query.delete(name)
+   }
+   settingsAtBench=fixturePage(benchData);
+   report({query:values.toString()})
+  }
+ });
+ new ResizeObserver(resize).observe(content);
+ report({ready:true});resize()
+}
+installPlate();
