@@ -285,14 +285,40 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
  html[lang=ru] #chapters{gap:clamp(8px,calc(5.5vw - 51px),19px)}
 }
 @media(min-width:1221px) and (max-width:1279px){html[lang=ru] #chapters{font-size:16px}}
+
+/* Inline instruments follow the same width and typography as the plates. */
+.runHere{padding:14px 0 20px;border-bottom:1px solid var(--l);scroll-margin-top:24px}
+.runHere summary{font-size:clamp(19px,2.1vw,25px);color:var(--m);line-height:1.35;cursor:pointer}
+.runHere summary:hover{text-decoration:underline;text-underline-offset:.25em}
+.runHere[open] summary{color:var(--ink)}
+.runHere .books{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0}
+.runHere .runSlot{position:relative;margin-top:10px}
+.runHere iframe{display:block;width:100%;height:900px;border:0;background:var(--bg);color-scheme:inherit}
+.runHere:not(.measured) .runSlot{min-height:880px}
+.runHere:not(.measured) iframe{height:880px}
+.runHere[data-view=pair]:not(.measured) .runSlot{min-height:1260px}
+.runHere[data-view=pair]:not(.measured) iframe{height:1260px}
+.runHere .pending{display:none}
+.runHere:not(.measured) .pending{display:block;color:var(--d);font-style:italic;margin:18px 0}
+@media(max-width:760px){
+ .runHere:not(.measured) .runSlot{min-height:1280px}
+ .runHere[data-view=pair]:not(.measured) .runSlot{min-height:1720px}
+}
+@media print{.runHere iframe,.runHere:not(.measured) .runSlot{display:none}}
+.runHere .rule{color:var(--d);font-size:17px;margin:12px 0}
+/* The masthead and the first menu entry both point to #room. Retain the
+   explicit room entry in the collapsible chapter list. */
+@media(min-width:1131px){
+ body:has(.runHere) #chapters a[href="#room"]{display:none}
+}
 </style>
 <header><a class="brand" href="#room"><svg viewBox="0 0 32 32" width="33" height="33"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M16 1v16l14 8M16 17L2 25M2 13l14-8 14 8-14 8Z"/><circle cx="16" cy="17" r="3.5" fill="var(--m)"/></svg>Object Tracking</a>
-<nav id="chapters"><a href="#room">Experiment|Эксперимент|实验</a><a href="#fusion">Sensors|Датчики|传感器</a><a href="#results">Results|Результаты|结果</a><a href="#infrared">Infrared|ИК-свет|红外光</a><a href="#imu">IMU</a><a href="#geometry">Geometry|Геометрия|几何</a><a href="#timing">Timing|Время|时间</a><a href="#study">Research|Опыты|研究</a><a href="#guide">Sources|Источники|资料</a></nav>
+<nav id="chapters"><a href="#room">Experiment|Эксперимент|实验</a><a href="#fusion">Sensors|Датчики|传感器</a><a href="#results">Results|Результаты|结果</a><a href="#infrared">Infrared|ИК-свет|红外光</a><a href="#imu">IMU</a><a href="#geometry">Geometry|Геометрия|几何</a><a href="#timing">Timing|Время|时间</a><a href="#study">Trials|Опыты|对比</a><a href="#guide">Sources|Источники|来源</a><a data-research="" href="research/?lang=en">Research|Лаборатория|研究资料</a></nav>
 <div class="choices"><button id="toc" aria-controls="chapters" aria-expanded="false">Index|Главы|目录</button><button id="theme"></button><button id="flag"></button><a href="Object-Tracking-EN.pdf" id="pdf" download>PDF ↓</a></div></header><main>
 <section id="room">
 <div class="abstract"><h1>Tracking through occlusion|Трекинг за преградой|遮挡下的空间跟踪</h1>
-<p>Can a moving tip stay within 20 mm when the cameras lose sight of it? This numerical experiment tracks position, orientation and a ray projected onto a wall in a 10 × 10 m room.|Можно ли удержать ошибку кончика в пределах 20 мм, когда камеры теряют объект? В численном эксперименте отслеживаем положение, ориентацию и точку на стене в комнате 10 × 10 м.|摄像头看不到物体时，尖端定位误差能否保持在 20 毫米内？本次数值实验在 10 × 10 米的房间中跟踪位置、姿态与墙面投影。</p><a id="jumpF" href="#fusion">See sensor rates and handover ↓|Частоты и подхват при перекрытии ↓|查看频率与遮挡时的协同跟踪 ↓</a><a id="jumpI" href="#imu">Inside the IMU, from motion to the wall ↓|Как работает IMU от движения до точки на стене ↓|从 IMU 到墙面上的光点 ↓</a><a id="jumpR" href="#study">Compare sensors, geometry and error ↓|Сравнить датчики, геометрию и ошибки ↓|比较传感器、几何与误差 ↓</a>
-<a id="jumpT" href="lab.html?lang=en&amp;trial=visits-first&amp;k=399">Replay both instruments at 3.99 s ↗|Посмотреть оба прибора на отметке 3,99 с ↗|回放 3.99 秒时两台设备的状态 ↗</a></div>
+<p>When the cameras lose sight of a moving tip, can its 3D error stay below 20 mm? We track one instrument in a 10 × 10 m room, then add a second and check which one draws each stroke on the wall.|Можно ли удержать ошибку кончика в пределах 20 мм, когда его не видят камеры? Сначала в комнате 10 × 10 м движется один прибор. Затем добавляем второй и проверяем, какому из них принадлежит каждый штрих на стене.|摄像头看不到移动的尖端时，三维定位误差能否保持在 20 毫米以内？我们先在 10 × 10 米的房间里跟踪一台设备，再加入第二台，检查墙上的每一笔分别来自哪台设备。</p><a id="jumpF" href="#fusion">See sensor rates and handover ↓|Частоты и подхват при перекрытии ↓|查看频率与遮挡时的协同跟踪 ↓</a><a id="jumpI" href="#imu">Inside the IMU, from motion to the wall ↓|Как работает IMU от движения до точки на стене ↓|从 IMU 到墙面上的光点 ↓</a><a id="jumpR" href="#study">Compare sensors, geometry and error ↓|Сравнить датчики, геометрию и ошибки ↓|比较传感器、几何与误差 ↓</a>
+<a id="jumpT" href="#pair">Replay both instruments at 3.99 s ↓|Посмотреть оба прибора на отметке 3,99 с ↓|回放 3.99 秒时两台设备的状态 ↓</a></div>
 <div class="eyeline"><h2>Room model|Модель комнаты|房间模型</h2>
 <div class="tabs" id="cam"><button>Orbit|Орбита|环绕</button><button>Plan|Сверху|俯视</button><button>Wall|Стена|墙面</button><button>Coverage|Обзор|覆盖</button></div></div>
 <div class="lab"><div class="viewer">
@@ -616,21 +642,36 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
         <a href="#evidence">Index ↑|К опытам ↑|目录 ↑</a></div></div>
         <div><canvas id="plotQ20" role="img"></canvas><p class="reading" id="readQ20" aria-live="polite"></p></div>
         <div class="learnR"><details><summary>Who owns the next stroke?|Кому принадлежит следующий штрих?|下一笔属于谁？</summary><p>Each response identifies the physical instrument, its current visit, sequence and pose time. The receiver checks the route and rejects a closed visit. A prediction may move a preview. Only a current pose, a pressed trigger and a valid wall hit may extend the same stroke. A gap breaks that stroke on one channel. OT-17 keeps its own clock, evidence and history.|В ответе указаны ID прибора, номер визита, номер сообщения и время позы. Приёмник проверяет адрес и отклоняет закрытый визит. По прогнозу можно перемещать указатель. Для продолжения штриха нужны текущая поза, нажатая кнопка и корректное попадание. Пропуск разрывает штрих только в этом канале. У OT-17 сохраняются свои часы, наблюдения и история.|每条响应都标明物理设备 ID、入场序号、消息序号和位姿时刻。接收端核对路由并拒绝已结束的会话。预测只能移动预览光标。只有位姿为当前状态、开关按下且交点有效时，才能延续同一笔画。缺口只中断本通道的笔画。OT-17 保留自己的时钟、观测和历史。</p></details>
-        <details><summary>What does the application see?|Что получает приложение?|应用收到了什么？</summary><p>At 3.99 s the internal tip error is 22.65 mm. The outgoing message says unavailable and carries no coordinates. At 4.00 s the next accepted pose starts a new stroke with a 6.62 mm tip error. These are synthetic errors against hidden truth. The decision uses the history of observations. It cannot consult the truth.|В 3,99 с внутренняя ошибка кончика равна 22,65 мм. Наружу уходит статус недоступности без координат. В 4,00 с начинается новый штрих с ошибкой 6,62 мм. Это синтетический опыт. Эталон нужен для оценки ошибок. Решение о выдаче зависит только от уже полученных наблюдений.|3.99 秒时内部尖端误差为 22.65 毫米。输出消息标记为不可用，且不含坐标。4.00 秒时新的一笔开始，尖端误差为 6.62 毫米。这些误差由合成真值评分。是否输出仅依据已收到的观测，决策时不能查询真值。</p></details></div></section><section class="research proofQ" id="capacity">
+        <details><summary>What does the application see?|Что получает приложение?|应用收到了什么？</summary><p>At 3.99 s the internal tip error is 22.65 mm. The outgoing message says unavailable and carries no coordinates. At 4.00 s the next accepted pose starts a new stroke with a 6.62 mm tip error. These are synthetic errors against hidden truth. The decision uses the history of observations. It cannot consult the truth.|В 3,99 с внутренняя ошибка кончика равна 22,65 мм. Наружу уходит статус недоступности без координат. В 4,00 с начинается новый штрих с ошибкой 6,62 мм. Это синтетический опыт. Эталон нужен для оценки ошибок. Решение о выдаче зависит только от уже полученных наблюдений.|3.99 秒时内部尖端误差为 22.65 毫米。输出消息标记为不可用，且不含坐标。4.00 秒时新的一笔开始，尖端误差为 6.62 毫米。这些误差由合成真值评分。是否输出仅依据已收到的观测，决策时不能查询真值。</p></details></div></section><details class="runHere" id="pair" data-from="visits" data-view="pair" open>
+<summary>Replay both pose streams|Посмотреть оба потока поз|回放两路位姿</summary>
+<div class="books"><a class="larger" href="lab.html?lang=en">Open separately ↗|Открыть отдельно ↗|单独打开 ↗</a>
+<a data-research="note/Device%20identity" href="research/?lang=en#note/Device%20identity">Experiment notes ↗|Запись опыта ↗|实验笔记 ↗</a></div>
+<p class="pending">Loading the recording and measurements…|Загрузка записи и измерений…|正在载入记录与测量数据…</p>
+<div class="runSlot"></div></details><section class="research proofQ" id="capacity">
         <div><h2>Can both tools use the same room?|Хватит ли одной системы на двоих?|两台设备能共用房间设施吗？</h2><p>Keep two camera results and two receiver observations per 40 ms across both tools. Move the camera slots without changing their count. The first instrument can lose 196 current answers while the second loses none.|За 40 мс на два прибора приходятся два результата камеры и два измерения приёмников. Сдвинем моменты съёмки при том же числе кадров. Первый прибор может потерять 196 текущих ответов, второй ни одного.|两台设备每 40 毫秒共用两个相机结果和两个接收端观测。保持数量不变，只调整采集时刻，第一台可能少 196 个当前输出，第二台一个也不少。</p><div class="chooseQ"><label for="slotsV"><span>Exposure|Экспозиция|曝光</span></label><select id="slotsV"><option value="0" selected>Alternating|По очереди|交替</option><option value="1">Shifted|Со сдвигом|错开</option><option value="2">Shared|Общая|共享</option></select></div><div class="chooseQ"><label for="airV"><span>MILUV</span></label><select id="airV"><option value="0" selected>1 × UWB</option><option value="1">2 × UWB</option><option value="2">CIR</option></select></div>
         <div class="books"><a data-page="78">PDF · 78</a><a href="https://doi.org/10.25452/figshare.plus.28386041.v1">MILUV ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a><a href="https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MT-002/transactions.csv">MT-002 ↗</a>
         <a href="https://github.com/romantrnt/object-tracking/blob/main/docs/room_trials.csv">room_trials.csv</a><a class="methodQ" data-part="capacity" href="https://github.com/romantrnt/object-tracking/blob/main/docs/bounds.md#capacity">Method|Методика|方法</a>
         <a href="#evidence">Index ↑|К опытам ↑|目录 ↑</a></div></div>
         <div><canvas id="plotQ21" role="img"></canvas><p class="reading" id="readQ21" aria-live="polite"></p></div>
         <div class="learnR"><details><summary>What is the fair solo comparison?|Как честно сравнить с одиночным режимом?|怎样进行公平的单设备对照？</summary><p>Leave every slot assigned to the other tool empty. All 16 paired versus solo checks then match exactly, including visits and recovery. Reversing traversal order gives two more matches. Giving a single tool every slot answers a different question. With alternating slots the first tool spends 197 requests in preview. One shared exposure and two decodes bring both to 790 current answers in 800 requests.|Оставим пустыми интервалы второго прибора. Все 16 парных сравнений с одиночным режимом совпали, включая визиты и восстановление. Смена порядка обхода дала ещё два совпадения. Передача всех ресурсов одному прибору меняет условия. При чередовании слотов первый прибор выдаёт 197 прогнозов. Один общий кадр и два декодирования дают каждому по 790 текущих ответов из 800.|保留另一台设备的时隙但不使用。16 组双机和单机比较完全一致，包括重新入场和恢复。反转处理顺序后又有两组一致。把全部资源分给一台设备则改变了条件。轮流采集时第一台有 197 次只能预览。共用一次曝光再分别解码，两台设备均在 800 次请求中给出 790 次当前输出。</p></details>
-        <details><summary>How many ranges fit?|Сколько дальностей успевает радио?|能完成多少次测距？</summary><p>The simulation allows 50 individual ranges per second on each instrument. A range exchange can appear in two endpoint logs. Count transactions before comparing hardware. In selected MILUV flight intervals each vehicle sees about 22 anchor ranges per second. The aircraft, room and radio protocol differ from this design. That recording supplies a schedule check.|В модели каждый прибор получает 50 отдельных дальностей в секунду. Один обмен может попасть в оба журнала. Сначала посчитайте уникальные обмены. В выбранных интервалах полёта MILUV на аппарат приходится около 22 дальностей до маяков в секунду. Аппаратура, помещение и протокол иные. По этим данным проверяем только расписание.|模型给每台设备每秒 50 条独立测距记录。一次交互可能同时记入两端日志，比较硬件前要按交互去重。在选取的 MILUV 飞行片段中，每架飞行器每秒约有 22 条基站测距。设备、房间和协议均不同，此处只用来检验测量时序。</p></details></div></section><section class="research proofQ" id="assignment">
+        <details><summary>How many ranges fit?|Сколько дальностей успевает радио?|能完成多少次测距？</summary><p>The simulation allows 50 individual ranges per second on each instrument. A range exchange can appear in two endpoint logs. Count transactions before comparing hardware. In selected MILUV flight intervals each vehicle sees about 22 anchor ranges per second. The aircraft, room and radio protocol differ from this design. That recording supplies a schedule check.|В модели каждый прибор получает 50 отдельных дальностей в секунду. Один обмен может попасть в оба журнала. Сначала посчитайте уникальные обмены. В выбранных интервалах полёта MILUV на аппарат приходится около 22 дальностей до маяков в секунду. Аппаратура, помещение и протокол иные. По этим данным проверяем только расписание.|模型给每台设备每秒 50 条独立测距记录。一次交互可能同时记入两端日志，比较硬件前要按交互去重。在选取的 MILUV 飞行片段中，每架飞行器每秒约有 22 条基站测距。设备、房间和协议均不同，此处只用来检验测量时序。</p></details></div></section><details class="runHere" id="exposures" data-from="capacity" data-view="pair">
+<summary>Replay this exposure schedule|Проверить это расписание на записи|回放所选曝光时序</summary>
+<div class="books"><a class="larger" href="lab.html?lang=en">Open separately ↗|Открыть отдельно ↗|单独打开 ↗</a>
+<a data-research="note/Shared%20radio" href="research/?lang=en#note/Shared%20radio">Experiment notes ↗|Запись опыта ↗|实验笔记 ↗</a></div>
+<p class="pending">Loading the recording and measurements…|Загрузка записи и измерений…|正在载入记录与测量数据…</p>
+<div class="runSlot"></div></details><section class="research proofQ" id="assignment">
         <div><h2>A valid ID on the wrong body|Верный ID на чужом приборе|ID 正确，设备却错了</h2><p>The trajectories cross in the camera image. Keep the same motion and compare a decoded label, an erased label and two valid labels exchanged for 1.33 s. Each outgoing packet still has a legal address.|Траектории пересекаются в кадре. На одном движении сравним читаемый код, стёртый код и два кода, поменявшихся местами на 1,33 с. Адрес каждого выходного сообщения остаётся допустимым.|两条轨迹在图像中交叉。对相同运动分别使用可读标签、丢失标签和互换 1.33 秒的两个合法标签。每条输出消息依然带有合法地址。</p><div class="chooseQ"><label for="crossV"><span>Route by|Привязка|分配规则</span></label><select id="crossV"><option value="0">Code|Код|编码</option><option value="1">X</option><option value="2">Erasure|Код не прочитан|编码丢失</option><option value="3" selected>Swap|Подмена|对调</option></select></div><div class="tabs choicesR" id="instrumentV"><button>OT-17</button><button>OT-42</button></div>
         <div class="books"><a data-page="79">PDF · 79</a><a href="lab.html?lang=en&amp;trial=identity-swap&amp;k=427">OT-17 · OT-42 ↗</a><a href="https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/corroborate.py">corroborate.py ↗</a><a href="https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DC-002/streams.csv">DC-002 ↗</a>
         <a href="https://github.com/romantrnt/object-tracking/blob/main/docs/room_trials.csv">room_trials.csv</a><a class="methodQ" data-part="assignment" href="https://github.com/romantrnt/object-tracking/blob/main/docs/bounds.md#assignment">Method|Методика|方法</a>
         <a href="#evidence">Index ↑|К опытам ↑|目录 ↑</a></div></div>
         <div><canvas id="plotQ22" role="img"></canvas><p class="reading" id="readQ22" aria-live="polite"></p></div>
         <div class="learnR"><details><summary>Which comparison isolates association?|Как отделить ошибку привязки?|如何单独检验观测关联？</summary><p>Use the same 400 camera measurements per tool without sweeps or radio. Sorting by measured room X routes 161 to the wrong tool on each channel. A valid but swapped code routes 67 incorrectly. With erased codes the receiver can refuse an assignment. The room positions, measured symbols and downstream addresses serve different purposes.|Подадим по 400 тех же наблюдений камеры на прибор без развёрток и радио. Сортировка по измеренной координате X отдаёт по 161 наблюдению чужому прибору. При перестановке кодов ошибочных привязок по 67. Если коды стёрты, приёмник может воздержаться от решения. Координата, код в кадре и адрес получателя выполняют разные функции.|关闭扫描和无线电，每台设备使用相同的 400 个相机观测。按实测房间 X 坐标排序，每个通道有 161 条观测分配错误。交换合法编码时各有 67 条。编码丢失时，接收器可以拒绝关联。空间位置、图像编码和接收地址各有不同的作用。</p></details>
-        <details><summary>Can a second channel catch a swap?|Поможет ли независимый канал?|第二通道能发现互换吗？</summary><p>In a separate shared-camera test, a receiver with its own identity catches all 32 transposed camera assignments per tool. Corrupt both bindings together and 66 wrong inputs per tool pass. Checking two copies of one label cannot expose a common mistake. Instrument a crossing with an independent physical reference before commissioning the system.|В отдельном опыте с общей камерой независимо адресованный приёмник выявил все 32 подмены для каждого прибора. При одновременной порче обеих привязок прошло по 66 неверных наблюдений. Две копии одной метки не выявят общую ошибку. При проверке пересечения нужен независимый физический эталон.|在另一次共用相机的试验中，带独立身份的接收器发现了每台设备全部 32 条互换的相机观测。两种绑定一起出错时，各有 66 条错误观测通过。重复同一标签无法发现共同错误。实机交叉测试需要独立的物理参考。</p></details></div></section><section class="research proofQ" id="deadline">
+        <details><summary>Can a second channel catch a swap?|Поможет ли независимый канал?|第二通道能发现互换吗？</summary><p>In a separate shared-camera test, a receiver with its own identity catches all 32 transposed camera assignments per tool. Corrupt both bindings together and 66 wrong inputs per tool pass. Checking two copies of one label cannot expose a common mistake. Instrument a crossing with an independent physical reference before commissioning the system.|В отдельном опыте с общей камерой независимо адресованный приёмник выявил все 32 подмены для каждого прибора. При одновременной порче обеих привязок прошло по 66 неверных наблюдений. Две копии одной метки не выявят общую ошибку. При проверке пересечения нужен независимый физический эталон.|在另一次共用相机的试验中，带独立身份的接收器发现了每台设备全部 32 条互换的相机观测。两种绑定一起出错时，各有 66 条错误观测通过。重复同一标签无法发现共同错误。实机交叉测试需要独立的物理参考。</p></details></div></section><details class="runHere" id="crossing" data-from="assignment" data-view="pair">
+<summary>Follow both devices through the crossing|Проследить оба прибора на пересечении|查看交叉前后的设备标识</summary>
+<div class="books"><a class="larger" href="lab.html?lang=en">Open separately ↗|Открыть отдельно ↗|单独打开 ↗</a>
+<a data-research="note/Two%20independent%20outputs" href="research/?lang=en#note/Two%20independent%20outputs">Experiment notes ↗|Запись опыта ↗|实验笔记 ↗</a></div>
+<p class="pending">Loading the recording and measurements…|Загрузка записи и измерений…|正在载入记录与测量数据…</p>
+<div class="runSlot"></div></details><section class="research proofQ" id="deadline">
         <div><h2>The pose at display time|Поза к моменту показа|显示时刻的位姿</h2><p>At 2 m/s, a 10 ms wait costs 20 mm. Keep the accepted samples fixed and change the time the pose describes. Test the forecast against the future frame.|За 10 мс при скорости 2 м/с прибор проходит 20 мм. Оставим принятые отсчёты прежними и изменим время, к которому относится поза. Сравним прогноз с будущим кадром.|速度为 2 米/秒时，10 毫秒内就会移动 20 毫米。固定已接收的样本，改变位姿对应的时刻，再用未来帧检验预测。</p><div class="tabs choicesR" id="maskV"><button>With gaps|С перекрытием|有遮挡</button><button>Clear|Без помех|无遮挡</button></div><div class="tabs choicesR" id="delayV"><button>10 ms|10 мс|10 毫秒</button><button>20 ms|20 мс|20 毫秒</button></div><div class="chooseQ"><label for="queueV"><span>Worker|Обработка|处理方式</span></label><select id="queueV"><option value="0">Shared|Общая|共享</option><option value="1">Faster optics|Быстрая оптика|快速光学</option><option value="2" selected>Selective radio|Выборочный приём|选择性测距</option></select></div>
         <div class="books"><a data-page="80">PDF · 80</a><a href="https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/paired/delivery.py">delivery.py ↗</a><a href="https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DT-001/latency.csv">DT-001 ↗</a><a href="https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/DX-001/summary.csv">DX-001 ↗</a>
         <a href="https://github.com/romantrnt/object-tracking/blob/main/docs/room_trials.csv">room_trials.csv</a><a class="methodQ" data-part="deadline" href="https://github.com/romantrnt/object-tracking/blob/main/docs/bounds.md#deadline">Method|Методика|方法</a>
@@ -658,14 +699,24 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
         <a href="#evidence">Index ↑|К опытам ↑|目录 ↑</a></div></div>
         <div><canvas id="plotQ26" role="img"></canvas><p class="reading" id="readQ26" aria-live="polite"></p></div>
         <div class="learnR"><details><summary>A test on 4,845 layouts|Испытание 4 845 наборов|比较 4,845 种布局</summary><p>A model of small independent errors ranks the sets using geometry alone. Its rank correlation with measured test error is 0.769 for HoloLens and 0.896 for stereo. Ranking by the fit residual gives 0.343 and −0.389. Repeated observations of the same places make these comparisons paired. The layouts share measurements.|Модель малых независимых ошибок упорядочивает наборы по геометрии. Ранговая корреляция с ошибкой на проверочных точках равна 0,769 для HoloLens и 0,896 для стереопары. У невязки на опорах это 0,343 и −0,389. Наборы используют одни и те же измерения. Сравнение парное.|小幅独立误差模型仅根据几何条件排序。它与实测检验误差的秩相关系数在 HoloLens 上为 0.769，在双目系统上为 0.896。用拟合残差排序时分别为 0.343 和 −0.389。布局间共享观测，因此采用配对比较。</p></details>
-        <details><summary>Try a different choice|Другой набор опор|换一组标定点</summary><p>The laboratory recalculates the proper rotation for every file when a seat changes. Compare the four selected by geometry with a different set. One reference fixture and stationary touches test calibration. They cannot qualify a moving tip in the room. Data adapted from Federico Salerno, v2, CC BY 4.0.|При замене гнезда лаборатория заново вычисляет поворот без отражения для каждой записи. Сравните геометрический выбор с другим набором. Касания неподвижного стенда проверяют калибровку. Для оценки движущегося кончика в комнате нужен отдельный опыт. Обработка данных Федерико Салерно, версия 2, CC BY 4.0.|每次更换定位孔，实验室都会重新计算每份记录中不含镜像的旋转。可以将几何模型选出的四个点与其他组合对照。固定夹具上的静态接触用于检验标定。房间内动态尖端仍需独立验证。数据改编自 Federico Salerno，版本 2，CC BY 4.0。</p></details></div></section><section class="research proofQ" id="clearance">
+        <details><summary>Try a different choice|Другой набор опор|换一组标定点</summary><p>The laboratory recalculates the proper rotation for every file when a seat changes. Compare the four selected by geometry with a different set. One reference fixture and stationary touches test calibration. They cannot qualify a moving tip in the room. Data adapted from Federico Salerno, v2, CC BY 4.0.|При замене гнезда лаборатория заново вычисляет поворот без отражения для каждой записи. Сравните геометрический выбор с другим набором. Касания неподвижного стенда проверяют калибровку. Для оценки движущегося кончика в комнате нужен отдельный опыт. Обработка данных Федерико Салерно, версия 2, CC BY 4.0.|每次更换定位孔，实验室都会重新计算每份记录中不含镜像的旋转。可以将几何模型选出的四个点与其他组合对照。固定夹具上的静态接触用于检验标定。房间内动态尖端仍需独立验证。数据改编自 Federico Salerno，版本 2，CC BY 4.0。</p></details></div></section><details class="runHere" id="fixture" data-from="bench" data-view="fixture" open>
+<summary>Choose four points and test the fit|Выбрать четыре опоры и проверить привязку|选择四点并检验配准</summary><p class="rule" hidden>When the method selects a different set for each record, the fixed geometry reference is shown first.|Если метод выбирает опоры для каждой записи отдельно, вначале показан постоянный набор для сравнения по геометрии.|当方法按记录分别选点时，这里先显示固定的几何参考点组。</p>
+<div class="books"><a class="larger" href="lab.html?lang=en">Open separately ↗|Открыть отдельно ↗|单独打开 ↗</a>
+<a data-research="note/Three%20touches" href="research/?lang=en#note/Three%20touches">Experiment notes ↗|Запись опыта ↗|实验笔记 ↗</a></div>
+<p class="pending">Loading the recording and measurements…|Загрузка записи и измерений…|正在载入记录与测量数据…</p>
+<div class="runSlot"></div></details><section class="research proofQ" id="clearance">
         <div><h2>Will the shaft clear the fixture?|Есть ли место для стержня?|探杆会碰到夹具吗？</h2><p>A point on a drawing has no thickness. Fit a ball in a seat and tilt a hypothetical holder in every direction. How many sets of four remain usable?|У точки на чертеже нет толщины. Поставим шарик в гнездо и наклоним модель держателя по всем азимутам. Сколько наборов из четырёх гнёзд останется?|图上的点没有厚度。让球头落入定位孔，再向各个方位倾斜假设的手柄。还有多少组四点布局可以使用？</p><label><span>Tilt|Наклон|倾角</span><output id="coneVO"></output><input id="coneV" type="range" min="0" max="45" step="5" value="10"></label><div class="tabs choicesR" id="marginV"><button>0</button><button>+0.1 mm|+0,1 мм|+0.1 毫米</button><button>+0.25 mm|+0,25 мм|+0.25 毫米</button><button>+0.5 mm|+0,5 мм|+0.5 毫米</button></div>
         <div class="books"><a data-page="84">PDF · 84</a><a href="https://doi.org/10.17632/jxww2xj2dr.2">F. Salerno ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a><a href="lab.html?lang=en&amp;points=9-21-28-32&amp;margin=0.25&amp;cone=10#fixture">10° ↗</a><a href="https://github.com/romantrnt/object-tracking/blob/research/vault/lab/experiments/metrology/margin.py">margin.py ↗</a>
         <a href="https://github.com/romantrnt/object-tracking/blob/main/docs/room_trials.csv">room_trials.csv</a><a class="methodQ" data-part="clearance" href="https://github.com/romantrnt/object-tracking/blob/main/docs/bounds.md#clearance">Method|Методика|方法</a>
         <a href="#evidence">Index ↑|К опытам ↑|目录 ↑</a></div></div>
         <div><canvas id="plotQ27" role="img"></canvas><p class="reading" id="readQ27" aria-live="polite"></p></div>
         <div class="learnR"><details><summary>Replace one seat|Замена одного гнезда|只换一个孔</summary><p>The preferred geometric set includes seat 27. The shaft intersects the nominal mesh even when upright. Substitute seat 21. The predicted error multiplier rises by 0.036% and the new set clears a 10° cone at nominal dimensions. The holder model uses a 1.25 mm shaft radius and a 10 mm grip radius.|Лучший по геометрии набор включает гнездо 27. Даже вертикальный стержень пересекает номинальную поверхность. Заменим 27 на 21. Расчётный множитель ошибки вырастет на 0,036%, зато держатель пройдёт конус 10° во всех направлениях. Радиусы стержня и рукоятки в модели равны 1,25 и 10 мм.|几何得分最高的组合包含 27 号孔。即使探杆竖直，也会碰到标称网格。把它换成 21 号孔，预测误差系数只增加 0.036%，按标称尺寸可在 10° 锥内向各方倾斜。模型的探杆半径为 1.25 毫米，握柄半径为 10 毫米。</p></details>
-        <details><summary>Leave room for tolerances|Запас на допуски|给公差留出空间</summary><p>At 10° an extra 0.25 mm of radius cuts the passing count from 1,820 to 330. A half millimetre leaves 35. The calculation encloses triangles of Salerno’s nominal surface. Grip, wear, loading and seating depth need direct tests. No measurement here used this proposed holder.|При 10° прибавка 0,25 мм к радиусам сокращает число подходящих наборов с 1 820 до 330. При 0,50 мм остаётся 35. Проверка учитывает границы треугольников номинальной поверхности Салерно. Хват, износ, нагрузку и глубину посадки нужно проверить на стенде. С предложенным держателем измерения не проводились.|在 10° 下，半径增加 0.25 毫米会让通过的布局从 1,820 组降至 330 组。增加 0.50 毫米后只剩 35 组。计算以 Salerno 的标称网格三角面为界。握持、磨损、载荷和落座深度仍需实测。原记录没有使用这款假设的手柄。</p></details></div></section><section class="research proofQ" id="symbols">
+        <details><summary>Leave room for tolerances|Запас на допуски|给公差留出空间</summary><p>At 10° an extra 0.25 mm of radius cuts the passing count from 1,820 to 330. A half millimetre leaves 35. The calculation encloses triangles of Salerno’s nominal surface. Grip, wear, loading and seating depth need direct tests. No measurement here used this proposed holder.|При 10° прибавка 0,25 мм к радиусам сокращает число подходящих наборов с 1 820 до 330. При 0,50 мм остаётся 35. Проверка учитывает границы треугольников номинальной поверхности Салерно. Хват, износ, нагрузку и глубину посадки нужно проверить на стенде. С предложенным держателем измерения не проводились.|在 10° 下，半径增加 0.25 毫米会让通过的布局从 1,820 组降至 330 组。增加 0.50 毫米后只剩 35 组。计算以 Salerno 的标称网格三角面为界。握持、磨损、载荷和落座深度仍需实测。原记录没有使用这款假设的手柄。</p></details></div></section><details class="runHere" id="access-test" data-from="clearance" data-view="fixture">
+<summary>Inspect these seats and change the tilt|Проверить гнёзда и изменить наклон|检验这些孔位并调整倾角</summary>
+<div class="books"><a class="larger" href="lab.html?lang=en">Open separately ↗|Открыть отдельно ↗|单独打开 ↗</a>
+<a data-research="note/Shaft%20clearance" href="research/?lang=en#note/Shaft%20clearance">Experiment notes ↗|Запись опыта ↗|实验笔记 ↗</a></div>
+<p class="pending">Loading the recording and measurements…|Загрузка записи и измерений…|正在载入记录与测量数据…</p>
+<div class="runSlot"></div></details><section class="research proofQ" id="symbols">
         <div><h2>Can the camera read both codes?|Видит ли камера оба кода?|相机能读出两个编码吗？</h2><p>Exchange the printed symbols while keeping both paths. At a distance of five metres a 60 mm square spans about eleven pixels at a focal length of 900 pixels.|Поменяем символы местами, сохранив обе траектории. На расстоянии пяти метров при фокусном расстоянии 900 пикселей квадрат со стороной 60 мм занимает около 11 пикселей.|交换印刷图案，保持两条轨迹不变。焦距为 900 像素、距离为 5 米时，边长 60 毫米的方形仅占约 11 个像素。</p><div class="chooseQ"><label for="codesV"><span>Reader|Декодер|解码器</span></label><select id="codesV"><option value="0" selected>4 × 4 · OpenCV</option><option value="1">36h11 · AprilTag</option><option value="2">36h11 · OpenCV</option></select></div><div class="tabs choicesR" id="bothV"><button>Two tools|Два прибора|两台</button><button>One tool|Один прибор|一台</button></div>
         <div class="books"><a data-page="85">PDF · 85</a><a href="https://doi.org/10.1109/IROS.2016.7759617">Wang &amp; Olson ↗</a><a href="https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html">OpenCV ↗</a><a href="https://github.com/romantrnt/object-tracking/blob/research/vault/lab/results/MC-001/contrast.csv">MC-001 ↗</a>
         <a href="https://github.com/romantrnt/object-tracking/blob/main/docs/room_trials.csv">room_trials.csv</a><a class="methodQ" data-part="symbols" href="https://github.com/romantrnt/object-tracking/blob/main/docs/bounds.md#symbols">Method|Методика|方法</a>
@@ -755,7 +806,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
 <h3>Where is the origin?|Где начало координат?|原点在哪里？</h3>
 <p>Every node here moves. Relative ranges constrain their shape, but the entire group can shift together. In the room we need a fixed reference. Switch off six mounts to see the four-anchor rule in the demo, then restore N9.|В этом опыте движутся все узлы. По расстояниям между ними можно узнать форму группы, но вся группа может сдвинуться целиком. В комнате нужна неподвижная система отсчёта. Оставь три узла и верни N9, чтобы проверить условие четырёх якорей в модели.|这个实验中的所有节点都在移动。相互测距能约束群组形状，整个群组仍可一起平移。房间需要固定基准。只保留三个节点，再启用 N9，观察模型中四锚点条件的变化。</p>
 <button id="studyRadio">Leave three anchors|Оставить три якоря|只保留三个锚点</button></article></div>
-<div class="books"><a href="Object-Tracking-EN.pdf" download>English PDF ↓</a><a href="Object-Tracking-RU.pdf" download>Русский PDF ↓</a><a href="Object-Tracking-ZH.pdf" download>中文 PDF ↓</a><a href="https://github.com/romantrnt/object-tracking">GitHub ↗</a><a href="#visits">Two instruments ↑|Два прибора ↑|双设备 ↑</a><a href="lab.html?lang=en#fixture">Four-point registration ↗|Привязка по четырём точкам ↗|四点配准 ↗</a><a href="https://github.com/romantrnt/object-tracking/tree/research">Code and notebooks ↗|Код и блокноты ↗|代码与笔记本 ↗</a></div>
+<div class="books"><a href="Object-Tracking-EN.pdf" download>English PDF ↓</a><a href="Object-Tracking-RU.pdf" download>Русский PDF ↓</a><a href="Object-Tracking-ZH.pdf" download>中文 PDF ↓</a><a href="https://github.com/romantrnt/object-tracking">GitHub ↗</a><a href="#visits">Two instruments ↑|Два прибора ↑|双设备 ↑</a><a href="#fixture">Four-point registration ↑|Привязка по четырём точкам ↑|四点配准 ↑</a><a data-research="journal" href="research/?lang=en#journal">Lab notebook ↗|Журнал опытов ↗|实验日志 ↗</a><a data-research="map" href="research/?lang=en#map">Explore linked notes ↗|Граф заметок ↗|笔记关系图 ↗</a><a href="https://github.com/romantrnt/object-tracking/tree/research">Code and notebooks ↗|Код и блокноты ↗|代码与笔记本 ↗</a></div>
 <h3>References|Источники|参考资料</h3><div id="refs"></div><div class="books"><a href="#room">Back to the room ↑|К модели комнаты ↑|返回房间 ↑</a><a href="#study">Experiment index ↑|К списку опытов ↑|实验目录 ↑</a><a href="https://github.com/romantrnt/object-tracking/blob/main/docs/comparison.md">Methods and data ↗|Методика и данные ↗|方法与数据 ↗</a></div></section>
 </main><script>'use strict';
 const $=x=>document.getElementById(x),all=x=>[...document.querySelectorAll(x)];
@@ -776,7 +827,7 @@ const notes=[
 $('notes').innerHTML=notes.map(([h,p])=>'<details><summary>'+h+'</summary><p>'+p+'</p></details>').join('');
 $('refs').innerHTML=(["https://www.valvesoftware.com/en/index/base-stations","https://tundra-labs.github.io/tundra-tracker-docs/tracker_hardware/","https://www.optitrack.com/cameras/primex-22/specs","https://docs.optitrack.com/virtual-reality/active-marker-tracking","https://docs.optitrack.com/v3.1/developer-tools/natnet-sdk/latency-measurements","https://www.orbbec.com/products/tof-camera/femto-mega/","https://doc.orbbec.com/documentation/Orbbec%20Femto%20Mega%20Documentation/Synchronize%20Multiple%20Femto%20Mega%20Devices","https://www.qorvo.com/products/p/DW3110","https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf","https://polhemus.com/all-trackers/g4","https://docs.px4.io/v1.16/en/advanced_config/tuning_the_ecl_ekf","https://gery.casiez.net/1euro/","https://docs.derivative.ca/OSC_In_CHOP","https://developers.meta.com/vr/design/controllers-technology/"]
 ).map((l,i)=>'<a target="_blank" rel="noopener" href="'+l+'">'+['Valve','Tundra','PrimeX 22','Active Tag','NatNet','Femto Mega','Orbbec Sync','DW3110','UTrack3D','Polhemus','PX4 EKF','1€ Filter','OSC In CHOP','Meta'][i]+'</a>').join('');
-// Both self-contained pages use the same controls and local preferences.
+// All views share controls and local preferences.
 function readerControls($,changeLanguage){
  const icons=["<svg viewBox=\"0 0 60 36\"><path fill=\"#14336b\" d=\"M0 0H60V36H0Z\"/><path stroke=\"white\" stroke-width=\"8\" d=\"M0 0L60 36M60 0L0 36\"/><path stroke=\"#cc1734\" stroke-width=\"3.5\" d=\"M0 0L60 36M60 0L0 36\"/><path stroke=\"white\" stroke-width=\"12\" d=\"M30 0V36M0 18H60\"/><path stroke=\"#cc1734\" stroke-width=\"7\" d=\"M30 0V36M0 18H60\"/></svg>", "<svg viewBox=\"0 0 60 36\"><path fill=\"white\" d=\"M0 0H60V12H0Z\"/><path fill=\"#1550ac\" d=\"M0 12H60V24H0Z\"/><path fill=\"#e43839\" d=\"M0 24H60V36H0Z\"/></svg>", "<svg viewBox=\"0 0 60 36\"><path fill=\"#e02b23\" d=\"M0 0H60V36H0Z\"/><path id=\"star\" fill=\"#ffdc27\" d=\"M10 3L11.7 8H17L12.7 11L14.3 16L10 13L5.7 16L7.3 11L3 8H8.3Z\"/><use href=\"#star\" transform=\"translate(17 1) scale(.32)\"/><use href=\"#star\" transform=\"translate(21 6) scale(.32)\"/><use href=\"#star\" transform=\"translate(21 12) scale(.32)\"/><use href=\"#star\" transform=\"translate(17 17) scale(.32)\"/></svg>"];
  function contents(open){
@@ -1049,7 +1100,7 @@ for(let [key,opts] of Object.entries(settings))$(key).innerHTML=opts.map(([id,l,
 $('mounts').innerHTML=nodes.map((_,i)=>'<button>N'+(i+1)+'</button>').join('');
 const items=all('h1,h2,h3,p,a,summary,button,span,i,strong,option').filter(el=>!el.children.length&&el.textContent.includes('|')).map(el=>[el,el.textContent.split('|')]);
 const val=k=>+$(k).value,barrierParams=()=>['bx','by','bw','bh'].map(val),unit=Math.PI/180;
-function translate(i){lang=[0,1,2].includes(i)?i:0;i=lang;document.documentElement.lang=['en','ru','zh'][i];document.title='Object Tracking · '+tr('Tracking through occlusion|Трекинг за преградой|遮挡下的空间跟踪');items.forEach(([e,t])=>e.textContent=t[i]);drawControls(i,night);all('[data-page]').forEach(a=>a.href=$('pdf').getAttribute('href')+'#page='+a.dataset.page);cache='';update();diagrams();paint()}
+function translate(i){lang=[0,1,2].includes(i)?i:0;i=lang;document.documentElement.lang=['en','ru','zh'][i];document.title='Object Tracking · '+tr('Tracking through occlusion|Трекинг за преградой|遮挡下的空间跟踪');items.forEach(([e,t])=>e.textContent=t[i]);drawControls(i,night);all('[data-page]').forEach(a=>a.href=$('pdf').getAttribute('href')+'#page='+a.dataset.page);cache='';update();diagrams();paint();researchLinks()}
 const drawControls=readerControls($,()=>{
  const next=(lang+1)%3, u=new URL(location.href);
  translate(next);
@@ -2520,8 +2571,11 @@ const roomFigures=(()=>{
  const word=(i,words)=>tr(words.split('/')[i]);
  const put=(n,...parts)=>read(n,counts(parts));
  function link(i,params,suffix=''){
-  const a=$('plotQ'+i).closest('section').querySelector('a[href^="lab.html"]');
-  if(a)a.href='lab.html?lang='+['en','ru','zh'][lang]+'&'+new URLSearchParams(params)+suffix
+  const page=$('plotQ'+i).closest('section'),a=page.querySelector('a[href^="lab.html"]');
+  const args=new URLSearchParams(params).toString();
+  if(a)a.href='lab.html?lang='+['en','ru','zh'][lang]+'&'+args+suffix;
+  const panel=$(page.id+'-run')||document.querySelector('details[data-from="'+page.id+'"]');
+  if(panel){panel.dataset.params=args;panel.sync?.()}
  }
  function chart(i,title){
   const p=plate(i),{w,h,label,line,dot,box}=p;
@@ -2587,6 +2641,7 @@ const roomFigures=(()=>{
  function slots(){
   const i=21,p=chart(i,tr('800 requests per instrument|800 запросов на прибор|每台设备 800 次请求'));
   let plan='clear-'+['reserved','phase','common'][val('slotsV')],rows=find('channels',{plan}),sample=find('air',{case:['one','two','cir'][val('airV')]});
+  link(i,{trial:plan,k:130});
   p.legend(46,[[tr('Current|Текущая|当前'),B],[tr('Preview|Прогноз|预测'),G],[gap(),D]]);
   rows.forEach((r,j)=>{
    const y=76+j*58; p.row(y,r.device_id,[r.current,r.predicted,r.unavailable].join(' / '),j?violet():M);
@@ -2646,6 +2701,11 @@ const roomFigures=(()=>{
   const i=26,system=tags.rigV?'RealSense':'HoloLens',policy=['geometry','median_geometry','smallest_fit_now','largest_predicted','trained_targets','transfer_targets','trained_residuals'][val('scoreV')];
   let p=chart(i,system+'   ·   '+tr('RMS error, mm|СКО, мм|均方根误差，毫米'));
   const a=one('bench',{system,policy:'geometry'}),b=one('bench',{system,policy}),rank=find('rank',{system}),scale=Math.max(5,a.test,b.test)*1.08;
+  const rule=$('fixture').querySelector('.rule');
+  rule.hidden=!['smallest_fit_now','trained_targets','transfer_targets','trained_residuals'].includes(policy);
+  // A different fit may be selected for each measurement. In that case the
+  // interactive comparison starts at the fixed geometry reference above.
+  link(i,{points:({median_geometry:'1-10-30-34',largest_predicted:'1-5-9-18'})[policy]||'9-10-27-32'},'#fixture');
   p.legend(48,[[tr('4 controls|4 опоры|4 个控制点'),G],[tr('16 test seats|16 проверочных|16 个检验点'),M]]);
   [a,b].forEach((v,j)=>{
    let y=82+j*74;p.row(y,j?$('scoreV').selectedOptions[0].text:tr('Geometry|Геометрия|几何'),num(v.fit)+' / '+num(v.test));
@@ -2861,7 +2921,93 @@ else if(!query.has('scene')&&['','#room','#fusion'].includes(location.hash)){
  if(location.hash==='#fusion')goMoment(2,true)
 }
 requestAnimationFrame(tick);
-</script><!--
+
+// The study and the two standalone views use one player. The iframe contains
+// only the figure, its controls and the corresponding measurements.
+function researchLinks(){
+ const code=['en','ru','zh'][lang];
+ const base=location.protocol==='file:'?'https://romantrnt.github.io/object-tracking/':'';
+ for(const a of all('a[data-research]'))a.href=base+'research/?lang='+code+(a.dataset.research?'#'+a.dataset.research:'');
+ for(const block of all('details.runHere'))block.sync?.();
+}
+function startExperiments(){
+ const panes=all('details.runHere'),origin=location.origin,local=location.protocol==='file:';
+ const pairs=new Map();
+ const send=(pane,action)=>pane.querySelector('iframe')?.contentWindow?.postMessage(
+  {ot:'study',action,lang,night,params:pane.dataset.params},local?'*':origin);
+ window.addEventListener('message',e=>{
+  if(e.origin!==(local?'null':origin)||!e.data||e.data.ot!=='experiment')return;
+  const pane=pairs.get(e.source);
+  if(!pane)return;
+  const frame=pane.querySelector('iframe');
+  if(e.data.ready){send(pane,'prefs');send(pane,'follow')}
+  if(Number.isFinite(e.data.height)&&e.data.height>=80&&e.data.height<=9000){
+   frame.style.height=Math.ceil(e.data.height)+'px';
+   pane.classList.add('measured');
+  }
+  if(e.data.query){
+   const u=new URL('lab.html',location.href),params=new URLSearchParams(e.data.query);
+   for(const k of ['trial','k','truth','plan','points','cone','margin'])
+    if(params.has(k))u.searchParams.set(k,params.get(k));
+   if(pane.dataset.view==='fixture')u.hash='fixture';
+   u.searchParams.set('lang',['en','ru','zh'][lang]);
+   pane.querySelector('.larger').href=u.href
+  }
+ });
+ const watch=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   const pane=entry.target;
+   if(!entry.isIntersecting){send(pane,'pause');continue}
+   if(pane.open)pane.start()
+  }
+ },{rootMargin:'220px'});
+ for(const pane of panes){
+  const holder=pane.querySelector('.runSlot'),more=pane.querySelector('.larger');
+  const chapter=$(pane.dataset.from);
+  let frame=null,lastPrefs='',lastValues='';
+  pane.sync=()=>{
+   const code=['en','ru','zh'][lang],prefs=code+night;
+   const params=pane.dataset.params;
+   if(!frame||params!==lastValues){
+    more.href='lab.html?lang='+code+'&'+params+(pane.dataset.view==='fixture'?'#fixture':'');
+    lastValues=params;
+    if(frame)send(pane,'follow')
+   }
+   if(frame&&prefs!==lastPrefs){
+    const u=new URL(more.href);u.searchParams.set('lang',code);more.href=u.href;
+    frame.title=pane.querySelector('summary').textContent;send(pane,'prefs')
+   }
+   lastPrefs=prefs
+  };
+  pane.start=()=>{
+   pane.sync();
+   if(frame)return;
+   frame=document.createElement('iframe');
+   frame.title=pane.querySelector('summary').textContent;
+   frame.src='lab.html?embed='+pane.dataset.view+'&lang='+['en','ru','zh'][lang]+'&'+pane.dataset.params;
+   holder.append(frame);pairs.set(frame.contentWindow,pane);
+  };
+  pane.sync();
+  watch.observe(pane);
+  pane.ontoggle=()=>{
+   if(!pane.open)send(pane,'pause');
+   else if(pane.getBoundingClientRect().top<innerHeight+230&&pane.getBoundingClientRect().bottom>=-230)pane.start()
+  };
+  chapter.addEventListener('input',pane.sync);
+  chapter.addEventListener('change',pane.sync);
+  chapter.addEventListener('click',pane.sync);
+ }
+ function openSection(){
+  const pane=panes.find(p=>'#'+p.id===location.hash);
+  if(pane){pane.open=true;pane.start();pane.scrollIntoView({behavior:'instant',block:'start'})}
+ }
+ window.addEventListener('hashchange',openSection);
+ for(const a of all('a[href^="#"]'))if(panes.some(p=>'#'+p.id===a.hash))
+  a.addEventListener('click',()=>{if(location.hash===a.hash)openSection()});
+ openSection()
+}
+
+startExperiments();</script><!--
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: cm-unicode
 Source: https://sourceforge.net/projects/cm-unicode/
