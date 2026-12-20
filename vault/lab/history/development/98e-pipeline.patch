@@ -1,0 +1,107 @@
+--- a/image_chain.py
++++ b/image_chain.py
+@@ -68,23 +68,44 @@
+                 yield replace(p,devices=(A if profile=='first' else B,))
+         for case in ('soft','drag','late','jpeg','plain'):
+             yield Policy(mask=mask,cost='parallel',case=case)
++def width_plans(holdout):
++    # Pair each optical model with the same reference delay and the measured trace.
++    for mask in ('clear','mixed'):
++        for method in ('photo','locked','iso','axes','iso_check','axes_check'):
++            for case in (('room',) if holdout else ('room','plain','drag','soft','late','jpeg')):
++                for cost in ('fixed','parallel'):
++                    yield Policy(case=case,method=method,cost=cost,mask=mask)
++            if method in ('locked','iso_check','axes_check'):continue
++            p=Policy(cost='parallel',method=method,mask=mask)
++            for d in IDS:yield replace(p,devices=(d,))
++            for profile in ('first','second','alternate','joint'):
++                yield replace(p,profile=profile)
++                if profile in ('first','second'):yield replace(p,profile=profile,order='reverse')
++            yield replace(p,sweep=False)
+ class Bank:
+     def __init__(self,key):
+         q=find_run(key);u=get(q/'setup.json')
+-        assert u['phase']==17
++        self.phase=u['phase'];self.width='holdout' in u
++        assert self.phase==(61 if u.get('holdout') else 17)
+         self.sparse=bool(u.get('probe',False))
+         self.data={};self.cost={}
+         self.sig=sha(q/'manifest.json')
+         # This is the only table access. Do not even load reference geometry or errors.
+         cols=['case','tick','device_id','method','pose']+['p'+str(i) for i in range(3)]+['q'+str(i) for i in range(4)]
++        if self.width:cols.append('reject') # image-only appearance flag
+         tab=pd.read_csv(q/'poses.csv.gz',usecols=cols)
+         for r in tab[tab.pose].itertuples(index=False):
+             key=(r.case,r.method,r.tick,r.device_id)
+             assert key not in self.data and r.device_id in IDS
+             self.data[key]=(np.array([r.p0,r.p1,r.p2]),Rotation.from_quat([r.q0,r.q1,r.q2,r.q3]).as_matrix())
++            if self.width and not r.reject:
++                self.data[(r.case,r.method+'_check',r.tick,r.device_id)]=self.data[key]
+         costs=pd.read_csv(q/'latency.csv')
+         for r in costs.itertuples(index=False):
+-            self.cost[(r.case,r.method,r.tick)]={'serial':r.serial_ms,'parallel':r.parallel_ms}
++            value={'parallel':r.parallel_ms}
++            if self.width:self.cost[(r.case,r.method+'_check',r.tick)]=value
++            else:value['serial']=r.serial_ms
++            self.cost[(r.case,r.method,r.tick)]=value
+ class Camera:
+     def __init__(self,policy,banks,n):
+         self.p=policy;self.input=banks[policy.cost=='uncropped'];self.n=n
+@@ -184,26 +205,34 @@
+     return scores,detail,recovery,out
+ def write(out,name,rows):
+     pd.DataFrame(rows).to_csv(out/name,index=False,float_format='%.11g',compression=dict(method='gzip',compresslevel=5,mtime=0) if name.endswith('.gz') else None)
+-def main(keys,key,probe,worker=False):
++def main(keys,key,probe,worker=False,width=False):
+     assert re.fullmatch('XE-[A-Za-z0-9-]+',key)
+     banks=[Bank(k) for k in keys]
+     if worker:
+         assert len(keys)==1
+         meta=get(find_run(keys[0])/'setup.json')
+         assert meta['workers']==2 and bool(meta['probe'])==probe
+-    work=list(worker_plans() if worker else plans())
++    if width:
++        assert worker and banks[0].width
++        work=list(width_plans(meta['holdout']))
++    else:
++        assert all(not b.width for b in banks)
++        work=list(worker_plans() if worker else plans())
++    phase=banks[0].phase;assert all(b.phase==phase for b in banks)
+     assert len(set(p.label for p in work))==len(work)
+-    if worker and probe:
++    if width and probe:
++        work=[Policy(method=m,cost='parallel') for m in ['photo','locked','iso','axes','iso_check','axes_check']]
++    elif worker and probe:
+         work=[Policy(cost=m) for m in ('serial','parallel','slot10','slot20')]
+     elif probe:work=[Policy(cost='fixed'),Policy(sweep=False,cost='uncropped'),Policy(profile='first',cost='fixed'),Policy(profile='first',cost='fixed',order='reverse')]
+     n=2 if probe else 32
+-    inp={d:samples(d,n=n,shift=17) for d in IDS}
++    inp={d:samples(d,n=n,shift=phase) for d in IDS}
+     raw={d:v[0] for d,v in inp.items()}
+     g={d:v[1] for d,v in inp.items()}
+     out=ROOT/'runs'/key;out.mkdir(exist_ok=False,parents=True)
+-    dump(out/'setup.json',dict(inputs={s:b.sig for s,b in zip(keys,banks)},seed=ROOT_NOISE,draws=n,shift=17,policies=[asdict(p) for p in work],
++    dump(out/'setup.json',dict(inputs={s:b.sig for s,b in zip(keys,banks)},seed=ROOT_NOISE,draws=n,shift=phase,policies=[asdict(p) for p in work],
+         start=datetime.datetime.now(datetime.timezone.utc).isoformat(),exposures='A 40 ms stereo cadence. Pre-rendered shared images, both devices or either alone according to visit state. Mixed mask removes observations after reading.',
+-        timings=('Measured service on one and two workers. One FIFO of stereo jobs plus 2 ms transport and an assumed 10 ms receiver-to-display step. Slot10 and slot20 hold completed camera results until that offset from capture, discarding late completions. Work still consumes capacity.' if worker else 'Stereo work charged every request, then 2 ms transport, round up to a 10 ms tick. Parallel uses the slower lens service plus both solves. One CPU filter tick to predicted presentation is hypothetical.'),
++        timings=('Two lens workers. Use measured stereo execution plus 2 ms transfer or a matched 8 + 2 ms constant. Round up to the receiver tick and allow one more 10 ms display interval. _check drops full poses for either width limit or either RMS above 24 levels.' if width else 'Measured service on one and two workers. One FIFO of stereo jobs plus 2 ms transport and an assumed 10 ms receiver-to-display step. Slot10 and slot20 hold completed camera results until that offset from capture, discarding late completions. Work still consumes capacity.' if worker else 'Stereo work charged every request, then 2 ms transport, round up to a 10 ms tick. Parallel uses the slower lens service plus both solves. One CPU filter tick to predicted presentation is hypothetical.'),
+         safety='The wire stream is the producer at tick k. Display scores use prediction to k+1, cancellation on departures, and a new evidence age. Preview includes current and predicted. Only current or a stricter guard is evaluated for ink.',
+         coverage='Present at each display tick 1 through 799. Current requires at most 30 ms of age. Preview requires at most 80 ms. Guard requires 20 ms continuous eligibility and 7 mm nominal tip SD. Diagnostic errors remain internal.',
+         limitations='Shared image sequence across all inertial and radio draws. Synthetic, clean registry and extrinsics. The sweep is a pose service with independent Gaussian noise. The filter noise scale stays at the proxy value.'))
+@@ -213,6 +242,8 @@
+     archive+=['room-photo-serial-dual-mixed-both','room-photo-fixed-dual-mixed-both','room-native-serial-dual-mixed-both']
+     if worker:
+         archive=['room-photo-parallel-dual-'+m+'-'+q for m in ('clear','mixed') for q in ('both','first','second','alternate','joint')]
++    if width:
++        archive=['room-'+method+'-parallel-dual-'+m+'-'+q for method in ('iso','axes') for m in ('clear','mixed') for q in ('both','first','second')]
+     for i,p in enumerate(work):
+         cfg=Experiment(p.label,budget='common',mask=p.mask,profile=p.profile,blind_sweep=not p.sweep,
+                     fast_optics=True,on_demand=True,reverse=p.order=='reverse')
+@@ -247,5 +278,6 @@
+     dump(out/'manifest.json',{str(f.relative_to(out)):sha(f) for f in sorted(out.rglob('*')) if f.is_file()})
+     print('Sealed',key,sha(out/'manifest.json'))
+ if __name__=='__main__':
+-    if '--workers' in sys.argv:main([sys.argv[1]],sys.argv[2],'--probe' in sys.argv,True)
++    if '--width' in sys.argv:main([sys.argv[1]],sys.argv[2],'--probe' in sys.argv,True,True)
++    elif '--workers' in sys.argv:main([sys.argv[1]],sys.argv[2],'--probe' in sys.argv,True)
+     else:main(sys.argv[1:3],sys.argv[3],'--probe' in sys.argv)

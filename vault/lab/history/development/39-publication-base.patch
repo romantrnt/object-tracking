@@ -1,0 +1,27 @@
+--- /dev/null
++++ b/tools/pub_patch.py
+@@ -0,0 +1,24 @@
++"""Record text changes between stages of a local publication build, keeping the input state separate."""
++from pathlib import Path
++from datetime import datetime,timezone
++import sys,difflib,json,re,subprocess as sp
++root=Path(__file__).resolve().parents[1]
++out=root/'development'
++here=root/'publication'/'work'
++assert Path.cwd()==here
++label=sys.argv[1]
++assert re.fullmatch('[a-z0-9-]+',label)
++names=sp.check_output(['git','ls-files','--cached','--others','--exclude-standard'],text=True).splitlines()
++def include(path):
++    f=Path(path)
++    return f.suffix in {'.py','.mjs','.js','.txt','.md','.cff','.css','.html','.sh','.json','.xml','.rs'} and 'dist' not in f.parts and f.stat().st_size<110000
++cache=out/'public-stages.json'
++new={n:Path(n).read_text() for n in names if Path(n).is_file() and include(n)}
++old=json.loads(cache.read_text()) if cache.exists() else new
++target=out/(label+'.patch')
++diff=''.join(''.join(difflib.unified_diff(old.get(k,'').splitlines(True),new.get(k,'').splitlines(True),'a/'+k if k in old else '/dev/null','b/'+k if k in new else '/dev/null')) for k in sorted(old.keys()|new.keys()))
++now=datetime.now(timezone.utc).isoformat(timespec='seconds')
++with target.open('x') as f:f.write(diff)
++cache.write_text(json.dumps(new,ensure_ascii=False))
++with (out/'publication.tsv').open('a') as f:f.write(f'{now}\t{label}\t{len(diff)}\n')
++print(now,target.name,len(diff))

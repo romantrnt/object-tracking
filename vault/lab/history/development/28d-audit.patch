@@ -1,0 +1,114 @@
+--- a/tools/jupyter.cjs
++++ b/tools/jupyter.cjs
+@@ -41,7 +41,7 @@
+     await button.click({timeout:7000});
+     await page.locator('.lm-Menu-item').filter({hasText:/^Run All Cells$/}).first().click({timeout:5000});
+     await page.waitForTimeout(1000);
+-    const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':'';
++    const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':name.startsWith('14')?'Candidate crossings':name.startsWith('15')?'Verified 404':'';
+     if(target)await nb.locator('.jp-OutputArea-output').filter({hasText:target}).first().waitFor({timeout:25000});
+     await page.waitForTimeout(3600);
+     if(await nb.locator('.jp-OutputArea-error').count())throw Error('Error output');
+@@ -51,7 +51,7 @@
+     if(await active.count())await active.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+     await page.waitForTimeout(600);
+     const lines=await nb.innerText();
+-    console.log(name,'visible cells',await nb.locator('.jp-Cell').count(),'outputs',await nb.locator('.jp-OutputArea-output').count(),lines.split('\n').filter(x=>x.includes('fields checked')||x.includes('Release +')||x.includes('Fixed tip')).slice(-6));
++    console.log(name,'visible cells',await nb.locator('.jp-Cell').count(),'outputs',await nb.locator('.jp-OutputArea-output').count(),lines.split('\n').filter(x=>x.includes('fields checked')||x.includes('Release +')||x.includes('Fixed tip')||x.includes('Candidate crossings')).slice(-6));
+     if(!lines.includes(target)||lines.includes('\\n\\n'))throw Error('Missing expected result');
+     await page.screenshot({path:path.join(out,'jupyter-'+name+'.png')});
+    }catch(e){
+--- /dev/null
++++ b/tools/validate.py
+@@ -0,0 +1,91 @@
++"""Cross-artifact checks. Fail before sealing for any unresolved source, missing output or bad fixture."""
++from pathlib import Path
++import re,subprocess as sp,json,xml.etree.ElementTree as ET
++import nbformat,numpy as np,pandas as pd
++from PIL import Image,ImageStat
++from common import RUN,ROOT,REPO,COMMIT,get,dump,sha,folder
++def table(name):return pd.read_csv(RUN/(name+'.csv'))
++def obj(name):return get(RUN/(name+'.json'))
++def validate():
++    assert not (RUN/'manifest.json').exists(),'Run protocol.py verify for a sealed archive'
++    report=dict(id=RUN.name,provenance='Simulation, calculation and local application sessions only',commit=COMMIT)
++    report['tracked_files']=len(obj('reference/checkout_sha256'))
++    for k,v in obj('reference/checkout_sha256').items():assert v==sha(REPO/k),k
++    assert not sp.check_output(['git','--no-optional-locks','-C',REPO,'status','--porcelain'])
++    assert sp.check_output(['git','--no-optional-locks','-C',REPO,'rev-parse','HEAD'],text=True).strip()==COMMIT
++    reference=obj('reference/comparison')
++    assert len(reference['numerics'])==15
++    p=reference['publication']
++    for lang in ['EN','RU','ZH']:
++        assert {p[k][lang]['pages'] for k in p}=={56}
++        assert len({p[k][lang]['text'] for k in p})==1
++    assert p['fresh']['wasm_sha256']==p['installed']['wasm_sha256']==sha(RUN/'reference/engine.wasm')
++    report['max_reference_delta']=max(f['vs_commit']['max_delta'] for f in reference['numerics'].values())
++    assert report['max_reference_delta']<1e-6
++    assert '15 passed' in (RUN/'reference/rebuild.log').read_text()
++    dims={}
++    for name,total in {'browser/installed-blackout':6001,'timing/blackout':6001,'timing/subsets':16,'timing/paired':165,
++                        'geometry/bounds':30,'timing/unseen_onsets':1536,'sync/against_source':12,'chain/against_source':8,
++                        'extensions/summary':52,'extensions/trials':3328,'transfer/summary':12,'field/observations-SYNTHETIC':2520,
++                        'field/source-parity':32,'field/planned-matrix':2268,'mujoco/cradle':10001,'mujoco/rail':6001,'mujoco/pivot':6001,
++                        'abi/grip-direct':130,'sweeps/frames':2700,'output/receiver':420,'surface/residuals':6001}.items():
++        u=table(name);dims[name]=list(u.shape)
++        assert len(u)==total,(name,len(u),total)
++    report['dimensions']=dims
++    site=table('browser/installed-blackout')
++    rep=table('timing/blackout')
++    assert site.columns.equals(rep.columns) and site.size==216036
++    np.testing.assert_allclose(site,rep,rtol=0,atol=1e-8)
++    report['browser_abs_max']=np.nanmax(abs(site.to_numpy()-rep.to_numpy()))
++    parity=pd.concat([table(x+'/against_source').assign(family=x) for x in ('sync','chain')])
++    report['median_peak_abs_max_mm']=max(abs(parity.upstream_mm-parity.independent_mm))
++    assert report['median_peak_abs_max_mm']<1.e-7
++    report['mcap_messages']=sum(x['events'] for x in obj('mcap/audit'))
++    assert report['mcap_messages']==1811
++    for file in obj('mcap/audit'):assert file['sha256']==sha(RUN/'mcap'/file['file'])
++    assert max(obj('calibration/crosscheck')['abs_max'])<1.e-8
++    assert obj('abi/summary')['masks']==4096
++    assert obj('sweeps/calibration')['one_equals_two']
++    assert max(obj('output/display-check')['pad_worst_px'].values())<1.e-9
++    assert obj('surface/audit')['blocked']==905
++    assert (RUN/'output/poses.oscstream').stat().st_size==420*92
++    names=['four-streams','fixed-gain','pivot','cradle','centroids']
++    for key in names:
++        f=RUN/'rerun'/key
++        assert f.with_suffix('.rrd').stat().st_size>10000
++        assert 'verified without error' in f.with_suffix('.verify.txt').read_text()
++    report['native_rrds']=len(names)
++    books={}
++    for path in sorted((RUN/'notebooks').glob('*.ipynb')):
++        book=nbformat.read(path,as_version=4);nbformat.validate(book)
++        code=[c for c in book.cells if c.cell_type=='code']
++        assert [c.execution_count for c in code]==list(range(1,len(code)+1)),path
++        assert all(o.output_type!='error' for c in code for o in c.outputs)
++        for c in book.cells:
++            if c.cell_type=='markdown':
++                assert '\\n\\n' not in c.source
++                for link in re.findall(r'\]\(([^ )]+\.ipynb)\)',c.source):
++                    assert (path.parent/link).is_file(),link
++        books[path.stem]=len(code)
++    assert sorted(k[:2] for k in books)==[f'{i:02}' for i in range(16)]
++    report['executed_cells']=sum(books.values());report['notebooks']=books
++    report['screens']={}
++    for x in (['browser/simulator-'+key for key in ['dark','light']]+['views/studio-'+j for j in ['pivot','rail','cradle']]+
++              ['views/rerun-'+j for j in names]+['views/jupyter-'+j for j in ['01-Blackout','06-Mechanics','14-Sweeps']]):
++        with Image.open(RUN/(x+'.png')) as im:
++            d=ImageStat.Stat(im.convert('L')).stddev[0]
++            assert im.width>=1200 and im.height>=800 and d>10,(x,im.size,d)
++            report['screens'][x]=[im.width,im.height,round(d,2)]
++    figs=[]
++    for path in sorted((RUN/'figures').glob('*.svg')):
++        ET.parse(path)
++        assert 'prefers-color-scheme:dark' in path.read_text()
++        with Image.open(path.with_suffix('.png')) as im:im.verify()
++        figs.append(path.stem)
++    assert len(figs)>=21
++    report['figures']=figs
++    dump(RUN/'validation.json',report)
++    print('Verified source, publication, field fixture, dimensions and cross-tool checks',flush=True)
++    print('Layouts',len(figs),'screens',len(report['screens']),'books',len(books),'cells',sum(books.values()))
++    print('Peak median parity mm',report['median_peak_abs_max_mm'],'browser absolute discrepancy',report['browser_abs_max'])
++if __name__=='__main__':validate()

@@ -1,0 +1,20 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1000,7 +1000,7 @@
+       ],
+       [
+         10,
+-        "UWB transceivers remain unsynchronized",
++        "unsynchronized, which",
+         "§6.4, two clock domains",
+         "The network synchronizes host [local] No ground truth for all device clocks is supplied."
+       ],
+@@ -1018,7 +1018,7 @@
+       ],
+       [
+         16,
+-        "dynamic obstacles",
++        "experiments with dynamic obstacles",
+         "§10, limitations",
+         "Static obstacle results cannot validate dynamic soft occlusion."
+       ]

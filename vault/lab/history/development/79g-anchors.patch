@@ -1,0 +1,29 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1031,7 +1031,7 @@
+     "marks": [
+       [
+         2,
+-        "partially occluded tags is of limited",
++        "Occluded tags often have",
+         "§III-A, tradeoff",
+         "A detector that prizes speed and specificity can lose a partly hidden border. Suppression and label substitution must be scored separately."
+       ],
+@@ -1049,7 +1049,7 @@
+       ],
+       [
+         5,
+-        "ideal pinhole camera model",
++        "raytraced images with an ideal pinhole",
+         "§IV-B, figures 5–7",
+         "The synthetic pose study varies distance and off-axis angle separately. Inspect identity, translation and wall error on the same moving frames."
+       ],
+@@ -1061,7 +1061,7 @@
+       ],
+       [
+         6,
+-        "varies by processing speed",
++        "number of quads in an input image",
+         "§IV-C, computation",
+         "Use local service measurements on the actual images. The paper's absolute timings depend on both the processor and quad count."
+       ]

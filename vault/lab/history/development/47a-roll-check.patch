@@ -1,0 +1,49 @@
+--- a/tools/compare_release.py
++++ b/tools/compare_release.py
+@@ -56,6 +56,11 @@
+         check('sequential pose '+key,m.posterior_mm.iloc[0],g['after_mm'],1e-7)
+     t=local('ambiguity/paths').iloc[-1]
+     check('opposite walls',[2*t.wall_xz_m_half_mm,2*t.tip_m_half_mm],[z['twin']['wall_mm'],z['twin']['tip_mm']],1e-6)
++    spin=local('axis/roll').query('incidence_deg==0').rename(columns={'tip_offset_mm':'offset_mm','axis_tilt_deg':'tilt_deg'})
++    axes=pub('axial')
++    merged=axes.merge(spin,on=['depth_m','roll_deg','offset_mm','tilt_deg'],validate='one_to_one')
++    assert len(axes)==len(merged)==730
++    check('axial rotation',merged[['tip_mm_x','wall_mm_x','direction_deg']],merged[['tip_mm_y','wall_mm_y','beam_deg']],1.e-6)
+     b=pub('bridge-trials').set_index(['case','draw'])
+     assert b.index.is_unique and len(b)==1280
+     a=local('block/trials').set_index(['case','draw'])
+@@ -69,5 +74,5 @@
+         extra[['tip_mm','angle_deg','direction_deg','wall_mm','bias_dps','nees']],1e-6)
+     print(pd.DataFrame(results).T)
+     dump(folder('comparison')/'new-chapters.json',dict(results=results,
+-        inputs={p.name:sha(p) for p in [docs/(n+'.'+ext) for ext in ['csv','json'] for n in (['sight','returns','budgets','budget-trials','dependence','bridge-trials','bridge'] if ext=='csv' else ['returns','boundaries','bridge'])]}))
++        inputs={p.name:sha(p) for p in [docs/(n+'.'+ext) for ext in ['csv','json'] for n in (['sight','returns','axial','budgets','budget-trials','dependence','bridge-trials','bridge'] if ext=='csv' else ['returns','boundaries','bridge'])]}))
+ if __name__=='__main__':verify()
+--- a/tools/site.cjs
++++ b/tools/site.cjs
+@@ -34,6 +34,8 @@
+     const section=el(anchors[i]);
+     const c=await value('readQ'+i);
+     if(!c||/undefined|NaN|Infinity|\|/.test(c))throw Error(anchors[i]+' '+c);
++    const method=await section.locator('.methodQ').getAttribute('href');
++    assert.equal(method,'https://github.com/romantrnt/object-tracking/blob/main/docs/bounds'+({en:'',ru:'.ru',zh:'.zh-CN'})[lang]+'.md#'+anchors[i]);
+     const ref=await section.locator('[data-page]').getAttribute('href');
+     assert.equal(ref,'Object-Tracking-'+lang.toUpperCase()+'.pdf#page='+(57+i));
+     if((mode==='first'&&(vw>500||[0,1,4,8].includes(i)))||(mode!=='first'&&[0,1,2,3,8,9,10,11,12].includes(i))){
+@@ -64,6 +66,16 @@
+    assert.match(initial[9],/930/);
+    await set('timeQ',0);assert.doesNotMatch(await value('readQ0'),/174[.,]55/);
+    await set('angleQ',90);assert.doesNotMatch(await value('readQ1'),/17[.,]45/);
++   await choose('beamQ',1);
++   assert.match(await value('readQ1'),/50[.,]48/);
++   await set('eccQ',12);assert.match(await value('readQ1'),/74[.,]48/);
++   if(lang!=='zh'||vw<500)await el('incidence').screenshot({path:path.join(dest,name+'-roll.png')});
++   await set('cantQ',-.3);assert.match(await value('readQ1'),/26[.,]48/);
++   await set('rollAxisQ',0);assert.doesNotMatch(await value('readQ1'),/26[.,]48/);
++   await set('eccQ',0);await set('cantQ',0);await set('rollAxisQ',180);
++   assert.equal((await value('readQ1')).match(/0[.,]00/g).length,3);
++   await choose('beamQ',0);assert.equal(await el('rollChecksQ').isVisible(),false);
++   await set('angleQ',0);assert.match(await value('readQ1'),/17[.,]45/);
+    await choose('surveyQ',2);assert.match(await value('readQ2'),/601 \/ 601/);
+    await choose('recordQ',1);assert.match(await value('readQ3'),/16 \/ 20/);
+    await el('stateQ').selectOption('3');assert.notEqual(initial[4],await value('readQ4'));

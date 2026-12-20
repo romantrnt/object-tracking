@@ -1,0 +1,151 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.5996710",
+  "creator": "Ana Moragrega",
+  "title": "Datasets of Indoor UWB Measurements for Ranging and Positioning in Good and Challenging Scenarios, v2.0",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Recomputed event-level error, availability, quality and assignment-free range diagnostics.",
+  "reference_tag_m": [
+    3.277,
+    4.2934,
+    1.673
+  ],
+  "anchors_m": {
+    "1a": [
+      0.0,
+      1.4,
+      1.9009999999999998
+    ],
+    "1b": [
+      0.0,
+      3.09,
+      1.9009999999999998
+    ],
+    "1c": [
+      0.0,
+      3.6096,
+      1.9009999999999998
+    ],
+    "1d": [
+      0.0,
+      7.6,
+      1.9009999999999998
+    ],
+    "2": [
+      2.2049,
+      8.6048,
+      1.8979999999999997
+    ],
+    "3": [
+      4.4045,
+      8.6048,
+      1.9009999999999998
+    ],
+    "4": [
+      6.607100000000001,
+      5.7206,
+      2.0939999999999994
+    ],
+    "5": [
+      6.607100000000001,
+      2.882,
+      2.1019999999999994
+    ],
+    "6": [
+      4.3772,
+      0.0,
+      1.8869999999999996
+    ],
+    "7": [
+      2.1835,
+      0.0,
+      1.888
+    ]
+  },
+  "figures_2_to_5": {
+    "A1": "1c 3 6",
+    "A2": "1d 1c 1b 7",
+    "A3": "1c 1b 7",
+    "A4": "1d 1c 1b 1a",
+    "B": "1c 3 5 6",
+    "C1": "1d 1c 1b 7",
+    "C2": "1d 1c 1b 1a",
+    "D": "2 1c 1b 6"
+  },
+  "table_1": {
+    "A1": "hard",
+    "A2": "two hard",
+    "A3": "hard",
+    "A4": "three hard",
+    "B": "LOS",
+    "C1": "soft",
+    "C2": "soft",
+    "D": "LOS"
+  },
+  "files": {
+    "data_ScenarioA1_22062021_v7.rar": "81b06983194fce9834e74908923a63f9b9f7b6d13225a336e2118e9ecb9244b5",
+    "data_ScenarioA4_02112021_v1.rar": "0bc0f6d7becd0e8ea89ce959cf8f04ab028dd6b946c630d443013e1ab2397bd5",
+    "data_ScenarioA3_02112021_v7.rar": "7bab90f867bfe10e3a65b4e52bdabfb6de75239793c5f188933d8751d1f9a00b",
+    "data_ScenarioA3_02112021_v6.rar": "834f121ae8c785b2d0cc0c250a35c36e7477fc9aa84916b44510f96724d3efab",
+    "data_ScenarioA3_02112021_v4.rar": "e73260dbf5ab85f1de465c1d59902007bdc0a725e8a24240812eab11f8a3a694",
+    "data_ScenarioA3_02112021_v2.rar": "7262ed571ed30c1cd0166be816f53a8c532e4eed57d4d0afa87d668187fcf02e",
+    "data_ScenarioA4_02112021_v2.rar": "96ab5fd43df77bdaee09c5ebc19f202b7e21735cb5654857f1f03905552dc7d4",
+    "data_ScenarioA3_02112021_v1.rar": "b0243d8c152e569dc38c76b9712a2839eab3d30bf98f7dd7a024a58c4e38aed7",
+    "data_ScenarioA2_25062021_v6.rar": "875754c0a5298640cb09975c75ab5dc21c67618d25ccf33fcd9d0848cae45e0b",
+    "data_ScenarioA2_25062021_v4.rar": "f186a3451e876c8731b5e69dd354b3cb77c79971288e7d4d10d5a0bab90fcf47",
+    "data_ScenarioA2_25062021_v3.rar": "7d936f40ad8404cfa850b464f28cc36a0c8101e4230a5cd5aec7099dcd353e16",
+    "data_ScenarioA2_25062021_v2.rar": "ffd4fa2c53cb0a99cd03efc3f1745003ee125b991debc45f3c29edb5ec7b3faf",
+    "data_ScenarioA2_25062021_v12.rar": "8ce82531f65315263233720f9fff29941e587bbaf729ab2c019af02cdfaa16f8",
+    "data_ScenarioA2_25062021_v10.rar": "bd56449b2bd031b8af299d3649a990656c7ee8ed3ce944564009a61e42008ec5",
+    "data_ScenarioA2_25062021_v11.rar": "c4b81876619f50aeb00ba03c1de5a144aa076036e7daf3ef81da253a4f9e54f7",
+    "data_ScenarioA1_22062021_v9.rar": "cbc3ca57ffbf4b633f08b9a4f52a32fd6f9823261185207f26f768954a187255",
+    "data_ScenarioA1_22062021_v8.rar": "6224aec154fc3d7e5d3c303d7b7ec95512071bc8080ca6e36b4c190808cb9b2d",
+    "data_ScenarioA1_22062021_v6.rar": "e0fb887092b4240671815e8199aeef485101dfe8f12d91a409d3e6a17cad700e",
+    "data_ScenarioA1_22062021_v5.rar": "9bc4e630a5c3de31abcbe484ba22f1d5f44bac492456314e26cbaad6c622a2d1",
+    "data_ScenarioB_02112021_v2.rar": "c165d0d842080a7955d25dec7eb5800071a881a8faf203e2051ff5c5afeb71ee",
+    "data_ScenarioB_08062021_v1.rar": "30ba25b2ee2c43120eed2e5ab2e1dca27f047c2df760c160df812988def9dd18",
+    "data_ScenarioA1_22062021_v4.rar": "7921487f7d4efd290e5f40d8180c86e64390f043da0db75cdce994a5f468e2a1",
+    "data_ScenarioA4_02112021_v3.rar": "5464010ce8ac36ac1750646453347c7bd56187e72aa853b5320ea234ddc8c0e3",
+    "data_ScenarioA4_02112021_v4.rar": "4d519ed56c1c883700add1d4d573740943e5e868abb5dae41fae4a040f4caaa9",
+    "README.pdf": "b48eb6fb80dcda5710677d53cea0b099ddbd88a1451268d9c174781eefbc8ed4",
+    "data_ScenarioA1_22062021_v3.rar": "63c5ba42b641a1df9963a5b1627264ce8f9d7d6117dee660e218c35e9ef40eae",
+    "data_ScenarioA1_22062021_v2.rar": "bd2c69045e20078aeadb5e78b538082fd84dbec4da993596bae78dbfdf07a3d8",
+    "data_ScenarioD_10062021_v9.rar": "8e7d279a2a324308f93a5e1da82e62b0b3c33661e39033943e21670fe18c66b4",
+    "data_ScenarioD_10062021_v8.rar": "68651df0d8374d914f88f3cb3364b840aa90e2e13766131d37499eb2e07c4d17",
+    "data_ScenarioA1_22062021_v1.rar": "fef602d29d7d14da6fec152b9fdce53da40df629f74730e6f066aa2676896375",
+    "data_ScenarioA1_22062021_v10.rar": "ef3badd7ce5230e9dd06bf8330a2236adeb8c7f7c64e9201c9da0bc330335eae",
+    "Anchor and tag nodes coordinates.xlsx": "819e7653814e83ddd065d2ea0c195645908ad459e3c3ed1174df979f68688696",
+    "data_ScenarioD_10062021_v7.rar": "1c31c0210678c9eba5a0943a0588d9b7408a615e2dbc32445fd636e894f3bee0",
+    "data_ScenarioD_10062021_v6.rar": "e1dd7d0c2511b4e0a38afa4f5adb2226e4233e8acfec9ff3049e0371743be587",
+    "data_ScenarioD_10062021_v5.rar": "e4545b24c7ee63713f516206aa1a4946144509edd798cffecfce36a212c8ef67",
+    "data_ScenarioB_02112021_v1.rar": "e457d26158ea28c1ec5806d70fd23a5957c4a7e0dbd56edb8dcbb270cb25b90a",
+    "data_ScenarioB_08062021_v2.rar": "dceace86cebb186213d749403415974afe02b4c7ea1f40ad29d24bc7efc72760",
+    "data_ScenarioB_08062021_v3.rar": "72973eb26fef8ae0cabe15847c3e34dbb5662e50ca9a48bdf0a6f2d45d240ded",
+    "data_ScenarioD_10062021_v3.rar": "67f47906046223a72ec7d0794ff8bd09115541bdef8ff724d7d49f8e3e86d277",
+    "data_ScenarioD_10062021_v2.rar": "4b620e8d6170487656f784385703a9e0518a8136e0c729650d8a4d850955ccf8",
+    "data_ScenarioD_10062021_v1.rar": "b99f9d48ca29825b4d0c7b781687b2e60408a040605cb8532f83c2f67e074d78",
+    "data_ScenarioD_10062021_v10.rar": "adc0e55bc264942999b8eee129691d5a35ec6c71b43cc17ddb38e421a1fb9c1b",
+    "data_ScenarioC2_15062021_v8.rar": "cd18e89486869db056c8276719150030275d7853a914a342333e8e58aac8b790",
+    "data_ScenarioC2_15062021_v7.rar": "eacba2b56d4bbeb2ef41c53fc2cfa82b3a86ed727f7a4e3e6c8031f340cfef87",
+    "data_ScenarioB_22062021_v1.rar": "0c7c62e4156ea0bff8d11aa990581f0ec2196fc0d85448320b95baf39b49b2dc",
+    "data_ScenarioC2_15062021_v6.rar": "7ce03086d55cb4f20078100d2b9648dec8f3eff03e1e48f9d1de48332fcfa8ea",
+    "data_ScenarioC2_15062021_v5.rar": "73b5bb8628209b1523fb7680c979efdf8b4868fb1a81d85569392658b55a17df",
+    "data_ScenarioC2_15062021_v4.rar": "7af558e5f04dfb6a9caf6c111ead7a54b20ec26dbe27d94b940934587251dd2c",
+    "data_ScenarioC2_15062021_v2.rar": "78b01e3be851bddfafefcfcd5158dcde0273e3331aa683803af0879acf7c7d36",
+    "data_ScenarioC2_15062021_v10.rar": "eef9eb87e834fd7bc2db9a49fc00c171e5c83f52021d5c309f3203d16434c372",
+    "data_ScenarioC1_14062021_v9.rar": "6908edb4596f431fc3f1d11fea80ef8566926d2c5be2e4e859fc83b10a5da26d",
+    "data_ScenarioC1_14062021_v8.rar": "0518b67d58a704fc80111bb0cfbca4bd4821979d1e8c57813a3717332ea655d4",
+    "data_ScenarioC1_14062021_v7.rar": "ad131332d4203a3d52892c827538f671c605254cbcd4374e849db72866563cbe",
+    "data_ScenarioC1_14062021_v6.rar": "f89859759bc0fc231c1e39d1b0ce7d30339bf7ceab8f24588d7e1e774cc9c5bc",
+    "data_ScenarioB_22062021_v2.rar": "79a1bcd80d013d51f8dcc81a547fdbba01f3ae84cb363b07b82a442c1701454c",
+    "data_ScenarioC1_14062021_v5.rar": "4375e14cbb01b24cd58d904feca1c24bd8c90ca392b27dd4b4591b0d230aecaf",
+    "data_ScenarioC1_14062021_v4.rar": "e7a6f17bf81e4a0473fb568dd944ada3643d6b64bd1a4db734b8d3a95311ba76",
+    "data_ScenarioC1_14062021_v3.rar": "25b2eac1cf1ce9f41ea856ea0b125e8f897410f4a8657a4e6d8471c8d0f49ba9",
+    "data_ScenarioC1_14062021_v10.rar": "9716261815d8ca861189da6716613b4172d56c756e62b8999210fca16b10ecd5",
+    "data_ScenarioB_25062021_v5.rar": "c03abd29aa00fc7875e68506319d2f24f102794b741c4c547e398178f6beb7b9",
+    "data_ScenarioB_25062021_v4.rar": "ad23b63f26e84905a4b24495aef35e97eb3b26b9dfb4bf5cdb949e56f0fabc1d",
+    "data_ScenarioB_25062021_v3.rar": "f7d787d9dcf68c03db5eed5d8d642c16ee73c4b71e66507a53e5934c36215cea",
+    "data_ScenarioB_25062021_v1.rar": "759499bbd47fb0f7e3508bb81e0e69abadbc4b3090455415188a3a85e4a492ea",
+    "data_ScenarioB_22062021_v3.rar": "ea5d47f74d3dab3d77f485cfd19c39a2e1b88366063ab0afa2135b5534f578e2"
+  },
+  "caveat": "No mapping is assumed from device IDs to walls. Logged events only. Absolute XYZ uses the tabulated tripod height."
+}

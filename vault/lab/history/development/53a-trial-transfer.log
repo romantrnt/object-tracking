@@ -1,0 +1,64 @@
+.                                                                        [100%]
+1 passed in 1.71s
+repetition 1 1789 447
+repetition 2 1789 447
+repetition 3 1788 448
+repetition 4 1788 448
+repetition 5 1790 446
+site 1 1676 560
+site 2 1680 556
+site 3 1676 560
+site 4 1676 560
+person 1 1957 279
+person 2 1956 280
+person 3 1956 280
+person 4 1957 279
+person 5 1956 280
+person 6 1957 279
+person 7 1956 280
+person 8 1957 279
+joint 11 1467 70
+joint 12 1466 70
+joint 13 1466 70
+joint 14 1467 70
+joint 15 1466 70
+joint 16 1467 70
+joint 17 1466 70
+joint 18 1467 70
+joint 21 1470 69
+joint 22 1470 70
+joint 23 1470 70
+joint 24 1470 69
+joint 25 1470 70
+joint 26 1470 69
+joint 27 1470 70
+joint 28 1470 69
+joint 31 1467 70
+joint 32 1466 70
+joint 33 1466 70
+joint 34 1467 70
+joint 35 1466 70
+joint 36 1467 70
+joint 37 1466 70
+joint 38 1467 70
+joint 41 1467 70
+joint 42 1466 70
+joint 43 1466 70
+joint 44 1467 70
+joint 45 1466 70
+joint 46 1467 70
+joint 47 1466 70
+joint 48 1467 70
+     split      model    n  sum_hit  micro  equal_cell     lo     hi  best_fold  worst_fold
+     joint      level 2236      315 0.1409      0.1409 0.1036 0.1751     0.3043      0.0000
+     joint     change 2236     1065 0.4763      0.4762 0.3987 0.5562     0.7429      0.2000
+     joint difference 2236      750 0.3354      0.3352 0.2537 0.4237        NaN         NaN
+    person      level 2236      372 0.1664      0.1664 0.1196 0.2161     0.2186      0.1179
+    person     change 2236     1261 0.5640      0.5638 0.4873 0.6319     0.6882      0.4480
+    person difference 2236      889 0.3976      0.3974 0.3341 0.4652        NaN         NaN
+repetition      level 2236     1623 0.7258      0.7256 0.6093 0.8250     0.7606      0.6532
+repetition     change 2236     1799 0.8046      0.8044 0.7436 0.8545     0.8482      0.7646
+repetition difference 2236      176 0.0787      0.0788 0.0049 0.1645        NaN         NaN
+      site      level 2236      357 0.1597      0.1598 0.1344 0.1848     0.1709      0.1518
+      site     change 2236     1157 0.5174      0.5173 0.4473 0.5874     0.5518      0.4875
+      site difference 2236      800 0.3578      0.3576 0.2918 0.4281        NaN         NaN

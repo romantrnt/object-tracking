@@ -1,0 +1,17 @@
+..                                                                       [100%]
+2 passed in 0.65s
+test 1 slots 904 missing 18
+released self-consistency max (mm) 16.615945115284823 later P90 (mm) 54.76775311251586
+short self-consistency max (mm) 4.2452349645628956e-14 later P90 (mm) 55.48468968894591
+project self-consistency max (mm) 4.2452349645628956e-14 later P90 (mm) 69.6137793579255
+slope5 self-consistency max (mm) 4.2452349645628956e-14 later P90 (mm) 69.6137793579255
+test 2 slots 2070 missing 105
+released self-consistency max (mm) 37.494660772406974 later P90 (mm) 21.619290195059413
+short self-consistency max (mm) 4.2452349645628956e-14 later P90 (mm) 13.364916456580973
+project self-consistency max (mm) 4.2452349645628956e-14 later P90 (mm) 13.364916431912139
+slope5 self-consistency max (mm) 4.2452349645628956e-14 later P90 (mm) 13.364916431912139
+test 3 slots 1405 missing 70
+released self-consistency max (mm) 35.33520604909558 later P90 (mm) 21.640705199342996
+short self-consistency max (mm) 4.2452349645628956e-14 later P90 (mm) 39.18460380132047
+project self-consistency max (mm) 4.2452349645628956e-14 later P90 (mm) 29095.625564271577
+slope5 self-consistency max (mm) 4.2452349645628956e-14 later P90 (mm) 29095.625564271577

@@ -1,0 +1,58 @@
+--- /dev/null
++++ b/tools/connect.py
+@@ -0,0 +1,55 @@
++"""One-time edit to shorten labels of the first fourteen authored notebook entries."""
++from map_vault import VAULT,HIST
++import re,zipfile,json,hashlib
++from common import dump
++short=['','Rebuild','WASM export','Replay','False restart','Four rays','State test','Refit','QR filter','Parity','Clock test','Fixtures','Recording','Clean kernel','Derivations']
++bridges=['',
++'The pinned archive and the desktop copy are compared in [[Source record]]. The next control, [[02 WASM export]], tests behaviour through the browser.',
++'The six pose coordinates in the export use the tip convention from [[Frames and units]]. [[Fixed gain replay]] reconstructs the same channels independently.',
++'The first-crossing plot in [[Fixed gain replay]] isolates the early failure. The [[Packet clocks]] ledger distinguishes capture from publication.',
++'[[Release rule]] collects the phase results and the subsequent intervention. The first causal experiment is [[07 Refit]].',
++'The spatial split, the mirror counterexample and the hidden rotation of a [[UWB]] tag are derived in [[Room and rays]].',
++'These controls separate reference-frame error in [[IR cameras]] from state error at the moment of [[Release rule|release]].',
++'The refit uses the delivery order in [[Packet clocks]] and preserves earlier outputs from [[Fixed gain replay]].',
++'The block factorization is derived in [[Square root ESKF]]. The finite-difference test includes the antenna arm in [[UWB]].',
++'Compare within a column using [[Synchronous gap]] or [[Delayed fusion]]. Their trajectories differ. [[Square root ESKF]] supplies the common inference step.',
++'The [[Weak bias]] sweep separates hard rejection from continuous weighting. [[Packet clocks]] explains why changing the time of an earlier pose can contaminate a gap.',
++'[[IMU]] derives the lever-arm check. The carriage also supplies eight target locations for [[IR cameras]].',
++'The peaks in [[Delayed fusion]] are across trials. The interactive recording shows the individual trajectory for draw zero. The hinge shows the [[IMU]] signal on a separate clock.',
++'The hidden failure can be followed from the first-delivery mask to the full window in [[Release rule]].',
++'Use [[Room and rays]] for the spatial bounds and [[Square root ESKF]] for the independent rotation check. The last notebook reads the fixture used in [[11 Fixtures]].']
++notes=list(VAULT.rglob('*.md'))
++entries={int(p.stem[:2]):p for p in (VAULT/'Journal').glob('[0-9][0-9] *.md') if int(p.stem[:2])<=14}
++assert len(entries)==14
++replacements={p.stem:f'{j:02} '+short[j] for j,p in entries.items()}
++assert all(not (VAULT/'Journal'/(k+'.md')).exists() for k in replacements.values())
++original={p:p.read_text() for p in notes}
++dump(HIST/'journal-labels.json',replacements)
++changes={}
++for p,body in original.items():
++    target=p
++    if p.stem in replacements:
++        j=int(p.stem[:2])
++        target=p.with_name(replacements[p.stem]+'.md')
++        header,tail=body.split('\n',1)
++        header=header.replace('   ·   [[Start Here]]','')
++        marker='**Next'
++        where=tail.index(marker) if marker in tail else len(tail)
++        body=header+'\n'+tail[:where].rstrip()+'\n\n'+bridges[j]+'\n\n'+tail[where:]
++    for old,new in replacements.items():body=body.replace('[['+old+'|','[['+new+'|').replace('[['+old+']]','[['+new+']]')
++    if p.name=='Study design.md':
++        body+='\n## Controlled comparisons\n\nBegin with the teaching model in [[Fixed gain replay]]. The [[Release rule]] experiment changes the failure window. Rebuild uncertainty in [[Square root ESKF]], then compare measurements in [[Synchronous gap]], [[Delayed fusion]] and [[Weak bias]].\n'
++    if p.name=='Lab Notebook.md':
++        for old,new in replacements.items():
++            body=body.replace('[[%s]]'%new,'[[%s\\|%s]]'%(new,old[3:]))
++    if p!=target or body!=original[p]:changes[p]=(target,body.strip()+'\n')
++with zipfile.ZipFile(HIST/'graph-edits-before.zip','x',zipfile.ZIP_DEFLATED) as z:
++    for p in changes:z.writestr(p.relative_to(VAULT).as_posix(),original[p])
++for p,(target,body) in changes.items():
++    if p!=target:
++        assert p.read_text()==original[p]
++        p.rename(target)
++for p,(target,body) in changes.items():
++    if target.read_text()==original[p]:target.write_text(body)
++    else:print('Preserved changed',p)
++print('Shortened',len(replacements),'entries and connected',len(changes),'notes')

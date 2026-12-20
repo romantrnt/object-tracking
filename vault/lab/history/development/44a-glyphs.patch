@@ -1,0 +1,83 @@
+--- a/docs/boundaries.txt
++++ b/docs/boundaries.txt
+@@ -36,7 +36,7 @@
+ Sixty reports from one source|Шестьдесят поз из одного источника|同一来源的六十次报告
+ A static point has one prior estimate and a stream of pose reports. Each has an 8 mm standard deviation per axis. How often does the nominal 95% region actually contain the point?|Для неподвижной точки есть исходная оценка и поток сообщений. У каждого стандартное отклонение 8 мм по оси. Как часто точка попадает в расчётную 95%-ю область?|静止点有一个先验估计和一系列位姿报告。每个估计的单轴标准差均为 8 毫米。标称 95% 的区域实际有多大概率包含真值？
+ What does a shared error do?|Как влияет общая ошибка?|共有误差有什么影响？
+-In a synthetic test, 60% of the variance is common to all estimates. The remaining report errors have lag-one correlation 0.9. Treating 61 vectors as independent predicts 1.02 mm per axis. The actual value is 6.71 mm. Only 1.98% of 8,192 independent draws fall inside the nominal 95% region. Real tracker correlations need measurements.|В модели 60% дисперсии общие для всех оценок. В оставшейся части ошибка соседних сообщений имеет корреляцию 0,9. При допущении независимости 61 вектора расчёт даёт 1,02 мм на ось. Фактически получается 6,71 мм. В расчётную 95%-ю область попали 1,98% из 8 192 независимых реализаций. Корреляции реального трекера нужно измерить.|在模拟中，所有估计共享 60% 的方差。报告中剩余误差的一阶相关系数为 0.9。若把 61 个向量视为相互独立，每轴标准差估计为 1.02 毫米，实际为 6.71 毫米。8,192 次独立试验中，只有 1.98% 落在标称 95% 区域内。真实设备的相关性需要实测。
++In a synthetic test, 60% of the variance is common to all estimates. The remaining report errors have lag-one correlation 0.9. Treating 61 vectors as independent predicts 1.02 mm per axis. The actual value is 6.71 mm. Only 1.98% of 8192 independent draws fall inside the nominal 95% region. Real tracker correlations need measurements.|В модели 60% дисперсии общие для всех оценок. В оставшейся части ошибка соседних сообщений имеет корреляцию 0,9. При допущении независимости 61 вектора расчёт даёт 1,02 мм на ось. Фактически получается 6,71 мм. В расчётную 95%-ю область попали 1,98% из 8 192 независимых реализаций. Корреляции реального трекера нужно измерить.|在模拟中，所有估计共享 60% 的方差。报告中剩余误差的一阶相关系数为 0.9。若把 61 个向量视为相互独立，每轴标准差估计为 1.02 毫米，实际为 6.71 毫米。8192 次独立试验中，只有 1.98% 落在标称 95% 区域内。真实设备的相关性需要实测。
+ Does a wider region cure bias?|Поможет ли более широкая область при смещении?|扩大区域能消除偏置吗？
+ Equal-weight covariance intersection retains one marginal covariance here. It gives 98.89% coverage with the shared noise above. Adding 30 mm to X in the reports alone reduces coverage to 9.33%. A known joint covariance helps with dependence. A persistent offset still needs calibration or an explicit bias model.|В этом примере пересечение ковариаций с равными весами сохраняет ковариацию одного измерения. При общем шуме охват достигает 98,89%. Если сдвинуть только поток сообщений по X на 30 мм, охват снизится до 9,33%. Известная совместная ковариация учитывает зависимость. Постоянный сдвиг требует калибровки или явной модели смещения.|在本例中，等权协方差交集法保留单次估计的协方差。采用上述共有噪声时覆盖率为 98.89%。若只把各次报告的 X 坐标平移 30 毫米，覆盖率降至 9.33%。已知联合协方差有助于处理相关性，持续偏移仍需标定或显式偏置模型。
+ 
+@@ -50,7 +50,7 @@
+ A closed loop at the wrong point|Контур замкнулся в неверной точке|错误位置也能闭合
+ A receiver measures differences between paths. A late first path makes the difference smaller. Can the sum around a ring detect every such error?|Приёмник измеряет разности длин путей. Если первый сигнал опоздал, разность уменьшается. Позволяет ли сумма по кольцу найти любую такую ошибку?|接收器测量路径长度之差。第一条路径的信号延迟会使差值减小。沿环路求和能发现所有这类误差吗？
+ Construct a second solution|Как построить второе решение?|如何构造另一组解？
+-Let d(i) and d(i)′ be distances from two different points to anchor i. Add a delay in metres b(i) = d(i)′ − d(i) + c. Choose c so that the smallest delay is zero. Every path is now at least as long as before. Every difference matches the second point exactly. The loop sum is zero at any displacement.|Пусть d(i) и d(i)′ — расстояния от двух точек до якоря i. Добавим задержку в метрах b(i) = d(i)′ − d(i) + c. Выберем c так, чтобы наименьшая задержка стала нулевой. Теперь каждый путь не короче исходного. Все разности точно соответствуют второй точке. Сумма по кольцу равна нулю при любом сдвиге.|设 d(i) 和 d(i)′ 为两个位置到第 i 个锚点的距离。加入以米表示的延迟 b(i) = d(i)′ − d(i) + c，选择 c 使最小延迟为零。此时每条路径都不短于原路径，所有差值都与第二个位置完全一致。无论位移多大，环路和都为零。
++Let d(i) and D(i) be distances from two different points to anchor i. Add a delay in metres b(i) = D(i) − d(i) + c. Choose c so that the smallest delay is zero. Every path is now at least as long as before. Every difference matches the second point exactly. The loop sum is zero at any displacement.|Пусть d(i) и D(i) — расстояния от двух точек до якоря i. Добавим задержку в метрах b(i) = D(i) − d(i) + c. Выберем c так, чтобы наименьшая задержка стала нулевой. Теперь каждый путь не короче исходного. Все разности точно соответствуют второй точке. Сумма по кольцу равна нулю при любом сдвиге.|设 d(i) 和 D(i) 为两个位置到第 i 个锚点的距离。加入以米表示的延迟 b(i) = D(i) − d(i) + c，选择 c 使最小延迟为零。此时每条路径都不短于原路径，所有差值都与第二个位置完全一致。无论位移多大，环路和都为零。
+ What survives on a moving target?|Что меняется при движении?|目标移动时会怎样？
+ This exact counterexample assumes synchronized observations at one instant. In a time-difference-of-arrival system, clock errors or motion between packets can also break closure. Preserve the order of each anchor pair, the packet times and the obstructions along each path. The public UTIL flights provide an example with measured radio differences and an optical reference.|В примере все сигналы синхронны. При измерении разностей времени прихода на сумму влияют ошибки часов и движение между пакетами. Сохраняйте порядок якорей в каждой паре, времена пакетов и препятствия на каждом пути. В открытых записях полётов UTIL есть измеренные разности и оптическая опора.|这个反例假设各观测在同一时刻同步完成。到达时间差系统的时钟误差和包间运动也可能破坏闭合。应保留锚点对的顺序、数据包时刻以及各路径的遮挡信息。公开的 UTIL 飞行数据包含实测无线差值和光学参考。
+ 
+@@ -64,14 +64,14 @@
+ Count the missing time|Сколько времени нет координат?|把缺失时间算进去
+ Every released tip can be within tolerance while nearly half the stroke is missing. Change the maximum age of an optical update and keep every requested instant in the denominator.|Все выданные точки могут быть в допуске, пока почти половина штриха отсутствует. Измените допустимый возраст оптической поправки и сохраните в знаменателе все запрошенные моменты.|每个输出的尖端位置都可能达标，但笔画却缺了近一半。改变允许的光学观测时龄，分母始终保留所有请求时刻。
+ Which requirement is being tested?|Какое требование проверяем?|检验哪项要求？
+-The primary test requires every sampled tip to stay within 20 mm and every requested output to be present. In the shared outage, 12,216 of 12,800 requested tips meet 20 mm with no age cut. That is 95.44% of the time, yet only 37 of 64 runs pass throughout. With an 80 ms cut, 6,848 meet the limit and 5,952 are withheld.|Основной тест требует выдать каждую точку и удержать ошибку кончика в пределах 20 мм. При совместной потере без ограничения возраста проходят 12 216 из 12 800 точек. Это 95,44% времени, но целиком проходят лишь 37 из 64 прогонов. При пороге 80 мс в допуске 6 848 точек, ещё 5 952 не выданы.|主要检验要求每个时刻都有输出，且尖端误差始终不超过 20 毫米。共同中断且不限时龄时，12,800 个请求中有 12,216 个达标，占 95.44%，但仅 37 组全程达标。时龄限制为 80 毫秒时，6,848 个达标，另有 5,952 个停止输出。
++The primary test requires every sampled tip to stay within 20 mm and every requested output to be present. In the shared outage, 12216 of 12800 requested tips meet 20 mm with no age cut. That is 95.44% of the time, yet only 37 of 64 runs pass throughout. With an 80 ms cut, 6848 meet the limit and 5952 are withheld.|Основной тест требует выдать каждую точку и удержать ошибку кончика в пределах 20 мм. При совместной потере без ограничения возраста проходят 12 216 из 12 800 точек. Это 95,44% времени, но целиком проходят лишь 37 из 64 прогонов. При пороге 80 мс в допуске 6 848 точек, ещё 5 952 не выданы.|主要检验要求每个时刻都有输出，且尖端误差始终不超过 20 毫米。共同中断且不限时龄时，12800 个请求中有 12216 个达标，占 95.44%，但仅 37 组全程达标。时龄限制为 80 毫秒时，6848 个达标，另有 5952 个停止输出。
+ What else should be reported?|Что ещё нужно показать?|还需报告什么？
+ Compare the centre and tip separately. Count wall misses above 50 mm and tip excursions above 100 mm as additional diagnostics. These are illustrative thresholds. The 2 s window has 200 ticks per draw and excludes display latency. Measure actual capture, delivery, calculation and first light on a common clock before using a release rule in hardware.|Раздельно проверяйте центр и кончик. Как дополнительные показатели считайте промахи на стене свыше 50 мм и выбросы кончика свыше 100 мм. Эти пороги иллюстративны. За 2 с в каждом прогоне 200 тактов без задержки экрана. На стенде привяжите съёмку, доставку, расчёт и появление света к общим часам.|应分别检查中心和尖端。另行统计墙面误差超过 50 毫米和尖端误差超过 100 毫米的次数，这些阈值只用于辅助分析。每次试验的两秒窗口有 200 个时刻，不含显示延迟。部署前应以统一时钟实测采集、接收、计算和首次发光的时刻。
+ 
+ A reference that moves|Подвижная система отсчёта|移动参考系
+ The room normally tracks the object H. One optional body-worn block B can also measure its pose. Try moving both together parallel to the wall. What changes for each observer?|Обычно комнатная система отслеживает объект H. Дополнительный блок B на теле тоже может измерять его позу. Сдвиньте оба параллельно стене. Что заметит каждый наблюдатель?|通常由房间内的系统跟踪物体 H。佩戴在身体上的可选模块 B 也可测量物体相对它的位姿。将二者一起沿墙面平移，各观测者能看到什么变化？
+ When is a relative position useful?|Чем полезна относительная позиция?|相对位置有什么用？
+-The local pose is T(B,H) = T(W,B)⁻¹ T(W,H). A common translation or rotation leaves it unchanged. A 150 mm translation along the wall changes the true hit by 150 mm. A known block attitude gives the ray direction in room axes. Its origin still needs a position. A separate block-to-wall survey can suffice for wall coordinates alone.|Локальная поза T(B,H) = T(W,B)⁻¹ T(W,H) сохраняется при общем переносе или повороте. Сдвиг вдоль стены на 150 мм смещает точку на стене на те же 150 мм. Зная ориентацию блока, получаем направление луча в осях комнаты. Для начала луча нужна позиция. Для координат на стене может хватить отдельной привязки блока к стене.|局部位姿 T(B,H) = T(W,B)⁻¹ T(W,H) 在共同平移或旋转下不变。沿墙平移 150 毫米，实际落点也平移 150 毫米。已知模块姿态即可把方向转换到房间坐标轴下，但射线起点仍需定位。若只需墙面坐标，可单独确定模块与墙面的相对位姿。
++The local pose is T(B,H) = inv(T(W,B)) T(W,H). A common translation or rotation leaves it unchanged. A 150 mm translation along the wall changes the true hit by 150 mm. A known block attitude gives the ray direction in room axes. Its origin still needs a position. A separate block-to-wall survey can suffice for wall coordinates alone.|Локальная поза T(B,H) = inv(T(W,B)) T(W,H) сохраняется при общем переносе или повороте. Сдвиг вдоль стены на 150 мм смещает точку на стене на те же 150 мм. Зная ориентацию блока, получаем направление луча в осях комнаты. Для начала луча нужна позиция. Для координат на стене может хватить отдельной привязки блока к стене.|局部位姿 T(B,H) = inv(T(W,B)) T(W,H) 在共同平移或旋转下不变。沿墙平移 150 毫米，实际落点也平移 150 毫米。已知模块姿态即可把方向转换到房间坐标轴下，但射线起点仍需定位。若只需墙面坐标，可单独确定模块与墙面的相对位姿。
+ What has been demonstrated?|Что подтверждают опыты?|公开实验说明了什么？
+ Aura reported medians of 5.5 mm after filtering and 0.8° at arm’s reach in headset coordinates. Reference position selected the regression region. Roetenberg and colleagues measured body segments relative to a moving source. These results motivate a local link. The comparison here uses one optional block and no headset.|В Aura медианы составили 5,5 мм после фильтрации и 0,8° в системе шлема в пределах досягаемости руки. Область регрессии выбирали по эталонной позиции. В работе Roetenberg и соавторов отслеживали сегменты тела относительно движущегося источника. Здесь рассматривается один дополнительный блок без шлема.|Aura 在手臂可及范围内，以头显为参考，报告滤波后位置误差中位数 5.5 毫米、姿态误差中位数 0.8°。回归区域由参考位置选择。Roetenberg 等人测量了肢体相对移动源的位姿。这里的对照只增加一个可穿戴模块，无需头显。
+ 
+--- /dev/null
++++ b/docs/subset.py
+@@ -0,0 +1,43 @@
++"""Extend the print font for new translations, preserving the original vocabulary.
++
++Optional maintenance step, outside the normal build. Pass an unmodified file from
++https://github.com/notofonts/noto-cjk/blob/985fa52c81c1d6692ccdd82bc3656e8fb932fd89/google-fonts/NotoSerifSC%5Bwght%5D.ttf
++Use fonttools 4.69.1. See fonts/NotoSerifSC-OFL.txt.
++"""
++from pathlib import Path
++import hashlib
++import sys
++from fontTools import subset
++from fontTools.ttLib import TTFont
++from fontTools.varLib.instancer import instantiateVariableFont
++
++source = Path(sys.argv[1])
++assert hashlib.sha256(source.read_bytes()).hexdigest() == '050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9'
++target = Path('fonts/SC.ttf')
++old = TTFont(target)
++codes = set(old.getBestCmap())
++extra = ''.join(s.split('|')[2] for s in Path('docs/boundaries.txt').read_text().splitlines() if s)
++# Include diagram and caption vocabulary, never an arbitrary set of other fonts.
++for name in ['docs/proof_plates.py', 'web/evidence.js', 'evidence.py', 'docs/report.py']:
++    if Path(name).exists():
++        extra += ''.join(c for c in Path(name).read_text() if '\u3400' <= c <= '\u9fff')
++extra += '向量射线三角形一致性相关方法纸面平移墙峰值路径标定电接收位置协方差截尾拒绝有用到达延迟求和测量标称误差共享独立样本毫米角度秒偏置触发器中位数视角频率法线光轴并行允许中断次数标签恢复头显握持滤波后频次真实值最大请求保留移动参考对象自身方向额外同步全局姿态统计实际场景来源示意图视线运动对照原始精度旋转陀螺仪设备下载研究数据校正可信时间钟表光学已核验初始间隔不确定性查询帧零时长模拟无偏移共用副本确认输出方法对比模块落点插入频预算射线返回增益有效入射准则状态近似基站通过滤除不足试验登记为里程计可用改动样例先验强弱初始条件可穿戴遮挡后松紧符号角速度姿态后果窄过度自信六自由度轴边界差分同步定时跟踪计算范围修正观测照片控制接近断开最远距离组内数值子集较紧双路间隔分布硬件参考时刻估计开源全程符合限制已知个数总共具有小于没有每个'
++extra += '°±λδθσω²≥≤×−Δ· →'
++new = codes | set(map(ord, extra))
++font = TTFont(source, recalcTimestamp=False)
++missing = new - set(font.getBestCmap())
++assert not missing, ''.join(chr(c) for c in sorted(missing))
++cut = subset.Subsetter()
++cut.populate(unicodes=new)
++cut.subset(font)
++instantiateVariableFont(font, {'wght': 450}, inplace=True)
++assert set(font.getBestCmap()) >= new
++def shape(f, code):
++    name = f.getBestCmap()[code]
++    g = f['glyf']
++    points, ends, _ = g[name].getCoordinates(g)
++    return [(round(x), round(y)) for x,y in points], list(ends), f['hmtx'][name]
++different = [i for i in sorted(codes) if shape(old, i) != shape(font, i)]
++print('Original glyphs',len(codes),'expanded',len(new),'changed outlines or metrics',len(different))
++assert not different, ''.join(chr(c) for c in different[:12])
++font.save(target)

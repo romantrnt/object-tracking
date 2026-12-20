@@ -1,0 +1,4 @@
+case,raw,transactions,peer,peer_double,anchor,duplicate_pct,receiver_rows_initiated_elsewhere,passive,listener_other_folder,passive_by_endpoint,passive_devices,active_devices,matched_parent,passive_distinct,max_time_delta_ms,max_range_delta_mm
+one,10995,8793,2202,2202,6591,25.0426475606,2202,39087,31396,39087,6,3,39087,8756,0,0
+two,9448,6751,2697,2697,4054,39.9496370908,2697,33949,26521,33949,6,6,33949,6733,0,0
+cir,440,317,123,123,194,38.8012618297,123,980,755,980,6,6,980,290,0,0

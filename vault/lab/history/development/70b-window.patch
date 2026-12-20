@@ -1,0 +1,162 @@
+--- /dev/null
++++ b/fixtures.py
+@@ -0,0 +1,82 @@
++"""Causal input generator and scoring fixtures for a bounded history trial."""
++from collections import defaultdict
++from dataclasses import replace
++import numpy as np
++from navigation import standard,packets,replay
++from synthetic import create
++from receiver import Packet,Receiver,render
++SCHEDULE=(5,8,5,12,6,18,5,5,9,7,12,5,28,6,5,11,24,5,9,28)
++WINDOWS=(2,5,8,12,20,28)
++MODES=('off','ranges','biased','gate')
++T=420
++START=150
++END=350
++
++def study(z,scene,mode,schedule=SCHEDULE,only=None):
++    assert scene in ('clear','loss') and mode in MODES
++    assert len(schedule)==20 and min(schedule)>=0
++    cfg=replace(standard('chain',mode if mode!='off' else 'inertial'),optical='il' if scene=='clear' else '')
++    events=[]
++    for when,at,s,c,obs in packets(z,cfg):
++        assert at==s
++        if c=='u':
++            if only is not None and s!=only:continue
++            when=s+schedule[(s-START)//10]
++            if when>T:continue
++        events.append((int(when),int(s),int(s),c,obs))
++    events.sort(key=lambda q:q[:4])
++    return cfg,events
++
++def grouped(events):
++    slots=defaultdict(list)
++    for k,at,s,c,obs in events:
++        assert at==s
++        if c=='u':payload=obs.copy()
++        else:payload=(obs[0].copy(),obs[1].copy(),obs[2],obs[3])
++        slots[k].append(Packet(s,c,payload))
++    return slots
++
++def initial(z,w,cfg):return Receiver(w,cfg.hard,z.p0,z.v0,z.r0)
++def guard():
++    import sqrt_filter as sf
++    from common import tr
++    y,z=create('chain',n=3,root=6319)
++    total=0;worst=0.;n_accept=0
++    for scene in ('clear','loss'):
++        for mode in ('gate','ranges'):
++            cfg,events=study(z,scene,mode)
++            # Include a deep out-of-order case. No update in the baseline consumes future data.
++            assert any(s<t for (_,t,*_),(_,s,*_) in zip(events,events[1:]))
++            arrivals=grouped(events)
++            for w in WINDOWS:
++                accepted=[e for e in events if e[0]-e[1]<=w]
++                reference=replay(z,cfg,incoming=accepted)[0]
++                r=initial(z,w,cfg)
++                admitted=0
++                for k in range(1,T+1):
++                    x,d,n,_,_=r.tick(k,z.imu[k-1],arrivals[k])
++                    assert n<=w and min(r.states)==max(0,k-w) and max(r.states)==k
++                    assert len(r.imu)<=w and len(r.known)<=w
++                    assert all(k-w<s<=k for s in r.known)
++                    admitted+=sum(v=='admitted' for _,_,v in d)
++                    for a,b in zip(x,reference[k-1]):
++                        diff=float(np.max(abs(a-b)))
++                        worst=max(worst,diff)
++                        assert diff<=1e-11,(scene,mode,w,k,diff)
++                    total+=1
++                assert admitted==len(accepted)
++                n_accept+=admitted
++    print('Matched emitted batches',total,'draws per batch',len(z.p0),'packet inclusions',n_accept,'largest difference',worst)
++    cfg=standard('chain','ranges')
++    packet=Packet(1,'u',z.range_m[1])
++    junk=[Packet(5,'u',None),Packet(-1,'i',None),Packet(0,'?',None)]
++    for w in (0,1,2):
++        a=initial(z,w,cfg);b=initial(z,w,cfg)
++        for k in range(1,5):
++            xs,dec,*_=a.tick(k,z.imu[k-1],junk+[packet,packet] if k==w+1 else ([packet] if k>w+1 else []))
++            ys=b.tick(k,z.imu[k-1],[packet] if k==w+1 else [])[0]
++            if k==w+1:assert [v for _,_,v in dec]==['future','malformed','malformed','admitted','duplicate']
++            if k>w+1:assert dec==[(1,'u','over_age')]
++            for u,v in zip(xs,ys):np.testing.assert_array_equal(u,v)
++    print('Exact boundary works at ages 0, 10 and 20 ms. Malformed, duplicate, future and over-age packets leave state intact.')
++if __name__=='__main__':guard()
+--- /dev/null
++++ b/receiver.py
+@@ -0,0 +1,74 @@
++"""A strictly bounded causal receiver. No access to a packet before admission, no truth argument."""
++from dataclasses import dataclass
++import numpy as np
++from common import NODES,TIP,hit
++import sqrt_filter as sf
++
++@dataclass(frozen=True,slots=True)
++class Packet:
++    capture:int
++    channel:str
++    payload:object
++
++class Receiver:
++    """At entry to tick k retain posterior k-1-W up to k-1 inclusive, for W integral ticks.
++    The oldest acceptable capture is k-W. One earlier posterior is needed to insert it.
++    Only tick(), not the external logger, holds data needed to revise the current pose.
++    """
++    __slots__=('w','k','hard','last_optical','last_radio','states','imu','known')
++    def __init__(self,w,hard,p0,v0,r0):
++        if type(w)!=int or w<0:raise ValueError('nonnegative integral tick window required')
++        self.w,self.k,self.hard=w,0,hard
++        self.last_optical=self.last_radio=None
++        self.states={0:sf.initialize(p0.copy(),v0.copy(),r0.copy())}
++        self.imu={}
++        self.known={}
++    def tick(self,k,imu,arrivals):
++        if k!=self.k+1:raise ValueError('missing or repeated inertial tick')
++        self.k=k
++        self.imu[k]=imu.copy()
++        self.known[k]={}
++        first=k
++        verdict=[]
++        for packet in arrivals:
++            s,c=packet.capture,packet.channel
++            if type(s)!=int or c not in ('i','l','u') or s<1:reason='malformed'
++            elif s>k:reason='future'
++            elif k-s>self.w:reason='over_age'
++            elif c in self.known[s]:reason='duplicate'
++            else:
++                # Decoded packet payloads are independent owned arrays, never a view into future storage.
++                self.known[s][c]=packet
++                first=min(first,s)
++                if c=='u':self.last_radio=max(self.last_radio or 0,s)
++                else:self.last_optical=max(self.last_optical or 0,s)
++                reason='admitted'
++            verdict.append((s,c,reason))
++        x=self.states[first-1]
++        nr=0
++        gate={}  # reports for the present replay only
++        for j in range(first,k+1):
++            u=self.imu[j]
++            x=sf.predict(x,u[:,:3],u[:,3:])
++            for channel,packet in sorted(self.known[j].items()):
++                if channel=='u':
++                    rejected=np.zeros(len(u),np.int16)
++                    for a,anchor in enumerate(NODES):
++                        x,_,r=sf.ranging(x,packet.payload[:,a],anchor,gate=self.hard)
++                        nr+=1
++                        rejected+=r
++                    gate[j]=rejected
++                else:
++                    x=sf.optical(x,*packet.payload)
++            self.states[j]=x
++        oldest=k-self.w
++        if oldest>0:
++            del self.states[oldest-1],self.imu[oldest],self.known[oldest]
++        assert len(self.states)==1+min(k,self.w) and len(self.known)==len(self.imu)==min(k,self.w)
++        return x,verdict,k-first,nr,gate
++
++def render(x,imu):
++    """Prediction at the labelled +30 ms strobe, using only the latest angular rate."""
++    r=x.r@sf.rot_jac(.030*(imu[:,3:]-x.bg))[0]
++    uv=hit(x.p+.030*x.v+r@TIP,r[...,1])
++    return x.tip(),x.tip_sd(),uv

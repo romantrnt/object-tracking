@@ -1,0 +1,348 @@
+--- a/docs/bounds.md
++++ b/docs/bounds.md
+@@ -2,9 +2,9 @@
+ 
+ # Which observations can we trust?
+ 
+-The object moves in a 10 × 10 × 3 m room. Track the body origin, full attitude, a physical tip 180 mm along its +Y axis and the forward ray. The wall is at room Y = 10 m. **A complete pass requires a tip within 20 mm at every requested instant and no missing output.** Report centre and wall errors separately. The hypothetical 95% time budget, 100 mm excursions and 50 mm wall threshold answer different questions.
+-
+-**Reproduction.** Follow the [build instructions](../README.md) and run `sh docs/reproduce.sh` from the project root. The individual steps below use [pinned Python packages](requirements.txt). The only measured inputs to these figures are two public records on page 60. All motion, noise and failures in the other tests are constructed. The time examples illustrate API contracts. No hardware measurements are required to build the figures.
++The object moves in a 10 × 10 × 3 m room. Estimate its room-frame origin, full attitude, a physical tip 180 mm along body +Y and a forward ray to the wall at room Y = 10 m. **Keep the 20 mm limit on the tip at every requested instant. In the added tests, check a separate 20 mm maximum for absolute room XYZ of the body origin.** A missing pose prevents a complete pass. The 95% time budget, 100 mm excursions and 50 mm wall criterion below are alternative diagnostics. Neither a small RMS nor a small P95 proves the maximum.
++
++**Reproduction.** Follow the [build instructions](../README.md) and run `sh docs/reproduce.sh` from the project root. The individual steps below use [pinned Python packages](requirements.txt). Pages 60, 70–71 and 73–76 use open measurements. The other figures use models or interface examples. The standard build reads compact, attributed tables. The optional commands below regenerate the measured inputs from their public archives. No device connection or network traffic is needed for scoring.
+ 
+ ```sh
+ python docs/boundaries.py
+@@ -12,6 +12,9 @@
+ python docs/returns.py
+ python docs/budgets.py
+ python docs/bridge.py
++python docs/order.py
++python docs/reentry.py
++python docs/radio_checks.py
+ ```
+ 
+ <a id="twins"></a>
+@@ -135,3 +138,90 @@
+ Use seed 6319 for the common [motion experiment](chain.md), 192745 for poses and 192747 for the second gyro. Subtract the room-only peak from the alternative peak within each draw. Resample 64 paired differences with replacement 20000 times using seed 192746. Quote the median and 2.5th and 97.5th percentiles of the bootstrap medians. This interval covers simulation noise for one trajectory. It excludes device, route and model uncertainty.
+ 
+ With block priors 0.10° and 0.05°/s the wall change is −2.19 mm [−4.35, −0.35]. At 0.50° and 0.25°/s it is +0.63 mm [−0.53, +1.34]. Understating the latter by a factor of 50 gives mean NEES 69.45. Prefer a direct independent view if available. Test the block where it can preserve an otherwise missing observation. [1280 paired trial rows](bridge-trials.csv) · [Implementation](bridge.py).
++
++<a id="order"></a>
++
++## [70 · One path, two clocks](https://romantrnt.github.io/object-tracking/?lang=en#order)
++
++Yifeng Cao and Ashutosh Dhekne, [UTrack3D](https://doi.org/10.5281/zenodo.11496545), 2024, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We adapt stored example 2. [Importer and tests](order.py) · [paired coordinates in mm](order.csv). Use `python docs/order.py --from-archive UTrack3D-main.zip` for the optional raw step. It reads the stored MAT output and board logs without executing archive code.
++
++Reconstruct elapsed seconds from sequence numbers and three board clocks, undoing a 40-bit wrap. Take the median relative epoch per sequence. Start with indices 140 and 2262, omit the last 266 and 2045 samples respectively. Use the released rigid alignment, marker 2 in axes (Z, −X, Y), means over each crop and intrinsic ZYX rotations of 4°, 5°, −3°. Retain 1,664 radio points and 2,555 reference points for shape. Interpolate the longer marker record for time queries without extrapolating.
++
++Minimize the Euclidean distance over all reference points for each radio point. This statistic is invariant to any permutation. For the timing control keep the query clock running forward and reverse only the radio positions. At slot 1560 (20.102 s) the same-time miss changes from 10.19 to 362.87 mm. The alignment uses data from the evaluated trace and is unsuitable as held-out room calibration. The 100 ms shift tests a timing error, with no inference about actual transport latency.
++
++<a id="winding"></a>
++
++## [71 · Which cycle came back?](https://romantrnt.github.io/object-tracking/?lang=en#winding)
++
++Use the same [Cao and Dhekne archive](https://doi.org/10.5281/zenodo.11496545) as on page 70. [Adapted phase samples](phase.csv) and [gap counts](winding.csv) retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Public inputs freeze the stored peak choices and relative times. Re-running peak identification can move a borderline case. In the 0.65 m/s, 4 mm, three-packet test, a separate extraction yielded 524 unique answers instead of 525. At packets 1110 and 1114 the first-board step changes from −4.072 to −4.097 mm. Its one-cycle alternative crosses the 70.997 mm bound.
++
++Let δ be the wrapped phase step converted to millimetres by λ/(2π) at 3.993 GHz. Enumerate integers n with `abs(δ + nλ) ≤ 2000 v Δt + e` where v is in m/s, time in seconds and e in mm. The two path changes have opposite signs in a difference, so the worst absolute change can reach twice the travel. This bound assumes fixed antennas and a consistent path. The allowance is an experimental setting, without a probability guarantee.
++
++Scan overlapping windows with five complete preceding packets and no natural gap through return. One answer requires one integer per board. A disagreement is a change exceeding λ/2 on at least one board relative to the full sequence. Neither agreement nor uniqueness establishes ground truth. At 12 hidden packets the shortest arc disagrees 266 times, adding the measured step to the extrapolated history 221 times and projecting the previous slope to the nearest cycle 97 times. The released update is also reconstructed on natural gaps in [order.py](order.py).
++
++<a id="reentry"></a>
++
++## [72 · After the curtain lifts](https://romantrnt.github.io/object-tracking/?lang=en#reentry)
++
++[Simulation](reentry.py) · [filter](chain.py) · [180 configurations](reentry.csv) · [5,760 trial rows](reentry-trials.csv). Every configuration uses 32 draws with 415 requests at 10 ms intervals from 60 through 4200 ms. IR and the separate sweep pose arrive after 10 and 20 ms, ranges after 50 ms. Timing variants add 0–40 ms uniform discrete receipt jitter. [Configuration](reentry.py) lists the five seeds, motion rates, interruption boundaries and jitter seeds. One schedule per case is shared by all 32 draws. Two of nine ranges have +450 mm bias in the two corrupted modes. Recompute delayed innovations at capture time and replay the state and covariance.
++
++Require an optical acquisition and `sqrt(trace(H P Hᵀ)) ≤ 20 mm` for the tip. Optionally require the latest received optical capture to be at most 80 ms old. The exact veto suppresses answers during the known gap. A retrospective control withholds the same number per draw just after the gap. Fixed waits use only a stale-to-fresh transition. With corrupted ranges and the 80 ms rule, 7,072 of 13,280 are emitted. The veto and a 70 ms wait each emit 6,848 with 88 and 1 errors respectively. Testing innovations at the range update emits 7,072 with no violations in this case.
++
++Score an emission once if the centre or tip exceeds 20 mm or the 30 ms forecast misses the wall mark by over 50 mm. First output and fifth consecutive pass are measured from reopening. Missing answers reset a streak. The latter is an offline score against truth, with unconfirmed draws counted separately. The slow case reaches five passes by 160 ms in every draw yet later fails 43 times in 16 draws. A first streak cannot guarantee the rest of the stroke. The ideal signal is a synthetic control. None of the Wi-Fi recordings below carry matching optical labels.
++
++<a id="channel"></a>
++
++## [73 · Two minutes in an empty room](https://romantrnt.github.io/object-tracking/?lang=en#channel)
++
++Julian Strohmayer and Martin Kampel, [Wallhack1.8k v1.0.1](https://doi.org/10.5281/zenodo.13950918) and [antenna study](https://doi.org/10.1109/ICIP51287.2024.10647666), 2024. We regroup and window the packet recordings, fit new classifiers and export [48 decisions by link and threshold](links-csi.csv). These adapted data retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Raw import](office_import.py) · [offline scoring](radio_checks.py).
++
++L and N distinguish the line-of-sight corridor and a path through walls. B and P distinguish biquad and PIFA with reflector. After parsing 737,281 packet rows in 44 recordings, 7,535 of 7,543 whole seconds pass the 80-packet minimum and 125 ms gap test. Train on complete windows ending within the first 55% of each file. Evaluate windows beginning at or after 60% on a different link. Count walking with and without waving as motion. The denominator for each rate is the corresponding number of usable seconds, reported alongside total seconds.
++
++Compare 128 extremely randomized trees (seed 12701) on 12 channel and signal-strength features with a ratio of median differences over five and one packets. The latter uses 52 amplitudes normalized by their RMS within a packet. Use a strict greater-than test. The source cut is 0.5 for the ensemble and the higher empirical empty P99 for the ratio. Refit only the cut using the first 120 seconds of the target empty file. The mean over 12 directions weights each equally. For the ratio, false positives fall from 2.41% to 1.24% and recall rises from 78.39% to 91.66%. This follow-up reuses the diagnostic suffix. Independent sites remain necessary.
++
++[IEEE 802.11bf](https://standards.ieee.org/ieee/802.11bf/11574/) addresses WLAN sensing procedures and [interfaces](https://ieee802.org/11/Reports/tgbf_update.htm). A sensing exchange alone gives no assurance of host [local] to CSI, a classifier or calibrated 6DoF. Verify the actual [ESP32-S3 interface](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/wifi-driver/wifi-vendor-features.html), training field, gain and timestamp handling. The records here do not establish conformance to the amendment.
++
++<a id="schedule"></a>
++
++## [74 · The clock knows the answer](https://romantrnt.github.io/object-tracking/?lang=en#schedule)
++
++Suraj Dubal, Sushma Vispute, Ayush Deshmane and Ganesh Ghumare, [ESP32 person presence](https://doi.org/10.17632/zycty7ksky.1), v1, 2026. The [one-second labels and predictions](schedule.csv) are an adaptation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Codes 0, 1 and 2 mean empty, present and moving. Present is a protocol label. All device timestamps are zero. Segment 17,008 rows by recording using relative host [local] At least eight packets and a gap up to 250 ms including boundaries are required. All 994 whole seconds pass. Exclude 23 mixed and 133 unlabeled seconds.
++
++Fit a decision tree on integer elapsed seconds alone. For the radio control use 128 trees with seven within-window summaries, seed 12701. Treat all 384 values as a vector, without assuming the byte order or an IQ layout. Compute normalized amplitude fluctuation, inter-packet change, concentration and log-gain variation. Training on recording 1 and testing on 2 gives 219/414 correct classes. The reverse gives 207/412. The short third recording contains only 12 empty seconds, evaluated twice and excluded from the three-class result. The script [office_import.py](office_import.py) recreates both office tests.
++
++<a id="prism"></a>
++
++## [75 · Where is the reflection?](https://romantrnt.github.io/object-tracking/?lang=en#prism)
++
++Florian Euchner, David Kellner, Phillip Stephan and Stephan ten Brink, [ESPARGOS-0007 V1](https://doi.org/10.18419/DARUS-4973), 2025. See [Passive Channel Charting, Table I](https://arxiv.org/abs/2504.09924v2) and the [recording guide](https://espargos.net/datasets/data/espargos-0007/). Pages 75–76 use [adapted array geometry](receivers.csv), [bearings](bearings.csv), [planar estimates](radio_checks.json), [distances](prism.csv), [quiet scores](quiet.csv) and [alarm counts](trigger.csv) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We recompute projections and change the height, scoring time, calibration interval and output tests.
++
++Four unsynchronized transmitters, four synchronized arrays of 2 × 4 elements and 53 complex channels per element. Scale each coefficient by `10^(RSSI/20)`. Per transmitter remove the two leading right singular vectors of the full walk, seed 12701. The first packet starts a group through one second later, including the boundary. Require all four sources. Keep the partial final group. Average each panel’s 4 × 4 horizontal covariance within transmitter and sum across transmitters. Apply forward–backward averaging. For a one-source MUSIC model choose the root z nearest the unit circle from inside. The angular measurement is `asin(arg(z)/π)` with heuristic weight `5 abs(z)^6`.
++
++Fit XY by maximizing weighted cosines of angular residuals in each receiver’s forward and right axes. Start on a 100 × 100 grid and refine with an analytic gradient. Neither XY label enters the fit. Mean reference Z (−0.50978 m) and the full-record projection make this an offline reproduction. The 556 groups give mean 0.32213 m, RMS 0.49886 m, median 0.22715 m and P95 0.77479 m. The median time from mean packet to last packet is 492 ms before computation or display. Replacing mean reference Z with −0.50 m gives P95 0.77547 m. Do not choose the best height on the test data.
++
++<a id="quiet"></a>
++
++## [76 · A point in an empty room](https://romantrnt.github.io/object-tracking/?lang=en#quiet)
++
++Use the same [ESPARGOS recordings](https://doi.org/10.18419/DARUS-4973) and original metre frame. Learn the two dominant modes per transmitter on empty seconds [30,90). Separate the question of motion from the spatial search. Summing the residual beam powers at −0.50 m on a 0.12 m grid with 0.04 m and 0.01 m refinements forces a location without a null hypothesis. All 2,605 empty test seconds have four transmitters and return XY. These are false coordinates by construction. They are not the thresholded detector’s false alarm count.
++
++Compare adjacent packets from the same transmitter within one second and no more than 200 ms apart. Use the median of `1 − abs(xᴴy)² / ((xᴴx)(yᴴy))` per transmitter, then a median across four. Require a pair from each. Also test the fraction of energy after projection and RSSI variation. Set each threshold to the higher empirical P99 on 358 usable quiet seconds in [120,480). Score strictly above threshold on [500,3105) and all whole seconds from three other recordings. Invalid seconds break a streak and remain in the total. One quiet packet from an unknown transmitter is excluded and one robot packet is reordered by time within its second.
++
++Residual power alone flags 1,215 of 2,605 later empty seconds. Decorrelation flags 26, including 26 separate starts. Two consecutive crossings suppress them here, but mark no standing seconds and also flag three seconds of robot movement. No synchronized hand, ray, optical outage or ground-truth visibility labels are available. Test the false-veto cost and additional delay on matched recordings before connecting this signal to the output policy.
++
++### Optional packet imports
++
++To reproduce the compact tables from the linked datasets, keep the [packet environment](requirements-raw.txt) separate from [report packages](requirements.txt). Tested with Python 3.13, Bash and protoc 36.2. Use an empty virtual environment and run from the project root. These commands rewrite only the derived tables. Make a copy first to compare against the supplied release.
++
++Place the three ZIP archives in `data`. In `data/array` keep the V1 filenames from [DaRUS](https://doi.org/10.18419/DARUS-4973). The required record IDs are 378510 (spec.json), 378511 (empty), 378523 (human random walk), 378524 (standing) and 378526 (robot circle). The scripts verify file hashes. The [schema helper](record_schemas.sh) downloads just six [TensorFlow v2.20.0](https://github.com/tensorflow/tensorflow/tree/v2.20.0/tensorflow/core) definitions and their licence, checks SHA-256 and generates local protobuf bindings. To run offline, pass a second argument pointing to a source tree with those files. It needs no model, accelerator or radio.
++
++```sh
++python -m pip install -r docs/requirements-raw.txt
++export OPENBLAS_NUM_THREADS=1
++python docs/order.py --from-archive data/UTrack3D-main.zip
++python docs/office_import.py data/wallhack1.8k.zip data/zycty7ksky-1.zip
++bash docs/record_schemas.sh data/parser
++PYTHONPATH=data/parser/generated python docs/passive_import.py data/array
++```
++
++Return to the report environment and rerun `python docs/order.py` and `python docs/radio_checks.py` before building. The [array importer](passive_import.py) checks record CRCs, dimensions and types. Solver rounding and platform-specific linear algebra can move a fit near an array. Compare distances and decisions alongside any file hashes. Embedded copies of adapted data in JSON, figures, PDFs and the site retain the cited dataset terms. No paper or original packet capture is bundled.
+--- a/docs/bounds.ru.md
++++ b/docs/bounds.ru.md
+@@ -2,9 +2,9 @@
+ 
+ # Каким измерениям можно доверять
+ 
+-Объект движется в комнате 10 × 10 × 3 м. Оцениваем начало системы координат корпуса, полный поворот, кончик в 180 мм вдоль оси +Y корпуса и направленный вперёд луч. Стена находится при Y = 10 м в комнате. **Для полного зачёта нужно выдать все точки и удержать ошибку кончика в пределах 20 мм в каждый запрошенный момент.** Ошибки центра и попадания на стену считаем отдельно. Доля времени 95%, выбросы за 100 мм и порог 50 мм на стене служат для дополнительных проверок.
+-
+-**Воспроизведение.** Следуйте [инструкции](../README.ru.md) и запустите `sh docs/reproduce.sh` из корня проекта. Для отдельных расчётов ниже указаны [версии библиотек Python](requirements.txt). Измеренные данные в этих иллюстрациях есть только на странице 60, в двух открытых сериях. Движение, шум и отказы в остальных опытах заданы моделью. Примеры со временем поясняют смысл полей API. Для сборки рисунков оборудование не требуется.
++Объект движется в комнате 10 × 10 × 3 м. Оцениваем положение центра в комнате, полный поворот, кончик в 180 мм вдоль оси +Y корпуса и направление луча к стене Y = 10 м. **Сохраняем предел ошибки кончика 20 мм в каждый запрошенный момент. В дополнительных опытах отдельно проверяем максимум 20 мм по абсолютной позиции центра в комнате.** Пропуск исключает полный зачёт. Доля времени 95%, выбросы за 100 мм и порог 50 мм на стене служат дополнительными проверками. Ни малое СКО, ни малый P95 не доказывают соблюдения максимума.
++
++**Воспроизведение.** Следуйте [инструкции](../README.ru.md) и запустите `sh docs/reproduce.sh` из корня проекта. Для отдельных расчётов ниже указаны [версии библиотек Python](requirements.txt). На страницах 60, 70–71 и 73–76 разобраны открытые измерения. Остальные рисунки используют модели и примеры работы интерфейсов. Стандартная сборка читает компактные таблицы с указанием источников. Дополнительные команды ниже восстанавливают входы из открытых архивов. Для расчёта не требуются устройства и сетевой доступ.
+ 
+ ```sh
+ python docs/boundaries.py
+@@ -12,6 +12,9 @@
+ python docs/returns.py
+ python docs/budgets.py
+ python docs/bridge.py
++python docs/order.py
++python docs/reentry.py
++python docs/radio_checks.py
+ ```
+ 
+ <a id="twins"></a>
+@@ -135,3 +138,90 @@
+ Для общего [эксперимента](chain.md) берём начальное значение 6319, для поз 192745, для второго гироскопа 192747. В каждой паре вычитаем пик базовой схемы из пика альтернативы. С возвращением набираем выборки из 64 парных разностей 20000 раз с начальным значением 192746. Приводим медиану и процентили 2,5 и 97,5 бутстреп-медиан. Интервал учитывает шум модели на одной траектории. В него не входят неопределённости устройства, маршрута и модели.
+ 
+ При исходных отклонениях блока 0,10° и 0,05°/с изменение промаха на стене равно −2,19 мм [−4,35, −0,35]. При 0,50° и 0,25°/с получаем +0,63 мм [−0,53, +1,34]. Занижение последних отклонений в 50 раз даёт среднее NEES 69,45. Если есть независимый прямой обзор, начните с него. Блок стоит проверять там, где он сохраняет иначе недоступное наблюдение. [1280 строк парных прогонов](bridge-trials.csv) · [Реализация](bridge.py).
++
++<a id="order"></a>
++
++## [70 · Один путь, две шкалы времени](https://romantrnt.github.io/object-tracking/?lang=ru#order)
++
++Yifeng Cao и Ashutosh Dhekne, [UTrack3D](https://doi.org/10.5281/zenodo.11496545), 2024, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Используем сохранённый пример 2. [Импорт и проверки](order.py) · [пары координат в мм](order.csv). Дополнительно можно запустить `python docs/order.py --from-archive UTrack3D-main.zip`. Команда читает результат MAT и журналы плат без запуска кода из архива.
++
++Восстанавливаем время по номерам пакетов и трём часам, исправляем переполнение 40-битного счётчика. Для каждого номера берём медиану относительных времён. Начальные индексы 140 и 2262, с конца убираем 266 и 2045 отсчётов соответственно. Фиксируем исходное совмещение, маркер 2 в осях (Z, −X, Y), средние по фрагментам и повороты ZYX на 4°, 5°, −3° вокруг подвижных осей. Для формы остаются 1664 радиоточки и 2555 опорных. Запросы по времени интерполируем по длинной записи без экстраполяции.
++
++Для каждой радиоточки минимизируем евклидово расстояние по всем опорным точкам. Оценка не меняется при любой перестановке. В контроле времени обращаем только последовательность координат. В отсчёте 1560 (20,102 с) ошибка по времени меняется с 10,19 до 362,87 мм. Выравнивание использует саму проверяемую запись и не заменяет независимую калибровку комнаты. Сдвиг на 100 мс моделирует ошибку времени и не измеряет задержку доставки.
++
++<a id="winding"></a>
++
++## [71 · Какой период вернулся?](https://romantrnt.github.io/object-tracking/?lang=ru#winding)
++
++Используем [архив Cao и Dhekne](https://doi.org/10.5281/zenodo.11496545) со страницы 70. [Фазовые отсчёты](phase.csv) и [результаты](winding.csv) сохраняют [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Входные данные фиксируют архивные пики и относительное время. Повторный поиск пиков меняет пограничные случаи. При 0,65 м/с, запасе 4 мм и трёх пропусках повторная обработка дала 524 однозначных ответа вместо 525. Между пакетами 1110 и 1114 приращение первой платы меняется с −4,072 до −4,097 мм. Вариант с добавлением периода пересекает границу 70,997 мм.
++
++Пусть δ — приращение фазы после приведения к одному периоду, переведённое в миллиметры множителем λ/(2π) на 3,993 ГГц. Ищем целые n с `abs(δ + nλ) ≤ 2000 v Δt + e`, где v в м/с, время в секундах, e в мм. В разности изменения путей входят с разными знаками, поэтому модуль изменения может достигать удвоенного пути объекта. Предполагаем неподвижные антенны и сохранение пути распространения. Запас задан для опыта без вероятностной гарантии.
++
++Перебираем перекрывающиеся окна с пятью предыдущими полными пакетами и без естественных потерь до возврата. Для однозначного ответа на каждой плате требуется ровно одно целое число. Расхождение больше λ/2 хотя бы на одной плате считаем относительно полного ряда. Совпадение и однозначность не доказывают истинность. При 12 пропусках кратчайшая дуга даёт 266 расхождений, добавление измеренного изменения к прогнозу 221, выбор периода по предыдущему наклону 97. [order.py](order.py) также воспроизводит обработку естественных пропусков.
++
++<a id="reentry"></a>
++
++## [72 · Когда занавес поднят](https://romantrnt.github.io/object-tracking/?lang=ru#reentry)
++
++[Сценарии](reentry.py) · [фильтр](chain.py) · [180 конфигураций](reentry.csv) · [5760 строк](reentry-trials.csv). Для каждой конфигурации 32 прогона по 415 запросов с шагом 10 мс от 60 до 4200 мс. Поза по ИК и отдельная поза по развёртке приходят через 10 и 20 мс, дальности через 50 мс. Варианты с джиттером добавляют равномерную дискретную задержку 0–40 мс. [Конфигурация](reentry.py) задаёт пять начальных значений, скорости, границы перекрытий и параметры джиттера. У 32 прогонов сценария общее расписание. В двух режимах со смещением две из девяти дальностей завышены на 450 мм. Невязки пересчитываются на момент измерения с повторным расчётом состояния и ковариации.
++
++Требуем хотя бы один оптический отсчёт и `sqrt(trace(H P Hᵀ)) ≤ 20 мм` для кончика. Дополнительное требование — возраст последнего полученного оптического измерения до 80 мс. Точный запрет подавляет выдачу во время известного перерыва. Ретроспективный контроль снимает столько же отсчётов каждого прогона сразу после перерыва. Фиксированные паузы начинаются при появлении свежей оптики после устаревшей. Со смещением дальностей и правилом 80 мс выдаётся 7072 точки из 13 280. Запрет и пауза 70 мс дают по 6848 точек с 88 и 1 ошибкой соответственно. Проверка невязок дальностей даёт 7072 точки без нарушений в этой серии.
++
++Считаем одну ошибку при превышении 20 мм для центра или кончика либо 50 мм для прогноза на стене через 30 мс. Время до первой выдачи и до пятого верного ответа подряд считаем от открытия. Пропуск обрывает серию. Вторая оценка использует эталон после опыта, незавершённые серии считаем отдельно. В медленном сценарии все прогоны имеют пять верных ответов к 160 мс, но затем возникает ещё 43 ошибки в 16 прогонах. Серия не гарантирует точность оставшегося штриха. Идеальный сигнал синтетический. В записях Wi-Fi ниже нет сопряжённых меток перекрытия оптики.
++
++<a id="channel"></a>
++
++## [73 · Две минуты в пустой комнате](https://romantrnt.github.io/object-tracking/?lang=ru#channel)
++
++Julian Strohmayer и Martin Kampel, [Wallhack1.8k v1.0.1](https://doi.org/10.5281/zenodo.13950918) и [исследование антенн](https://doi.org/10.1109/ICIP51287.2024.10647666), 2024. Заново группируем пакеты и разбиваем на окна, обучаем модели и выводим [48 строк по линиям и порогам](links-csi.csv). Производные данные сохраняют [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Импорт](office_import.py) · [расчёт](radio_checks.py).
++
++L и N обозначают прямую видимость в коридоре и путь через стены. B и P — биквадрат и PIFA с отражателем. В 44 записях 737 281 строка. Из 7543 полных секунд 7535 содержат не менее 80 пакетов с перерывами не более 125 мс. Обучаемся на полных окнах в первых 55% каждого файла. Проверяем на другой линии окна, начинающиеся с 60% файла. Оба варианта ходьбы, с движением рук и без него, считаем движением. Знаменатель каждой доли — число пригодных секунд соответствующего класса. Общее число указано отдельно.
++
++Сравниваем 128 предельно рандомизированных деревьев (seed 12701) по 12 признакам канала и мощности с отношением медиан изменений через пять пакетов и через один. Для отношения нормируем 52 амплитуды на среднеквадратичное значение в пакете. Требуем строгое превышение. Начальный порог для ансамбля 0,5, для отношения верхняя порядковая статистика P99 пустого файла. Меняем только порог по первым 120 секундам пустой записи на новой линии. Все 12 направлений имеют одинаковый вес. Для отношения ложные срабатывания падают с 2,41% до 1,24%, полнота растёт с 78,39% до 91,66%. Проверка повторно использует ранее изученный конец файла. Нужны независимые площадки.
++
++[IEEE 802.11bf](https://standards.ieee.org/ieee/802.11bf/11574/) определяет процедуры радиозондирования WLAN и [интерфейсы](https://ieee802.org/11/Reports/tgbf_update.htm). Сам протокол обмена не гарантирует доступ приложения к CSI, классификацию или калиброванную позу. Проверяйте [интерфейс ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/wifi-driver/wifi-vendor-features.html), обучающее поле, усиление и время. Эти записи не доказывают соответствия поправке.
++
++<a id="schedule"></a>
++
++## [74 · Часы знают ответ](https://romantrnt.github.io/object-tracking/?lang=ru#schedule)
++
++Suraj Dubal, Sushma Vispute, Ayush Deshmane и Ganesh Ghumare, [присутствие человека по ESP32](https://doi.org/10.17632/zycty7ksky.1), v1, 2026. [Метки и прогнозы по секундам](schedule.csv) адаптированы на условиях [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Коды 0, 1 и 2 означают пустое помещение, присутствие и движение. «Присутствие» — метка протокола. Все аппаратные отметки времени нулевые. Делим 17 008 строк по сеансам и относительному времени компьютера. Требуем минимум восемь пакетов и перерывы до 250 мс с учётом краёв. Проходят все 994 секунды. Убираем 23 смешанные и 133 неразмеченные.
++
++Обучаем дерево только на целых секундах с начала записи. В радиотесте используем 128 деревьев по семи признакам внутри окна, seed 12701. Берём 384 значения как вектор без предположений о порядке байтов и структуре IQ. Вычисляем разброс нормированных амплитуд, межпакетные изменения, концентрацию и разброс логарифма усиления. Обучение на записи 1 и тест на записи 2 дают 219 из 414 правильных ответов, обратно 207 из 412. Третья запись содержит лишь 12 пустых секунд. Её оцениваем дважды и исключаем из общего результата по трём классам. [office_import.py](office_import.py) повторяет оба офисных опыта.
++
++<a id="prism"></a>
++
++## [75 · Откуда пришло отражение?](https://romantrnt.github.io/object-tracking/?lang=ru#prism)
++
++Florian Euchner, David Kellner, Phillip Stephan и Stephan ten Brink, [ESPARGOS-0007 V1](https://doi.org/10.18419/DARUS-4973), 2025. См. [Passive Channel Charting, табл. I](https://arxiv.org/abs/2504.09924v2) и [описание записи](https://espargos.net/datasets/data/espargos-0007/). На стр. 75–76 использованы [геометрия решёток](receivers.csv), [углы](bearings.csv), [оценки на плоскости](radio_checks.json), [расстояния](prism.csv), [показатели канала](quiet.csv) и [срабатывания](trigger.csv), адаптированные по [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Пересчитываем проекции и меняем высоту, время сравнения, интервал калибровки и проверку выдачи.
++
++Четыре несинхронных передатчика, четыре синхронные решётки 2 × 4 и 53 комплексных коэффициента на элемент. Масштабируем каждый на `10^(RSSI/20)`. Для каждого передатчика удаляем две главные правые сингулярные компоненты всей прогулки, seed 12701. Группа начинается с первого оставшегося пакета и захватывает следующую секунду включительно. Нужны все четыре источника. Последнюю неполную группу сохраняем. Для каждой решётки усредняем горизонтальную ковариацию 4 × 4 по пакетам передатчика и складываем по передатчикам. После прямого и обратного усреднения в модели MUSIC с одним источником выбираем ближайший к единичной окружности корень z изнутри. Оценка угла `asin(arg(z)/π)` с эвристическим весом `5 abs(z)^6`.
++
++Для XY максимизируем взвешенную сумму косинусов угловых невязок в осях «вперёд» и «вправо» каждой решётки. Стартуем на сетке 100 × 100, уточняем с аналитическим градиентом. Координаты XY эталона в расчёт не входят. Средняя опорная Z (−0,50978 м) и проекция по всей записи делают расчёт офлайн. Для 556 групп среднее 0,32213 м, СКЗ 0,49886 м, медиана 0,22715 м и P95 0,77479 м. От среднего времени до последнего пакета проходит в медиане 492 мс без вычислений и вывода. Фиксированная высота −0,50 м даёт P95 0,77547 м. Нельзя подбирать лучшую высоту по тесту.
++
++<a id="quiet"></a>
++
++## [76 · Точка в пустой комнате](https://romantrnt.github.io/object-tracking/?lang=ru#quiet)
++
++Используем [записи ESPARGOS](https://doi.org/10.18419/DARUS-4973) в исходных метрах. Две главные компоненты каждого передатчика определяем в пустой комнате на [30, 90) с. Отделяем детекцию движения от пространственного поиска. Максимум суммы остаточных мощностей на высоте −0,50 м на сетке 0,12 м с уточнением 0,04 и 0,01 м всегда даёт позицию без гипотезы отсутствия цели. Все 2605 пустых секунд содержат четыре источника и дают ложные координаты XY. Ложные тревоги порогового детектора считаем отдельно.
++
++Сравниваем соседние пакеты одного передатчика в одной секунде с интервалом до 200 мс. Берём медиану `1 − abs(xᴴy)² / ((xᴴx)(yᴴy))` на передатчике, затем медиану четырёх значений. Требуем пару от каждого. Отдельно проверяем долю энергии после проекции и разброс RSSI. Для каждого признака берём верхний эмпирический P99 по 358 пригодным секундам на [120, 480). Требуем строгое превышение на [500, 3105) и на полных секундах трёх других записей. Непригодные секунды обрывают серию и остаются в знаменателе. Исключён пакет неизвестного передатчика в пустой комнате, один пакет робота переставлен внутри секунды по времени.
++
++По одной остаточной мощности получаем 1215 ложных срабатываний за 2605 пустых секунд. Декорреляция даёт 26 отдельных срабатываний. Требование двух подряд убирает их в данном опыте, но не замечает стоящего человека и срабатывает три секунды при движении робота. Нет синхронных меток руки, луча, потери оптики и видимости. До подключения к выдаче нужно проверить цену ложных запретов и дополнительную задержку на сопряжённых записях.
++
++### Восстановление из пакетов
++
++Для повторной обработки наборов из ссылок используйте отдельную [среду для пакетов](requirements-raw.txt) и [среду отчёта](requirements.txt). Проверено с Python 3.13, Bash и protoc 36.2. Запускайте из корня в чистом виртуальном окружении. Команды переписывают только производные таблицы. Сохраните копию для сравнения с исходной поставкой.
++
++Положите три ZIP в `data`. В `data/array` сохраните исходные имена V1 из [DaRUS](https://doi.org/10.18419/DARUS-4973). Нужны записи 378510 (spec.json), 378511 (пустое помещение), 378523 (прогулка), 378524 (стояние), 378526 (робот по кругу). Скрипты проверяют хеши. [Сборка схем](record_schemas.sh) загружает шесть определений [TensorFlow v2.20.0](https://github.com/tensorflow/tensorflow/tree/v2.20.0/tensorflow/core) и лицензию, проверяет SHA-256 и собирает локальные модули protobuf. Для работы без сети передайте вторым аргументом каталог исходников с этими файлами. Модель, ускоритель и радиомодуль не нужны.
++
++```sh
++python -m pip install -r docs/requirements-raw.txt
++export OPENBLAS_NUM_THREADS=1
++python docs/order.py --from-archive data/UTrack3D-main.zip
++python docs/office_import.py data/wallhack1.8k.zip data/zycty7ksky-1.zip
++bash docs/record_schemas.sh data/parser
++PYTHONPATH=data/parser/generated python docs/passive_import.py data/array
++```
++
++Перед сборкой вернитесь в среду отчёта и повторите `python docs/order.py` и `python docs/radio_checks.py`. [Импорт решёток](passive_import.py) проверяет CRC, размерности и типы. Округление и реализация линейной алгебры могут сдвинуть решение вблизи решётки. Сравнивайте расстояния и решения наряду с хешами файлов. Для производных данных в JSON, рисунках, PDF и на сайте действуют указанные условия исходных наборов. Исходные пакеты и тексты статей в поставку не входят.
+--- a/docs/bounds.zh-CN.md
++++ b/docs/bounds.zh-CN.md
+@@ -2,9 +2,9 @@
+ 
+ # 哪些观测值得信任
+ 
+-物体在 10 × 10 × 3 米的房间内运动。分别估计物体坐标原点、完整姿态、沿物体 +Y 轴偏移 180 毫米的尖端以及前向射线。墙面位于房间坐标 Y = 10 米处。**一次试验要完全达标，每个请求时刻都必须有输出且尖端误差不超过 20 毫米。** 中心误差和墙面误差单独计算。95% 的时间占比、超过 100 毫米的偏差和墙面 50 毫米阈值只用于补充分析。
+-
+-**复现。** 按[构建说明](../README.zh-CN.md)在项目根目录运行 `sh docs/reproduce.sh`。单项计算使用[指定版本的 Python 软件包](requirements.txt)。本组图中只有第 60 页使用两组公开实测记录。其余试验采用设定的运动、噪声和故障。时间示例说明接口语义。生成图表无需实物设备。
++物体在 10 × 10 × 3 米的房间内运动。估计房间坐标系中的物体原点、完整姿态、沿物体 +Y 轴偏移 180 毫米的实体尖端以及指向 Y = 10 米墙面的射线。**尖端在每个请求时刻均须满足 20 毫米的误差上限。新增试验单独检验物体原点在房间中绝对位置误差的 20 毫米上限。** 缺失输出不能算作全程通过。95% 的时间占比、超过 100 毫米的偏差和墙面 50 毫米阈值只用于补充分析。较小的均方根误差和 P95 都不能证明满足最大误差要求。
++
++**复现。** 按[构建说明](../README.zh-CN.md)在项目根目录运行 `sh docs/reproduce.sh`。单项计算使用[指定版本的 Python 软件包](requirements.txt)。第 60、70–71 和 73–76 页使用公开实测记录。其余图示使用模型或接口示例。标准构建读取注明来源的紧凑表格。下方可选命令可从公开存档重新生成输入。评分无需连接设备或访问网络。
+ 
+ ```sh
+ python docs/boundaries.py
+@@ -12,6 +12,9 @@
+ python docs/returns.py
+ python docs/budgets.py
+ python docs/bridge.py
++python docs/order.py
++python docs/reentry.py
++python docs/radio_checks.py
+ ```
+ 
+ <a id="twins"></a>
+@@ -135,3 +138,90 @@
+ 共同[运动试验](chain.md)使用种子 6319，位姿使用 192745，第二个陀螺仪使用 192747。在每组内将替代方案峰值减去房间基线峰值。用种子 192746 对 64 个配对差有放回重采样 20000 次。报告原配对差中位数，以及自助法中位数的第 2.5 和 97.5 百分位数。此区间只反映单条轨迹的模拟噪声，不包含硬件、路线或模型不确定性。
+ 
+ 当模块先验标准差为 0.10° 和 0.05°/秒时，墙面误差变化为 −2.19 毫米 [−4.35, −0.35]。改为 0.50° 和 0.25°/秒后为 +0.63 毫米 [−0.53, +1.34]。将后者低估 50 倍会使平均 NEES 达到 69.45。有独立直视路径时优先验证该路径。在模块能保留原本缺失的观测时再测试其收益。[1280 行配对试验数据](bridge-trials.csv) · [实现](bridge.py)。
++
++<a id="order"></a>
++
++## [70 · 同一条路径，两种时间尺度](https://romantrnt.github.io/object-tracking/?lang=zh#order)
++
++Yifeng Cao 与 Ashutosh Dhekne，[UTrack3D](https://doi.org/10.5281/zenodo.11496545)，2024 年，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。改编自存档示例 2。[导入与检验](order.py) · [坐标对，毫米](order.csv)。可运行 `python docs/order.py --from-archive UTrack3D-main.zip` 读取存档的 MAT 输出与接收板日志，无需执行存档代码。
++
++按序号和三块板的时钟重建经过时间，消除 40 位计数器回绕。每个序号取相对时间的中位数。起始索引为 140 和 2262，末端分别去掉 266 和 2045 个样本。沿用原刚体配准，将标记 2 转至 (Z, −X, Y) 坐标系，以片段均值为中心，按内禀 ZYX 顺序旋转 4°、5°、−3°。形状评分保留 1664 个无线电点和 2555 个参考点。按时间查询时在较长的标记记录上插值，无外推。
++
++对每个无线电点取到全部参考点的最小欧氏距离。任意排列都不影响该统计量。时间对照保持查询时钟向前，只倒置无线电位置。第 1560 个时隙（20.102 秒）的同时刻误差从 10.19 变为 362.87 毫米。配准使用了待评估的轨迹，不能充当独立房间标定。100 毫秒偏移用于检验时间误差，不能据此推断传输延迟。
++
++<a id="winding"></a>
++
++## [71 · 恢复时跨过了几个周期？](https://romantrnt.github.io/object-tracking/?lang=zh#winding)
++
++沿用第 70 页的 [Cao 与 Dhekne 存档](https://doi.org/10.5281/zenodo.11496545)。[相位样本](phase.csv)和[缺包统计](winding.csv)沿用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。公开输入固定了存档的峰值选择和相对时间。重新提取峰值会改变边界结果。在 0.65 米/秒、4 毫米余量和缺失 3 包时，另一次提取得到 524 个唯一解，存档则为 525 个。第 1110 至 1114 包间第一块板的增量由 −4.072 变为 −4.097 毫米，增加一个周期的候选解跨过了 70.997 毫米的界限。
++
++令 δ 为相位增量折回一个周期后在 3.993 GHz 下乘以 λ/(2π) 得到的毫米值。枚举满足 `abs(δ + nλ) ≤ 2000 v Δt + e` 的整数 n，其中 v 用米/秒，时间用秒，e 用毫米。两条路径在差分中符号相反，因此变化量最多可达移动距离的两倍。假设天线固定且传播路径连续。余量只是实验参数，不提供概率保证。
++
++枚举相互重叠的窗口，要求此前连续五包完整，直到恢复都没有自然缺包。每块板都恰好有一个整数时才有唯一解。任一块板与完整序列的差异超过 λ/2 即计一次不符。一致性与唯一性都不能证明真值。隐藏 12 包时，最短弧产生 266 次不符，将测得变化加到预测历史产生 221 次，按此前斜率选取最近周期产生 97 次。[order.py](order.py) 还复现了自然缺包时的原处理方法。
++
++<a id="reentry"></a>
++
++## [72 · 遮挡解除之后](https://romantrnt.github.io/object-tracking/?lang=zh#reentry)
++
++[模拟](reentry.py) · [滤波器](chain.py) · [180 种配置](reentry.csv) · [5760 行试验](reentry-trials.csv)。每种配置模拟 32 次，每次从 60 到 4200 毫秒，间隔 10 毫秒，共 415 个请求。红外和独立扫描位姿分别延迟 10 和 20 毫秒，测距延迟 50 毫秒。含抖动的情景再加入 0–40 毫秒的离散均匀延迟。[配置](reentry.py)列出五个种子、运动速率、中断边界和抖动种子。每个情景的 32 次试验共用一个时序。在两个偏置模式中，九条距离有两条偏大 450 毫米。延迟观测在采样时刻计算新息，再重放状态与协方差。
++
++要求至少收到一次光学观测，尖端满足 `sqrt(trace(H P Hᵀ)) ≤ 20 毫米`。还可要求最近收到的光学采样不超过 80 毫秒。理想屏蔽在已知中断期间禁止输出。回顾性对照在恢复后逐次扣除相同数量的输出。固定等待只利用从过时到新鲜的转换。测距有偏且使用 80 毫秒规则时，13280 次请求中输出 7072 次。屏蔽和等待 70 毫秒均输出 6848 次，分别有 88 次和 1 次错误。先检验测距新息时，本情景输出 7072 次且没有超限。
++
++中心或尖端超过 20 毫米，或提前 30 毫秒的墙面预测超过 50 毫米时，每个输出只计一次错误。从解除遮挡算起记录首次输出和连续第 5 次合格的时间。缺失输出会中断连续计数。后者只能离线按真值评分，未完成的试验另计。较慢情景全部试验都在 160 毫秒内连续合格五次，但此后仍有 16 次试验共发生 43 个错误。首次连续合格不能保证后续笔画准确。理想信号仅用作模拟对照。以下 Wi-Fi 记录均无配对的光学遮挡标签。
++
++<a id="channel"></a>
++
++## [73 · 空房间里的两分钟](https://romantrnt.github.io/object-tracking/?lang=zh#channel)
++
++Julian Strohmayer 与 Martin Kampel，[Wallhack1.8k v1.0.1](https://doi.org/10.5281/zenodo.13950918) 和[天线研究](https://doi.org/10.1109/ICIP51287.2024.10647666)，2024 年。重新划分数据包和窗口，训练分类器，输出[按链路和阈值汇总的 48 行结果](links-csi.csv)。改编数据保留 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[原始导入](office_import.py) · [离线评分](radio_checks.py)。
++
++L 和 N 区分走廊直视与穿墙路径，B 和 P 区分双菱形天线与带反射板的 PIFA。44 段记录共 737281 行数据包，7543 个整秒中有 7535 个满足至少 80 包且最长间隔不超过 125 毫秒。用每个文件前 55% 内结束的完整窗口训练。在另一条链路上用从 60% 起开始的窗口测试。步行与边走边挥手都算运动。每项比率以对应类别的有效秒数为分母，另列总秒数。
++
++比较使用 12 个信道与信号强度特征的 128 棵极端随机树（种子 12701）和间隔五包与一包的差值中位数之比。后者用每包均方根归一化 52 个幅值。严格大于阈值才触发。源阈值分别为 0.5 和空房记录经验 P99 的上侧次序统计量。仅用目标空房文件的前 120 秒重新设置阈值。12 个方向等权平均。比值方法的误报率从 2.41% 降至 1.24%，召回率从 78.39% 升至 91.66%。这次探索沿用了已查看过的测试尾段，仍需独立地点验证。
++
++[IEEE 802.11bf](https://standards.ieee.org/ieee/802.11bf/11574/) 涉及无线局域网感知流程与[接口](https://ieee802.org/11/Reports/tgbf_update.htm)。感知交换本身不能保证主机获得 CSI、分类器或经标定的六自由度位姿。应核实实际 [ESP32-S3 接口](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/wifi-driver/wifi-vendor-features.html)、训练字段、增益与时间戳处理。这里的记录不能证明符合该修订。
++
++<a id="schedule"></a>
++
++## [74 · 时钟知道答案](https://romantrnt.github.io/object-tracking/?lang=zh#schedule)
++
++Suraj Dubal、Sushma Vispute、Ayush Deshmane 与 Ganesh Ghumare，[ESP32 人员存在检测](https://doi.org/10.17632/zycty7ksky.1)，v1，2026 年。[逐秒标签与预测](schedule.csv)以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 改编。0、1、2 代表空房、有人和运动。“有人”是采集规程中的标签。所有设备时间戳均为零。将 17008 行记录按会话与主机相对时间划分。要求每秒至少八包，含边界的间隔不超过 250 毫秒。994 个整秒均通过。排除 23 个混合秒和 133 个无标签秒。
++
++仅用整数经过秒数训练决策树。信号对照用 128 棵树与七个窗口内统计量，种子 12701。将全部 384 个值视为向量，不假设字节顺序或 IQ 布局。计算归一化幅值波动、包间变化、集中度与对数增益波动。记录 1 训练、记录 2 测试判对 219/414，反向为 207/412。第三段只有 12 个空房秒，评估两次，排除在三类结果之外。[office_import.py](office_import.py) 可复现两项办公室试验。
++
++<a id="prism"></a>
++
++## [75 · 反射来自哪里？](https://romantrnt.github.io/object-tracking/?lang=zh#prism)
++
++Florian Euchner、David Kellner、Phillip Stephan 与 Stephan ten Brink，[ESPARGOS-0007 V1](https://doi.org/10.18419/DARUS-4973)，2025 年。参见 [Passive Channel Charting 表 I](https://arxiv.org/abs/2504.09924v2) 和[采集说明](https://espargos.net/datasets/data/espargos-0007/)。第 75–76 页的[阵列几何](receivers.csv)、[方位](bearings.csv)、[平面估计](radio_checks.json)、[距离](prism.csv)、[信道分数](quiet.csv)和[触发计数](trigger.csv)按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 改编。重算投影，改变高度、评分时刻、标定区间与输出检验。
++
++四个异步发射器、四组同步 2 × 4 阵列，每个单元有 53 个复系数。各系数乘以 `10^(RSSI/20)`。对每个发射器从整段步行数据中去掉两个主右奇异向量分量，种子 12701。以首个未分组的包开始，包含其后一秒内的包及端点。要求四个信号源齐全，保留最后一个不满一秒的组。按发射器分别平均每块阵列的 4 × 4 水平协方差，再对发射器求和。前后向平均后按单源 MUSIC 模型选取单位圆内最接近圆周的根 z。角度观测为 `asin(arg(z)/π)`，启发式权重为 `5 abs(z)^6`。
++
++在各阵列前向与右向坐标中最大化角残差余弦的加权和，先用 100 × 100 网格搜索，再用解析梯度细化。拟合不使用参考 XY。但使用了参考平均高度 −0.50978 米和整段记录的投影，属于离线复现。556 组的平均误差为 0.32213 米，均方根为 0.49886 米，中位数为 0.22715 米，P95 为 0.77479 米。组内平均时刻到末包的中位间隔为 492 毫秒，尚未包括计算和显示。固定高度 −0.50 米时 P95 为 0.77547 米。不能在测试集上挑选最优高度。
++
++<a id="quiet"></a>
++
++## [76 · 空房间里的坐标](https://romantrnt.github.io/object-tracking/?lang=zh#quiet)
++
++使用相同的 [ESPARGOS 记录](https://doi.org/10.18419/DARUS-4973)和原始米制坐标系。在空房 [30, 90) 秒学习各发射器的两个主分量。将运动检测与空间搜索分开。在 −0.50 米高度以 0.12 米网格搜索残余波束功率之和，再以 0.04 米和 0.01 米细化。若没有无目标假设就必然得到位置。2605 个空房测试秒都有四个发射器，都给出了虚假 XY。阈值检测器的误报另计。
++
++比较同一发射器在同一秒内间隔不超过 200 毫秒的相邻数据包。每个发射器计算 `1 − abs(xᴴy)² / ((xᴴx)(yᴴy))` 的中位数，再对四个值取中位数。要求每个发射器至少有一对包。另测投影后能量占比和 RSSI 波动。各阈值取 [120, 480) 秒内 358 个有效安静秒的经验 P99 上侧次序统计量。在 [500, 3105) 秒和另三段记录的完整秒上严格超限才计数。无效秒中断连续计数，保留在总分母中。空房中排除来自未知发射器的一个包，机器人记录中一个包在同一秒内按时间重排。
++
++仅凭残余功率，在 2605 个后续空房秒中触发 1215 秒。去相关触发 26 秒，共 26 个独立起点。要求连续两次超限在本记录中消除了空房误报，却完全漏掉站立状态，并对机器人运动触发三秒。没有同步的手部、射线、光学中断与可见性标签。接入输出规则之前，应在配对记录上检验错误屏蔽的代价和附加延迟。
++
++### 可选的原始数据导入
++
++从上方数据集重建紧凑表格时，将[原始包环境](requirements-raw.txt)和[报告环境](requirements.txt)分开。已测试 Python 3.13、Bash 和 protoc 36.2。在空虚拟环境中从项目根目录运行。以下命令仅重写派生表格。可先复制原表以比较。
++
++将三个 ZIP 放入 `data`。在 `data/array` 保留 [DaRUS](https://doi.org/10.18419/DARUS-4973) V1 的原文件名。所需记录编号为 378510（spec.json）、378511（空房）、378523（行人随机行走）、378524（站立）、378526（机器人绕圈）。脚本会校验文件哈希。[模式脚本](record_schemas.sh)只下载六个 [TensorFlow v2.20.0](https://github.com/tensorflow/tensorflow/tree/v2.20.0/tensorflow/core) 定义与许可证，检查 SHA-256 并生成本地 protobuf 模块。离线使用时以第二个参数给出已有这些文件的源码目录。无需模型、加速器或无线电设备。
++
++```sh
++python -m pip install -r docs/requirements-raw.txt
++export OPENBLAS_NUM_THREADS=1
++python docs/order.py --from-archive data/UTrack3D-main.zip
++python docs/office_import.py data/wallhack1.8k.zip data/zycty7ksky-1.zip
++bash docs/record_schemas.sh data/parser
++PYTHONPATH=data/parser/generated python docs/passive_import.py data/array
++```
++
++构建前切回报告环境，再次运行 `python docs/order.py` 和 `python docs/radio_checks.py`。[阵列导入脚本](passive_import.py)检查记录 CRC、维度和类型。浮点舍入与不同平台的线性代数实现可能改变靠近阵列的拟合点。除文件哈希外，还应比较距离和判定结果。JSON、图示、PDF 与网页中的派生数据均保留所引数据集条款。未附原始数据包或论文全文。

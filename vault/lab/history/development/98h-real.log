@@ -1,0 +1,32 @@
+18,000 positions, worst across 10 columns [2.61986166e-09 2.04153672e-09 2.35971953e-09 2.32020803e-09
+ 3.29710481e-09 3.26423688e-09 3.82896381e-09 2.85769985e-09
+ 1.69077224e-10 1.34827260e-10]
+1 0.5 0.5 [0.50853051 0.50853051] 0.001222 3
+same tangent [0.50801562 0.50797517] largest difference 0.0005553376259204157
+1 0.8 0.8 [0.81392838 0.81392838] 0.001053 3
+same tangent [0.812825   0.81276027] largest difference 0.0011681124830922318
+1 1.1 1.1 [1.11856244 1.11856244] 0.00197 4
+same tangent [1.11763437 1.11754537] largest difference 0.0010170707346182084
+2 0.5 0.5 [0.50860921 0.50845489] 0.001233 3
+same tangent [0.50801562 0.50797517] largest difference 0.0005935895529275426
+2 0.8 0.8 [0.81433739 0.81349535] 0.001035 3
+same tangent [0.812825   0.81276027] largest difference 0.0015123863678525584
+2 1.1 1.1 [1.1184181  1.11871943] 0.001973 4
+same tangent [1.11763437 1.11754537] largest difference 0.0011740583288446516
+2 0.5 1.3 [0.50875429 1.32201192] 0.002342 4
+same tangent [0.50801562 1.32073544] largest difference 0.0012764751134206609
+2 1.6 0.6 [1.62726614 0.61058922] 0.001329 5
+same tangent [1.62565   0.6095702] largest difference 0.0016161457068133434
+Traceback (most recent call last):
+  File "vault/lab/development/markers/grid_width.py", line 92, in <module>
+    if __name__=='__main__':main(*sys.argv[1:4],'--probe' in sys.argv)
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/markers/grid_width.py", line 83, in main
+    props,rows=capture(src,base,s,'grid',probe,stamp)
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/markers/grid_width.py", line 29, in capture
+    p,record=adapting(im,q,row.code,METHODS.index(method),glyph(row.code),board=True)
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/markers/focus.py", line 21, in adapting
+    step=direct(dims,r-u,s-v,w,img.ctypes.data+v*w+u,c[0]-u,c[1]-v,scale,len(M),M,H,result)
+ctypes.ArgumentError: argument 5: TypeError: 'numpy.int64' object cannot be interpreted as ctypes.c_void_p

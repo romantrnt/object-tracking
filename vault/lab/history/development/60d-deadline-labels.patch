@@ -1,0 +1,20 @@
+--- a/src/planar_plot.py
++++ b/src/planar_plot.py
+@@ -16,7 +16,7 @@
+         data=h[field]
+         u.plot(np.arange(4),data,color=c,marker='o',ms=6,label=lab)
+         for j,f in enumerate(data):
+-            u.text(j,f+y,f'{f:.2f}',fontsize=11,color=c,va='center',ha='center')
++            u.text(j+(.09 if field=='p95' and j==1 else 0),f+y,f'{f:.2f}',fontsize=11,color=c,va='center',ha='center')
+     u.set(xticks=np.arange(4),xticklabels=['125','250','500','1000'],xlabel='Window (ms)',ylabel='Planar error at deadline (m)',
+           ylim=(-.1,3.45),yticks=[0,.5,1,1.5,2,2.5,3],xlim=(-.22,3.27))
+     u.legend(loc='upper right')
+@@ -39,7 +39,7 @@
+         v.text(1.7,X[j],lab,fontsize=9.5,va='center',color='#ffffff',bbox=dict(edgecolor='none',facecolor='#19598b',pad=.45))
+     save(fig,'passive-deadlines')
+     fig,(u,v)=two(w=(1.05,1),h=4.05)
+-    head(u,'A.  One calibration, three moving paths')
++    head(u,'A.  One calibration, four recordings')
+     f=a.query("width==1 and model in ('bartlett','angular') and key in ('sw','circle','still','walk')").copy()
+     p=f.pivot(index='key',columns='model',values='p95').loc[['circle','walk','sw','still']]
+     for j,key in enumerate(['angular','bartlett']):

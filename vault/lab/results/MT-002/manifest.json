@@ -1,0 +1,17 @@
+{
+  "anchors.csv": "039e46bab30d0f07c3d2890a6e5d49e8bb761827b6ed1e66a12d164927db1a1e",
+  "clocks.csv": "ef93dd6e4d2c43d65216a9e354d932d2f21d01b7ae8aff40dbe1c360a0ecf4e0",
+  "coverage.csv": "d800b32ab96efc136a9386fccee1f491d54c5029e54e5188f3dd4bae9458cbd8",
+  "gaps.csv": "48fa9774dfcfa781a73043f3363dcb1ce4ed183dd51b37e8e69669aeff658692",
+  "geometry.csv": "acd3fd40cfc636770b8416fabb46b6d34969bf81ec0b04a24d29553a6e408b8c",
+  "pairs.csv": "ec74765721d4d92cfb2d514ed3d0b3a506243a25e7d59c8483c50d959866558a",
+  "schedule.csv": "50a7c70b15cd47e4a8e421b12d54c5eb49fd456ae3d15b9c71647fe9bf71d6a4",
+  "source/cirObstacles_3_random_0.zip.selection.json": "b8aa5e8aa73aad4ccfd52ca37aa23a3a429f4c237ee212fe6a46aeb049bcf8c0",
+  "source/common.py": "051c09557d7a55329770029f91764dda5ff7610dd916fb1eb54fffce5aac9095",
+  "source/default_3_random_0.zip.selection.json": "94ddc20822e3a304ef36a168bee567cdef6f6593cb015d51f6af9bfdad6091a8",
+  "source/oneTagPerRobot_3_random_0.zip.selection.json": "5ec1c3686f93dc08dd8257146d44d4086c5499136e7ae9aaabc63e8e6a20737b",
+  "source/select_miluv.py": "1e5013e6a73e2b61b619089c13c1e3d0d4b85779e38901bc207b4e102158c681",
+  "source/simultaneous.py": "4f1fd1b88bb656d416ea634971bfd2e11d8c17f38afe07f60e445c165134aa97",
+  "study.json": "f622b788539c9704761f6105af05d03b24dbd045019c33926fc67cf4cbc5c5a9",
+  "transactions.csv": "1570f132910921bb45de13ef7f58f9432954b408d86e6b48c6b04569673acca4"
+}

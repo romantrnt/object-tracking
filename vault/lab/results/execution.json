@@ -1,0 +1,1230 @@
+{
+  "id": "OT-002",
+  "began_utc": "2026-12-20T09:53:49+00:00",
+  "source": "5e98fcf37e4c6dd621b0ee91a004971c18347181",
+  "working_directory": "lab",
+  "state": "complete",
+  "steps": [
+    {
+      "index": 1,
+      "step": "reference",
+      "command": "python src/reference.py",
+      "log": "logs/reference.log",
+      "start_utc": "2026-12-20T09:53:49+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:54:19+00:00",
+      "elapsed_s": 29.895
+    },
+    {
+      "index": 2,
+      "step": "browser",
+      "command": "node tools/simulator.cjs",
+      "log": "logs/browser.log",
+      "start_utc": "2026-12-20T09:54:19+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:54:23+00:00",
+      "elapsed_s": 4.394
+    },
+    {
+      "index": 3,
+      "step": "tests",
+      "command": "python -m pytest -q -p no:cacheprovider tests",
+      "log": "logs/tests.log",
+      "start_utc": "2026-12-20T09:54:23+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:54:29+00:00",
+      "elapsed_s": 5.098
+    },
+    {
+      "index": 4,
+      "step": "timing",
+      "command": "python src/timing.py",
+      "log": "logs/timing.log",
+      "start_utc": "2026-12-20T09:54:29+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:54:42+00:00",
+      "elapsed_s": 13.632
+    },
+    {
+      "index": 5,
+      "step": "restart",
+      "command": "python src/restart.py",
+      "log": "logs/restart.log",
+      "start_utc": "2026-12-20T09:54:42+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:54:47+00:00",
+      "elapsed_s": 4.436
+    },
+    {
+      "index": 6,
+      "step": "return_plot",
+      "command": "python src/return_plot.py",
+      "log": "logs/return_plot.log",
+      "start_utc": "2026-12-20T09:54:47+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:54:50+00:00",
+      "elapsed_s": 2.86
+    },
+    {
+      "index": 7,
+      "step": "geometry",
+      "command": "python src/geometry.py",
+      "log": "logs/geometry.log",
+      "start_utc": "2026-12-20T09:54:50+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:54:56+00:00",
+      "elapsed_s": 6.823
+    },
+    {
+      "index": 8,
+      "step": "challenges",
+      "command": "python src/challenges.py",
+      "log": "logs/challenges.log",
+      "start_utc": "2026-12-20T09:54:56+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:55:01+00:00",
+      "elapsed_s": 4.911
+    },
+    {
+      "index": 9,
+      "step": "refit",
+      "command": "python src/refit.py",
+      "log": "logs/refit.log",
+      "start_utc": "2026-12-20T09:55:01+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:55:08+00:00",
+      "elapsed_s": 6.656
+    },
+    {
+      "index": 10,
+      "step": "navigation",
+      "command": "python src/navigation.py",
+      "log": "logs/navigation.log",
+      "start_utc": "2026-12-20T09:55:08+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:55:25+00:00",
+      "elapsed_s": 17.329
+    },
+    {
+      "index": 11,
+      "step": "ablations",
+      "command": "python src/ablations.py",
+      "log": "logs/ablations.log",
+      "start_utc": "2026-12-20T09:55:25+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:56:37+00:00",
+      "elapsed_s": 71.749
+    },
+    {
+      "index": 12,
+      "step": "physics",
+      "command": "python src/physics.py",
+      "log": "logs/physics.log",
+      "start_utc": "2026-12-20T09:56:37+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:56:39+00:00",
+      "elapsed_s": 1.627
+    },
+    {
+      "index": 13,
+      "step": "gimbal",
+      "command": "python src/gimbal.py",
+      "log": "logs/gimbal.log",
+      "start_utc": "2026-12-20T09:56:39+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:56:41+00:00",
+      "elapsed_s": 1.903
+    },
+    {
+      "index": 14,
+      "step": "camera",
+      "command": "python src/camera.py",
+      "log": "logs/camera.log",
+      "start_utc": "2026-12-20T09:56:41+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:56:42+00:00",
+      "elapsed_s": 1.466
+    },
+    {
+      "index": 15,
+      "step": "pixels",
+      "command": "python src/pixels.py",
+      "log": "logs/pixels.log",
+      "start_utc": "2026-12-20T09:56:42+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:56:47+00:00",
+      "elapsed_s": 4.597
+    },
+    {
+      "index": 16,
+      "step": "calibration",
+      "command": "python src/calibration.py",
+      "log": "logs/calibration.log",
+      "start_utc": "2026-12-20T09:56:47+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:56:48+00:00",
+      "elapsed_s": 1.407
+    },
+    {
+      "index": 17,
+      "step": "transfer",
+      "command": "python src/transfer.py",
+      "log": "logs/transfer.log",
+      "start_utc": "2026-12-20T09:56:48+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:06+00:00",
+      "elapsed_s": 18.266
+    },
+    {
+      "index": 18,
+      "step": "correlation",
+      "command": "python src/correlation.py",
+      "log": "logs/correlation.log",
+      "start_utc": "2026-12-20T09:57:06+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:13+00:00",
+      "elapsed_s": 6.592
+    },
+    {
+      "index": 19,
+      "step": "capture",
+      "command": "python src/capture.py",
+      "log": "logs/capture.log",
+      "start_utc": "2026-12-20T09:57:13+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:17+00:00",
+      "elapsed_s": 4.289
+    },
+    {
+      "index": 20,
+      "step": "field",
+      "command": "python src/field.py",
+      "log": "logs/field.log",
+      "start_utc": "2026-12-20T09:57:17+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:19+00:00",
+      "elapsed_s": 1.651
+    },
+    {
+      "index": 21,
+      "step": "readiness",
+      "command": "python src/readiness.py",
+      "log": "logs/readiness.log",
+      "start_utc": "2026-12-20T09:57:19+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:21+00:00",
+      "elapsed_s": 2.513
+    },
+    {
+      "index": 22,
+      "step": "wasm_audit",
+      "command": "python src/wasm_audit.py",
+      "log": "logs/wasm_audit.log",
+      "start_utc": "2026-12-20T09:57:21+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:22+00:00",
+      "elapsed_s": 0.847
+    },
+    {
+      "index": 23,
+      "step": "grip",
+      "command": "python src/grip.py",
+      "log": "logs/grip.log",
+      "start_utc": "2026-12-20T09:57:22+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:25+00:00",
+      "elapsed_s": 2.497
+    },
+    {
+      "index": 24,
+      "step": "grip_direct",
+      "command": "python src/grip_direct.py",
+      "log": "logs/grip_direct.log",
+      "start_utc": "2026-12-20T09:57:25+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:30+00:00",
+      "elapsed_s": 5.596
+    },
+    {
+      "index": 25,
+      "step": "sweeps",
+      "command": "python src/sweeps.py",
+      "log": "logs/sweeps.log",
+      "start_utc": "2026-12-20T09:57:30+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:33+00:00",
+      "elapsed_s": 2.505
+    },
+    {
+      "index": 26,
+      "step": "sweep_checks",
+      "command": "python src/sweep_checks.py",
+      "log": "logs/sweep_checks.log",
+      "start_utc": "2026-12-20T09:57:33+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:37+00:00",
+      "elapsed_s": 3.756
+    },
+    {
+      "index": 27,
+      "step": "surface",
+      "command": "tools/.geometry/bin/python src/surface.py",
+      "log": "logs/surface.log",
+      "start_utc": "2026-12-20T09:57:37+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:38+00:00",
+      "elapsed_s": 1.005
+    },
+    {
+      "index": 28,
+      "step": "pad",
+      "command": "node tools/pad.cjs",
+      "log": "logs/pad.log",
+      "start_utc": "2026-12-20T09:57:38+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:40+00:00",
+      "elapsed_s": 2.016
+    },
+    {
+      "index": 29,
+      "step": "output",
+      "command": "python src/output.py",
+      "log": "logs/output.log",
+      "start_utc": "2026-12-20T09:57:40+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:41+00:00",
+      "elapsed_s": 1.807
+    },
+    {
+      "index": 30,
+      "step": "stroke",
+      "command": "python src/stroke.py",
+      "log": "logs/stroke.log",
+      "start_utc": "2026-12-20T09:57:41+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:45+00:00",
+      "elapsed_s": 3.277
+    },
+    {
+      "index": 31,
+      "step": "endpoint",
+      "command": "python src/endpoint.py",
+      "log": "logs/endpoint.log",
+      "start_utc": "2026-12-20T09:57:45+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:57:52+00:00",
+      "elapsed_s": 7.799
+    },
+    {
+      "index": 32,
+      "step": "matched",
+      "command": "python src/matched.py",
+      "log": "logs/matched.log",
+      "start_utc": "2026-12-20T09:57:52+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:01+00:00",
+      "elapsed_s": 8.714
+    },
+    {
+      "index": 33,
+      "step": "scalar",
+      "command": "python src/scalar.py",
+      "log": "logs/scalar.log",
+      "start_utc": "2026-12-20T09:58:01+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:09+00:00",
+      "elapsed_s": 8.212
+    },
+    {
+      "index": 34,
+      "step": "solution_check",
+      "command": "python src/solution_check.py",
+      "log": "logs/solution_check.log",
+      "start_utc": "2026-12-20T09:58:09+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:16+00:00",
+      "elapsed_s": 7.044
+    },
+    {
+      "index": 35,
+      "step": "diversity_plot",
+      "command": "python src/diversity_plot.py",
+      "log": "logs/diversity_plot.log",
+      "start_utc": "2026-12-20T09:58:16+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:19+00:00",
+      "elapsed_s": 2.545
+    },
+    {
+      "index": 36,
+      "step": "stylus",
+      "command": "python src/stylus.py",
+      "log": "logs/stylus.log",
+      "start_utc": "2026-12-20T09:58:19+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:20+00:00",
+      "elapsed_s": 1.195
+    },
+    {
+      "index": 37,
+      "step": "stylus_plot",
+      "command": "python src/stylus_plot.py",
+      "log": "logs/stylus_plot.log",
+      "start_utc": "2026-12-20T09:58:20+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:23+00:00",
+      "elapsed_s": 2.891
+    },
+    {
+      "index": 38,
+      "step": "opaque",
+      "command": "python src/opaque.py",
+      "log": "logs/opaque.log",
+      "start_utc": "2026-12-20T09:58:23+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:25+00:00",
+      "elapsed_s": 2.216
+    },
+    {
+      "index": 39,
+      "step": "dependence_plot",
+      "command": "python src/dependence_plot.py",
+      "log": "logs/dependence_plot.log",
+      "start_utc": "2026-12-20T09:58:25+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:28+00:00",
+      "elapsed_s": 2.398
+    },
+    {
+      "index": 40,
+      "step": "twins",
+      "command": "python src/twins.py",
+      "log": "logs/twins.log",
+      "start_utc": "2026-12-20T09:58:28+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:29+00:00",
+      "elapsed_s": 0.936
+    },
+    {
+      "index": 41,
+      "step": "sensitivity",
+      "command": "python src/sensitivity.py",
+      "log": "logs/sensitivity.log",
+      "start_utc": "2026-12-20T09:58:29+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:36+00:00",
+      "elapsed_s": 7.232
+    },
+    {
+      "index": 42,
+      "step": "ambiguity_plot",
+      "command": "python src/ambiguity_plot.py",
+      "log": "logs/ambiguity_plot.log",
+      "start_utc": "2026-12-20T09:58:36+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:40+00:00",
+      "elapsed_s": 3.808
+    },
+    {
+      "index": 43,
+      "step": "cttc",
+      "command": "python src/cttc.py",
+      "log": "logs/cttc.log",
+      "start_utc": "2026-12-20T09:58:40+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:44+00:00",
+      "elapsed_s": 4.326
+    },
+    {
+      "index": 44,
+      "step": "radio_control",
+      "command": "python src/radio_control.py",
+      "log": "logs/radio_control.log",
+      "start_utc": "2026-12-20T09:58:44+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:46+00:00",
+      "elapsed_s": 1.978
+    },
+    {
+      "index": 45,
+      "step": "radio_plot",
+      "command": "python src/radio_plot.py",
+      "log": "logs/radio_plot.log",
+      "start_utc": "2026-12-20T09:58:46+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:49+00:00",
+      "elapsed_s": 3.397
+    },
+    {
+      "index": 46,
+      "step": "vive",
+      "command": "python src/vive.py",
+      "log": "logs/vive.log",
+      "start_utc": "2026-12-20T09:58:49+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:51+00:00",
+      "elapsed_s": 1.592
+    },
+    {
+      "index": 47,
+      "step": "returns_check",
+      "command": "python src/returns_check.py",
+      "log": "logs/returns_check.log",
+      "start_utc": "2026-12-20T09:58:51+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:52+00:00",
+      "elapsed_s": 1.543
+    },
+    {
+      "index": 48,
+      "step": "vive_plot",
+      "command": "python src/vive_plot.py",
+      "log": "logs/vive_plot.log",
+      "start_utc": "2026-12-20T09:58:52+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:58:56+00:00",
+      "elapsed_s": 3.288
+    },
+    {
+      "index": 49,
+      "step": "clusters",
+      "command": "python src/clusters.py",
+      "log": "logs/clusters.log",
+      "start_utc": "2026-12-20T09:58:56+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:59:27+00:00",
+      "elapsed_s": 31.6
+    },
+    {
+      "index": 50,
+      "step": "cluster_holdout",
+      "command": "python src/cluster_holdout.py",
+      "log": "logs/cluster_holdout.log",
+      "start_utc": "2026-12-20T09:59:27+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:59:52+00:00",
+      "elapsed_s": 24.994
+    },
+    {
+      "index": 51,
+      "step": "cluster_plot",
+      "command": "python src/cluster_plot.py",
+      "log": "logs/cluster_plot.log",
+      "start_utc": "2026-12-20T09:59:52+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:59:55+00:00",
+      "elapsed_s": 3.058
+    },
+    {
+      "index": 52,
+      "step": "mixture",
+      "command": "python src/mixture.py",
+      "log": "logs/mixture.log",
+      "start_utc": "2026-12-20T09:59:55+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:00:54+00:00",
+      "elapsed_s": 59.021
+    },
+    {
+      "index": 53,
+      "step": "mixture_plot",
+      "command": "python src/mixture_plot.py",
+      "log": "logs/mixture_plot.log",
+      "start_utc": "2026-12-20T10:00:54+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:00:56+00:00",
+      "elapsed_s": 2.06
+    },
+    {
+      "index": 54,
+      "step": "tdoa",
+      "command": "python src/tdoa.py",
+      "log": "logs/tdoa.log",
+      "start_utc": "2026-12-20T10:00:56+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:01:15+00:00",
+      "elapsed_s": 18.475
+    },
+    {
+      "index": 55,
+      "step": "tdoa_windows",
+      "command": "python src/tdoa_windows.py",
+      "log": "logs/tdoa_windows.log",
+      "start_utc": "2026-12-20T10:01:15+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:01:35+00:00",
+      "elapsed_s": 20.524
+    },
+    {
+      "index": 56,
+      "step": "tdoa_refine",
+      "command": "python src/tdoa_refine.py",
+      "log": "logs/tdoa_refine.log",
+      "start_utc": "2026-12-20T10:01:35+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:02:01+00:00",
+      "elapsed_s": 25.104
+    },
+    {
+      "index": 57,
+      "step": "tdoa_guard",
+      "command": "python src/tdoa_guard.py",
+      "log": "logs/tdoa_guard.log",
+      "start_utc": "2026-12-20T10:02:01+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:02:14+00:00",
+      "elapsed_s": 13.739
+    },
+    {
+      "index": 58,
+      "step": "tdoa_dual",
+      "command": "python src/tdoa_dual.py",
+      "log": "logs/tdoa_dual.log",
+      "start_utc": "2026-12-20T10:02:14+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:02:27+00:00",
+      "elapsed_s": 13.139
+    },
+    {
+      "index": 59,
+      "step": "tdoa_plot",
+      "command": "python src/tdoa_plot.py",
+      "log": "logs/tdoa_plot.log",
+      "start_utc": "2026-12-20T10:02:27+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:02:31+00:00",
+      "elapsed_s": 3.487
+    },
+    {
+      "index": 60,
+      "step": "pnp",
+      "command": "python src/pnp.py",
+      "log": "logs/pnp.log",
+      "start_utc": "2026-12-20T10:02:31+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:02:40+00:00",
+      "elapsed_s": 8.656
+    },
+    {
+      "index": 61,
+      "step": "pnp_pair",
+      "command": "python src/pnp_pair.py",
+      "log": "logs/pnp_pair.log",
+      "start_utc": "2026-12-20T10:02:40+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:02:45+00:00",
+      "elapsed_s": 5.64
+    },
+    {
+      "index": 62,
+      "step": "leverage",
+      "command": "python src/leverage.py",
+      "log": "logs/leverage.log",
+      "start_utc": "2026-12-20T10:02:45+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:02:52+00:00",
+      "elapsed_s": 6.453
+    },
+    {
+      "index": 63,
+      "step": "pnp_plot",
+      "command": "python src/pnp_plot.py",
+      "log": "logs/pnp_plot.log",
+      "start_utc": "2026-12-20T10:02:52+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:02:54+00:00",
+      "elapsed_s": 2.702
+    },
+    {
+      "index": 64,
+      "step": "block",
+      "command": "python src/block.py",
+      "log": "logs/block.log",
+      "start_utc": "2026-12-20T10:02:54+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:03:31+00:00",
+      "elapsed_s": 36.687
+    },
+    {
+      "index": 65,
+      "step": "carried",
+      "command": "python src/carried.py",
+      "log": "logs/carried.log",
+      "start_utc": "2026-12-20T10:03:31+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:03:40+00:00",
+      "elapsed_s": 8.956
+    },
+    {
+      "index": 66,
+      "step": "block_plot",
+      "command": "python src/block_plot.py",
+      "log": "logs/block_plot.log",
+      "start_utc": "2026-12-20T10:03:40+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:03:43+00:00",
+      "elapsed_s": 2.777
+    },
+    {
+      "index": 67,
+      "step": "axial",
+      "command": "python src/axial.py",
+      "log": "logs/axial.log",
+      "start_utc": "2026-12-20T10:03:43+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:03:44+00:00",
+      "elapsed_s": 0.866
+    },
+    {
+      "index": 68,
+      "step": "axial_plot",
+      "command": "python src/axial_plot.py",
+      "log": "logs/axial_plot.log",
+      "start_utc": "2026-12-20T10:03:44+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:03:46+00:00",
+      "elapsed_s": 1.943
+    },
+    {
+      "index": 69,
+      "step": "channel",
+      "command": "python src/channel.py",
+      "log": "logs/channel.log",
+      "start_utc": "2026-12-20T10:03:46+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:04:25+00:00",
+      "elapsed_s": 38.991
+    },
+    {
+      "index": 70,
+      "step": "shape",
+      "command": "python src/shape.py",
+      "log": "logs/shape.log",
+      "start_utc": "2026-12-20T10:04:25+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:04:32+00:00",
+      "elapsed_s": 7.518
+    },
+    {
+      "index": 71,
+      "step": "path_plot",
+      "command": "python src/path_plot.py",
+      "log": "logs/path_plot.log",
+      "start_utc": "2026-12-20T10:04:32+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:04:34+00:00",
+      "elapsed_s": 2.202
+    },
+    {
+      "index": 72,
+      "step": "reentry",
+      "command": "python src/reentry.py",
+      "log": "logs/reentry.log",
+      "start_utc": "2026-12-20T10:04:34+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:05:10+00:00",
+      "elapsed_s": 36.121
+    },
+    {
+      "index": 73,
+      "step": "branches",
+      "command": "python src/branches.py",
+      "log": "logs/branches.log",
+      "start_utc": "2026-12-20T10:05:10+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:05:13+00:00",
+      "elapsed_s": 2.268
+    },
+    {
+      "index": 74,
+      "step": "phase_plot",
+      "command": "python src/phase_plot.py",
+      "log": "logs/phase_plot.log",
+      "start_utc": "2026-12-20T10:05:13+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:05:15+00:00",
+      "elapsed_s": 1.902
+    },
+    {
+      "index": 75,
+      "step": "wifi",
+      "command": "python src/wifi.py",
+      "log": "logs/wifi.log",
+      "start_utc": "2026-12-20T10:05:15+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:05:52+00:00",
+      "elapsed_s": 37.353
+    },
+    {
+      "index": 76,
+      "step": "esp",
+      "command": "python src/esp.py",
+      "log": "logs/esp.log",
+      "start_utc": "2026-12-20T10:05:52+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:06:08+00:00",
+      "elapsed_s": 15.84
+    },
+    {
+      "index": 77,
+      "step": "air",
+      "command": "python src/air.py",
+      "log": "logs/air.log",
+      "start_utc": "2026-12-20T10:06:08+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:06:23+00:00",
+      "elapsed_s": 15.313
+    },
+    {
+      "index": 78,
+      "step": "trial_transfer",
+      "command": "python src/trial_transfer.py",
+      "log": "logs/trial_transfer.log",
+      "start_utc": "2026-12-20T10:06:23+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:07:00+00:00",
+      "elapsed_s": 36.727
+    },
+    {
+      "index": 79,
+      "step": "air_plot",
+      "command": "python src/air_plot.py",
+      "log": "logs/air_plot.log",
+      "start_utc": "2026-12-20T10:07:00+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:07:02+00:00",
+      "elapsed_s": 2.419
+    },
+    {
+      "index": 80,
+      "step": "cue",
+      "command": "python src/cue.py",
+      "log": "logs/cue.log",
+      "start_utc": "2026-12-20T10:07:02+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:07:09+00:00",
+      "elapsed_s": 6.216
+    },
+    {
+      "index": 81,
+      "step": "return_cue",
+      "command": "python src/return_cue.py",
+      "log": "logs/return_cue.log",
+      "start_utc": "2026-12-20T10:07:09+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:07:23+00:00",
+      "elapsed_s": 14.124
+    },
+    {
+      "index": 82,
+      "step": "confirmed",
+      "command": "python src/confirmed.py",
+      "log": "logs/confirmed.log",
+      "start_utc": "2026-12-20T10:07:23+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:07:23+00:00",
+      "elapsed_s": 0.686
+    },
+    {
+      "index": 83,
+      "step": "cue_plot",
+      "command": "python src/cue_plot.py",
+      "log": "logs/cue_plot.log",
+      "start_utc": "2026-12-20T10:07:23+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:07:25+00:00",
+      "elapsed_s": 1.922
+    },
+    {
+      "index": 84,
+      "step": "chip",
+      "command": "python src/chip.py",
+      "log": "logs/chip.log",
+      "start_utc": "2026-12-20T10:07:25+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:08:45+00:00",
+      "elapsed_s": 79.608
+    },
+    {
+      "index": 85,
+      "step": "chip_transfer",
+      "command": "python src/chip_transfer.py",
+      "log": "logs/chip_transfer.log",
+      "start_utc": "2026-12-20T10:08:45+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:09:25+00:00",
+      "elapsed_s": 40.565
+    },
+    {
+      "index": 86,
+      "step": "chip_plot",
+      "command": "python src/chip_plot.py",
+      "log": "logs/chip_plot.log",
+      "start_utc": "2026-12-20T10:09:25+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:09:28+00:00",
+      "elapsed_s": 2.503
+    },
+    {
+      "index": 87,
+      "step": "joints",
+      "command": "python src/joints.py",
+      "log": "logs/joints.log",
+      "start_utc": "2026-12-20T10:09:28+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:09:28+00:00",
+      "elapsed_s": 0.399
+    },
+    {
+      "index": 88,
+      "step": "presence",
+      "command": "python src/presence.py",
+      "log": "logs/presence.log",
+      "start_utc": "2026-12-20T10:09:28+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:09:37+00:00",
+      "elapsed_s": 8.685
+    },
+    {
+      "index": 89,
+      "step": "presence_plot",
+      "command": "python src/presence_plot.py",
+      "log": "logs/presence_plot.log",
+      "start_utc": "2026-12-20T10:09:37+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:09:41+00:00",
+      "elapsed_s": 3.505
+    },
+    {
+      "index": 90,
+      "step": "passrec",
+      "command": "python src/passrec.py",
+      "log": "logs/passrec.log",
+      "start_utc": "2026-12-20T10:09:41+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:10:37+00:00",
+      "elapsed_s": 56.129
+    },
+    {
+      "index": 91,
+      "step": "passive",
+      "command": "python src/passive.py",
+      "log": "logs/passive.log",
+      "start_utc": "2026-12-20T10:10:37+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:10:48+00:00",
+      "elapsed_s": 11.81
+    },
+    {
+      "index": 92,
+      "step": "passive_plot",
+      "command": "python src/passive_plot.py",
+      "log": "logs/passive_plot.log",
+      "start_utc": "2026-12-20T10:10:48+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:10:52+00:00",
+      "elapsed_s": 3.294
+    },
+    {
+      "index": 93,
+      "step": "planar",
+      "command": "python src/planar.py",
+      "log": "logs/planar.log",
+      "start_utc": "2026-12-20T10:10:52+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:11:12+00:00",
+      "elapsed_s": 20.093
+    },
+    {
+      "index": 94,
+      "step": "planar_eval",
+      "command": "python src/planar_eval.py",
+      "log": "logs/planar_eval.log",
+      "start_utc": "2026-12-20T10:11:12+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:11:23+00:00",
+      "elapsed_s": 10.999
+    },
+    {
+      "index": 95,
+      "step": "planar_empty",
+      "command": "python src/planar.py empty",
+      "log": "logs/planar_empty.log",
+      "start_utc": "2026-12-20T10:11:23+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:11:45+00:00",
+      "elapsed_s": 21.824
+    },
+    {
+      "index": 96,
+      "step": "planar_eval_empty",
+      "command": "python src/planar_eval.py empty",
+      "log": "logs/planar_eval_empty.log",
+      "start_utc": "2026-12-20T10:11:45+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:11:56+00:00",
+      "elapsed_s": 10.971
+    },
+    {
+      "index": 97,
+      "step": "planar_plot",
+      "command": "python src/planar_plot.py",
+      "log": "logs/planar_plot.log",
+      "start_utc": "2026-12-20T10:11:56+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:12:00+00:00",
+      "elapsed_s": 4.055
+    },
+    {
+      "index": 98,
+      "step": "passive_alarm",
+      "command": "python src/passive_alarm.py",
+      "log": "logs/passive_alarm.log",
+      "start_utc": "2026-12-20T10:12:00+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:12:42+00:00",
+      "elapsed_s": 42.423
+    },
+    {
+      "index": 99,
+      "step": "passive_age",
+      "command": "python src/passive_age.py",
+      "log": "logs/passive_age.log",
+      "start_utc": "2026-12-20T10:12:42+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:08+00:00",
+      "elapsed_s": 26.259
+    },
+    {
+      "index": 100,
+      "step": "passive_robot",
+      "command": "python src/passive_robot.py",
+      "log": "logs/passive_robot.log",
+      "start_utc": "2026-12-20T10:13:08+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:19+00:00",
+      "elapsed_s": 10.157
+    },
+    {
+      "index": 101,
+      "step": "passive_speed",
+      "command": "python src/passive_speed.py",
+      "log": "logs/passive_speed.log",
+      "start_utc": "2026-12-20T10:13:19+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:19+00:00",
+      "elapsed_s": 0.907
+    },
+    {
+      "index": 102,
+      "step": "passive_alarm_plot",
+      "command": "python src/passive_alarm_plot.py",
+      "log": "logs/passive_alarm_plot.log",
+      "start_utc": "2026-12-20T10:13:19+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:23+00:00",
+      "elapsed_s": 3.93
+    },
+    {
+      "index": 103,
+      "step": "plates",
+      "command": "python src/plates.py",
+      "log": "logs/plates.log",
+      "start_utc": "2026-12-20T10:13:23+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:31+00:00",
+      "elapsed_s": 7.195
+    },
+    {
+      "index": 104,
+      "step": "optical_plates",
+      "command": "python src/optical_plates.py",
+      "log": "logs/optical_plates.log",
+      "start_utc": "2026-12-20T10:13:31+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:34+00:00",
+      "elapsed_s": 3.328
+    },
+    {
+      "index": 105,
+      "step": "calibration_plots",
+      "command": "python src/calibration_plots.py",
+      "log": "logs/calibration_plots.log",
+      "start_utc": "2026-12-20T10:13:34+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:37+00:00",
+      "elapsed_s": 2.924
+    },
+    {
+      "index": 106,
+      "step": "transfer_plates",
+      "command": "python src/transfer_plates.py",
+      "log": "logs/transfer_plates.log",
+      "start_utc": "2026-12-20T10:13:37+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:40+00:00",
+      "elapsed_s": 2.737
+    },
+    {
+      "index": 107,
+      "step": "surface_plot",
+      "command": "python src/surface_plot.py",
+      "log": "logs/surface_plot.log",
+      "start_utc": "2026-12-20T10:13:40+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:42+00:00",
+      "elapsed_s": 2.582
+    },
+    {
+      "index": 108,
+      "step": "diagrams",
+      "command": "python src/diagrams.py",
+      "log": "logs/diagrams.log",
+      "start_utc": "2026-12-20T10:13:42+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:45+00:00",
+      "elapsed_s": 3.037
+    },
+    {
+      "index": 109,
+      "step": "recordings",
+      "command": "python src/recordings.py",
+      "log": "logs/recordings.log",
+      "start_utc": "2026-12-20T10:13:45+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:49+00:00",
+      "elapsed_s": 3.661
+    },
+    {
+      "index": 110,
+      "step": "rig_view",
+      "command": "python src/rig_view.py",
+      "log": "logs/rig_view.log",
+      "start_utc": "2026-12-20T10:13:49+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:52+00:00",
+      "elapsed_s": 3.039
+    },
+    {
+      "index": 111,
+      "step": "twin_view",
+      "command": "python src/twin_view.py",
+      "log": "logs/twin_view.log",
+      "start_utc": "2026-12-20T10:13:52+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:53+00:00",
+      "elapsed_s": 0.956
+    },
+    {
+      "index": 112,
+      "step": "flight_view",
+      "command": "python src/flight_view.py",
+      "log": "logs/flight_view.log",
+      "start_utc": "2026-12-20T10:13:53+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:55+00:00",
+      "elapsed_s": 1.923
+    },
+    {
+      "index": 113,
+      "step": "block_view",
+      "command": "python src/block_view.py",
+      "log": "logs/block_view.log",
+      "start_utc": "2026-12-20T10:13:55+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:56+00:00",
+      "elapsed_s": 1.389
+    },
+    {
+      "index": 114,
+      "step": "path_view",
+      "command": "python src/path_view.py",
+      "log": "logs/path_view.log",
+      "start_utc": "2026-12-20T10:13:56+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:58+00:00",
+      "elapsed_s": 1.525
+    },
+    {
+      "index": 115,
+      "step": "passive_view",
+      "command": "python src/passive_view.py",
+      "log": "logs/passive_view.log",
+      "start_utc": "2026-12-20T10:13:58+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:13:59+00:00",
+      "elapsed_s": 1.403
+    },
+    {
+      "index": 116,
+      "step": "compare_release",
+      "command": "python tools/compare_release.py",
+      "log": "logs/compare_release.log",
+      "start_utc": "2026-12-20T10:13:59+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:14:01+00:00",
+      "elapsed_s": 1.97
+    },
+    {
+      "index": 117,
+      "step": "compare_measurements",
+      "command": "python tools/compare_measurements.py",
+      "log": "logs/compare_measurements.log",
+      "start_utc": "2026-12-20T10:14:01+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:14:04+00:00",
+      "elapsed_s": 2.646
+    },
+    {
+      "index": 118,
+      "step": "books",
+      "command": "python tools/workbooks.py",
+      "log": "logs/books.log",
+      "start_utc": "2026-12-20T10:14:04+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:15:16+00:00",
+      "elapsed_s": 71.947
+    },
+    {
+      "index": 119,
+      "step": "studio",
+      "command": "node tools/studio.cjs pivot rail cradle balance",
+      "log": "logs/studio.log",
+      "start_utc": "2026-12-20T10:15:16+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:16:04+00:00",
+      "elapsed_s": 48.451
+    },
+    {
+      "index": 120,
+      "step": "viewer",
+      "command": "bash tools/view-rerun.sh four-streams fixed-gain pivot cradle centroids twins flight block order passive",
+      "log": "logs/viewer.log",
+      "start_utc": "2026-12-20T10:16:04+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:16:39+00:00",
+      "elapsed_s": 34.988
+    },
+    {
+      "index": 121,
+      "step": "jupyter",
+      "command": "node tools/jupyter.cjs 01-Blackout 06-Mechanics 14-Sweeps 18-Returns 25-Block 26-Axis 27-Order 29-Channel 31-Cue 33-Prism 34-Empty 36-Confirmed 37-Winding",
+      "log": "logs/jupyter.log",
+      "start_utc": "2026-12-20T10:16:39+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:19:09+00:00",
+      "elapsed_s": 150.353
+    },
+    {
+      "index": 122,
+      "step": "validate",
+      "command": "python tools/validate.py",
+      "log": "logs/validate.log",
+      "start_utc": "2026-12-20T10:19:09+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T10:19:13+00:00",
+      "elapsed_s": 4.059
+    }
+  ],
+  "completed_utc": "2026-12-20T10:19:13+00:00"
+}

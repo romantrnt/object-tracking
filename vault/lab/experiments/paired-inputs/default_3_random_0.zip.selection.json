@@ -1,0 +1,73 @@
+{
+  "doi": "10.25452/figshare.plus.28386041.v1",
+  "url": "https://ndownloader.figshare.com/files/52291625",
+  "archive": "default_3_random_0.zip",
+  "size": 3231673980,
+  "members": {
+    "default_3_random_0/ifo002/mocap.csv": {
+      "bytes": 1227186,
+      "crc32": "5a21d81a",
+      "sha256": "af1e2c4db675a94e8454a4faffe97e58fa6c82e36f415f316a5e7a1095fa39f1"
+    },
+    "default_3_random_0/ifo002/imu_px4.csv": {
+      "bytes": 2052935,
+      "crc32": "7c5c8454",
+      "sha256": "5c090b167601287cc63aaa52c12bf820c8741e7beb16aba6e4872b265ccb33a8"
+    },
+    "default_3_random_0/ifo002/uwb_range.csv": {
+      "bytes": 2445348,
+      "crc32": "9f13a455",
+      "sha256": "9fad37756da0a013d8f3ebc510308789877be77090cfdd88bc27a5059680420c"
+    },
+    "default_3_random_0/ifo002/uwb_passive.csv": {
+      "bytes": 7709057,
+      "crc32": "a0e481a1",
+      "sha256": "ee6bde9f2b648bfa28902352700077974a87c2d575bc0b29b1a37cff93d09d1e"
+    },
+    "default_3_random_0/ifo003/mocap.csv": {
+      "bytes": 1221766,
+      "crc32": "370e3c02",
+      "sha256": "b0cf166e9e78b647edabb5d82f8fe433ceda57a1b32e09c191aa57be9041ada2"
+    },
+    "default_3_random_0/ifo003/imu_px4.csv": {
+      "bytes": 2183230,
+      "crc32": "dbc0018f",
+      "sha256": "afb2a46845598c0d6b23b359c77d0d6bdd6b46586d08a63d8becb2bfece3e794"
+    },
+    "default_3_random_0/ifo003/uwb_range.csv": {
+      "bytes": 2443662,
+      "crc32": "ce37f5c8",
+      "sha256": "eb78af3641f967f0bdbfdaff58dc652cea69202cc31f0dcda7416225d0e426e6"
+    },
+    "default_3_random_0/ifo003/uwb_passive.csv": {
+      "bytes": 7371984,
+      "crc32": "ee1d2977",
+      "sha256": "07b45c2df3001e7dce42311696be8a369d78f8751be7973842fa3f67643198ef"
+    },
+    "default_3_random_0/ifo001/uwb_range.csv": {
+      "bytes": 2455574,
+      "crc32": "50dca9f8",
+      "sha256": "a51e478dd532d9c71d9c935e1784c457838ecbe6d26b8107550009beaf39c0c0"
+    },
+    "default_3_random_0/ifo001/uwb_passive.csv": {
+      "bytes": 7762632,
+      "crc32": "0f26c07a",
+      "sha256": "ab6f87bfd59733a590765c10fcf59db9853fafc3e0fb4b8ff9db7f1e4d3be980"
+    },
+    "default_3_random_0/ifo001/imu_px4.csv": {
+      "bytes": 2257962,
+      "crc32": "62f28322",
+      "sha256": "ac89c2b2213b9536ad34916c016687dd0c841a5657acbe848d966569c01069bc"
+    },
+    "default_3_random_0/ifo001/mocap.csv": {
+      "bytes": 1238722,
+      "crc32": "51f8a61f",
+      "sha256": "8a10d8b53e415241a55a6480e0a28bd229eaa79785a34f8288afea0ee6a8c819"
+    },
+    "default_3_random_0/timeshift.yaml": {
+      "bytes": 48,
+      "crc32": "15892752",
+      "sha256": "9930590be8ce540c2ea8edae1bf3f8bbefcbfe4d90c62edcdf5a0d1f6c723177"
+    }
+  }
+}

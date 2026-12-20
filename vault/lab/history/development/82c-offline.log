@@ -1,0 +1,22 @@
+$ python tools/compare_archive.py vault/lab/runs/verify-002
+Bit-identical outputs {'.npz': 143, '.csv': 300, '.svg': 56, '.xml': 4, '.osc': 1, '.oscstream': 1, '.gz': 9, '.ply': 2}
+CSV rows identical apart from batch_ms {'clusters/bursts.csv': 440, 'mixture/timing.csv': 1200}
+Identical decoded schema, channel and message records {'mcap/chain.mcap': 604, 'mcap/jitter.mcap': 603, 'mcap/rail.mcap': 604}
+
+$ node tools/check_offline.cjs
+Recorded export matches 2323829 bytes.
+[
+  {
+    edition: 'offline',
+    location: 'reference/simulator.html',
+    before: '4.098 s',
+    after: '4.118 s',
+    delayed: '4.100 s',
+    width: 826,
+    errors: [],
+    chromium: '159.0.8154.58'
+  }
+]
+
+$ python run.py check-run DP-archive
+Checked 134 outputs in DP-archive

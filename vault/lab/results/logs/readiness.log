@@ -1,0 +1,13 @@
+   mode    scoring  from_ms  to_exclusive_ms  slots  median_tip_mm  peak_tip_mm  pass_tip  median_wall_mm  peak_wall_mm  below20_wall
+visible      whole       10             4210    420          13.12        31.36        26          123.54        311.88             0
+visible   first_IR       30             4210    418           7.71        11.28        32           28.79         48.90             1
+visible first_both       60             4210    415           6.26         8.49        32           24.73         37.07             1
+visible   gap_only     1500             3500    200           4.08         5.49        32           17.79         25.86            23
+ ranges      whole       10             4210    420          31.42        56.14         1          123.54        311.88             0
+ ranges   first_IR       30             4210    418          31.00        56.14         1           41.78         75.12             0
+ ranges first_both       60             4210    415          31.00        56.14         1           40.01         75.12             0
+ ranges   gap_only     1500             3500    200          31.00        56.14         1           40.01         75.12             0
+   gate      whole       10             4210    420          35.35        59.21         3          123.54        311.88             0
+   gate   first_IR       30             4210    418          35.35        59.21         3           45.02         75.22             0
+   gate first_both       60             4210    415          35.35        59.21         3           43.35         75.22             0
+   gate   gap_only     1500             3500    200          35.35        58.72         3           43.35         75.18             2

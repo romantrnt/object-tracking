@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "vault/lab/src/wifi.py", line 116, in <module>
+    if __name__=='__main__':ingest()
+                            ~~~~~~^^
+  File "vault/lab/src/wifi.py", line 100, in ingest
+    t,mag,r,m=decode(z,file)
+              ~~~~~~^^^^^^^^
+  File "vault/lab/src/wifi.py", line 39, in decode
+    valid &= declared
+ValueError: output array is read-only

@@ -1,0 +1,21 @@
+APRILTAG_36h11 cv-subpix identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 cv-default identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 april-full identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 april-half identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 april-contrast identity and canonical corners: 8/8. Uniform field empty.
+4X4_50 cv-subpix identity and canonical corners: 8/8. Uniform field empty.
+4X4_50 cv-default identity and canonical corners: 8/8. Uniform field empty.
+1 s1-60-1-APRILTAG_36h11 3000 reader calls {'april-contrast': 443, 'april-full': 443, 'april-half': 78, 'cv-default': 129, 'cv-subpix': 129} 98.1
+2 s1-60-1-4X4_50 1200 reader calls {'cv-default': 856, 'cv-subpix': 856} 109.5
+3 s2-60-1-APRILTAG_36h11 3000 reader calls {'april-contrast': 1188, 'april-full': 1190, 'april-half': 1176, 'cv-default': 1188, 'cv-subpix': 1188} 493.4
+4 s2-60-1-4X4_50 1200 reader calls {'cv-default': 1188, 'cv-subpix': 1188} 533.3
+5 s4-60-1-APRILTAG_36h11 3000 reader calls {'april-contrast': 1188, 'april-full': 1194, 'april-half': 1190, 'cv-default': 1188, 'cv-subpix': 1188} 2218.3
+6 s4-60-1-4X4_50 1200 reader calls {'cv-default': 1188, 'cv-subpix': 1188} 2369.7
+7 s1-120-1-APRILTAG_36h11 3000 reader calls {'april-contrast': 1172, 'april-full': 1172, 'april-half': 1165, 'cv-default': 1170, 'cv-subpix': 1170} 2448.6
+8 s1-120-1-4X4_50 1200 reader calls {'cv-default': 1172, 'cv-subpix': 1172} 2459.2
+9 s2-60-8-APRILTAG_36h11 3000 reader calls {'april-contrast': 905, 'april-full': 907, 'april-half': 926, 'cv-default': 661, 'cv-subpix': 661} 2779.4
+10 s2-60-8-4X4_50 1200 reader calls {'cv-default': 1069, 'cv-subpix': 1069} 2816.2
+11 s4-60-8-APRILTAG_36h11 3000 reader calls {'april-contrast': 848, 'april-full': 854, 'april-half': 971, 'cv-default': 573, 'cv-subpix': 573} 4393.3
+12 s4-60-8-4X4_50 1200 reader calls {'cv-default': 540, 'cv-subpix': 540} 4537.1
+Empty image calls 420
+Sealed MI-001 cba7fa4b9096a23c8a3dc68db6d7a076b020fb3594231a356733ee446b1ca61f

@@ -1,0 +1,309 @@
+--- a/crossing.py
++++ b/crossing.py
+@@ -34,20 +34,31 @@
+             seen[s]=sampled.tolist()
+             np.savez_compressed(dest/f'cross-{s}.npz',merged=overlap,**{d:projection(g[d]) for d in IDS})
+         cfg=Experiment(case,budget='common',mask=mask,codes=code,physical_overlap=physical)
+-        check=Check(policy,**flags)
+         selected=case in ('shift-2-hide','swap-coded','swap-confirm','erased-repair','both_swapped','shared_loss-confirm')
+-        z=simulate(cfg,IDS,data,g,export=selected,frontend=check)
+-        if selected:store_run(dest/case,z,cfg,IDS)
+-        a,b,c=metrics(cfg,IDS,z,g);scores.extend(a);joint.extend(c);rec.extend(b)
+-        choices=Counter(l[4] for l in check.log)
+-        for d in IDS:
+-            sums.append(dict(plan=case,device_id=d,covered_frames=len(sampled),digest=digest(z,d),**z['summary'][d],**choices))
+-            if case not in ('swap-coded','both_swapped'):assert not z['summary'][d]['wrong_input']
+-        audit.extend([(case,*l) for l in check.log])
+-        print(index,len(work),case,round(time.monotonic()-start,2),len(sampled),dict(choices),flush=True)
++        def solve(sig,at,ndraws):
++            check=Check(policy,**flags)
++            z=simulate(cfg,IDS,sig,g,export=selected and at==0,frontend=check)
++            if selected and at==0:store_run(dest/case,z,cfg,IDS)
++            a,b,c=metrics(cfg,IDS,z,g)
++            for row in a+b+c:row['draw']+=at
++            scores.extend(a);joint.extend(c);rec.extend(b)
++            choices=Counter(l[4] for l in check.log)
++            for d in IDS:
++                sums.append(dict(plan=case,device_id=d,first_draw=at,draws=ndraws,covered_frames=len(sampled),digest=digest(z,d),**z['summary'][d],**choices))
++                if case not in ('swap-coded','both_swapped'):assert not z['summary'][d]['wrong_input']
++            audit.extend([(case,at,ndraws,*l) for l in check.log])
++            print(index,len(work),case,at,ndraws,round(time.monotonic()-start,2),len(sampled),dict(choices),flush=True)
++        try:solve(data,0,n)
++        except RuntimeError as problem:
++            if 'heterogeneous assignments' not in str(problem):raise
++            print('Splitting',case,'per draw',flush=True)
++            for j in range(n):
++                solve({d:{name:value[:,j:j+1] for name,value in stream.items()} for d,stream in data.items()},j,1)
++        pd.DataFrame(scores[-2*n:]).to_csv(dest/(case+'.scores.csv'),index=False,float_format='%.12g')
++    assert len(scores)==len(work)*n*2 and not pd.DataFrame(scores).duplicated(['plan','device_id','draw']).any()
+     for name,rows in [('per-draw',scores),('streams',sums),('joint',joint),('recovery',rec)]:
+         pd.DataFrame(rows).to_csv(dest/(name+'.csv'),index=False,float_format='%.12g')
+-    pd.DataFrame(audit,columns='plan tick observation decoded chosen decision worst_nearest_m'.split()).to_csv(dest/'association.csv',index=False)
++    pd.DataFrame(audit,columns='plan first_draw draws tick observation decoded chosen decision worst_nearest_m'.split()).to_csv(dest/'association.csv',index=False)
+     dump(dest/'manifest.json',{str(p.relative_to(dest)):sha(p) for p in sorted(dest.rglob('*')) if p.is_file()})
+     print('Sealed',dest.name,sha(dest/'manifest.json'))
+ if __name__=='__main__':
+--- /dev/null
++++ b/delivery.py
+@@ -0,0 +1,154 @@
++"""Measure a serial host [local] per request. Simulate the downstream deadlines separately.
++Optical capture and transport clocks remain assumptions. All observations are synthetic.
++"""
++from paired import *
++from wire import Sink,make,encode,decode
++from dataclasses import replace
++from time import perf_counter_ns
++import json,re,datetime,platform
++from scipy.spatial.transform import Rotation
++from time import monotonic
++ORDER_SEED=520723
++def plans():
++    for mask in ('clear','mixed'):
++        for setting in ('tandem','fast','select'):
++            c=Experiment(mask+'-'+setting,mask=mask,budget='common',fast_optics=setting!='tandem',on_demand=setting=='select')
++            yield c,IDS
++            if setting in ('tandem','select'):
++                for d in IDS:yield replace(c,key=c.key+'-'+d),(d,)
++    for setting in ('tandem','select'):
++        for profile in ('first','second'):
++            yield Experiment(profile+'-'+setting,profile=profile,budget='common',fast_optics=setting=='select',on_demand=setting=='select'),IDS
++def sequence(c,enabled,data,g):
++    seq=[0];common=merged(g[A],g[B])
++    all_data=[]
++    for k in range(T):
++        live={d:visit(c.profile,d,k) for d in IDS if d in enabled and visit(c.profile,d,k)}
++        frames,_=batch(k,list(live),c,data,common,None,seq)
++        all_data.append((live,{d:data[d]['imu'][k] for d in live},[e for e,_ in frames]))
++    return all_data
++def message(d,k,live,disp,reason_override=None):
++    x=disp.active.get(d)
++    why='absent';p=q=o=None
++    if x is not None:
++        why=x.usable()
++        if x.last is not None:o=x.last*10000
++        if x.current is not None:
++            p=x.current.p[0];q=Rotation.from_matrix(x.current.r[0]).as_quat()
++            if x.current.tip_sd()[0]>.020 and why is None:why='uncertain'
++    return make(d,disp.generation[d],k-disp.first[d],k*10000,o,centre=p,q=q,
++                reason=reason_override or why,trigger=d in live,stroke=1)
++def run_config(c,sequence,rep,g):
++    disp=Dispatcher(c)
++    # A live parser is costed once at the nominal epoch. Queue and release decisions are reconstructed separately.
++    parser=Sink();reader=Sink()
++    prev=0;records=[];stream=[];costs=[];events=[]
++    h=hashlib.sha256()
++    for k,(live,imu,observations) in enumerate(sequence):
++        t=k*10000
++        start=perf_counter_ns()
++        new={d:v for d,v in live.items() if disp.generation[d]!=v}
++        for d,ep in new.items():parser.begin(d,ep,t)
++        disp.synchronize(k,live)
++        routed,drop,decisions=disp.receive(k,imu,observations)
++        # Change traversal order every other tick.
++        order=IDS if k%2 else IDS[::-1]
++        encoded={d:encode(message(d,k,live,disp)) for d in order}
++        for d,packet in encoded.items():
++            parser.receive(d,packet,t)
++            parser.view(d,t)
++        ns=perf_counter_ns()-start
++        duration=(ns+999)//1000
++        begin=max(t,prev);prev=begin+duration
++        wait=begin-t;finish=prev-t
++        deadline=t+10000;late=prev>deadline
++        for d,ep in new.items():reader.begin(d,ep,deadline)
++        for d,packet in encoded.items():
++            z=decode(packet);h.update(packet)
++            age=None if z['optical_us'] is None else int(t-z['optical_us'])
++            raw=z['status'];present=d in live
++            causal=raw!='unavailable'
++            if causal:
++                e=1000*norm(np.asarray(z['tip_m'])-g[d]['tip'][k])
++                p=1000*norm(np.asarray(z['centre_m'])-g[d]['p'][k])
++                ok_hit=z['valid']['wall']
++                w=1000*norm(np.asarray(z['wall_xz_m'])-g[d]['wall'][k]) if ok_hit else np.inf
++                correct=bool(p<=20 and e<=20 and w<=50)
++            else:e=p=w=None;correct=False
++            # A separate deadline guard emits explicit unavailable records instead of stale geometry.
++            # Assess at the fixed consumption epoch, preserving pose_us as the requested epoch.
++            too_old=causal and age+10000>(30000 if raw=='current' else 80000)
++            refused=(late or too_old) and present
++            sent=encode(message(d,k,live,disp,'late')) if refused else packet
++            action=reader.receive(d,sent,deadline)
++            observed=reader.view(d,deadline)
++            assert observed['device_id']==d and observed['visit']==z['visit']
++            assert observed['status']==('unavailable' if refused else raw)
++            use=observed['status']=='current'
++            assert not use or (age<=20000 and not late)
++            issued=observed['status']!='unavailable'
++            if rep==0:stream.append(sent)
++            horizon=10000+age if issued else None
++            records.append((rep,c.key,k,d,z['visit'],int(present),raw,observed['status'],age,horizon,
++               int(present and raw=='current'),int(raw=='current' and not too_old),int(use),int(issued),
++               int(issued and not correct),int(use and not correct),int(refused and too_old),int(refused and late),
++               int(action=='start'),p,e,w))
++        for e,decision in decisions:
++            events.append((rep,c.key,k,e.device,e.sensor,decision,(k-e.capture)*10,(prev-10000*e.capture)/1000))
++        costs.append((rep,c.key,k,len(live),len(decisions),ns/1e6,wait/1000,finish/1000,int(late)))
++    return records,costs,events,b''.join(stream),h.hexdigest()
++def quart(a):
++    return dict(zip(('p50','p95','p99','max'),np.quantile(a,[.50,.95,.99,1.],method='inverted_cdf')))
++def main(dest,repeats=4):
++    configs=list(plans());sig={};g={}
++    for d in IDS:sig[d],g[d]=samples(d,n=1)
++    series={c.key:sequence(c,enabled,sig,g) for c,enabled in configs}
++    test=configs[0][0];run_config(test,series[test.key][:120],-1,g)
++    rng=np.random.default_rng(ORDER_SEED);perms=[rng.permutation(len(configs)).tolist() for _ in range((repeats+1)//2)]
++    orders=[r for z in perms for r in (z,list(reversed(z)))][:repeats]
++    dump(dest/'assumptions.json',dict(started=datetime.datetime.now(datetime.timezone.utc).isoformat(),python=platform.python_version(),
++        draw=0,noise=ROOT_NOISE,order_seed=ORDER_SEED,orders=orders,scenarios=[dict(**asdict(c),enabled=ids) for c,ids in configs],
++        service='dispatcher, two histories if present, serialization, nominal validation of two messages. Exclude sensor, transport, scoring, guard and display. One serial worker.',
++        delivery='simulated guard at t+10ms. Current if still fresh, else unavailable. No interpolation to a display.',
++        fast_optics='Both optical services delivered after 10 ms. Nominal is 10/20 ms for the camera and 20 ms per sweep.',
++        selective='Ignore arriving ranges under optical age <=40 ms evaluated before ingestion. Same air traffic.'))
++    src=dest/'source';src.mkdir()
++    for p in [*Path(__file__).parent.glob('*.py'),ROOT/'src/common.py',ROOT/'src/sqrt_filter.py']:
++        shutil.copy(p,src/p.name)
++    start=monotonic();h={};rec=[];ticks=[];ev=[]
++    for rep,order in enumerate(orders):
++        for i in order:
++            c,_=configs[i]
++            r,b,a,wire,digest=run_config(c,series[c.key],rep,g)
++            rec.extend(r);ticks.extend(b);ev.extend(a)
++            if rep==0:
++                h[c.key]=digest
++                if c.key in ('clear-tandem','clear-select','mixed-select','first-select','second-select'):
++                    (dest/(c.key+'.jsonl.gz')).write_bytes(gzip.compress(wire,mtime=0))
++            assert h[c.key]==digest
++            print(rep,c.key,round(monotonic()-start,1),sum(x[-1] for x in b),flush=True)
++    dump(dest/'digests.json',h)
++    details=pd.DataFrame(rec,columns='repeat plan tick device_id visit present producer consumer age_us use_age_us current candidate delivered available wrong wrong_current old late starts centre_mm tip_mm wall_mm'.split())
++    ts=pd.DataFrame(ticks,columns='repeat plan tick devices decisions service_ms wait_ms finish_ms late'.split())
++    sensors=pd.DataFrame(ev,columns='repeat plan tick device_id source decision arrival_ms finish_ms'.split())
++    for name,frame in [('reader',details),('ticks',ts),('events',sensors)]:
++        frame.to_csv(dest/(name+'.csv.gz'),index=False,float_format='%.12g',compression={'method':'gzip','mtime':0})
++    totals=details.groupby(['plan','device_id'])['present current candidate delivered available wrong wrong_current old late starts'.split()].sum()
++    totals.to_csv(dest/'delivery.csv')
++    j=details.groupby(['plan','repeat','tick'])[['present','current','candidate','delivered','available']].min().groupby('plan').sum()
++    j.to_csv(dest/'joint.csv')
++    def summary(x,cols):
++        return {f'{p}_{col}':v for col in cols for p,v in quart(x[col]).items()}
++    rows=[]
++    for key,x in ts.groupby('plan'):
++        assert len(x)==T*repeats
++        rows.append(dict(plan=key,requests=len(x),late=x.late.sum(),**summary(x,['service_ms','wait_ms','finish_ms'])))
++    pd.DataFrame(rows).to_csv(dest/'latency.csv',index=False,float_format='%.12g')
++    pd.DataFrame([dict(plan=k,source=s,decision=a,n=len(x),**summary(x,['arrival_ms','finish_ms']))
++       for (k,s,a),x in sensors.groupby(['plan','source','decision'])]).to_csv(dest/'packet-cost.csv',index=False,float_format='%.12g')
++    dump(dest/'manifest.json',{str(p.relative_to(dest)):sha(p) for p in sorted(dest.rglob('*')) if p.is_file()})
++    print('Sealed',dest.name,sha(dest/'manifest.json'))
++if __name__=='__main__':
++    key=sys.argv[1];assert re.fullmatch('DT-[a-zA-Z0-9-]+',key)
++    dest=ROOT/'runs'/key;dest.mkdir(exist_ok=False,parents=True)
++    main(dest)
+--- a/room.py
++++ b/room.py
+@@ -95,6 +95,8 @@
+     physical_overlap:bool=False
+     reverse:bool=False
+     segment:int=0
++    fast_optics:bool=False
++    on_demand:bool=False
+ def radio_slots(path,label,segment):
+     # Timestamps from the same two sources, rebased to one epoch, unused third-platform capacity left unused.
+     # Only the scalar observation schedule is transferred. Map six station identifiers to room positions.
+--- /dev/null
++++ b/statistics_pairs.py
+@@ -0,0 +1,65 @@
++"""Matched comparisons. One independent noise draw is the unit, never a 10 ms tick."""
++from pathlib import Path
++import sys,json,hashlib
++import numpy as np
++import pandas as pd
++SEED=220945
++def paired(peak,ref,rng):
++    z=np.column_stack((peak,ref))
++    index=rng.integers(len(z),size=(5000,len(z)))
++    diff=z[:,0]-z[:,1]
++    lower,upper=np.quantile(np.median(diff[index],axis=1),[.025,.975])
++    return dict(n=len(diff),median_mm=np.median(peak),worst_mm=np.max(peak),
++        paired_change_mm=np.median(diff),lower_mm=lower,upper_mm=upper,
++        improves=(diff<0).sum(),passes=(z[:,0]<=20).sum())
++def analyse(main,cross,out):
++    rng=np.random.default_rng(SEED)
++    a=pd.read_csv(main/'per-draw.csv');x=pd.read_csv(cross/'per-draw.csv')
++    b=pd.read_csv(main/'recovery.csv')
++    rec=[];diags=[]
++    for label,df in [('DP',a),('DC',x)]:
++        for (k,d),q in df.groupby(['plan','device_id']):
++            if len(q)==1:continue
++            row=dict(batch=label,plan=k,device_id=d,n=len(q),**{t:q[t].sum() for t in
++             ['present','current','predicted','unavailable','issued','wrong_issued','wrong_current','tip_bad','centre_bad']})
++            for name in ('tip_mm','centre_mm','angle_deg','axis_deg','wall_mm'):
++                z=q['issued_max_'+name]
++                row[f'median_peak_{name}']=z.median()
++                row[f'max_{name}']=z.max()
++            row['draws_wrong']=(q.wrong_issued>0).sum()
++            row['draws_bad_tip']=(q.tip_bad>0).sum()
++            diag=q.gap_max_tip_mm
++            row['draws_complete_gap']=int((q.gap_evaluable==200).sum())
++            row['diagnostic_median_mm']=diag.median()
++            row['diagnostic_max_mm']=diag.max()
++            rec.append(row)
++    for device,allcase in a.groupby('device_id'):
++        m=allcase.pivot(index='draw',columns='plan',values='gap_max_tip_mm')
++        assert len(m)==32
++        for key in ['mixed-enough','mixed-common','mixed-bias','mixed-bias_open','mixed-off']:
++            diags.append(dict(plan=key,device_id=device,**paired(m[key].values,m['mixed-off'].values,rng)))
++        for label in ('one','two','cir'):
++            group=m[[f'transfer-{label}-{i}' for i in range(8)]]
++            row=dict(plan='transfer-'+label,device_id=device,**paired(group.median(axis=1).values,m['mixed-off'].values,rng))
++            row.update(min_window=group.median().min(),max_window=group.median().max(),worst_any_mm=group.values.max())
++            diags.append(row)
++    returns=[]
++    for (case,d,visit,first),g in b.groupby(['plan','device_id','visit','start_ms']):
++        row=dict(plan=case,device_id=d,visit=visit,return_ms=first,n=len(g),duration_ms=g.duration_ms.iloc[0])
++        for key in ['first_current_ms','first_good_ms','five_confirmed_ms']:
++            z=g[key].dropna()
++            row[key+'_missing']=len(g)-len(z)
++            row[key+'_p50']=np.median(z) if len(z) else np.nan
++            row[key+'_p95']=np.quantile(z,.95,method='inverted_cdf') if len(z) else np.nan
++        row['later_wrong']=g.later_bad.sum()
++        row['draws_later_wrong']=int(sum(g.later_bad>0))
++        returns.append(row)
++    for name,rows in [('limits',rec),('ablation',diags),('return-time',returns)]:
++        pd.DataFrame(rows).to_csv(out/(name+'.csv'),index=False,float_format='%.12g')
++    print('Paired per-device groups',len(rec),len(diags),len(returns))
++if __name__=='__main__':
++    a,c,b=map(Path,sys.argv[1:])
++    b.mkdir(exist_ok=False,parents=True)
++    analyse(a,c,b)
++    (b/'config.json').write_text(json.dumps(dict(dp=a.name,dc=c.name,seed=SEED,n=5000,
++       statistic='Median within-draw difference. Schedule transfer first takes the median over eight windows per draw. No resampling of ticks or of windows.'),indent=2))
+--- a/tracker.py
++++ b/tracker.py
+@@ -48,12 +48,12 @@
+             drops.append((e.key,'unregistered'));continue
+         ep=active[d]
+         # A camera is already on the master clock. Radio and sweep sensors have per-visit clocks.
+-        if e.sensor=='camera':stamp=e.tick*10000;t=e.tick;delay=1+(IDS.index(d) if cfg.budget=='common' else 0)
++        if e.sensor=='camera':stamp=e.tick*10000;t=e.tick;delay=1+(IDS.index(d) if cfg.budget=='common' and not cfg.fast_optics else 0)
+         else:
+             b,a=local_clock(d,ep);stamp=round(b+e.tick*10000*a)
+             slope=(round(b+a*1_000_000)-b)/1_000_000
+             t=round((stamp-b)/slope/10000)
+-            delay=2 if e.sensor=='sweep' else [7,4,9,3,5,8,5][(t+2*e.anchor)%7]
++            delay=(1 if cfg.fast_optics else 2) if e.sensor=='sweep' else [7,4,9,3,5,8,5][(t+2*e.anchor)%7]
+         rows.append((e.tick+delay,Routed(e.sensor,t,stamp,ep,d,e.key,e.value,e.anchor)))
+     return rows,drops
+ class Track:
+@@ -135,6 +135,10 @@
+         # Preserve the capture binding even when an instrument has left and another has appeared.
+         for x in self.history.pop(k,[]):
+             if x.device not in self.active:verdict.append((x,'absent'))
++            elif (self.cfg.on_demand and x.sensor=='range' and self.active[x.device].visit==x.visit
++                  and self.active[x.device].last is not None and k-self.active[x.device].last<=4):
++                # Before processing this tick: a recent accepted optical capture already constrains position.
++                verdict.append((x,'recent_optics'))
+             else:now[x.device].append(x)
+         for d,x in self.active.items():
+             v,m=x.ingest(k,imu[d],now[d])

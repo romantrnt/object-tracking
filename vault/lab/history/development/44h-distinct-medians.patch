@@ -1,0 +1,98 @@
+--- a/docs/boundaries.txt
++++ b/docs/boundaries.txt
+@@ -1,7 +1,7 @@
+ Two motions, one record|Два движения, одна запись|两种运动，同一组读数
+ One radio tag moves in a straight line. The body may turn left or right. Both motions give the same ranges, angular readings and specific force. Which wall point should we draw?|Радиометка движется по прямой. Корпус может поворачивать влево или вправо. Дальности, показания гироскопа и удельная сила совпадают. Где рисовать точку на стене?|一枚无线标签沿直线运动，物体可以左转，也可以右转。两种运动的测距、陀螺仪读数和比力完全相同。该在墙上哪一点落笔？
+ How can the IMU agree?|Почему совпадают показания IMU?|为何惯性读数相同？
+-Let s be the tag position and r its body offset. Put the IMU at p = s − Rr. For opposite constant yaw rates ±ω, a constant gyro bias cancels each rate. Both accelerometers read ω²r − g in body axes. With an 80 mm offset and 0.5°/s, the initial velocities of the IMU differ by 1.40 mm/s. Set the offset to zero to remove this difference.|Пусть s — положение метки, r — её смещение в корпусе. Центр IMU находится в p = s − Rr. Два постоянных смещения гироскопа компенсируют противоположные скорости ±ω. Оба акселерометра в осях корпуса показывают ω²r − g. При плече 80 мм и 0,5°/с начальные скорости IMU различаются на 1,40 мм/с. При нулевом плече они совпадают.|设 s 为标签位置，r 为其在机体内的偏移。令惯性单元位于 p = s − Rr。两种相反的恒定偏航角速度 ±ω 分别被恒定陀螺仪偏置抵消。两个加速度计在机体系中都读出 ω²r − g。偏移 80 毫米、转速 0.5°/秒时，两个惯性单元的初速度相差 1.40 毫米/秒。偏移为零时，初速度相同。
++Let s be the tag position and r its body offset. Put the IMU at p = s − Rr. For opposite constant yaw rates ±ω, a constant gyro bias cancels each rate. In body axes each reads ω²r − g for this horizontal offset. With an 80 mm offset and 0.5°/s, the initial velocities of the IMU differ by 1.40 mm/s. Set the offset to zero to remove this difference.|Пусть s — положение метки, r — её смещение в корпусе. Центр IMU находится в p = s − Rr. Два постоянных смещения гироскопа компенсируют противоположные скорости ±ω. Оба акселерометра в осях корпуса показывают ω²r − g. При плече 80 мм и 0,5°/с начальные скорости IMU различаются на 1,40 мм/с. При нулевом плече они совпадают.|设 s 为标签位置，r 为其在机体内的偏移。令惯性单元位于 p = s − Rr。两种相反的恒定偏航角速度 ±ω 分别被恒定陀螺仪偏置抵消。两个加速度计在机体系中都读出 ω²r − g。偏移 80 毫米、转速 0.5°/秒时，两个惯性单元的初速度相差 1.40 毫米/秒。偏移为零时，初速度相同。
+ What must fail?|Что нельзя гарантировать?|什么无法保证？
+ After 2 s at 0.5°/s the two tips are 9.08 mm apart with the tag 80 mm behind the IMU. The wall hits differ by 174.55 mm. Any one answer misses at least one possible hit by 87.27 mm or more. This constructed motion leaves initial velocity and gyro bias uncertain. A known bias or a second direction measurement changes the problem.|За 2 с при 0,5°/с и метке в 80 мм позади IMU кончики расходятся на 9,08 мм, а точки на стене — на 174,55 мм. Для любого ответа хотя бы в одном случае промах составит не менее 87,27 мм. В этом примере начальная скорость и смещение гироскопа известны неточно. Измерение направления или точное знание смещения меняет задачу.|角速度为 0.5°/秒，标签在惯性单元后方 80 毫米时，2 秒后两个尖端相距 9.08 毫米，墙面落点相距 174.55 毫米。任何单一答案至少在一种情况下会偏离 87.27 毫米或更多。本例允许初速度和陀螺仪偏置存在不确定性。已知偏置或独立的方向测量会改变条件。
+ 
+@@ -76,11 +76,11 @@
+ Aura reported medians of 5.5 mm after filtering and 0.8° at arm’s reach in headset coordinates. Reference position selected the regression region. Roetenberg and colleagues measured body segments relative to a moving source. These results motivate a local link. The comparison here uses one optional block and no headset.|В Aura медианы составили 5,5 мм после фильтрации и 0,8° в системе шлема в пределах досягаемости руки. Область регрессии выбирали по эталонной позиции. В работе Roetenberg и соавторов отслеживали сегменты тела относительно движущегося источника. Здесь рассматривается один дополнительный блок без шлема.|Aura 在手臂可及范围内，以头显为参考，报告滤波后位置误差中位数 5.5 毫米、姿态误差中位数 0.8°。回归区域由参考位置选择。Roetenberg 等人测量了肢体相对移动源的位姿。这里的对照只增加一个可穿戴模块，无需头显。
+ 
+ What does one block add?|Что даёт один блок?|增加一个模块有何作用？
+-Direct optics disappear for two seconds. The IMU and radio remain. Compare an extra direct sightline with an indirect observation through a block that stays visible to the room. The curves show medians at each time in 64 paired simulations.|На две секунды пропадает прямая оптическая связь. Инерциальные датчики и радио работают. Сравните дополнительный прямой обзор с наблюдением через блок, который виден из комнаты. На графике медианы в каждый момент для 64 парных симуляций.|物体的直接光学观测中断两秒，惯性与无线电观测仍在。对比新增直视路径和经由仍可见模块的间接路径。曲线给出 64 组配对模拟在各时刻的中位数。
++Direct optics disappear for two seconds. The IMU and radio remain. Compare an extra direct sightline with an indirect observation through a block that stays visible to the room. Each case uses the same 64 motion and noise records.|На две секунды пропадает прямая оптическая связь. Инерциальные датчики и радио работают. Сравните дополнительный прямой обзор с наблюдением через блок, который виден из комнаты. Варианты проверяются на одних и тех же 64 записях движения и шума.|物体的直接光学观测中断两秒，惯性与无线电观测仍在。对比新增直视路径和经由仍可见模块的间接路径。各方案使用相同的 64 组运动与噪声记录。
+ Does a better direction fix the tip?|Исправляет ли угол положение кончика?|方向变准，尖端也准吗？
+ Adding attitude alone moves the median peak direction error from 0.200° to 0.173°. Median peak tip error falls from 32.56 to 31.96 mm. The full block pose reaches 7.78 mm, a surviving direct pose 5.59 mm. The latter needs another sightline. The block needs two synchronized poses, a mount calibration and a power supply.|Поправка ориентации снижает медиану пиков ошибки направления с 0,200° до 0,173°. Для кончика улучшение с 32,56 до 31,96 мм. С полной позой через блок получаем 7,78 мм, при дополнительном прямом обзоре — 5,59 мм. Первый путь требует двух синхронных поз, калибровки крепления и питания, второй — свободной линии обзора.|仅增加姿态观测，方向误差峰值的中位数从 0.200° 降至 0.173°，尖端从 32.56 降至 31.96 毫米。经模块获得完整位姿时为 7.78 毫米，新增直视路径为 5.59 毫米。后者需要额外视线，而模块需要两份同步位姿、安装标定和供电。
+ What can reverse the gain?|Когда выигрыш исчезает?|什么会让收益逆转？
+-A 0.5° mounting error raises the median peak wall miss to 51.98 mm for attitude updates alone. With correct calibration, the paired wall change is −4.15 mm, with a 95% bootstrap interval of −6.11 to −3.13 mm. The corrected angular-rate RMS barely changes. These noise levels are design choices for a single trajectory.|При ошибке крепления 0,5° и поправке лишь ориентации медиана пиков промаха на стене растёт до 51,98 мм. При точной калибровке медиана парных изменений равна −4,15 мм, 95%-й бутстреп-интервал от −6,11 до −3,13 мм. Среднеквадратическая ошибка угловой скорости меняется мало. Шум задан для одной траектории.|仅更新姿态时，0.5° 的安装偏差会使墙面误差峰值的中位数增至 51.98 毫米。标定正确时，墙面峰值配对差的中位数为 −4.15 毫米，95% 自助法区间为 −6.11 至 −3.13 毫米。校正角速度的均方根误差几乎不变。噪声为单条轨迹设定的模拟参数。
++A 0.5° mounting error raises the median peak wall miss to 51.98 mm for attitude updates alone. With correct calibration, the paired wall change is −4.15 mm, with a 95% bootstrap interval of −6.11 to −3.13 mm. The corrected angular-rate error RMS barely changes. These noise levels are design choices for a single trajectory.|При ошибке крепления 0,5° и поправке лишь ориентации медиана пиков промаха на стене растёт до 51,98 мм. При точной калибровке медиана парных изменений равна −4,15 мм, 95%-й бутстреп-интервал от −6,11 до −3,13 мм. Среднеквадратическая ошибка угловой скорости меняется мало. Шум задан для одной траектории.|仅更新姿态时，0.5° 的安装偏差会使墙面误差峰值的中位数增至 51.98 毫米。标定正确时，墙面峰值配对差的中位数为 −4.15 毫米，95% 自助法区间为 −6.11 至 −3.13 毫米。校正角速度的均方根误差几乎不变。噪声为单条轨迹设定的模拟参数。
+ 
+ Two gyroscopes under cover|Два гироскопа за преградой|遮挡下的两个陀螺仪
+ The block loses its room view too. The object still has radio ranges. Both gyroscopes propagate the last orientations. A local link measures relative rotation at 25 Hz. How much can we trust the block’s last room pose?|Оба устройства скрыты от камер. До объекта всё ещё измеряют расстояния по радио. Два гироскопа отслеживают вращение. Относительный угол приходит 25 раз в секунду. Насколько точна начальная привязка?|模块也失去光学定位。物体仍有无线电测距。两个陀螺仪从上次姿态继续积分，局部链路以 25 赫兹测量相对旋转。上次确定的模块姿态有多可靠？
+--- a/docs/proof_plates.py
++++ b/docs/proof_plates.py
+@@ -89,7 +89,8 @@
+     line([(a,364), (x0,237)], color, 1.6)
+     dot(x0, 237, color, 3.6)
+     dot(a+s*q['tip_mm']/2, 364-127*.26*cos(radians(1))/5, color, 2.5)
+-line([(a,364), (a,237)], grey, .8, [3,3])
++line([(a,364), (a,296)], grey, .8, [3,3])
++line([(a,277), (a,237)], grey, .8, [3,3])
+ ct(a, 290, '5 '+A('m', 'м', '米'), 10.5, mut)
+ dot(a, 364, V, 4.5, True)
+ ct(a, 385, 'UWB', 11.4, V, 'b')
+@@ -365,7 +366,7 @@
+ bridgeQ=dataQ['bridge']
+ labels=[A('Room + radio','Комната и радио','房间与无线电'),
+         A('Direct pose','Прямая поза','直视位姿'),
+-        A('Block pose','Поза через блок','模块位姿'),
++        A('Pose via block','Поза через блок','经模块的位姿'),
+         A('Position only','Только позиция','仅位置'),
+         A('Attitude only','Только ориентация','仅姿态'),
+         A('Attitude with slip','Поворот крепления','姿态含安装偏差')]
+@@ -393,7 +394,7 @@
+ 
+ # 69. Compare the same block with a tight, loose and underestimated prior.
+ startQ(12)
+-for i,(m,top,lab) in enumerate([(4,75,wallQ+' ('+unitQ+')'),(5,.30,A('Gyro bias','Смещение гироскопа','陀螺仪偏置')+' (°/'+secQ+')')]):
++for i,(m,top,lab) in enumerate([(4,75,wallQ+' ('+unitQ+')'),(5,.30,A('Gyro bias error','Ошибка смещения гироскопа','陀螺仪偏置误差')+' (°/'+secQ+')')]):
+     x0=74+261*i
+     xq,yq=chartQ(x0,x0+204,212,355,top,[0,25,50,75] if i==0 else [0,.1,.2,.3],
+                 [(j/199,dec(j/100,2)) for j in [0,50,100,150,199]],lab)
+--- a/docs/subset.py
++++ b/docs/subset.py
+@@ -14,14 +14,13 @@
+ source = Path(sys.argv[1])
+ assert hashlib.sha256(source.read_bytes()).hexdigest() == '050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9'
+ target = Path('fonts/SC.ttf')
+-old = TTFont(target)
++old = TTFont(Path(sys.argv[2]) if len(sys.argv) > 2 else target)
+ codes = set(old.getBestCmap())
+ extra = ''.join(s.split('|')[2] for s in Path('docs/boundaries.txt').read_text().splitlines() if s)
+ # Include diagram and caption vocabulary, never an arbitrary set of other fonts.
+ for name in ['docs/proof_plates.py', 'web/evidence.js', 'evidence.py', 'docs/report.py']:
+     if Path(name).exists():
+         extra += ''.join(c for c in Path(name).read_text() if '\u3400' <= c <= '\u9fff')
+-extra += '向量射线三角形一致性相关方法纸面平移墙峰值路径标定电接收位置协方差截尾拒绝有用到达延迟求和测量标称误差共享独立样本毫米角度秒偏置触发器中位数视角频率法线光轴并行允许中断次数标签恢复头显握持滤波后频次真实值最大请求保留移动参考对象自身方向额外同步全局姿态统计实际场景来源示意图视线运动对照原始精度旋转陀螺仪设备下载研究数据校正可信时间钟表光学已核验初始间隔不确定性查询帧零时长模拟无偏移共用副本确认输出方法对比模块落点插入频预算射线返回增益有效入射准则状态近似基站通过滤除不足试验登记为里程计可用改动样例先验强弱初始条件可穿戴遮挡后松紧符号角速度姿态后果窄过度自信六自由度轴边界差分同步定时跟踪计算范围修正观测照片控制接近断开最远距离组内数值子集较紧双路间隔分布硬件参考时刻估计开源全程符合限制已知个数总共具有小于没有每个'
+ extra += '°±λδθσω²≥≤×−Δ· →'
+ new = codes | set(map(ord, extra))
+ font = TTFont(source, recalcTimestamp=False)
+--- a/web/evidence.js
++++ b/web/evidence.js
+@@ -359,7 +359,7 @@
+   const lim=Math.max(...a.series.map(m=>m[k]),...b.series.map(m=>m[k]))*1.1;
+   const x=j=>left+(right-left)*j/199,y=v=>base-(base-top)*v/lim;
+   const colour=key==='optimistic'||key.includes('slip')||key==='pose_shift'||key==='pose_skew'?R:B;
+-  label(tr('Median error|Медиана ошибки|误差中位数')+'   ·   '+$(field).selectedOptions[0].textContent+' ('+units+')',w/2,17);
++  label(tr('Pointwise median|Медиана в момент t|各时刻中位数')+'   ·   '+$(field).selectedOptions[0].textContent+' ('+units+')',w/2,17);
+   for(let j=0;j<=4;j++){
+    const v=j*lim/4;
+    line([[left,y(v)],[right,y(v)]],grid,.8);
+@@ -369,11 +369,11 @@
+   }
+   line(a.series.map((row,j)=>[x(j),y(row[k])]),violet(),1.6,[4,3]);
+   line(b.series.map((row,j)=>[x(j),y(row[k])]),colour,1.8);
+-  label(tr('Time in gap (s)|С начала перерыва (с)|中断后时间（秒）'),w*.5,base+39,D,14);
++  label(tr('Time since loss (s)|С начала перерыва (с)|中断后时间（秒）'),w*.5,base+39,D,14);
+   label(tr('Room + UWB|Комната + UWB|房间 + UWB'),3,h-10,violet(),14,'left',w*.4);
+   label($(coast?'priorB':'aidQ').selectedOptions[0].textContent,w-3,h-10,colour,14,'right',w*.56);
+   const title=k===5?tr('Final bias error|Ошибка смещения в конце|末次偏置误差'):
+-    k===6?tr('Rate RMS error|Среднеквадратическая ошибка скорости|角速度均方根误差'):tr('Median of peaks|Медиана пиков|峰值中位数');
++    k===6?tr('Rate RMS error|СКО угловой скорости|角速度均方根误差'):tr('Median of peaks|Медиана пиков|峰值中位数');
+   const difference=tr('Paired wall change|Парное изменение на стене|墙面配对变化')+' '+mm(s.wall_delta)+
+     '   [ '+num(s.wall_lo)+' … '+num(s.wall_hi)+' ]';
+   const extra=coast?'NEES '+num(s.nees):tr('Tip passes|Кончик в допуске|尖端达标')+' '+s.tip20+'/64';

@@ -1,0 +1,65 @@
+{
+  "rule": "Lowest training median RMS second difference subject to no larger training median P95 than the unsmoothed prediction. Exclude the display pad and hold from selection.",
+  "selected": [
+    "extrapolate",
+    17
+  ],
+  "weights": [
+    0.3436532507739939,
+    0.18292053663570582,
+    0.04721362229102235,
+    -0.06346749226006158,
+    -0.14912280701754355,
+    -0.2097523219814241,
+    -0.24535603715170276,
+    -0.2559339525283798,
+    -0.2414860681114553,
+    -0.20201238390092882,
+    -0.1375128998968012,
+    -0.047987616099071026,
+    0.06656346749226001,
+    0.20614035087719287,
+    0.37074303405572745,
+    0.5603715170278636,
+    0.7750257997936021
+  ],
+  "training_limit_mm": 16.40550621886338,
+  "comparisons": [
+    {
+      "series": "bias",
+      "split": "diagnostic",
+      "p95_better": 0,
+      "smoother": 32,
+      "size": 32
+    },
+    {
+      "series": "faster",
+      "split": "challenge",
+      "p95_better": 15,
+      "smoother": 32,
+      "size": 32
+    },
+    {
+      "series": "radio",
+      "split": "diagnostic",
+      "p95_better": 12,
+      "smoother": 32,
+      "size": 32
+    },
+    {
+      "series": "reference",
+      "split": "test",
+      "p95_better": 16,
+      "smoother": 16,
+      "size": 16
+    },
+    {
+      "series": "reference",
+      "split": "train",
+      "p95_better": 12,
+      "smoother": 16,
+      "size": 16
+    }
+  ],
+  "score": "Visible studies from 500 through 4200 ms. Radio and bias score only 1500 through 3490 ms, irrespective of permission to draw."
+}

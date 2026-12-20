@@ -1,0 +1,24 @@
+Executing 00-Index
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+00-Index [1] 6240
+Executing 18-Returns
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+18-Returns [1, 2, 3] 301003
+Installed 00-Index.ipynb 17ebeea7cf8b
+Installed 01-Blackout.ipynb 77245216cedb
+Installed 02-Geometry.ipynb c6d2c023e78e
+Installed 03-Square-root.ipynb f67853711277
+Installed 04-Late-packets.ipynb dccc58094951
+Installed 05-Bias.ipynb 2830a65d6358
+Installed 06-Mechanics.ipynb 68f25431f2f6
+Installed 07-Centroids.ipynb 189fd3e4f20a
+Installed 08-Calibration.ipynb c2b1f7b781b5
+Installed 09-Transfer.ipynb d46cbe3826f5
+Installed 10-MCAP.ipynb 0af0aa177b39
+Installed 11-Field-check.ipynb acbae8c54105
+Installed 12-Surface.ipynb 6844e7a73294
+Installed 13-Grip.ipynb 29c71288ace0
+Installed 14-Sweeps.ipynb 34dbc9a8694d
+Installed 15-Display.ipynb 8790bde7be47
+Installed 16-Diversity.ipynb 0be88fca53a1
+Installed 18-Returns.ipynb e9ac04fd623f

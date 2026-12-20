@@ -1,0 +1,54 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1470,7 +1470,12 @@
+       ],
+       [
+         8,
+-        "GOM Inspect Pro",
++        [
++          54,
++          330.7,
++          192,
++          338.9
++        ],
+         "§3.2, Fig. 6",
+         "The authors qualified the divots with optical metrology. A tip lever and measured fixture deserve different uncertainty terms."
+       ],
+@@ -1482,19 +1487,34 @@
+       ],
+       [
+         9,
+-        "right-hand rule",
++        [
++          38,
++          533.3,
++          243,
++          541.5
++        ],
+         "§3.3, Fig. 8b and Eq. 2",
+         "The printed y = x cross z has the opposite sign from the figure and Algorithm 2. Use y = z cross x. Check determinant, target sign and distance separately."
+       ],
+       [
+         10,
+-        "dynamic",
++        [
++          50,
++          139.3,
++          288,
++          147.8
++        ],
+         "§3.4, Eqs. 9–15",
+         "Distance is a norm. Use the sample SD with the mean contribution divided by sqrt(3), calibration and resolution. Static placement does not establish dynamic performance."
+       ],
+       [
+         11,
+-        "smallest point-to-line distance",
++        [
++          120,
++          676.8,
++          228,
++          684.8
++        ],
+         "§3.5 and Algorithm 1",
+         "The stereo system pairs fluorescent blobs and tests tool permutations. This is a different acquisition and association pipeline from the planar marker on the other system."
+       ],

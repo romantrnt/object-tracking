@@ -1,0 +1,16 @@
+{
+  "seed": 671135,
+  "camera_seed": 440719,
+  "fault_s": [
+    2.0,
+    3.0
+  ],
+  "last_exclusive": true,
+  "minimum": 4,
+  "comparison": "Identical single-view pixels at 100 Hz. VVS from previous returned pose or SQPnP on fallback. SQPnP also used for the cold control.",
+  "pairs": "One uniform or closest visible image pair at every eligible fault slot. Pair may change with time. No pixel jitter added here.",
+  "post": "Positive marker depths with optional RMS under 3 or 0.55 px. No feedback to priors.",
+  "version": "5.1.0",
+  "source": "https://github.com/Jcparkyn/dpoint/blob/a108c19b9b240c1531b2d30ed47ba18bc604862e/python/app/marker_tracker.py#L150-L194",
+  "limits": "LED centroids from synthetic rail. No original fiducial corners, detector, rolling shutter, application, fusion or timing."
+}

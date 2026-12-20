@@ -1,0 +1,14 @@
+extract empty
+Traceback (most recent call last):
+  File "vault/lab/src/passive_alarm.py", line 106, in <module>
+    if __name__=='__main__':run(sys.argv[1:])
+                            ~~~^^^^^^^^^^^^^^
+  File "vault/lab/src/passive_alarm.py", line 94, in run
+    allrows.append(extract(key,v))
+                   ~~~~~~~^^^^^^^
+  File "vault/lab/src/passive_alarm.py", line 6, in extract
+    f=table_for(key)
+  File "vault/lab/src/passive.py", line 24, in table_for
+    assert f.used.all() and (np.diff(f.t)>0).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

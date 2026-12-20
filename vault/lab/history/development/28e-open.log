@@ -1,0 +1,19 @@
+/usr/bin/xdg-open obsidian://open\?vault=Object%20Tracking%20R%26D\&file=Start%20Here 
+/usr/bin/xdg-open obsidian://open\?vault=Object%20Tracking%20R%26D\&file=Lab%20Notebook 
+/usr/bin/xdg-open obsidian://open\?vault=Object%20Tracking%20R%26D\&file=Research%20map 
+/usr/bin/xdg-open obsidian://open\?vault=Object%20Tracking%20R%26D\&file=Research%20map 
+/usr/bin/xdg-open pinned-rebuild/dist/index.html\?lang=en\&moment=radio#fusion 
+lab-environment/.research/bin/jupyter-lab --ip=127.0.0.1 --ServerApp.allow_remote_access=False --notebook-dir=lab-environment/notebooks --LabApp.default_url=/lab/tree/Object%20Tracking%20R%26D/00-Index.ipynb 
+lab-environment/.research/bin/jupyter-lab --ip=127.0.0.1 --ServerApp.allow_remote_access=False --notebook-dir=lab-environment/notebooks --LabApp.default_url=/lab/tree/Object%20Tracking%20R%26D/01-Blackout.ipynb 
+lab-environment/.research/bin/jupyter-lab --ip=127.0.0.1 --ServerApp.allow_remote_access=False --notebook-dir=lab-environment/notebooks --LabApp.default_url=/lab/tree/Object%20Tracking%20R%26D/14-Sweeps.ipynb 
+lab-environment/.research/bin/jupyter-lab --ip=127.0.0.1 --ServerApp.allow_remote_access=False --notebook-dir=lab-environment/notebooks --LabApp.default_url=/lab/tree/Object%20Tracking%20R%26D/15-Display.ipynb 
+lab-environment/.research/bin/mujoco-studio --gfx web --private --port 0 --model vault/lab/runs/dev/mujoco/pivot.xml 
+lab-environment/.research/bin/mujoco-studio --gfx web --private --port 0 --model vault/lab/runs/dev/mujoco/rail.xml 
+lab-environment/.research/bin/mujoco-studio --gfx web --private --port 0 --model vault/lab/runs/dev/mujoco/cradle.xml 
+lab-environment/.research/bin/rerun --port auto --bind 127.0.0.1 vault/lab/runs/dev/rerun/four-streams.rrd 
+lab-environment/.research/bin/rerun --port auto --bind 127.0.0.1 vault/lab/runs/dev/rerun/fixed-gain.rrd 
+lab-environment/.research/bin/rerun --port auto --bind 127.0.0.1 vault/lab/runs/dev/rerun/pivot.rrd 
+lab-environment/.research/bin/rerun --port auto --bind 127.0.0.1 vault/lab/runs/dev/rerun/cradle.rrd 
+lab-environment/.research/bin/rerun --port auto --bind 127.0.0.1 vault/lab/runs/dev/rerun/centroids.rrd 
+lab-environment/.research/bin/python tools/protocol.py verify 
+/usr/bin/xdg-open vault/lab/runs/dev

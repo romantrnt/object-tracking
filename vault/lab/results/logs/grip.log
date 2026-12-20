@@ -1,0 +1,6 @@
+4 free 2 3 of 65 positions with >=3 37 always 19 sometimes 18 never 28
+Paired exposures 39065 usable 16009 below limits 16009 8486
+{'installed': 4.0, 'center_pct': 75.0, 'free': 3.0, 'mask': 7.0, 'pose': 255.0, 'wall': 255.0, 'p95_tip_mm': 4.184611624295404, 'p95_wall_mm': 79.30862223505214, 'tip_20': 255.0, 'wall_20': 54.0}
+8 free 4 6 of 65 positions with >=3 65 always 65 sometimes 0 never 0
+Paired exposures 39065 usable 39065 below limits 39065 10580
+{'installed': 8.0, 'center_pct': 69.0, 'free': 4.0, 'mask': 51.0, 'pose': 601.0, 'wall': 601.0, 'p95_tip_mm': 9.834337532590784, 'p95_wall_mm': 192.97055975191267, 'tip_20': 601.0, 'wall_20': 33.0}

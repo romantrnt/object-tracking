@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "vault/lab/development/paired/image_chain.py", line 246, in <module>
+    if '--workers' in sys.argv:main([sys.argv[1]],sys.argv[2],'--probe' in sys.argv,True)
+                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/paired/image_chain.py", line 216, in main
+    z=simulate(cfg,p.devices,raw,g,export=True,frontend=ingress)
+  File "vault/lab/development/paired/paired.py", line 41, in simulate
+    if frontend is not None:exposures=frontend(k,exposures,dict(live))
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/paired/image_chain.py", line 103, in __call__
+    work=self.input.cost[case,p.method,k][mode]
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: ('room', 'photo', 6)

@@ -1,0 +1,16 @@
+    Finished `release` profile [optimized] target(s) in 0.01s
+20 20 1152331
+node:fs:627
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/proc/1128013/fd/pipe:[6176213]'
+    at Object.readFileSync (node:fs:627:20)
+    at node:internal/main/check_syntax:36:21 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/proc/1128013/fd/pipe:[6176213]'
+}
+
+Node.js v26.15.0

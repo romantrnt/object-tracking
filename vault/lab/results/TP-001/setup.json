@@ -1,0 +1,12 @@
+{
+ "catalog": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf",
+ "data": "https://doi.org/10.17632/jxww2xj2dr.2",
+ "error": "measured minus qualified in right-handed frame",
+ "numpy": "2.5.5",
+ "python": "3.13.16",
+ "reference": "Tables 4-5, A7-A14",
+ "run": "literal functions plus independent orthogonal frame",
+ "scipy": "1.18.1",
+ "start": "2026-12-20T13:01:44+00:00",
+ "units": "mm"
+}

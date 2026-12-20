@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "vault/lab/tools/print_review.py", line 50, in <module>
+    assert 57 in targets and 67 in targets
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,13 @@
+{
+  "doi": "10.17632/zycty7ksky.1",
+  "sha256": "0065711b4729c107cf6a33a7766df2b8d6069f61bd8154bb8822cc839e74bd0d",
+  "source": "Dubal and Vispute (2026), CC BY 4.0. Re-windowed, no receiver identifiers exported.",
+  "seed": 12701,
+  "session_lengths_s": [
+    491.94,
+    491.908,
+    12.96
+  ],
+  "units": "Host elapsed seconds. All local timestamps zero. Mixed or ambiguous windows held from scoring, no imputation.",
+  "decision": "All complete nonoverlapping seconds, at least 8 packets, max host gap 250 ms. A binary occupancy prediction pools the last two predicted classes."
+}

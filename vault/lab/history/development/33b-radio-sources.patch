@@ -1,0 +1,155 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -29,5 +29,152 @@
+         "The numerical example concerns satellite pseudoranges. Its performance figures cannot be transferred to a handheld room tracker."
+       ]
+     ]
++  },
++  "ObjectTrack-IPIN25": {
++    "source": "Jiang, Dellaert & Dhekne, ObjectTrack: 6DoF Object Tracking Through UWB-IMU Fusion, IPIN 2025. IEEE 11213306.",
++    "access": "Public author-hosted manuscript. No redistribution licence assumed. Keep the working copy private.",
++    "use": "Contrast the online and post-processed distributions. The reference region and tracking conditions set different bounds from the room dimensions.",
++    "marks": [
++      [
++        1,
++        "under 5",
++        "Abstract, cf. p. 5",
++        "The prominent orientation statement belongs to this prototype. The text does not establish the same percentile for every real-time run."
++      ],
++      [
++        1,
++        "room using 8 UWB",
++        "Section I",
++        "A room with eight anchors surrounds a smaller volume in which OptiTrack provides a reference."
++      ],
++      [
++        3,
++        "a latency of",
++        "Section III B, Eq. 4",
++        "The reported roughly 10 ms concerns optimization. Retain measurement scheduling, packet transport and display separately."
++      ],
++      [
++        4,
++        "the Cauchy loss",
++        "Section III C, Eq. 6",
++        "This robustification is described for calibration. It does not validate a particular online NLOS gate."
++      ],
++      [
++        4,
++        "which is smaller than ObjectTrack",
++        "Section V, Fig. 6",
++        "An approximately 4 by 4 m reference volume inside the larger room."
++      ],
++      [
++        5,
++        "for most activities",
++        "Section V A1, Fig. 7a",
++        "The below-10 cm position P90 is a best estimate with post-processing for most activities."
++      ],
++      [
++        5,
++        "percentile APE between 12",
++        "Section V A2, Fig. 7b",
++        "Without future samples the authors report 12 to 17 cm P90 absolute position error."
++      ],
++      [
++        6,
++        "OptiTrack low confidence",
++        "Fig. 9",
++        "The reference itself can lose confidence. Exclude or separately report those intervals."
++      ]
++    ]
++  },
++  "Latus-brochure": {
++    "source": "Polhemus, LIBERTY LATUS product brochure, revision November 2017.",
++    "access": "Public vendor document, copyright retained. No republication.",
++    "use": "Compare the conditional magnetic specifications for a wireless marker with installation-dependent limitations.",
++    "marks": [
++      [
++        1,
++        "feet (2.44 m) in diameter",
++        "Scalable coverage",
++        "Approximate per-receptor diameter. This is not a surveyed coverage guarantee."
++      ],
++      [
++        2,
++        "188Hz/marker for one to eight markers",
++        "Update rate",
++        "Larger counts of nine to twelve use the separate 94 Hz specification."
++      ],
++      [
++        2,
++        "Approximately 5 milliseconds",
++        "Latency",
++        "Product latency alone cannot specify display lag."
++      ],
++      [
++        2,
++        "marker and one receptor at 30 inches",
++        "Static accuracy",
++        "The favourable 0.1 inch and 0.5 degree figures require this short geometry."
++      ],
++      [
++        2,
++        "Accuracy is installation dependent",
++        "Static accuracy",
++        "The listed typical spread is much larger. Keep this separate from resolution."
++      ],
++      [
++        2,
++        "Large metallic objects",
++        "Footnote",
++        "Check distortion from the actual structure and furniture before treating magnetic tracking as a backup."
++      ]
++    ]
++  },
++  "Moragrega-README": {
++    "source": "Ana Moragrega, Datasets of Indoor UWB Measurements for Ranging and Positioning in Good and Challenging Scenarios, v2.0, 2022. DOI 10.5281/zenodo.5996710.",
++    "access": "Zenodo public record and files CC BY 4.0. Working copy adds highlights and comments.",
++    "use": "Check units, physical conditions and unavailable positions before using any reported coordinate.",
++    "marks": [
++      [
++        1,
++        "in the static indoor laboratory environment",
++        "Overview",
++        "A fixed DWM1001 target on a tripod. No dynamic pose, fabric or stylus claim."
++      ],
++      [
++        1,
++        "coordinates were estimated with a total station",
++        "Overview",
++        "Use the published reference instead of aligning outputs to their own average."
++      ],
++      [
++        2,
++        "SoftNLOS and hardNLOS conditions",
++        "Scenario design",
++        "Labels describe intended variance versus bias interventions. Do not infer a specific material from them."
++      ],
++      [
++        3,
++        "Table 1. Scenarios.",
++        "Table 1 and Figs. 2 to 5",
++        "Propagation conditions, anchor count and geometry change together across some groups."
++      ],
++      [
++        4,
++        "there may be systematic errors",
++        "Collection procedure",
++        "Keep dates and repeats separate. Sensor configuration and setup can both affect offsets."
++      ],
++      [
++        5,
++        "Range (cm) between",
++        "File structure",
++        "Convert range centimetres to metres. The position columns are already in metres."
++      ],
++      [
++        5,
++        "Quality Factor provided by tag node",
++        "File structure",
++        "Ignore invalid coordinates and quality values when the positioning flag is zero. Keep the request in the denominator."
++      ]
++    ]
+   }
+ }

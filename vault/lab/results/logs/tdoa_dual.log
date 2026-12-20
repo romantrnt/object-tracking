@@ -1,0 +1,58 @@
+const4-trial1-tdoa2-traj1 selected alternate 0
+const4-trial1-tdoa2-traj2 selected alternate 0
+const4-trial1-tdoa2-traj3 selected alternate 2
+const4-trial1-tdoa3-traj1 selected alternate 1
+const4-trial1-tdoa3-traj2 selected alternate 0
+const4-trial1-tdoa3-traj3 selected alternate 0
+const4-trial2-tdoa2-traj1 selected alternate 0
+const4-trial2-tdoa2-traj2 selected alternate 0
+const4-trial2-tdoa2-traj3 selected alternate 0
+const4-trial2-tdoa3-traj1 selected alternate 1
+const4-trial2-tdoa3-traj2 selected alternate 0
+const4-trial2-tdoa3-traj3 selected alternate 1
+const4-trial3-tdoa2-traj1 selected alternate 85
+const4-trial3-tdoa2-traj2 selected alternate 23
+const4-trial3-tdoa2-traj3 selected alternate 15
+const4-trial3-tdoa3-traj1 selected alternate 29
+const4-trial3-tdoa3-traj2 selected alternate 12
+const4-trial3-tdoa3-traj3 selected alternate 26
+const4-trial4-tdoa2-traj1 selected alternate 25
+const4-trial4-tdoa2-traj2 selected alternate 30
+const4-trial4-tdoa2-traj3 selected alternate 29
+const4-trial4-tdoa3-traj1 selected alternate 22
+const4-trial4-tdoa3-traj2 selected alternate 34
+const4-trial4-tdoa3-traj3 selected alternate 25
+const4-trial5-tdoa2-traj1 selected alternate 1
+const4-trial5-tdoa2-traj2 selected alternate 3
+const4-trial5-tdoa2-traj3 selected alternate 2
+const4-trial5-tdoa3-traj1 selected alternate 11
+const4-trial5-tdoa3-traj2 selected alternate 7
+const4-trial5-tdoa3-traj3 selected alternate 7
+const4-trial6-tdoa2-traj1 selected alternate 5
+const4-trial6-tdoa2-traj2 selected alternate 6
+const4-trial6-tdoa2-traj3 selected alternate 9
+const4-trial6-tdoa3-traj1 selected alternate 15
+const4-trial6-tdoa3-traj2 selected alternate 14
+const4-trial6-tdoa3-traj3 selected alternate 17
+const4-trial7-tdoa2-manual1 selected alternate 4
+const4-trial7-tdoa2-manual2 selected alternate 15
+const4-trial7-tdoa2-manual3 selected alternate 2
+trial    policy  requested  published  verifiable  selected  changes_above20  worse_by20  p50_mm  p95_mm  max_mm  ok20  above100
+  all     plain      49554      49428       49069       478              283          47  236.25  672.45 2856.51    55     43803
+  all agreement      49554      48290       47938         0                0           0  233.11  642.82 2839.93    55     42696
+    1     plain       7670       7670        7617         3                2           0  146.55  315.84 1987.33    19      5763
+    1 agreement       7670       7658        7605         0                0           0  146.42  315.26 1142.60    19      5751
+    2     plain       7608       7607        7575         2                2           0  187.69  365.46 1055.72     7      6625
+    2 agreement       7608       7599        7567         0                0           0  187.65  365.22  995.85     7      6617
+    3     plain       7612       7605        7546       190              142          14  268.73 1377.41 2507.65     4      7101
+    3 agreement       7612       7154        7097         0                0           0  262.09 1354.55 2507.65     4      6660
+    4     plain       7596       7528        7463       165               76          11  393.48 1295.01 2611.17     0      7416
+    4 agreement       7596       7191        7128         0                0           0  387.16 1135.22 2611.17     0      7081
+    5     plain       7601       7581        7510        31               18           5  228.65  664.57 2618.69    18      6571
+    5 agreement       7601       7473        7404         0                0           0  228.11  640.73 2618.69    18      6477
+    6     plain       7588       7561        7503        66               28          12  314.59  744.93 2856.51     0      7278
+    6 agreement       7588       7394        7337         0                0           0  311.92  713.60 2839.93     0      7113
+    7     plain       3879       3876        3855        21               15           5  166.64  386.13 1639.47     7      3049
+    7 agreement       3879       3821        3800         0                0           0  165.80  378.15 1619.68     7      2997
+   error_mm   final_mm      loss  cost_alt  alternative  release
+15444.08405 234.910775 24.671094  22.57658         True     True

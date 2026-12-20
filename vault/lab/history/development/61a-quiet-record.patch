@@ -1,0 +1,38 @@
+--- a/src/passrec.py
++++ b/src/passrec.py
+@@ -103,6 +103,9 @@
+         rows.append(data)
+         print(key,data['records'],data['usable'],round(data['span_s'],4),data['out_of_order'],data['duplicates'],flush=True)
+     a=pd.DataFrame(rows)
++    if args and (out/'records.csv').exists():
++        previous=pd.read_csv(out/'records.csv')
++        a=pd.concat([previous[~previous.key.isin(a.key)],a],ignore_index=True)
+     a.to_csv(out/'records.csv',float_format='%.12g',index=False)
+     print(a.drop(columns=['file','sha256','bytes','id']).round(3).to_string(index=False))
+     dump(out/'record.json',dict(doi=DOI,credit='F. Euchner, D. Kellner, P. Stephan, S. ten Brink (2025). ESPARGOS-0007 V1, CC BY 4.0. Parsed and aggregated independently.',
+--- a/tools/passive_files.sh
++++ b/tools/passive_files.sh
+@@ -1,9 +1,12 @@
+ #!/usr/bin/env bash
++set -euo pipefail
+ cd "$(dirname "$0")/.."
+ if [ "$#" = "0" ]; then set -- 378510 378521 378522 378523 378524 378525 378511 378526; fi
+-set -euo pipefail
+ umask 077
+ cd library/datasets/Passive
++if [ ! -e record.json ]; then
++    curl --proto "=https" --proto-redir "=https" --max-filesize 100000 -fsSL "https://darus.uni-stuttgart.de/api/datasets/:persistentId?persistentId=doi:10.18419/DARUS-4973" -o record.json
++fi
+ python -u - "$@" <<'PY'
+ import json,hashlib,subprocess as sp
+ from pathlib import Path
+--- a/tools/setup_records.sh
++++ b/tools/setup_records.sh
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env bash
++set -eu
+ cd "$(dirname "$0")/.."
+-set -eu
+ umask 077
+ folder=library/datasets/Passive/schemas
+ target=.runtime/ot-record

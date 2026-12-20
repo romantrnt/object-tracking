@@ -1,0 +1,69 @@
+{
+  "angular_seed": 11623,
+  "range_seed": 29701,
+  "bootstrap_seed": 29702,
+  "layouts_zero_based": {
+    "two_bearings": [
+      [
+        0,
+        2
+      ],
+      []
+    ],
+    "three_bearings": [
+      [
+        0,
+        1,
+        2
+      ],
+      []
+    ],
+    "hybrid": [
+      [
+        0,
+        2
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "six_ranges": [
+      [],
+      [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ]
+    ]
+  },
+  "conditions_screen_sigma_bias_m": {
+    "open": [
+      false,
+      0.06,
+      0.0
+    ],
+    "screen": [
+      true,
+      0.06,
+      0.0
+    ],
+    "shadow": [
+      true,
+      0.06,
+      0.18
+    ],
+    "finer": [
+      false,
+      0.006,
+      0.0
+    ]
+  },
+  "matter": "Single point at the same physical location for all measurements. Two tangent dimensions per bearing, one scalar per range. Four-scalar two-bearing control. No roll or lever arm in this test.",
+  "timing": "Synchronous static positions. Independent per-axis 50 mm initial guesses. No prior in the objective. The local basin and possible alternative roots remain limitations.",
+  "censoring": "All requested positions in the denominator. Conditional errors for converged finite solves only. Three-dimensional information rank, final step below 1 micrometre and positive camera depths. Paired contrasts on the common finite subset per draw.",
+  "radio": "Shadow is a deterministic +180 mm fault on the radio paths that intersect the optical screen. Neither radio transmission through cloth nor 6 mm single-shot accuracy has been measured."
+}

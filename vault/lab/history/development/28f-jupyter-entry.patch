@@ -1,0 +1,44 @@
+--- /dev/null
++++ b/tools/entry.cjs
+@@ -0,0 +1,41 @@
++// Open the installed root through the user's short launcher. A private profile keeps workspace state separate.
++const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),net=require('node:net'),crypto=require('node:crypto');
++const {chromium}=require(path.join(process.env.LAB,'.toolchains/browser/node_modules/playwright-core'));
++const dir=fs.mkdtempSync(path.resolve('.runtime/entry-')),run=process.env.OT_RUN,token=crypto.randomBytes(32).toString('hex');
++async function portnum(){return new Promise((res,rej)=>{const s=net.createServer();s.once('error',rej);s.listen(0,'127.0.0.1',()=>{const n=s.address().port;s.close(()=>res(n))})})}
++async function test(){
++ const port=await portnum(),url='http://127.0.0.1:'+port;
++ const env={...process.env,OT_LOCAL_PROBE_PORT:String(port),JUPYTER_TOKEN:token,JUPYTERLAB_SETTINGS_DIR:path.join(dir,'.settings'),JUPYTERLAB_WORKSPACES_DIR:path.join(dir,'.workspaces'),JUPYTER_DATA_DIR:path.join(dir,'.data'),XDG_DATA_HOME:path.join(dir,'.data'),JUPYTER_RUNTIME_DIR:path.join(dir,'.server'),JUPYTER_CONFIG_DIR:path.join(dir,'.config')};
++ const proc=cp.spawn('/usr/bin/bash',[path.resolve('open.sh'),'jupyter'],{env,stdio:'ignore'});
++ let b,page;
++ try{
++  for(let i=0;i<140;i++){
++   if(proc.exitCode!==null)throw Error('Server stopped before connection');
++   try{if((await fetch(url+'/api/status',{headers:{Authorization:'token '+token}})).ok)break}catch{}
++   await new Promise(r=>setTimeout(r,125))
++  }
++  b=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-background-networking']});
++  page=await b.newPage({viewport:{width:1460,height:990}});
++  await page.route('**/*',r=>r.request().url().startsWith(url+'/')?r.continue():r.abort());
++  await page.goto(url+'/?token='+token,{waitUntil:'domcontentloaded'});
++  console.log('Server root led to',new URL(page.url()).pathname);
++  const cell=page.locator('.jp-NotebookPanel .jp-RenderedHTMLCommon').filter({hasText:'Numerical laboratory'}).first();
++  await cell.waitFor({timeout:27000});
++  await page.waitForTimeout(1400);
++  for(const q of ['No, thanks','No','Disable','Select']){
++    const btn=page.getByRole('button',{name:q,exact:true});
++    if(await btn.isVisible())await btn.click()
++  }
++  console.log('Rendered index headings',await cell.locator('h2').allTextContents(),'linked experiments',await cell.locator('a').count());
++  if(await cell.locator('a').count()<15)throw Error('Expected fifteen linked chapters');
++  await page.screenshot({path:path.resolve('development/entry-'+run+'.png')});
++  await cell.locator('a').first().click({timeout:5000});
++  await page.locator('.jp-NotebookPanel:not(.lm-mod-hidden) .jp-RenderedHTMLCommon').filter({hasText:'The first 100 milliseconds'}).first().waitFor({timeout:18000});
++  console.log('The first experiment opened through its rendered link');
++ }finally{
++  if(b)await b.close();
++  if(proc.exitCode===null){proc.kill('SIGTERM');await Promise.race([new Promise(r=>proc.on('exit',r)),new Promise(r=>{let t=setTimeout(r,8000);t.unref()})])}
++  if(proc.exitCode!==null||proc.signalCode!==null)fs.rmSync(dir,{recursive:true,force:true});
++ }
++}
++test().catch(e=>{console.error(String(e).replaceAll(token,'[redacted]').replace(/token=[^\s&'"]+/gi,'token=[redacted]').slice(0,440));process.exitCode=1});

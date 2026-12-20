@@ -1,0 +1,15 @@
+--- a/src/ink.py
++++ b/src/ink.py
+@@ -4,10 +4,10 @@
+ from matplotlib import font_manager as fm
+ import matplotlib.pyplot as plt
+ from common import REPO,RUN,folder
+-import re
++from dataclasses import replace
+ for f in ['cmunrm.ttf','cmunti.ttf','cmunbx.ttf']:
+     fm.fontManager.addfont(str(REPO/'fonts'/f))
+-    if f!='cmunbx.ttf':fm.fontManager.ttflist[-1].weight=400
++    if f!='cmunbx.ttf':fm.fontManager.ttflist[-1]=replace(fm.fontManager.ttflist[-1],weight=400)
+ ROMAN=fm.FontProperties(fname=str(REPO/'fonts/cmunrm.ttf')).get_name()
+ INK='#181b1d'; MUTED='#525960'; RULE='#d7dbdf'; TINT='#f1f3f5'
+ IR='#19598b'; LH='#346e39'; UWB='#553786'; IMU='#985506'; BAD='#b03724';TEAL='#00726e'

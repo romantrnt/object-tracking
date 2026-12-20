@@ -1,0 +1,9 @@
+Executing 17-Ambiguity
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+17-Ambiguity [1, 2, 3, 4] 377813
+Executing 19-Dependence
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+19-Dependence [1, 2, 3, 4] 187334
+Verified source, publication, field fixture, dimensions and cross-tool checks
+Layouts 56 screens 29 books 38 cells 148
+Peak median parity mm 3.518607627484016e-11 browser absolute discrepancy 8.787992555880919e-11

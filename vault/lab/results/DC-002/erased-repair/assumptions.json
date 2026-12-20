@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "key": "erased-repair",
+    "profile": "both",
+    "mask": "clear",
+    "budget": "common",
+    "optics": "coded",
+    "rf": "clean",
+    "blind_sweep": false,
+    "codes": "erased",
+    "physical_overlap": true,
+    "reverse": false,
+    "segment": 0,
+    "fast_optics": false,
+    "on_demand": false
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 800,
+      "camera": 196,
+      "sweep": 200,
+      "radio": 400,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 792,
+      "ambiguous": 0,
+      "transitions": 3035,
+      "draw0_segments": 5,
+      "draw0_append": 777
+    },
+    "OT-42": {
+      "present": 800,
+      "camera": 196,
+      "sweep": 200,
+      "radio": 400,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 790,
+      "ambiguous": 0,
+      "transitions": 3105,
+      "draw0_segments": 5,
+      "draw0_append": 777
+    }
+  }
+}

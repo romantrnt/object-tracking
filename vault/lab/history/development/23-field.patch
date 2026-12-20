@@ -1,0 +1,247 @@
+--- /dev/null
++++ b/src/evaluate.py
+@@ -0,0 +1,106 @@
++"""Strict, independent CSV validation for the field template. No missing time is discarded."""
++import argparse,csv,itertools,json,math
++from collections import defaultdict
++from pathlib import Path
++import numpy as np
++from scipy.spatial.transform import Rotation
++from common import REPO
++KEYS=['run_id','object_id','scenario','calibration_id']
++HEADER=next(csv.reader((REPO/'docs/observations.csv').read_text().splitlines()))
++def required(cond,msg):
++    if not cond:raise ValueError(msg)
++def read(path):
++    groups=defaultdict(list)
++    with Path(path).open(encoding='utf-8-sig',newline='') as stream:
++        r=csv.DictReader(stream)
++        required(r.fieldnames is not None and set(HEADER).issubset(r.fieldnames),'Use the full observations.csv header')
++        required(len(set(r.fieldnames))==len(r.fieldnames),'Duplicate column name')
++        for row in r:
++            key=tuple(row[k] for k in KEYS)
++            required(all(key),'Incomplete trial key')
++            groups[key].append(row)
++    required(groups,'No data rows')
++    return groups
++def vector(row,prefix,axes='xyz',suffix='_m'):
++    out=np.array([float(row[prefix+x+suffix]) for x in axes])
++    required(np.isfinite(out).all(),'Nonfinite coordinates')
++    return out
++
++def group(rows,start,step,count,allowance=None):
++    required(step>0 and count>0 and start>=0,'Invalid grid')
++    required(allowance is None or (np.isfinite(allowance) and allowance>=0),'Invalid allowance')
++    slots={}
++    for r in rows:
++        t=int(r['sample_time_ns'])
++        i,left=divmod(t-start,step)
++        required(not left and 0<=i<count,'Off-grid or unexpected time')
++        required(i not in slots,'Duplicate time')
++        required(r['valid'] in ['0','1'],'Validity is a bit')
++        slots[i]=r
++    tip=[];wall=[];angles=[];arrival=[];light=[];resume=[];gap=None;gaps=[];missing=0;invalid=0;resumed=0
++    last_valid_id=None;stale_strokes=0;absent_light=0;unmatched=0
++    for i in range(count):
++        r=slots.get(i)
++        if not r or r['valid']=='0':
++            if r is None:missing+=1
++            else:invalid+=1
++            if gap is None:gap=i
++            continue
++        t=start+i*step
++        if r['arrival_time_ns']:
++            a=int(r['arrival_time_ns']);required(a>=t,'Arrival before capture');arrival.append((a-t)/1e6)
++        else:a=t
++        if r['light_time_ns']:
++            l=int(r['light_time_ns']);required(l>=a,'Illumination before sample or receipt');light.append((l-t)/1e6)
++        else:absent_light+=1
++        xt=vector(r,'reference_');xe=vector(r,'tip_')
++        tip.append(np.linalg.norm(xe-xt)*1000)
++        # Both quaternion groups may be absent in the original template.
++        qnames=[prefix+x for prefix in ('q','reference_q') for x in 'xyzw']
++        if any(r[n] for n in qnames):
++            required(all(r[n] for n in qnames),'Incomplete rotation')
++            q=np.stack([vector(r,k,'xyzw','') for k in ['reference_q','q']])
++            required(np.all(abs(np.linalg.norm(q,axis=1)-1)<.002),'Quaternion should be unit norm')
++            a,b=Rotation.from_quat(q)
++            angles.append(np.rad2deg((a.inv()*b).magnitude()))
++        matched=True;points=[]
++        for prefix in ('reference_hit_','hit_'):
++            present=[bool(r[prefix+axis+'_m']) for axis in 'uv']
++            required(all(present) or not any(present),'Partial surface coordinate')
++            if all(present):
++                pt=vector(r,prefix,'uv')
++                required(np.all((pt>=0)&(pt<=[10.,3.])),'Wall outside the calibrated rectangle')
++                points.append(pt)
++            else:matched=False
++        if matched:
++            delta=np.linalg.norm(points[0]-points[1])*1000
++            wall.append(delta)
++            if gap is not None:resume.append(delta)
++        else:unmatched+=1
++        if gap is not None:
++            gaps.append((i-gap)*step/1e6);resumed+=1;gap=None
++            if last_valid_id and r['stroke_id']==last_valid_id:stale_strokes+=1
++        last_valid_id=r['stroke_id']
++    def metrics(values):
++        if not values:return None
++        return {'n':len(values),'max':float(max(values)),**{'p'+str(q):float(np.percentile(values,q,method='inverted_cdf')) for q in [50,95,99]}}
++    observed_bad=sum(float(e)>20 for e in tip)
++    if invalid+missing or not tip or observed_bad:decision='fail'
++    elif allowance is None:decision='unassessed'
++    elif max(tip)+allowance>20:decision='fail'
++    else:decision='pass'
++    return dict(expected=count,rows=len(rows),valid=len(tip),missing=missing,invalid=invalid,tip_over20=observed_bad,
++        tip_mm=metrics(tip),wall_mm=metrics(wall),first_wall_mm=metrics(resume),rotation_deg=metrics(angles),
++        receipt_lag_ms=metrics(arrival),light_lag_ms=metrics(light),closed_gaps_ms=metrics(gaps),closed_gaps=resumed,
++        terminal_ms_lower=None if gap is None else (count-1-gap)*step/1e6,absent_light=absent_light,unmatched_wall=unmatched,
++        stroke_continued_over_gap=stale_strokes,allowance_mm=allowance,continuous_tip=decision)
++def run(path,start,step,count,allowance=None):
++    return [dict(**dict(zip(KEYS,k)),**group(rows,start,step,count,allowance)) for k,rows in read(path).items()]
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('csv',type=Path)
++    p.add_argument('--start-ns',type=int,required=True);p.add_argument('--step-ns',type=int,required=True)
++    p.add_argument('--count',type=int,required=True)
++    p.add_argument('--allowance-mm',type=float,help='Predeclared conservative reference and timing allowance. Omission prevents a pass.')
++    args=p.parse_args()
++    print(json.dumps(run(args.csv,args.start_ns,args.step_ns,args.count,args.allowance_mm),allow_nan=False,indent=2))
+--- /dev/null
++++ b/src/field.py
+@@ -0,0 +1,107 @@
++"""Synthetic dry run of the repository's exact field schema. No hardware inference."""
++import numpy as np
++import pandas as pd
++from pathlib import Path
++import re,csv,sys,subprocess,itertools
++from scipy.spatial.transform import Rotation
++from common import RUN,REPO,folder,TIP,hit,dump
++from evaluate import HEADER,read,group,run
++STEP=10_000_000
++MARGIN=2.0
++def make_csv(out):
++    gt=np.load(RUN/'raw/chain_truth.npz')
++    ref=gt['p']+gt['r']@TIP
++    wall=hit(ref,gt['r'][...,1])
++    q=Rotation.from_matrix(gt['r']).as_quat()
++    cases=[('visible','visible',lambda i:True),('noisy-radio','ranges',lambda i:True),
++        ('held','ranges',lambda i:not (157<=i<351)),('biased','biased',lambda i:True),
++        ('terminal','visible',lambda i:i<410),('missing-wall','visible',lambda i:True)]
++    rows=[]
++    for case,source,active in cases:
++        d=pd.read_csv(RUN/f'chain/{source}.csv')
++        stroke=0;last=False
++        for i,(_,r) in enumerate(d.iterrows(),1):
++            t=i*STEP;valid=active(i)
++            assert int(r.time_ms)*1_000_000==t
++            if valid and not last:stroke+=1
++            last=valid
++            data=dict(run_id='SYN-DRY-01',object_id='wand-1',scenario=case,sample_time_ns=t,valid=int(valid),
++                stroke_id=stroke,occluder='clear' if source=='visible' else 'synthetic optical gap',calibration_id='SYN-K0')
++            for j,c in enumerate('xyz'):data['reference_'+c+'_m']=ref[i,j]
++            for j,c in enumerate('xyzw'):data['reference_q'+c]=q[i,j]
++            for j,c in enumerate('uv'):data['reference_hit_'+c+'_m']=wall[i+3,j]
++            if valid:
++                # These are output/illumination fixtures. The actual sensor times are in MCAP.
++                data['arrival_time_ns']=t+2_000_000
++                data['light_time_ns']=t+30_000_000
++                for c in 'xyz':data['tip_'+c+'_m']=r['tip_m_'+c]
++                # Flip sign on alternate rows. Geodesic distance must be unchanged.
++                for c in 'xyzw':data['q'+c]=r['q'+c]*(-1 if i%2 else 1)
++                if case!='missing-wall' or i%5!=0:
++                    for c in 'uv':data['hit_'+c+'_m']=r['forecast_m_'+c]
++            rows.append(data)
++    path=out/'observations-SYNTHETIC.csv'
++    with path.open('w',newline='') as stream:
++        writer=csv.DictWriter(stream,fieldnames=HEADER)
++        writer.writeheader();writer.writerows(rows)
++    return path
++def matrix(out):
++    # Randomized, block-sized schedule for designing a future physical run. Never counted as data.
++    rng=np.random.default_rng(33082)
++    entries=[]
++    for rep in range(1,4):
++        for stage in ['development','holdout']:
++            motions=['straight','reversal','roll'] if stage=='development' else ['crossing figure eight']
++            rows=list(itertools.product(motions,['centre','corner','low'],[20,50,100,250,500,1000,2000],['screen','hand','complete wrap'],['off','clear','body-shadowed']))
++            for index in rng.permutation(len(rows)):
++                entries.append([len(entries)+1,'PLANNED',stage,rep,*rows[index]])
++    pd.DataFrame(entries,columns='order status partition repeat motion zone outage_ms cover radio'.split()).to_csv(out/'planned-matrix.csv',index=False)
++def main():
++    out=folder('field');p=make_csv(out)
++    scores=run(p,STEP,STEP,420,MARGIN)
++    dump(out/'scores.json',scores)
++    audit=[]
++    for e in scores:
++        audit.append([e['scenario'],e['valid'],e['invalid'],e['tip_over20'],e['tip_mm']['max'],e['wall_mm']['max'],
++            e['unmatched_wall'],e['continuous_tip']])
++    tab=pd.DataFrame(audit,columns='scenario valid invalid over20 peak_tip_mm peak_wall_mm unmatched_wall continuity'.split())
++    print(tab.round(3).to_string(index=False));tab.to_csv(out/'scores.csv',index=False)
++    source=subprocess.run([sys.executable,str(REPO/'docs/analysis.py'),str(p)],capture_output=True,text=True,check=True)
++    (out/'source-analysis.txt').write_text(source.stdout)
++    groups=source.stdout.strip().split('SYN-DRY-01 wand-1 ')[1:]
++    assert len(groups)==len(scores)
++    comparisons=[]
++    for block,row in zip(groups,scores):
++        assert block.startswith(row['scenario']+' SYN-K0')
++        assert f"availability {row['valid']}/420" in block
++        assert f"tip over 20 mm {row['tip_over20']}/{row['valid']}" in block
++        for title,key in [('tip mm','tip_mm'),('rotation deg','rotation_deg'),('wall mm','wall_mm'),
++                ('first wall after gap mm','first_wall_mm'),('closed gaps ms','closed_gaps_ms'),
++                ('arrival lag ms','receipt_lag_ms'),('sample to light ms','light_lag_ms')]:
++            x=row[key]
++            if not x:continue
++            raw=next(line for line in block.splitlines() if line.startswith(title+' n='))
++            tokens=raw[len(title):].split()
++            assert tokens[0]=='n='+str(x['n'])
++            err=max(abs(float(v)-x[k]) for k,v in zip(['p50','p95','p99','max'],tokens[2::2]))
++            comparisons.append([row['scenario'],title,x['n'],err])
++            assert err<=.00050001,(key,err)
++    pd.DataFrame(comparisons,columns='scenario quantity samples maximum_rounding_difference'.split()).to_csv(out/'source-parity.csv',index=False)
++    print(len(comparisons),'groups of quantiles agree with original analysis.')
++    cases=read(p);base=next(iter(cases.values()))
++    dropped=base[:40]+base[41:]
++    prior_score=group(dropped,STEP,STEP,420,MARGIN)
++    assert prior_score['continuous_tip']=='fail' and prior_score['missing']==1
++    assert group(base,STEP,STEP,420)['continuous_tip']=='unassessed'
++    assert group(base,STEP,STEP,420,MARGIN)['continuous_tip']=='pass'
++    assert scores[2]['closed_gaps_ms']['max']==1940 and scores[4]['terminal_ms_lower']==100
++    assert scores[5]['unmatched_wall']==84
++    dump(out/'deleted-slot.json',prior_score)
++    matrix(out)
++    dump(out/'design.json',dict(provenance='Synthetic rehearsal. No optical, IMU or radio equipment was sampled.',source='chain draw 0, times fixed by fixture',
++        sample_start_ns=STEP,step_ns=STEP,count=420,output_latency_ms=2,light_latency_ms=30,
++        surface='Prediction scored at light time against true hit at t+30 ms. Position and quaternion scored at sample time.',
++        allowance_mm=MARGIN,note='2 mm is strictly an example allowance for exercising the scorer. Supply an independently justified bound in a real test.',
++        held='Explicit display suppression over [1570,3510) ms. Terminal suppression from 4100 ms.',
++        matrix_seed=33082,matrix='PLANNED only. Random within each stage of each repeat. Keep holdout data sealed until settings are frozen.'))
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tests/test_evaluate.py
+@@ -0,0 +1,25 @@
++import pytest
++from evaluate import group
++def slot(i):
++    r=dict(valid='1',sample_time_ns=str(i*10000000),arrival_time_ns=str(i*10000000+2),light_time_ns=str(i*10000000+30000),stroke_id='7')
++    for key in ['reference_','tip_']:
++        for c in 'xyz':r[key+c+'_m']='1'
++    for key in ['q','reference_q']:
++        for c in 'xyzw':r[key+c]='1' if c=='w' else '0'
++    for key in ['reference_hit_','hit_']:
++        for c in 'uv':r[key+c+'_m']='1'
++    return r
++def test_sign_and_gaps():
++    rows=[slot(i) for i in range(1,5)]
++    rows[2]['qw']='-1'
++    a=group(rows,10000000,10000000,4,1)
++    assert a['rotation_deg']['max']==0 and a['continuous_tip']=='pass'
++    assert group(rows,10000000,10000000,4)['continuous_tip']=='unassessed'
++    rows[1]['valid']='0'
++    b=group(rows,10000000,10000000,5,0)
++    assert b['continuous_tip']=='fail' and b['missing']==1 and b['invalid']==1
++    assert b['terminal_ms_lower']==0 and b['stroke_continued_over_gap']==1
++def test_invalid_fields():
++    for key,value in [('arrival_time_ns','4'),('light_time_ns','4'),('valid','2'),('tip_z_m','nan'),('hit_u_m',''),('hit_u_m','11'),('qw','0'),('sample_time_ns','9999999')]:
++        with pytest.raises(ValueError):group([{**slot(1),key:value}],10000000,10000000,1)
++    with pytest.raises(ValueError):group([slot(1)]*2,10000000,10000000,1)

@@ -1,0 +1,17 @@
+HoloLens RMS median 2.779938188876737 range 2.2672643403116233 14.243799075293332 design rank 1778
+HoloLens geometry 2.66 0
+HoloLens median_geometry 2.87 0
+HoloLens smallest_fit_now 2.574 0
+HoloLens largest_predicted 14.244 89
+HoloLens trained_targets 2.359 0
+HoloLens transfer_targets 2.327 0
+HoloLens trained_residuals 3.055 0
+RealSense RMS median 3.4293592516104203 range 2.9394587907113454 12.973825232479232 design rank 431
+RealSense geometry 3.165 0
+RealSense median_geometry 3.647 0
+RealSense smallest_fit_now 3.935 0
+RealSense largest_predicted 11.071 62
+RealSense trained_targets 3.064 0
+RealSense transfer_targets 3.068 0
+RealSense trained_residuals 5.352 6
+Sealed TG-001 f1253d0e8a9986410014400ef9a05c0f1d4602cb11fa2e95278e6dc63e0ba798

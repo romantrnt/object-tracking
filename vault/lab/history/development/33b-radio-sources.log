@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "vault/lab/tools/annotate.py", line 45, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "vault/lab/tools/annotate.py", line 43, in main
+    index[label]=mark(label,recipe[label])
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/tools/annotate.py", line 21, in mark
+    if len(matches)!=1:raise ValueError((label,page,anchor,len(matches)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ('ObjectTrack-IPIN25', 6, 'OptiTrack low confidence', 2)

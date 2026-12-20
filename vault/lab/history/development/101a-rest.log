@@ -1,0 +1,12 @@
+frozen 3198
+mean 3198
+thermal 3198
+local 3198
+nominal 3198
+ method    n  failures  beyond_temperature  peak_mm_p50  peak_mm_p95  peak_mm_p100  angle_deg_p95
+ frozen 3198      3198                 116     62.36103    146.32775     223.25450        0.15323
+  local 3198         0                 116      4.49361      8.29959      15.09175        0.02275
+   mean 3198      3140                 116     37.34086    118.12575     200.29751        0.13936
+nominal 3198         0                 116      4.48820      8.30053      15.08111        0.02282
+thermal 3198      2793                 116     25.84049     41.45331      53.65743        0.04398
+Sealed BA-001 a1ddab765ea94c7613222c60c67a2572afe2fac1fea800612e4d1c6372a45ba5

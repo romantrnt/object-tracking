@@ -1,0 +1,89 @@
+--- /dev/null
++++ b/src/calibration_plots.py
+@@ -0,0 +1,39 @@
++from ink import *
++from plates import csv,two,head
++import numpy as np
++def lever():
++    d=csv('calibration/pivot-trials')
++    fig,(a,b)=two(h=3.92)
++    for i,(label,color) in enumerate([('yaw',BAD),('narrow',UWB),('cradle',LH)]):
++        block=d[d['case']==label]
++        for ax,name in [(a,'residual_mm'),(b,'held_p95_mm')]:
++            e=block[name]
++            x=i+.19*np.sin(np.arange(len(e))*2.4)
++            ax.scatter(x,e,s=11,color=color,alpha=.53,edgecolors='none')
++            ax.plot([i-.28,i+.28],[e.median()]*2,color=INK,lw=1.9)
++    for ax in a,b:ax.set(xticks=[0,1,2],xticklabels=['Yaw only','Narrow','Full cradle'],xlim=(-.5,2.5))
++    head(a,'A.  Residual during calibration')
++    head(b,'B.  Different test orientations')
++    a.set(ylabel='Training RMS (mm)',ylim=(.65,.89))
++    b.set_yscale('log')
++    b.set(ylim=(.005,100),ylabel='P95 pivot error (mm)')
++    b.set_yticks([.01,.1,1,10,100],['0.01','0.1','1','10','100'])
++    save(fig,'pivot-fit')
++def timebase():
++    d=csv('calibration/clock')
++    fig,(a,b)=two(h=3.9)
++    head(a,'A.  Fit for 120 s, then test')
++    head(b,'B.  An extra 90 ppm after training')
++    t=d.truth_s
++    for ax,keys in [(a,[('raw','Raw device',MUTED),('receipt','Fit arrivals',BAD),('offset','Offset only',UWB),('pulse','Affine pulses',IR)]),(b,[('drift_change','Frozen fit',BAD),('recent','Last 8 pulses',LH)])]:
++        for key,name,col in keys:
++            y=(d[key+'_s']-t)*1000
++            ax.plot(t[::14],y[::14],color=col,lw=1.35,label=name)
++        ax.set(xlabel='Reference time (s)',ylabel='Time error (ms)')
++    a.axvspan(0,120,color=TINT,zorder=-3)
++    a.set(xlim=(0,180),ylim=(-7,38),xticks=[0,30,60,90,120,150,180])
++    a.legend(ncol=2,loc='upper left',fontsize=10.6)
++    b.set(xlim=(120,180),ylim=(-.4,6.4))
++    b.legend(loc='upper left')
++    save(fig,'device-time')
++if __name__=='__main__':lever();timebase()
+--- /dev/null
++++ b/tools/book_calibration.py
+@@ -0,0 +1,44 @@
++from workbooks import chapter,py,md
++def chapters():
++    yield chapter(8,'Calibration','A deceptively small residual',
++        'Compare a joint six-unknown pivot fit with a centred three-unknown system. Fit clock skew before an unseen minute and observe a later change of oscillator rate.',
++        md(r"""### Pivot
++
++Let $p_i+R_i r=c$. Stacking $[R_i,-I]$ recovers the body lever $r$ and the room pivot $c$. Octave also solves this full system by SVD. The main Python study removes $c$ by centring both sides."""),
++        py("""
++        a=np.load(run/'calibration/pivot.npz')
++        octave=np.loadtxt(run/'calibration/octave-out.csv',delimiter=',')
++        for j,name in enumerate(('yaw','narrow','cradle')):
++            r=a[name+'_R']
++            p=a[name+'_position_m']
++            A=np.concatenate([r,-np.broadcast_to(np.eye(3),r.shape)],axis=2).reshape(-1,6)
++            x=np.linalg.lstsq(A,-p.ravel(),rcond=None)[0]
++            np.testing.assert_allclose(x,octave[j,1:7],atol=1e-10,rtol=0)
++            print(name,'   lever (mm)',(x[:3]*1000).round(3))
++        figure('pivot-fit')
++        """),
++        md('### Clock offset and rate\n\nRegress pulse times using centred products. Compare on records whose reference time exceeds 120 seconds. The changed-device column simulates an extra 90 ppm starting then.'),
++        py("""
++        f=pd.read_csv(run/'calibration/clock.csv')
++        s=f[f.train]
++        u=s.device_s - s.device_s.mean()
++        rate=(u @ (s.reference_pulse_s-s.reference_pulse_s.mean()))/(u@u)
++        offset=s.reference_pulse_s.mean()-rate*s.device_s.mean()
++        check=f[f.truth_s>120]
++        pred=check.device_s*rate+offset
++        np.testing.assert_allclose(pred,check.pulse_s,rtol=0,atol=2e-9)
++        print('Pulse fit P95 (ms)',np.percentile(abs(pred-check.truth_s),95)*1000)
++        figure('device-time')
++        """),
++        md('### Verify against an independent dynamic input\n\nThe six calibration settings are known excitations along the positive and negative axes. Check the affine fit on the 100 Hz samples of the moving three-axis fixture.'),
++        py("""
++        inputs=np.load(run/'calibration/axes.npz')
++        for name in ('accel','gyro'):
++            y=inputs[name+'_measured'].reshape(6,150,3).mean(axis=1)
++            b=y.mean(axis=0)
++            level=inputs[name+'_targets'][0,0]
++            M=(y[:3]-y[3:]).T/(2*level)
++            fitted=np.linalg.solve(M,(inputs[name+'_test']-b).T).T
++            np.testing.assert_allclose(fitted,inputs[name+'_corrected'],atol=1e-10,rtol=0)
++            print(name,'corrected RMS',np.mean(np.sum((fitted-inputs[name+'_test_truth'])**2,axis=1))**.5)
++        """))

@@ -1,0 +1,8 @@
+    scenario  valid  invalid  over20  peak_tip_mm  peak_wall_mm  unmatched_wall continuity
+     visible    420        0       0       17.175       311.883               0       pass
+ noisy-radio    420        0      24       26.461       311.883               0       fail
+        held    226      194       0       17.175       311.883               0       fail
+      biased    420        0     143      338.258       311.883               0       fail
+    terminal    409       11       0       17.175       311.883               0       fail
+missing-wall    420        0       0       17.175       311.883              84       pass
+32 groups of quantiles agree with original analysis.

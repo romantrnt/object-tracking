@@ -1,0 +1,89 @@
+--- a/open.sh
++++ b/open.sh
+@@ -21,7 +21,7 @@
+   help|--help)
+     echo 'Usage: bash open.sh [--show] <target>'
+     echo 'Reading       vault  journal  research  map  simulator  results'
+-    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-27'
++    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-28'
+     echo 'MuJoCo        pivot  rail  cradle  balance'
+     echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins  flight  block  order'
+     echo 'Integrity     verify'
+--- /dev/null
++++ b/src/phase_plot.py
+@@ -0,0 +1,21 @@
++from plates import *
++def main():
++    e=csv('channel/erasures-by-record')
++    b=csv('channel/branch-counts')
++    fig,(a,c)=two(w=(1.16,1),h=4.55)
++    head(a,'A.   First phase after a gap')
++    head(c,'B.   One admissible cycle count')
++    u=e.groupby(['policy','missed']).sum(numeric_only=True)
++    for code,label,col in [('released','Archive rule',BAD),('project','Last step',IMU),('short','Shortest arc',IR),('slope5','Five points',UWB)]:
++        z=u.loc[code]
++        a.plot(z.index,100*z.over_half/z.blocks,'o-',color=col,label=label,ms=4.2)
++    for v,col in [(.35,LH),(.65,IR),(1.45,BAD)]:
++        f=b[(b.guard_mm==4.)&(b.max_speed_m_s==v)].groupby('missed').sum(numeric_only=True)
++        c.plot(f.index,100*f.unique/f.total,'o-',color=col,label=f'{v:.2f} m/s',ms=4.3)
++    a.set(ylabel='Over half a wavelength (%)',ylim=(-.64,31),yticks=np.arange(0,31,5))
++    c.set(ylabel='Admitted returns (%)',ylim=(-2,104),yticks=[0,25,50,75,100])
++    for ax in (a,c):
++        ax.set(xlabel='Consecutive missed packets',xticks=[1,2,3,4,6,8,12],xlim=(.55,12.45))
++        ax.legend(loc='upper center',bbox_to_anchor=(.5,-.16),ncol=2,handlelength=1.4,columnspacing=1.15,fontsize=11.2)
++    save(fig,'phase-return')
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/book_phase.py
+@@ -0,0 +1,40 @@
++from workbooks import chapter,md,py
++
++def chapters():
++    yield chapter(28,'Phase','What survives a missing phase sample?',
++        'Compare the return rule in the UTrack3D code with three changes. Channel impulse responses are recorded, the extra erasures are artificial. A wavelength is a path-difference unit.',
++        md(r"""### A noiseless witness
++        A board advances by 0.24 radians per packet. Lose three packets. A prediction advances the running phase by $3 \times 0.24$ radians before the fourth packet returns. Its observation spans all four intervals.
++        """),
++        py("""
++        wavelength = 299792458 / 3.993e9
++        mm = 1000 * wavelength / (2*np.pi)
++        advance = .24
++        actual = 4 * advance
++        added = 3 * advance + actual
++        print(f'Repeated motion gives {mm*(added-actual):.3f} mm extra path difference')
++        base = run/'channel'
++        d = pd.read_csv(base/'returns.csv')
++        w = lambda a: (a+np.pi)%(2*np.pi)-np.pi
++        extra = d.query("policy=='released'")
++        np.testing.assert_allclose(w(extra.predicted_excess_mm/mm)*mm, extra.residual_mm, atol=1e-7)
++        assert len(extra)==80 and (extra.residual_mm.abs()>.1).sum()==79
++        print('Verified 80 observed returns and the projected increment')
++        figure('phase-return')
++        """),
++        md(r"""### Count possible branches
++        Path difference changes at most twice as fast as the phase centre in a direct-path model. A missing observation widens the interval. Use the actual gaps in the receiver that reported each return.
++        """),
++        py("""
++        g = pd.read_csv(base/'observed-gaps.csv')
++        bound = 2*.65*g.gap_ms.to_numpy()+4.
++        m = g.observed_change_mm.to_numpy()
++        ks = np.arange(-12,13)
++        counts = (abs(m[:,None]+1000*wavelength*ks)<=bound[:,None]).sum(1)
++        np.testing.assert_array_equal(counts,g.candidates)
++        print('Ambiguous impulses',int((counts>1).sum()),'of',len(g))
++        p = pd.read_csv(base/'phase-scores.csv').query("alignment=='refit'")
++        display(p.pivot(index='test',columns='policy',values='p90_mm').round(2))
++        display(pd.read_csv(base/'desk.csv').query('test==3'))
++        """),
++        md('The predicted branch leaves the declared work volume on every scored frame of example 3. The early fit cannot turn those coordinates into a valid desk track. Cao and Dhekne, [2024 data](https://doi.org/10.5281/zenodo.11496545), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).'))
+--- a/tools/workbooks.py
++++ b/tools/workbooks.py
+@@ -75,7 +75,7 @@
+     articles.sort()
+     assert len(set(k[:2] for k,_ in articles))==len(articles)
+     links=['## Object Tracking  /  Numerical laboratory',
+-        'Open any experiment and choose **Run → Run All Cells** with Python 3. Each notebook starts from files on this SSD. Most trials are synthetic. Chapters 18, 20, 21, 23 and 27 reanalyse public measurements. Each chapter identifies its inputs.']
++        'Open any experiment and choose **Run → Run All Cells** with Python 3. Each notebook starts from files on this SSD. Most trials are synthetic. Chapters 18, 20, 21, 23, 27 and 28 reanalyse public measurements. Each chapter identifies its inputs.']
+     for name,cells in articles:
+         line=cells[0].source.split('\n')[0].split('·  ')[-1]
+         links.append(f'**{name[:2]}**   [{line}]({name}.ipynb)  \n{cells[0].source.splitlines()[2]}')

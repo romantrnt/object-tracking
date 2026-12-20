@@ -1,0 +1,105 @@
+{
+  "inputs": {
+    "XR-001": "1a91b2183348a8c59e6401327a2889d43105417c600f0e960a121f0c2358b566",
+    "XB-001": "556a54c0dc5290e25ebb8fb42be705b2979a1bd4215afe2d05bd77522f9eaa6b"
+  },
+  "phase": 17,
+  "probe": false,
+  "cv": "5.1.0",
+  "workers": 2,
+  "python": "3.13.16",
+  "holdout": false,
+  "seed": 72691,
+  "noise_sd": 6.0,
+  "conditions": {
+    "plain": [
+      [
+        "OT-17",
+        "OT-42"
+      ],
+      0.6,
+      1.0,
+      0.0,
+      false,
+      false
+    ],
+    "room": [
+      [
+        "OT-17",
+        "OT-42"
+      ],
+      0.6,
+      1.0,
+      0.0,
+      true,
+      false
+    ],
+    "soft": [
+      [
+        "OT-17",
+        "OT-42"
+      ],
+      1.1,
+      1.0,
+      0.0,
+      true,
+      false
+    ],
+    "jpeg": [
+      [
+        "OT-17",
+        "OT-42"
+      ],
+      0.6,
+      1.0,
+      0.0,
+      true,
+      true
+    ],
+    "drag": [
+      [
+        "OT-17",
+        "OT-42"
+      ],
+      0.6,
+      8.0,
+      0.0,
+      true,
+      false
+    ],
+    "late": [
+      [
+        "OT-17",
+        "OT-42"
+      ],
+      0.6,
+      1.0,
+      3.0,
+      true,
+      false
+    ],
+    "solo17": [
+      [
+        "OT-17"
+      ],
+      0.6,
+      1.0,
+      0.0,
+      true,
+      false
+    ],
+    "solo42": [
+      [
+        "OT-42"
+      ],
+      0.6,
+      1.0,
+      0.0,
+      true,
+      false
+    ]
+  },
+  "order": "Latin rotation on camera pair index, reverse every fourth pair for four pairs. Both eyes have independent decoder contexts. Timer from dispatch to pose, excludes synthesis, IO and scoring.",
+  "rules": "photo: fixed 0.68. locked: fixed 0.68 plus full tangent derivative. iso: estimate one width. axes: estimate two. Reject duplicate or unknown IDs, optional veto at a width limit or >24 gray RMS. Never use labels in selection.",
+  "run_utc": "2026-12-20T14:34:35.627184+00:00"
+}

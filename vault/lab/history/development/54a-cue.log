@@ -1,0 +1,23 @@
+..                                                                       [100%]
+2 passed in 1.23s
+inertial 7168 0
+ranges 7168 0
+biased 7168 88
+gate 7168 0
+    mode       rule budget  candidates  errors  removed  caught  lost_good  random_caught  perfect_error_caught
+inertial    fresh80    tip        7072       0      224       0        224       0.000000                     0
+inertial    fresh80    any        7072       0      224       0        224       0.000000                     0
+inertial confidence    tip       10048     193     3200     193       3007      61.464968                   193
+inertial confidence    any       10048     199     3200     199       3001      63.375796                   199
+  ranges    fresh80    tip        7072       0      224       0        224       0.000000                     0
+  ranges    fresh80    any        7072       0      224       0        224       0.000000                     0
+  ranges confidence    tip       10464     177     3616     177       3439      61.165138                   177
+  ranges confidence    any       10464     180     3616     180       3436      62.201835                   180
+  biased    fresh80    tip        7072      51      224       0        224       1.615385                    51
+  biased    fresh80    any        7072      88      224       0        224       2.787330                    87
+  biased confidence    tip       10464    1970     3616    1919       1697     680.764526                  1970
+  biased confidence    any       10464    2007     3616    1919       1697     693.550459                  2007
+    gate    fresh80    tip        7072       0      224       0        224       0.000000                     0
+    gate    fresh80    any        7072       0      224       0        224       0.000000                     0
+    gate confidence    tip       10367     226     3519     226       3293      76.699767                   226
+    gate confidence    any       10367     232     3519     232       3287      78.734759                   232

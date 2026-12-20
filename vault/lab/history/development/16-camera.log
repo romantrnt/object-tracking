@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "vault/lab/src/camera.py", line 205, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "vault/lab/src/camera.py", line 139, in main
+    cams,fit,meta=calibrate(rng,out)
+                  ~~~~~~~~~^^^^^^^^^
+  File "vault/lab/src/camera.py", line 74, in calibrate
+    assert train.sum()>24 and test.sum()>8
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

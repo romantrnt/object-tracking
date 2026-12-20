@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Optional import test in isolation. Never write into the publication worktree.
+set -euo pipefail
+base="$PWD"
+source="$base/publication/work/docs"
+dst="$base/publication/audit/$1"
+mkdir "$dst"
+mkdir "$dst/docs"
+for name in radio_checks office_import passive_import order; do cp "$source/$name.py" "$dst/docs"; done
+export PYTHONPATH="$base/.runtime/release-parser/generated:$base/.runtime/ot-record"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONHASHSEED=0
+cd "$dst"
+python - <<'PY'
+from tensorflow.core.example import example_pb2
+from tensorflow.core.framework import tensor_pb2
+from pathlib import Path
+from importlib import metadata
+for proto in [example_pb2,tensor_pb2]:
+    assert 'release-parser/generated/' in str(proto.__file__)
+for line in Path('../../work/docs/requirements-raw.txt').read_text().splitlines():
+    if '==' in line:
+        name,ver=line.split('==')
+        assert metadata.version(name)==ver
+        print(name,ver)
+PY
+nice -n 10 python -u docs/order.py --from-archive "$base/library/datasets/UTrack3D/UTrack3D-main.zip"
+nice -n 10 python -u docs/office_import.py "$base/library/datasets/CSI/wallhack1.8k.zip" "$base/library/datasets/CSI/zycty7ksky-1.zip"
+nice -n 10 python -u docs/passive_import.py "$base/library/datasets/Passive"
+unset PYTHONPATH
+"$LAB/.repro/bin/python" -u docs/order.py
+"$LAB/.repro/bin/python" -u docs/radio_checks.py
+for file in order.csv phase.csv winding.csv order.json links-csi.csv schedule.csv bearings.csv receivers.csv quiet.csv prism.csv trigger.csv radio_checks.json; do
+    cmp "$source/$file" "docs/$file"
+    sha256sum "docs/$file"
+done

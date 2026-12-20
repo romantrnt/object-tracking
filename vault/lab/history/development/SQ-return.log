@@ -1,0 +1,49 @@
+Prefix verified 149 17958 df5407f2db9fddf3a234617660960e1ca6bdc40432d3579c67ab2cb6248c38e0
+150 scrambled 741 joint 12 1466 70 28.576 s
+151 scrambled 741 joint 13 1466 70 26.275 s
+152 scrambled 741 joint 14 1467 70 25.958 s
+153 scrambled 741 joint 15 1466 70 25.887 s
+154 scrambled 741 joint 16 1467 70 28.229 s
+155 scrambled 741 joint 17 1466 70 26.599 s
+156 scrambled 741 joint 18 1467 70 26.955 s
+157 scrambled 741 joint 21 1470 69 26.222 s
+158 scrambled 741 joint 22 1470 70 26.536 s
+159 scrambled 741 joint 23 1470 70 27.206 s
+160 scrambled 741 joint 24 1470 69 26.509 s
+161 scrambled 741 joint 25 1470 70 25.978 s
+162 scrambled 741 joint 26 1470 69 25.529 s
+163 scrambled 741 joint 27 1470 70 25.81 s
+164 scrambled 741 joint 28 1470 69 27.948 s
+165 scrambled 741 joint 31 1467 70 28.385 s
+166 scrambled 741 joint 32 1466 70 25.754 s
+167 scrambled 741 joint 33 1466 70 29.009 s
+168 scrambled 741 joint 34 1467 70 28.642 s
+169 scrambled 741 joint 35 1466 70 27.159 s
+170 scrambled 741 joint 36 1467 70 27.433 s
+171 scrambled 741 joint 37 1466 70 25.956 s
+172 scrambled 741 joint 38 1467 70 26.116 s
+173 scrambled 741 joint 41 1467 70 26.552 s
+174 scrambled 741 joint 42 1466 70 27.61 s
+175 scrambled 741 joint 43 1466 70 26.51 s
+176 scrambled 741 joint 44 1467 70 25.973 s
+177 scrambled 741 joint 45 1466 70 25.534 s
+178 scrambled 741 joint 46 1467 70 25.753 s
+179 scrambled 741 joint 47 1466 70 26.135 s
+180 scrambled 741 joint 48 1467 70 25.575 s
+     split  packets     model    n  correct  micro  macro   null  equal_cell    low   high  min_cell  max_cell
+     joint      100    rocket 2236      338 0.1512 0.1513 0.1521      0.1513 0.1237 0.1783    0.0714    0.2714
+     joint      100      tree 2236      339 0.1516 0.1516 0.1646      0.1516 0.1290 0.1765    0.0714    0.2714
+     joint      741    rocket 2236     1242 0.5555 0.5557 0.1427      0.5555 0.4871 0.6232    0.2857    0.7857
+     joint      741 scrambled 2236      504 0.2254 0.2254 0.1391      0.2254 0.1791 0.2656    0.0714    0.4429
+     joint      741      tree 2236     1115 0.4987 0.4988 0.1525      0.4986 0.4134 0.5795    0.2143    0.7429
+repetition      100    rocket 2236      597 0.2670 0.2670 0.1315      0.2670 0.2087 0.3337    0.1286    0.5143
+repetition      100      tree 2236      558 0.2496 0.2496 0.1445      0.2495 0.2082 0.2933    0.1143    0.4493
+repetition      741    rocket 2236     1857 0.8305 0.8306 0.1413      0.8303 0.7737 0.8732    0.6667    0.9714
+repetition      741      tree 2236     1833 0.8198 0.8199 0.1333      0.8196 0.7652 0.8665    0.6522    0.9714
+     split  packets   left     right  win  loss  ahead  equal_cell     low   high  min_cell  max_cell
+     joint      100 rocket      tree  276   277     15     -0.0004 -0.0304 0.0328   -0.1159    0.1449
+     joint      741 rocket      tree  529   402     16      0.0569 -0.0289 0.1536   -0.2571    0.3714
+     joint      741 rocket scrambled  873   135     32      0.3301  0.2713 0.3857    0.1143    0.5714
+repetition      100 rocket      tree  391   352     18      0.0175 -0.0312 0.0688   -0.1571    0.3143
+repetition      741 rocket      tree  239   215     15      0.0107 -0.0295 0.0500   -0.1571    0.2286
+Sealed SQ-001 ff9a7db7fbe66a40d22a9c3a8fbe1e2ca7d2780c5305a6bda14eee4f70ae0691

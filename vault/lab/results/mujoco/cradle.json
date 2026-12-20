@@ -1,0 +1,19 @@
+{
+  "engine": "4.2.0",
+  "count": 10001,
+  "duration_s": 10,
+  "dt_s": 0.001,
+  "dofs": 3,
+  "sensors": 11,
+  "ranges_rad": [
+    1.133295770616728,
+    0.7262034444315516,
+    2.577204606516573
+  ],
+  "max_speed_mps": 0.29601066207651616,
+  "max_omega_radps": 8.314171990189019,
+  "initial_minus_final_energy_J": 0.3334446807269753,
+  "max_energy_gain_step_J": -1.7244321526277417e-09,
+  "max_tip_mm": 0.0,
+  "acc_residual_mps2": 2.157633747198187e-05
+}

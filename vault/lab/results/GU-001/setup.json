@@ -1,0 +1,7 @@
+{
+  "source": "TV-001",
+  "digest": "904f3a4828fbb44828354e1878f343072292fa3695c412730ea9061673022df5",
+  "attribution": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stueckler, D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS, 2018. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "treatment": "Gain reader, both passes in alternating order. Full selection can differ at crop boundaries. No object association claim.",
+  "run_utc": "2026-12-20T14:05:35.037245+00:00"
+}

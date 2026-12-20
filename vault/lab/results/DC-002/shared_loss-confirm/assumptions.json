@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "key": "shared_loss-confirm",
+    "profile": "both",
+    "mask": "mixed",
+    "budget": "common",
+    "optics": "coded",
+    "rf": "clean",
+    "blind_sweep": false,
+    "codes": "ok",
+    "physical_overlap": true,
+    "reverse": false,
+    "segment": 0,
+    "fast_optics": false,
+    "on_demand": false
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 800,
+      "camera": 107,
+      "sweep": 108,
+      "radio": 400,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 610,
+      "ambiguous": 0,
+      "transitions": 2854,
+      "draw0_segments": 5,
+      "draw0_append": 413
+    },
+    "OT-42": {
+      "present": 800,
+      "camera": 134,
+      "sweep": 135,
+      "radio": 400,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 662,
+      "ambiguous": 0,
+      "transitions": 2957,
+      "draw0_segments": 5,
+      "draw0_append": 521
+    }
+  }
+}

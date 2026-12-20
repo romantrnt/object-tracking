@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "vault/lab/src/stylus_plot.py", line 47, in <module>
+    if __name__=='__main__':run()
+                            ~~~^^
+  File "vault/lab/src/stylus_plot.py", line 34, in run
+    vals.sort()
+    ~~~~~~~~~^^
+ValueError: sort array is read-only

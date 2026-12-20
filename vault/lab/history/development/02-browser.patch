@@ -1,0 +1,113 @@
+--- /dev/null
++++ b/tools/folio.css
+@@ -0,0 +1,39 @@
++/* Computer Modern Unicode from the pinned archive. OFL notice follows the embedded faces. */
++body.theme-light{--ot-paper:#fff;--ot-ink:#181b1d;--ot-muted:#525960;--ot-blue:#19598b;--ot-green:#346e39;--ot-red:#b03724;--ot-gold:#985506;--ot-rule:#d7dbdf;--ot-tint:#f1f3f5;--ot-purple:#553786}
++body.theme-dark{--ot-paper:#08090a;--ot-ink:#f4f3ed;--ot-muted:#bfc2c6;--ot-blue:#78bce4;--ot-green:#9bc879;--ot-red:#ff897b;--ot-gold:#f4db5a;--ot-rule:#383b3f;--ot-tint:#191d20;--ot-purple:#c3acf1}
++body{--file-line-width:780px;--font-text-theme:"OT Roman",Georgia,serif}
++.workspace-leaf-content[data-type="markdown"] .view-content{background:var(--ot-paper)}
++.markdown-rendered,.markdown-source-view.mod-cm6{
++ --font-text:"OT Roman",Georgia,serif;--font-text-size:19px;--line-height-normal:1.52;
++ --h1-size:2.07em;--h2-size:1.48em;--h3-size:1.17em;
++ --h1-weight:400;--h2-weight:400;--h3-weight:650;
++ --text-normal:var(--ot-ink);--text-muted:var(--ot-muted);--text-accent:var(--ot-blue);
++ --link-color:var(--ot-blue);--link-external-color:var(--ot-blue);--link-decoration:none;
++ --link-external-decoration:none;--link-color-hover:var(--ot-gold);--link-external-color-hover:var(--ot-gold);
++ --background-primary:var(--ot-paper);--background-primary-alt:var(--ot-tint);
++ --table-border-color:var(--ot-rule);--hr-color:var(--ot-rule);--code-background:var(--ot-tint);
++ --blockquote-border-color:var(--ot-gold);--blockquote-border-thickness:2px;
++ --code-size:0.81em;--font-monospace:"DejaVu Sans Mono",monospace;
++ font-family:var(--font-text);font-size:var(--font-text-size);line-height:1.52
++}
++.markdown-rendered h1{border-block-start:1px solid var(--ot-muted);padding-top:.55em;line-height:1.16;text-align:center;letter-spacing:-.02em;margin-bottom:.55em}
++.markdown-rendered h2{border-top:1px solid var(--ot-rule);padding-top:.58em;margin-top:1.35em;line-height:1.2}
++.markdown-rendered h3{margin-bottom:.3em}
++.markdown-rendered p:has(>em:first-child){color:var(--ot-muted);font-size:.9em}
++.markdown-rendered .external-link{background:none;padding-right:0}
++.markdown-rendered .external-link::after{content:" ↗";font-family:system-ui;font-size:.64em;opacity:.78}
++.markdown-rendered table{font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;border-top:1.4px solid var(--ot-ink);border-bottom:1px solid var(--ot-muted)}
++.markdown-rendered table :is(td,th){border-width:0 0 1px;padding:.56em .7em;vertical-align:top}
++.markdown-rendered th{font-weight:550;background:transparent;color:var(--ot-ink)}
++.markdown-rendered table tr:hover{background:var(--ot-tint)}
++.markdown-rendered .image-embed{display:block;text-align:center;margin:1.1em auto .4em}
++.markdown-rendered .image-embed img{max-width:100%;height:auto}
++.markdown-rendered code{overflow-wrap:anywhere}
++.markdown-rendered pre{border:1px solid var(--ot-rule);padding:1em;line-height:1.52}
++.markdown-rendered :is(.math-block,mjx-container[display="true"]){overflow:auto}
++.markdown-rendered strong{color:var(--ot-ink)}
++.markdown-rendered .ot-ir{color:var(--ot-blue)}
++.markdown-rendered .ot-lh{color:var(--ot-green)}
++.markdown-rendered .ot-uwb{color:var(--ot-purple)}
++.markdown-rendered .ot-imu{color:var(--ot-gold)}
++@media(max-width:650px){.markdown-rendered{--font-text-size:17px;--h1-size:1.73em}}
+--- /dev/null
++++ b/tools/folio.py
+@@ -0,0 +1,13 @@
++"""Install only the project-local Obsidian snippet. Fonts retain their OFL terms."""
++import base64
++from pathlib import Path
++from common import REPO,ROOT
++v=Path.home()/'Documents/Obsidian/Object Tracking R&D'
++css=''
++for key,style,weight in [('rm.woff','normal',400),('ti.woff','italic',400),('cmunbx.ttf','normal',700)]:
++    fmt='woff' if key.endswith('woff') else 'ttf'
++    data=base64.b64encode((REPO/'fonts'/key).read_bytes()).decode('ascii')
++    css+=f'@font-face{{font-family:"OT Roman";font-weight:{weight};font-style:{style};src:url("data:font/{fmt};base64,{data}")}}\n'
++css+='/*\n'+(REPO/'FONT-LICENSE.txt').read_text().replace('*/','* /')+'\n*/\n'
++css+=(ROOT/'tools/folio.css').read_text()
++(v/'.obsidian/snippets/object-tracking.css').write_text(css)
+--- /dev/null
++++ b/tools/simulator.cjs
+@@ -0,0 +1,52 @@
++// Exercise the installed desktop entry's local artifact and the original Git release.
++const fs=require('node:fs'), path=require('node:path'), strict=require('node:assert/strict');
++const {pathToFileURL}=require('node:url');
++const {chromium}=require(path.join(process.env.LAB,'.toolchains/browser/node_modules/playwright-core'));
++const out=path.resolve('runs',process.env.OT_RUN,'browser');
++fs.mkdirSync(out,{recursive:true});
++const desktop=fs.readFileSync(path.join(process.env.HOME,'.local/share/applications/org.romantrnt.ObjectTracking.desktop'),'utf8');
++const installed=desktop.match(/^Exec=\/usr\/bin\/xdg-open (.*\.html)$/m)[1];
++const test=async()=>{
++ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-background-networking']});
++ try {
++  const results=[];
++  for(const [edition,location] of [['installed',installed],['commit',path.resolve(process.env.LAB,'object-tracking/dist/index.html')]]){
++   const page=await browser.newPage({viewport:{width:1330,height:880},acceptDownloads:true,offline:true});
++   const errors=[];
++   page.on('pageerror',e=>errors.push(e.message));
++   page.setDefaultTimeout(15000);
++   await page.goto(pathToFileURL(location).href+'?lang=en&moment=radio#fusion');
++   await page.waitForFunction(()=>document.getElementById('time').textContent.includes('4.098'));
++   await page.evaluate(()=>document.fonts.ready);
++   const before=await page.locator('#time').textContent();
++   const downloaded=page.waitForEvent('download');
++   await page.locator('#csv').click();
++   await (await downloaded).saveAs(path.join(out,edition+'-blackout.csv'));
++   await page.locator('#step').click();
++   const after=await page.locator('#time').textContent();
++   strict.match(after,/4\.118/);
++   await page.locator('#moments button').nth(2).click();
++   await page.locator('#lagF').focus();
++   await page.keyboard.press('ArrowRight');
++   const delayed=await page.locator('#time').textContent();
++   strict.match(delayed,/4\.100/);
++   await page.keyboard.press('ArrowLeft');
++   strict.match(await page.locator('#time').textContent(),/4\.098/);
++   const width=await page.locator('#scene').evaluate(el=>el.width);
++   strict.ok(width>300);
++   if(edition==='installed'){
++     for(const mode of ['light','dark']){
++       if(mode==='dark')await page.locator('#theme').click();
++       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
++       await page.screenshot({path:path.join(out,'simulator-'+mode+'.png')});
++     }
++   }
++   strict.deepEqual(errors,[]);
++   results.push({edition,location,before,after,delayed,width,errors,chromium:browser.version()});
++   await page.close();
++  }
++  console.log(results);
++  fs.writeFileSync(path.join(out,'session.json'),JSON.stringify(results,null,2)+'\n');
++ }finally{await browser.close()}
++};
++test().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,11 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -257,7 +257,7 @@
+       ],
+       [
+         4,
+-        "clock correction parameter",
++        "is used to synchronize the clock of anchor 2",
+         "Section 3.2, Fig. 3 and Eqs. 1–2",
+         "For anchors i then j use distance to j minus distance to i. Positive transit delay can produce either sign after differencing."
+       ],

@@ -1,0 +1,9 @@
+cam3 222 {'edge': 74, 'photo': 8, 'subpix': 4}
+imu4 378 {'edge': 126, 'photo': 9, 'subpix': 2}
+Sealed GV-test-cv 46dd4e2242f611bb79e2455bc13104a95f0196c86f621b9075f088df3fa58943
+cam3 102 {'edge': 34, 'photo': 31, 'subpix': 31}
+imu4 1710 {'edge': 570, 'photo': 570, 'subpix': 555}
+Sealed GV-test-gain 032cc078a4e8ef3724906de4269815200577e5bb3063f45ca5fd8ef48edf8170
+cam3 228 {'edge': 76, 'photo': 72, 'subpix': 73}
+imu4 462 {'edge': 154, 'photo': 132, 'subpix': 132}
+Sealed GV-test-grid 1b08d4a601adf3cd6095e5967b4d93d65f7431875796f12a6c1aada851bc8f82

@@ -1,0 +1,42 @@
+{
+  "archive": "lab/library/datasets/UTrack3D/UTrack3D-main.zip",
+  "sha256": "f4733fe402ebfeb97bd27ac7a4cab622f3feb9430dc11e1b26141bf1f27eaf7a",
+  "origin": "https://doi.org/10.5281/zenodo.11496545",
+  "case": "test3",
+  "inputs": {
+    "data_structure/EnvironmentConfiguration.py": "ca3009f1f6c42345697714eb0e6b2b01db1d7d0c68368be1a0d84515cc7528e0",
+    "data_structure/ExperimentDescription.py": "7aa75fba8b16bd879f554ec621e518676bee9cf2cfe4d04d41a25ed5aafbfb8f",
+    "data_structure/ParticleFilterConfiguration.py": "fc5baa9c16f503ae835d8a78bb7a09252e80372efada8b37389a49ee5e1bbe0e",
+    "data_structure/PeakFeature.py": "fdc956bc55678bf4ddb2c23c06c686988984d4ca5a9bc92e810990864126f8e1",
+    "data_structure/TrackingConfiguration.py": "b1c78c8f8e7a6f7647b23a9c731e0c2802b45fc79635128e189c6300772f9733",
+    "raw_data/test3/cirtest_COM11.log": "dc9caf88a9066ef0273d3853df5ad5b0bcad0b37d67102d626ccd0693bfd4a29",
+    "raw_data/test3/cirtest_COM12.log": "883662e8183393db56f61e5a0f6acb41ac54a238d459a4df0380c999c210321d",
+    "raw_data/test3/cirtest_COM5.log": "7f6e3e6e6ddedb2f95a85242a9ae6320f1ce56c71af1996ff8d522b42a724ab7",
+    "raw_data/test3/config.json": "7312d1f21154314fb5e1207e56d0f58897d143bb1b7a6df39cc5b97cdcb158b1",
+    "raw_data/test3/expr_description.json": "411355dd60d743e5713a6e99b73d8a8519ecc04aa2410498f9d0c30a79ffbd0c",
+    "run_offline_track.py": "6e99d1f973ba9721bdd76f142c612b29fc85d2fb21bd4d6a2c6bb4a7c8444ded",
+    "utils/FileProcessUtils.py": "30c7eed4c63eabaffcfb6c7ac6cfc383ea61467b58f5e19564c1f10d204ef43a",
+    "utils/MathUtils.py": "40da0ce5743945058a512e520e649e00c56c73921a9d36cba3ad1ee9e31cdb26",
+    "utils/PeakSelector.py": "ebc25c9456e93cc9cdded8217f73c37fbd7ccf694b1617fe8fe583c7f7927b1a",
+    "utils/SignalProcessUtils.py": "192e0c3304ca2848de01731633f2b976b617b2400d667478e881eaf73dbf61ae",
+    "utils/Tracker.py": "d26e06c0522640958ce1646d17a3ecfa86e3f936f2799baf9ac5e9f584cfc630"
+  },
+  "manual_start_m": [
+    0.74,
+    0.17,
+    0
+  ],
+  "path_selector": "raw_data/test3/",
+  "reference_available": false,
+  "changes": [
+    "Select only the named example using file_dir.",
+    "Clear groundtruth_file and exclude gt.csv. Keep the final crop for scoring only."
+  ],
+  "command": [
+    "tools/.research/bin/python",
+    "-I",
+    "-B",
+    "-u",
+    "run_offline_track.py"
+  ]
+}

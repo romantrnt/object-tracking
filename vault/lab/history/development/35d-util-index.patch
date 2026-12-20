@@ -1,0 +1,48 @@
+--- /dev/null
++++ b/tools/public_util.py
+@@ -0,0 +1,45 @@
++"""Obtain public research data from the authors' release. Download only required encoded blocks.
++7-Zip checks header and selected member CRC. Preserve extracted data with provenance locally.
++"""
++import csv,hashlib,json,subprocess as sp,os,sys,tempfile,zlib,re,shutil
++from pathlib import Path
++import requests
++RD=Path(__file__).resolve().parents[1]
++LIB=RD/'library'
++CAT=LIB/'catalog'
++META=json.loads((CAT/'util-release.json').read_text())
++assert META['tag_name']=='dataset-v1.0' and len(META['assets'])==1
++asset=META['assets'][0]
++assert asset['name']=='dataset.7z' and asset['size']==1861803968
++URL=asset['browser_download_url']
++assert URL=='https://github.com/learnsyslab/util-uwb-dataset/releases/download/dataset-v1.0/dataset.7z'
++SIZE=asset['size']
++def get_span(f,start,stop):
++    assert 0<=start<stop<=SIZE
++    for a in range(start,stop,16*2**20):
++        b=min(a+16*2**20,stop)
++        with requests.get(URL,headers={'Range':f'bytes={a}-{b-1}','Accept-Encoding':'identity'},timeout=(20,100),stream=True) as r:
++            if r.status_code!=206:raise ValueError('Unexpected range response',r.status_code)
++            assert r.headers['Content-Range']==f'bytes {a}-{b-1}/{SIZE}'
++            data=r.content
++            assert len(data)==b-a
++            f.seek(a);f.write(data);f.flush()
++            print('Read bytes',a,b,flush=True)
++
++def inspect(f):
++    f.truncate(SIZE)
++    get_span(f,0,32)
++    get_span(f,SIZE-2**19,SIZE)
++    meta=sp.check_output(['7z','l','-slt',f.name],text=True,timeout=30)
++    header,members=meta.split('----------\n',1)
++    print(header[-270:])
++    table=[dict(line.split(' = ',1) for line in g.splitlines() if ' = ' in line) for g in members.strip().split('\n\n')]
++    table=[item for item in table if item.get('CRC')]
++    assert all('..' not in Path(i['Path']).parts and not os.path.isabs(i['Path']) for i in table)
++    print('Files',len(table),'blocks',len({i['Block'] for i in table}))
++    catalog=[{k:t.get(k,'') for k in ('Path','Size','Packed Size','CRC','Block','Method')} for t in table]
++    (CAT/'util-members.json').write_text(json.dumps(catalog,indent=1)+'\n')
++    return catalog
++if __name__=='__main__':
++    with tempfile.NamedTemporaryFile(suffix='.7z',dir=RD/'.runtime') as f:
++        tab=inspect(f)

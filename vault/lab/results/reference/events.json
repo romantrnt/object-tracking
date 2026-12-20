@@ -1,0 +1,366 @@
+{
+  "tick_ms": 2,
+  "reference": [
+    {
+      "mask": 0,
+      "onset": -1,
+      "end": -1,
+      "gap": -1,
+      "release": -1,
+      "firstOver": -1,
+      "stable": -1,
+      "drop": 0,
+      "within": 6001,
+      "wallSamples": 6001,
+      "gatePeak": 5.239385122202992,
+      "maxWall": 11.22749061556958,
+      "spans": [],
+      "worst": 4445,
+      "planeFrame": 2785,
+      "max": 5.239385122202992,
+      "peak": 11.22749061556958,
+      "p95": 4.975169480948993
+    },
+    {
+      "mask": 1,
+      "onset": -1,
+      "end": -1,
+      "gap": -1,
+      "release": -1,
+      "firstOver": -1,
+      "stable": -1,
+      "drop": 0,
+      "within": 6001,
+      "wallSamples": 6001,
+      "gatePeak": 10.075858229093576,
+      "maxWall": 21.852746764246554,
+      "spans": [],
+      "worst": 2145,
+      "planeFrame": 2765,
+      "max": 10.075858229093576,
+      "peak": 21.852746764246554,
+      "p95": 9.332375535354
+    },
+    {
+      "mask": 2,
+      "onset": -1,
+      "end": -1,
+      "gap": -1,
+      "release": -1,
+      "firstOver": -1,
+      "stable": -1,
+      "drop": 0,
+      "within": 6001,
+      "wallSamples": 6001,
+      "gatePeak": 5.722660044515206,
+      "maxWall": 12.743917818539314,
+      "spans": [],
+      "worst": 2979,
+      "planeFrame": 2795,
+      "max": 5.722660044515206,
+      "peak": 12.743917818539314,
+      "p95": 5.384817632042393
+    },
+    {
+      "mask": 3,
+      "onset": 2000,
+      "end": 3000,
+      "gap": 2037,
+      "release": 3004,
+      "firstOver": 2099,
+      "stable": 3008,
+      "drop": 967,
+      "within": 5030,
+      "wallSamples": 5034,
+      "gatePeak": 97.00348297808873,
+      "maxWall": 192.9077375686311,
+      "spans": [
+        [
+          2037,
+          3004
+        ]
+      ],
+      "worst": 2998,
+      "planeFrame": 2998,
+      "max": 330.9377901323282,
+      "peak": 657.9660325834997,
+      "p95": 202.4607903964859
+    },
+    {
+      "mask": 7,
+      "onset": 2000,
+      "end": 3000,
+      "gap": 2037,
+      "release": 3004,
+      "firstOver": 2116,
+      "stable": 3076,
+      "drop": 967,
+      "within": 4981,
+      "wallSamples": 5034,
+      "gatePeak": 181.47152315274803,
+      "maxWall": 296.49750104269947,
+      "spans": [
+        [
+          2037,
+          3004
+        ]
+      ],
+      "worst": 3003,
+      "planeFrame": 3003,
+      "max": 605.8933836824584,
+      "peak": 1001.2258585163596,
+      "p95": 319.5343317291888
+    },
+    {
+      "mask": 15,
+      "onset": 2000,
+      "end": 3000,
+      "gap": 2037,
+      "release": 3004,
+      "firstOver": 2071,
+      "stable": 3144,
+      "drop": 967,
+      "within": 4901,
+      "wallSamples": 5034,
+      "gatePeak": 362.8784609054426,
+      "maxWall": 2131.9600318791217,
+      "spans": [
+        [
+          2037,
+          3004
+        ]
+      ],
+      "worst": 3003,
+      "planeFrame": 2906,
+      "max": 1231.5138758974106,
+      "peak": 6008.110550187138,
+      "p95": 924.0800304239092
+    }
+  ],
+  "sweep": [
+    {
+      "duration": 0,
+      "onset": -1,
+      "end": -1,
+      "gap": -1,
+      "release": -1,
+      "firstOver": -1,
+      "stable": -1,
+      "drop": 0,
+      "within": 6001,
+      "wallSamples": 6001,
+      "gatePeak": 5.239385122202992,
+      "maxWall": 11.22749061556958,
+      "spans": [],
+      "worst": 4445,
+      "planeFrame": 2785,
+      "max": 5.239385122202992,
+      "peak": 11.22749061556958,
+      "p95": 4.975169480948993,
+      "imuMax": 5.239385122202992
+    },
+    {
+      "duration": 50,
+      "onset": 2000,
+      "end": 2025,
+      "gap": -1,
+      "release": -1,
+      "firstOver": -1,
+      "stable": 2025,
+      "drop": 0,
+      "within": 6001,
+      "wallSamples": 6001,
+      "gatePeak": 6.268762502920859,
+      "maxWall": 12.009874812909487,
+      "spans": [],
+      "worst": 2030,
+      "planeFrame": 2030,
+      "max": 6.268762502920859,
+      "peak": 12.009874812909487,
+      "p95": 4.9858303164577915,
+      "imuMax": 6.268762502920859
+    },
+    {
+      "duration": 100,
+      "onset": 2000,
+      "end": 2050,
+      "gap": 2037,
+      "release": 2056,
+      "firstOver": -1,
+      "stable": 2056,
+      "drop": 19,
+      "within": 5982,
+      "wallSamples": 5982,
+      "gatePeak": 6.909604398979021,
+      "maxWall": 13.866771490709588,
+      "spans": [
+        [
+          2037,
+          2056
+        ]
+      ],
+      "worst": 2055,
+      "planeFrame": 2055,
+      "max": 9.38077916880308,
+      "peak": 17.702213652415917,
+      "p95": 5.016770961251965,
+      "imuMax": 9.321148564667512
+    },
+    {
+      "duration": 250,
+      "onset": 2000,
+      "end": 2125,
+      "gap": 2037,
+      "release": 2131,
+      "firstOver": 2099,
+      "stable": 2131,
+      "drop": 94,
+      "within": 5907,
+      "wallSamples": 5907,
+      "gatePeak": 17.58258221839332,
+      "maxWall": 25.993927742439688,
+      "spans": [
+        [
+          2037,
+          2131
+        ]
+      ],
+      "worst": 2130,
+      "planeFrame": 2130,
+      "max": 25.163694353069413,
+      "peak": 43.90726456485984,
+      "p95": 5.089278799406183,
+      "imuMax": 23.2576950606385
+    },
+    {
+      "duration": 500,
+      "onset": 2000,
+      "end": 2250,
+      "gap": 2037,
+      "release": 2256,
+      "firstOver": 2099,
+      "stable": 2256,
+      "drop": 219,
+      "within": 5782,
+      "wallSamples": 5782,
+      "gatePeak": 10.133356192491306,
+      "maxWall": 22.63193817919437,
+      "spans": [
+        [
+          2037,
+          2256
+        ]
+      ],
+      "worst": 2255,
+      "planeFrame": 2255,
+      "max": 51.2280894456919,
+      "peak": 97.3095636475731,
+      "p95": 5.172916517986331,
+      "imuMax": 59.711070615831694
+    },
+    {
+      "duration": 1000,
+      "onset": 2000,
+      "end": 2500,
+      "gap": 2037,
+      "release": 2504,
+      "firstOver": 2099,
+      "stable": 2508,
+      "drop": 467,
+      "within": 5530,
+      "wallSamples": 5534,
+      "gatePeak": 37.09421835567072,
+      "maxWall": 85.34605686415064,
+      "spans": [
+        [
+          2037,
+          2504
+        ]
+      ],
+      "worst": 2498,
+      "planeFrame": 2503,
+      "max": 125.35103877491696,
+      "peak": 261.4938216304679,
+      "p95": 35.12403694490739,
+      "imuMax": 178.68586547493516
+    },
+    {
+      "duration": 1500,
+      "onset": 2000,
+      "end": 2750,
+      "gap": 2037,
+      "release": 2756,
+      "firstOver": 2099,
+      "stable": 2760,
+      "drop": 719,
+      "within": 5278,
+      "wallSamples": 5282,
+      "gatePeak": 37.43162269548852,
+      "maxWall": 90.43133896838283,
+      "spans": [
+        [
+          2037,
+          2756
+        ]
+      ],
+      "worst": 2748,
+      "planeFrame": 2748,
+      "max": 222.5718616535394,
+      "peak": 483.8901574686433,
+      "p95": 109.67673384216995,
+      "imuMax": 362.71526566040205
+    },
+    {
+      "duration": 2000,
+      "onset": 2000,
+      "end": 3000,
+      "gap": 2037,
+      "release": 3004,
+      "firstOver": 2099,
+      "stable": 3008,
+      "drop": 967,
+      "within": 5030,
+      "wallSamples": 5034,
+      "gatePeak": 97.00348297808873,
+      "maxWall": 192.9077375686311,
+      "spans": [
+        [
+          2037,
+          3004
+        ]
+      ],
+      "worst": 2998,
+      "planeFrame": 2998,
+      "max": 330.9377901323282,
+      "peak": 657.9660325834997,
+      "p95": 202.4607903964859,
+      "imuMax": 605.8933836824584
+    },
+    {
+      "duration": 3000,
+      "onset": 2000,
+      "end": 3500,
+      "gap": 2037,
+      "release": 3504,
+      "firstOver": 2099,
+      "stable": 3600,
+      "drop": 1467,
+      "within": 4459,
+      "wallSamples": 4534,
+      "gatePeak": 220.8596893996246,
+      "maxWall": 290.65154997550434,
+      "spans": [
+        [
+          2037,
+          3504
+        ]
+      ],
+      "worst": 3503,
+      "planeFrame": 3503,
+      "max": 731.5515665410421,
+      "peak": 963.6573080265568,
+      "p95": 429.16236839893486,
+      "imuMax": 1283.3407807722426
+    }
+  ]
+}

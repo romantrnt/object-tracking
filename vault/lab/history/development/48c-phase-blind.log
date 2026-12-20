@@ -1,0 +1,7 @@
+test2 (2070, 3)
+test2-with-reference (2070, 3)
+{'experiment': 2, 'samples': 2070, 'receivers': 3, 'archive': {'position_max_mm': np.float64(2.0454629552792345), 'position_p95_mm': np.float64(0.014256342629351257), 'phase_max_rad': np.float64(0.158463716506958)}, 'with_reference': {'position_max_mm': np.float64(0.0), 'position_p95_mm': np.float64(0.0), 'phase_max_rad': np.float64(0.0)}}
+test1 (904, 3)
+{'experiment': 1, 'samples': 904, 'receivers': 5}
+test3 (1405, 3)
+{'experiment': 3, 'samples': 1405, 'receivers': 3}

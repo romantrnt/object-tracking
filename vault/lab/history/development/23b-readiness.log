@@ -1,0 +1,31 @@
+   mode    scoring  from_ms  to_exclusive_ms  slots  median_tip_mm  peak_tip_mm  pass_tip  median_wall_mm  peak_wall_mm  below20_wall
+visible      whole       10             4210    420          13.12        31.36        26          123.54        311.88             0
+visible   first_IR       30             4210    418           7.71        11.28        32           28.79         48.90             1
+visible first_both       60             4210    415           6.26         8.49        32           24.73         37.07             1
+visible   gap_only     1500             3500    200           4.08         5.49        32           17.79         25.86            23
+ ranges      whole       10             4210    420          31.42        56.14         1          123.54        311.88             0
+ ranges   first_IR       30             4210    418          31.00        56.14         1           41.78         75.12             0
+ ranges first_both       60             4210    415          31.00        56.14         1           40.01         75.12             0
+ ranges   gap_only     1500             3500    200          31.00        56.14         1           40.01         75.12             0
+   gate      whole       10             4210    420          35.35        59.21         3          123.54        311.88             0
+   gate   first_IR       30             4210    418          35.35        59.21         3           45.02         75.22             0
+   gate first_both       60             4210    415          35.35        59.21         3           43.35         75.22             0
+   gate   gap_only     1500             3500    200          35.35        58.72         3           43.35         75.18             2
+Executing 00-Index
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+00-Index [1] 4534
+Executing 11-Field-check
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+11-Field-check [1, 2, 3, 4] 339963
+Installed 00-Index.ipynb 1572ec69cbdb
+Installed 01-Blackout.ipynb 77245216cedb
+Installed 02-Geometry.ipynb c6d2c023e78e
+Installed 03-Square-root.ipynb f67853711277
+Installed 04-Late-packets.ipynb dccc58094951
+Installed 05-Bias.ipynb 2830a65d6358
+Installed 06-Mechanics.ipynb 68f25431f2f6
+Installed 07-Centroids.ipynb 189fd3e4f20a
+Installed 08-Calibration.ipynb c2b1f7b781b5
+Installed 09-Transfer.ipynb d46cbe3826f5
+Installed 10-MCAP.ipynb 0af0aa177b39
+Installed 11-Field-check.ipynb acbae8c54105

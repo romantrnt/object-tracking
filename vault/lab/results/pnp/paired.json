@@ -1,0 +1,52 @@
+{
+  "seed": 706352,
+  "swap_order": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      0,
+      2,
+      3
+    ],
+    [
+      2,
+      1,
+      0,
+      3
+    ],
+    [
+      3,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      1,
+      3
+    ],
+    [
+      0,
+      3,
+      2,
+      1
+    ],
+    [
+      0,
+      1,
+      3,
+      2
+    ]
+  ],
+  "origin": "two views observing the same four IDs at one timestamp, or the first or second view sampled twice",
+  "masks": "All eligible open pair-times. Screen subset reported separately. Camera IDs zero-based.",
+  "matching": "Each condition uses 8 two-coordinate points. Extra instant repeat has independent pixel noise with identical calibration and pose.",
+  "search": "Identity plus 6 swaps on either side or the same one on both. Pre-refinement RMS <0.8 px and better than 60% of second. All indices are local to the common 4.",
+  "limits": "Optimistic independent repeat. Conditional on route and visibility. Repeated overlapping pair-times are correlated."
+}

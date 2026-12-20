@@ -1,0 +1,161 @@
+--- /dev/null
++++ b/docs/budgets.py
+@@ -0,0 +1,154 @@
++"""Matched pose budgets in the existing 15-state filter.
++Zero delay and no radio isolate the timing and dependence of two synthetic pose streams.
++"""
++from pathlib import Path
++import csv
++import json
++
++import numpy as np
++from scipy.stats import chi2
++
++from chain import movement, hit, HPOSE, START, END, LAST
++from inertial import Filter, INITIAL, ACC, GYR, BAW, BGW, DT, exp, log, T
++
++DOC = Path(__file__).parent
++N = 64
++SIGMA = np.repeat([.004, np.deg2rad(.18)], 3)
++CASES = ('one25', 'one50', 'pair25', 'relabeled', 'rho_naive', 'rho_joint',
++         'common_bias', 'same_loss', 'staggered', 'blind', 'reassign', 'copies')
++
++
++def inputs():
++    p, r, v, f, w = movement()
++    z = np.stack([np.random.default_rng(s).normal(size=(LAST+1, 33))
++                  for s in np.random.SeedSequence(29643).spawn(N)], axis=1)
++    init = z[0, :, :15]*INITIAL
++    ba = init[:, 9:12] + np.cumsum(z[:, :, 6:9]*(np.arange(LAST+1)>0)[:, None, None], axis=0)*BAW*np.sqrt(DT)
++    bg = init[:, 12:15] + np.cumsum(z[:, :, 9:12]*(np.arange(LAST+1)>0)[:, None, None], axis=0)*BGW*np.sqrt(DT)
++    am = f[:LAST, None] + ba[:-1] + ACC*z[1:, :, :3]
++    wm = w[:LAST, None] + bg[:-1] + GYR*z[1:, :, 3:6]
++    A, B = np.random.default_rng(29644).normal(size=(2, LAST+1, N, 6))
++    return p, r, v, ba, bg, am, wm, init, A, B
++
++
++def events(mode, t):
++    """Return (physical source, noise stream, index) for each observation."""
++    if t < START:
++        return [(0, 0, t)] if t%2 == 0 else []
++    if mode == 'one50' and t%2 == 0:
++        return [(0, 1, t-2)] if (t-START)%4 else [(0, 0, t)]
++    if mode == 'blind' or (t-START)%4:
++        return []
++    if mode == 'one25':
++        return [(0, 0, t)]
++    if mode == 'same_loss' and t < 250:
++        return []
++    if mode in ('staggered', 'reassign'):
++        # The reassignment moves only the first half of the surviving measurements,
++        # preserving the exact measurement noise draws of same_loss.
++        if t < 250:
++            return [(1, 1, t+100 if mode == 'reassign' else t)]
++        return [(0, 0, t)]
++    return [(0, 0, t), (int(mode != 'relabeled'), 1, t)]
++
++
++def evaluate(mode, data):
++    p, r, v, ba, bg, am, wm, init, A, B = data
++    true_tip, true_wall = hit(p, r)
++    rho = .90 if mode in ('rho_naive', 'rho_joint') else float(mode == 'copies')
++    assumed = rho if mode == 'rho_joint' else 0.
++    f = Filter(p[0], v[0], r[0], init)
++    all_ids = np.arange(N)
++    steps = []
++    schedule = []
++    last = 0
++    innovations = []
++    for t in range(1, END):
++        f.predict(am[t-1], wm[t-1])
++        shots = events(mode, t)
++        if shots:
++            last = t
++            residual = []
++            for _, stream, j in shots:
++                e = A[j] if stream == 0 else rho*A[j] + np.sqrt(1-rho**2)*B[j]
++                measured = p[t] + e[:, :3]*SIGMA[:3]
++                if mode == 'common_bias' and t >= START:
++                    measured[:, 0] += .030
++                rot = r[t] @ exp(e[:, 3:]*SIGMA[3:])
++                residual.append(np.column_stack([measured-f.p, log(T(f.R) @ rot)]))
++            k = len(shots)
++            cov = np.full((k, k), assumed) + np.eye(k)*(1-assumed)
++            R = np.kron(cov, np.diag(SIGMA**2))
++            nis, _ = f.correct(all_ids, np.tile(HPOSE, (k, 1)), np.hstack(residual), R)
++            if t >= START:
++                innovations.append(nis/(6*k))
++        if t < START:
++            continue
++        tip, wall = hit(f.p, f.R)
++        err = lambda a: 1000*np.linalg.norm(a, axis=1)
++        theta = np.rad2deg(np.linalg.norm(log(T(f.R)@r[t]), axis=1))
++        steps.append(np.stack([err(tip-true_tip[t]), err(f.p-p[t]), theta, err(wall-true_wall[t])], axis=1))
++        schedule.append([10*t, sum(i == 0 for i, _, _ in shots), sum(i == 1 for i, _, _ in shots), 10*(t-last)])
++    e = np.hstack([p[t]-f.p, v[t]-f.v, log(T(f.R)@r[t]), ba[t]-f.ba, bg[t]-f.bg])
++    nees = np.sum(e*np.linalg.solve(f.P, e[..., None])[..., 0], axis=1)
++    x = np.stack(steps)
++    assert x.shape == (200, N, 4) and np.isfinite(x).all()
++    assert np.linalg.eigvalsh(f.P).min() > 0
++    return x, np.array(schedule), nees, np.mean(innovations, axis=0) if innovations else [None]*N
++
++
++def summary(key, x, schedule, nees, nis, age):
++    """Every requested time counts. A withheld point never contributes a success."""
++    good = schedule[:, 3] <= age
++    out = x[good]
++    result = dict(case=key, age_ms=age, packets=int(schedule[:, 1:3].sum()),
++                  requested=len(x)*N, withheld_ms=int(sum(~good)*10), issued=len(out)*N,
++                  tip20=int((out[:, :, 0] <= 20).sum()), centre20=int((out[:, :, 1] <= 20).sum()),
++                  wall50=int((out[:, :, 3] <= 50).sum()), tip_over100=int((out[:, :, 0] > 100).sum()),
++                  complete_pass=int(sum(x[:, :, 0].max(0) <= 20)) if good.all() else 0,
++                  nees=round(float(nees.mean()), 6),
++                  nis_per_dof=round(float(np.mean(nis)), 6) if nis[0] is not None else None)
++    for q, name in enumerate(('tip_mm', 'centre_mm', 'angle_deg', 'wall_mm')):
++        result['median_peak_'+name] = round(float(np.median(x[:, :, q].max(0))), 6)
++        for label, stat in [('p95', lambda a: np.percentile(a, 95)), ('max', np.max)]:
++            result[label+'_'+name] = round(float(stat(out[:, :, q])), 6) if len(out) else None
++    return result
++
++
++def save(name, rows):
++    with (DOC/name).open('w', newline='') as file:
++        writer = csv.DictWriter(file, fieldnames=rows[0], lineterminator='\n')
++        writer.writeheader()
++        writer.writerows(rows)
++
++
++def run():
++    data = inputs()
++    archive = {k: evaluate(k, data) for k in CASES}
++    np.testing.assert_array_equal(archive['pair25'][0], archive['relabeled'][0])
++    draws = lambda k: sorted((s, t) for j in range(START, END) for _, s, t in events(k, j))
++    assert draws('one50') == draws('pair25')
++    assert draws('same_loss') == draws('reassign')
++    summaries, trials, series = [], [], {}
++    for k, (x, schedule, nees, nis) in archive.items():
++        rows = [summary(k, x, schedule, nees, nis, age) for age in (2500, 80, 30)]
++        summaries.extend(rows)
++        series[k] = dict(stats=rows, schedule=schedule.tolist(), median=np.median(x, axis=1).round(5).tolist())
++        peak = x.max(axis=0)
++        for i in range(N):
++            a, b, c, d = [round(float(v), 6) for v in peak[i]]
++            trials.append(dict(case=k, draw=i, peak_tip_mm=a, peak_centre_mm=b,
++                               peak_angle_deg=c, peak_wall_mm=d, end_nees=round(float(nees[i]), 6),
++                               mean_nis_per_dof=None if nis[i] is None else round(float(nis[i]), 6)))
++        print(k, rows[0]['packets'], rows[0]['complete_pass'], rows[0]['median_peak_tip_mm'],
++              rows[1]['withheld_ms'], rows[0]['nees'])
++    save('budgets.csv', summaries)
++    save('budget-trials.csv', trials)
++    # Endpoint NEES is based on independent draws. Do not pool the correlated timeline as iid.
++    low, high = chi2.ppf([.025, .975], 15*N)/N
++    (DOC/'budgets.json').write_text(json.dumps(dict(n=N, interval=[low, high], series=series),
++                                    separators=(',', ':'), allow_nan=False)+'\n')
++
++
++if __name__ == '__main__':
++    run()
+--- /dev/null
++++ b/docs/returns.json
+@@ -0,0 +1 @@
++[{"id":"stylus","xyz":[[-45.8149,-70.1512,-46.5399],[16.9661,26.7288,16.2341],[-5.1429,-35.1682,-24.4729],[-52.7439,-58.5402,-16.2859],[16.1681,13.5528,3.7891],[-10.1859,-21.6442,-15.2359],[-28.9869,-17.7892,2.4351],[48.4851,77.7358,39.1821],[46.0551,60.7888,31.1961],[15.2001,24.4868,9.6981]],"bounds":[{"radius":0.0,"centre":[-45.8149,-70.1512,-46.5399],"trials":[1]},{"radius":3.56597168,"centre":[16.0831,25.6078,12.9661],"trials":[2,10]},{"radius":9.07085725,"centre":[16.5671,20.1408,10.0116],"trials":[2,5,10]},{"radius":28.30287638,"centre":[-30.99618052,-40.53799237,-14.28339422],"trials":[3,4,6,7]},{"radius":33.04905065,"centre":[-3.4481927,2.9101734,5.83364666],"trials":[2,5,6,7,10]},{"radius":38.65587387,"centre":[5.9116,-4.2197,-4.1194],"trials":[2,3,5,6,7,10]},{"radius":57.41915373,"centre":[-17.8889,-15.9057,-0.0259],"trials":[2,3,4,5,6,7,10]},{"radius":65.70343111,"centre":[-14.4244,-21.7112,-15.1529],"trials":[1,2,3,4,5,6,7,10]},{"radius":88.92168773,"centre":[0.1201,-4.6812,-7.6719],"trials":[1,2,3,4,5,6,7,9,10]},{"radius":97.61059888,"centre":[1.3351,3.7923,-3.6789],"trials":[1,2,3,4,5,6,7,8,9,10]}],"pair":[1,8]},{"id":"headset","xyz":[[-1.0025045607,-1.3927146792,2.1730355753],[3.2030852636,6.8267194761,-6.5063384838],[-0.2321820789,-14.6189283994,7.1785250306],[0.0115797255,-5.8598861098,1.2419176433],[-2.1024645699,-1.0424486465,2.8873667783],[-4.1381512748,-9.7578908006,7.7951880627],[-1.6758781009,-25.792062117,11.7523530126],[-3.0892631743,-21.4284153448,11.4319005609],[2.9847680198,-18.7585014436,6.7279192143],[1.9000720978,-10.5713418788,3.0652402838],[1.3491450416,-14.6635139982,5.7292897503],[-0.195280181,14.6527080072,-5.1091506415],[-0.7305987676,-0.1508883304,0.8252937595],[-4.1296370824,-4.2913700143,3.9015927911],[-0.4748683506,-13.8159571422,4.790202015],[7.5425709618,71.7876316773,-36.670663721],[1.9510592355,20.5705637733,-10.8945032954],[0.3376780616,15.6598900755,-5.3304024206],[-0.7845846812,10.3484605749,-5.7128019796],[-0.7245455848,2.2979453206,0.7240360644]],"bounds":[{"radius":0.0,"centre":[-1.00250456,-1.39271468,2.17303558],"trials":[1]},{"radius":0.58039051,"centre":[0.07119894,15.15629904,-5.21977653],"trials":[12,18]},{"radius":1.31615355,"centre":[-1.41653167,-0.59666849,1.85633027],"trials":[1,5,13]},{"radius":2.1057595,"centre":[-1.41350508,0.62774834,1.80570142],"trials":[1,5,13,20]},{"radius":3.31934657,"centre":[-1.68925042,-3.10864314,1.98750508],"trials":[1,4,5,13,14]},{"radius":4.29217101,"centre":[-1.38847069,-1.82851716,1.70088958],"trials":[1,4,5,13,14,20]},{"radius":5.93588453,"centre":[-1.39024602,-9.47744201,4.81544127],"trials":[3,4,6,10,11,14,15]},{"radius":7.08133199,"centre":[-0.61734332,-8.00582154,4.6757803],"trials":[1,3,4,6,10,11,14,15]},{"radius":7.19483114,"centre":[-0.82527108,-7.8774419,4.73594438],"trials":[1,3,4,5,6,10,11,14,15]},{"radius":7.90468453,"centre":[-0.48139042,-7.38490836,4.0019094],"trials":[1,3,4,5,6,10,11,13,14,15]},{"radius":9.05653723,"centre":[-0.47836383,-6.16049154,3.95128055],"trials":[1,3,4,5,6,10,11,13,14,15,20]},{"radius":11.10382334,"centre":[1.13011122,-8.23027806,3.72597764],"trials":[1,3,4,5,6,9,10,11,13,14,15,20]},{"radius":13.06895598,"centre":[-1.90690438,-9.56523501,6.07796831],"trials":[1,3,4,5,6,8,9,10,11,13,14,15,20]},{"radius":15.09616943,"centre":[-1.20021184,-11.7470584,6.23819454],"trials":[1,3,4,5,6,7,8,9,10,11,13,14,15,20]},{"radius":16.38295497,"centre":[0.05274799,0.52048084,0.92406131],"trials":[1,2,3,4,5,6,10,11,12,13,14,15,18,19,20]},{"radius":18.28275062,"centre":[1.66122304,-1.54930568,0.6987584],"trials":[1,2,3,4,5,6,9,10,11,12,13,14,15,18,19,20]},{"radius":20.42217622,"centre":[-1.37579256,-2.88426263,3.05074907],"trials":[1,2,3,4,5,6,8,9,10,11,12,13,14,15,18,19,20]},{"radius":22.43958156,"centre":[-0.66910002,-5.06608602,3.2109753],"trials":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,19,20]},{"radius":25.86275244,"centre":[0.13759057,-2.61074917,0.42892486],"trials":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19,20]},{"radius":54.66160671,"centre":[2.93334643,22.99778478,-12.45915535],"trials":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}],"pair":[7,16]}]

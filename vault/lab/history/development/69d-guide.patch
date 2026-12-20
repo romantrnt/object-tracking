@@ -1,0 +1,89 @@
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,86 @@
++# Object Tracking  /  Independent laboratory
++
++Can a tracked object give a trustworthy wall point through a blackout? Start with the **Object Tracking R&D** Obsidian vault. Read *Study design* for the scoring contract, *Sources* for reuse conditions and the *Lab Notebook* for development records. *Public edition* matches pages 57–76 to the underlying tests.
++
++## Open a result
++
++Run these commands from `vault/lab` on the installed Arch laboratory.
++
++```sh
++bash open.sh help
++bash open.sh vault
++bash open.sh jupyter
++bash open.sh balance
++bash open.sh twins
++bash open.sh simulator
++bash open.sh published
++```
++
++- `jupyter` opens the installed index, 00, in JupyterLab. Select chapters 01–37 or use `bash open.sh jupyter-36` for the five-pose test. Use **Run → Run All Cells**. Save all changes in a working copy. The archive keeps the executed originals.
++- `pivot`, `rail`, `cradle` and `balance` open local MJCF models in MuJoCo Studio. The logged responses use the excitation and initial conditions in the Python experiments. Loading an XML alone displays its geometry.
++- `fusion`, `blackout`, `pivot-log`, `rig`, `pixels`, `twins`, `flight`, `block`, `order` and `passive` open Rerun recordings. Use the recording timeline and inspect the clocks before comparing trials.
++- `simulator` opens the installed fixed reference. `published` opens [the current site](https://romantrnt.github.io/object-tracking/?lang=en#reentry). The checked [self-contained page](publication/work/dist/index.html) works offline. Versions are independent.
++- `map` backs up and applies the research graph preset in this vault only. Close only this vault's window first. Reopen the global graph with Ctrl+G. `--show` before any target prints its launcher command without starting it.
++
++## Reproduce from inputs
++
++```sh
++cd vault/lab
++export OT_RUN=OT-001
++. tools/env.sh
++python tools/protocol.py plan
++python tools/protocol.py check
++bash open.sh verify
++python tools/protocol.py verify --inputs
++```
++
++Verification requires a completed archive. To perform the computation again, choose an unused directory name. The successful protocol generates a new archive from raw inputs and runs installed application checks. A failed ID remains available for diagnosis. No step replaces previous run IDs.
++
++```sh
++bash run.sh replication-02
++export OT_RUN=replication-02
++bash open.sh verify
++python tools/protocol.py verify --inputs
++```
++
++The pipeline uses the installed Rust toolchain and offline Cargo cache, three local Python environments, Node with Playwright Core, Chromium, Octave, Weston, Rerun and the compiler-generated protocol buffer types in `.runtime/ot-record`. See [the environment](tools/env.sh) and [protocol](tools/protocol.py). Keep the existing input tree in place. No live sensors or network capture are used. JupyterLab and the local viewers use isolated sessions for the test. Per-run records include these files.
++
++| Record | Scope |
++|---|---|
++| `environment.json` | Tool and package versions, selected variables, source revisions |
++| `inputs.json` | External file inventory and SHA-256 values. A listed file may only be a catalogue or comparison resource. |
++| `execution.json`, `logs/` | Exact argument lists, UTC start and finish stamps from the laptop clock, runtime and exit status |
++| `source/` | Independent source, tests, tools, launchers and a separate release comparison snapshot |
++| `reference/` | Upstream file digests, fresh build, extracted WASM, table and PDF comparisons |
++| `raw/`, `mcap/` | Synthetic truth, measurements and asynchronous events |
++| `validation.json`, `comparison/` | Dimensions, tolerances, numerical parity, deliberate model differences and application evidence |
++| `manifest.json` | SHA-256 digests of the run files other than the manifest itself |
++
++The source checkout is pinned to [5e98fcf](https://github.com/romantrnt/object-tracking/tree/5e98fcf37e4c6dd621b0ee91a004971c18347181). A temporary Git archive builds the original 56-page version. Do not run a generator in the original checkout. The later [76-page research edition](https://github.com/romantrnt/object-tracking/tree/a1b4f0b02a072add1b7d21f3f60de26fedce2664) is a separate source of comparison data. The development working area `runs/dev` and `development/` preserve failed attempts, incremental runs, diffs, diagnostics and screenshots. They are outside the sealed archive.
++
++## Find the experiment
++
++| Question | Inputs and source | Run subdirectories |
++|---|---|---|
++| Which observation arrives? | [Replay](src/timing.py) and the actual [WASM session](tools/simulator.cjs) | browser, timing, abi |
++| Which geometry matters? | [View selection](src/geometry.py), [projected markers](src/pnp.py), [extrinsics](src/calibration.py) and [sweeps](src/sweeps.py) | geometry, camera, calibration, sweeps, pnp |
++| How does pose reach a pixel? | [Physical models](src/physics.py), [surface](src/surface.py) and [consumer](src/output.py) | mujoco, surface, output, field |
++| What remains observable? | [Counterexample](src/twins.py), [time window](src/sensitivity.py) and [roll](src/axial.py) | ambiguity, axis |
++| How is error propagated? | [Data generation](src/synthetic.py), [square-root ESKF](src/sqrt_filter.py) and [delayed replay](src/navigation.py) | sync, chain, extensions |
++| Which extra observations help? | [Equal counts](src/matched.py), [dependence](src/opaque.py) and [moving reference](src/block.py) | diversity, opaque, block |
++| Do range gates fail together? | [Faults](src/clusters.py), [positive errors](src/mixture.py) and [recorded flights](src/tdoa.py) | clusters, mixture, radio-data, tdoa |
++| What can measurements show? | [Aalto](src/stylus.py), [Vive](src/vive.py), [UTrack3D](src/channel.py), [passive Wi-Fi](src/passrec.py) | stylus, vive, channel, passive, wifi |
++| Does an ideal interval cue help? | [Synthetic cue](src/cue.py), [held conditions](src/return_cue.py) and [later violations](src/confirmed.py) | wifi, comparison |
++
++The synchronous and delayed generators use roots 271828 and 6319. The timing illustration has its own schedule. The new cue trials record roots 6319, 41298, 52906, 85316 and 202701 in `wifi/return-config.json`. Each intervention holds its paired inputs fixed. Use the recorded design JSONs and archived sources for other seeds, cuts, filtering and reference choices. Measurements from external datasets retain their native acquisition conditions. Do not interpret an injected outage, a replayed trajectory or an externally measured trial as a new room installation.
++
++## A physical trial
++
++Use *Field protocol* in Obsidian. Keep new observations away from the synthetic fixture and the reference checkout. Record missing outputs and wall geometry, clock offsets, independent ground truth, uncertainty and reference dropout. The [strict scorer](src/evaluate.py) requires explicit integer request times. A 20 mm sample maximum is a demanding test, not proof of continuous-time performance. The example below is a **dry run** with a synthetic allowance.
++
++```sh
++python src/evaluate.py runs/$OT_RUN/field/observations-SYNTHETIC.csv \
++    --start-ns 10000000 --step-ns 10000000 --count 420 --allowance-mm 2
++```
++
++Preserve attribution and original terms. Third-party papers, working highlights and raw datasets in `library/` are local study resources. Public articles point to the original archives. No paper or raw recording is bundled by this laboratory launcher.

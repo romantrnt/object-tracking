@@ -1,0 +1,52 @@
+{
+  "seeds": {
+    "same": [
+      6319,
+      1.0
+    ],
+    "new": [
+      519330,
+      1.0
+    ],
+    "slow": [
+      202701,
+      0.72
+    ]
+  },
+  "window_ms": [
+    20,
+    50,
+    80,
+    120,
+    200,
+    280
+  ],
+  "synthetic_uwb_lags_ms": [
+    50,
+    80,
+    50,
+    120,
+    60,
+    180,
+    50,
+    50,
+    90,
+    70,
+    120,
+    50,
+    280,
+    60,
+    50,
+    110,
+    240,
+    50,
+    90,
+    280
+  ],
+  "paired_bootstrap_seed": 7802,
+  "bootstraps": 5000,
+  "elapsed_unit": "ms",
+  "scale": "SI internally, mm, degrees, mm/s and mm/s² in tables",
+  "status": "synthetic. No observed transport latencies.",
+  "start": "2026-12-20T09:57:13.095131+00:00"
+}

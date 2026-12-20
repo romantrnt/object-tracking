@@ -1,0 +1,96 @@
+--- a/open.sh
++++ b/open.sh
+@@ -23,7 +23,7 @@
+     echo 'Reading       vault  journal  research  map  simulator  results'
+     echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-28'
+     echo 'MuJoCo        pivot  rail  cradle  balance'
+-    echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins  flight  block  order'
++    echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins  flight  block  order  passive'
+     echo 'Integrity     verify'
+     echo 'map restores only this vault’s graph preset. Close its own window before using map.'
+     echo 'Default numerical archive OT-001. Override with OT_RUN for another local run.'
+@@ -65,8 +65,8 @@
+     test -s "$scene"
+     cd "$ROOT/.runtime"
+     launch "$BIN/mujoco-studio" --gfx web --private --port 0 --model "$scene" ;;
+-  fusion|blackout|pivot-log|rig|pixels|twins|flight|block|order)
+-    case "$key" in fusion) log=four-streams;; blackout) log=fixed-gain;; pivot-log) log=pivot;; rig) log=cradle;; pixels) log=centroids;; twins) log=twins;; flight) log=flight;; block) log=block;; order) log=order;; esac
++  fusion|blackout|pivot-log|rig|pixels|twins|flight|block|order|passive)
++    case "$key" in fusion) log=four-streams;; blackout) log=fixed-gain;; pivot-log) log=pivot;; rig) log=cradle;; pixels) log=centroids;; twins) log=twins;; flight) log=flight;; block) log=block;; order|passive) log="$key";; esac
+     file="$OUT/rerun/$log.rrd"
+     test -s "$file"
+     export XDG_CONFIG_HOME="$LAB/.toolchains/rerun-config" RERUN_ANALYTICS_ENABLED=false
+--- /dev/null
++++ b/src/passive_view.py
+@@ -0,0 +1,47 @@
++"""Spatial alignment and deadline errors on the same measured human route."""
++from recordings import *
++from common import norm,get,ROOT
++def main():
++    meta=get(ROOT/'library/datasets/Passive/spec.json')
++    A=np.array([a['location'] for a in meta['antennas']])
++    dx=np.array([a['rightvector'] for a in meta['antennas']])
++    rr.set_strict_mode(True)
++    a=pd.read_csv(RUN/'passive/poses-nw.csv').query("key=='walk' & width==1 & model=='bartlett'")
++    b=pd.read_csv(RUN/'passive/poses-empty.csv').query("key=='walk' & width==1 & model=='bartlett'")
++    u=pd.read_csv(RUN/'passive/quiet-slots.csv').query("key=='walk'")
++    timeline=a.end.to_numpy()
++    assert np.array_equal(timeline,b.end) and np.array_equal(timeline,u.sec+1)
++    p=a[['x','y']].values
++    q=a[['x_est','y_est']].values
++    stale=b[['x_est','y_est']].values
++    np.testing.assert_allclose(norm(q-p),a.error_end,atol=1e-8)
++    np.testing.assert_allclose(norm(stale-p),b.error_end,atol=1e-8)
++    plane=lambda v:np.c_[v,np.full(len(v),-.5)]
++    scene=bp.Spatial3DView(origin='/world',name='ESPARGOS-0007   /   prism projected to XY   /   metres',background=[17,22,30],
++        line_grid=bp.LineGrid3D(visible=False),eye_controls=bp.EyeControls3D(position=[1.2,2.96,11.9],look_target=[1.2,3.44,-.5],eye_up=[0,1,0]))
++    charts=[('fix','Position error at deadline   /   m'),('age','Source age at deadline   /   ms'),('change','Adjacent-packet decorrelation')]
++    views=[bp.TimeSeriesView(origin='/'+k,name=name) for k,name in charts]
++    bpt=bp.Blueprint(bp.Horizontal(scene,bp.Vertical(*views),column_shares=[1.08,1]),
++        bp.TimePanel(state='expanded',timeline='motion',playback_speed=6.),bp.BlueprintPanel(state='collapsed'),bp.SelectionPanel(state='collapsed'),auto_views=False)
++    rec,path=begin('passive',bpt)
++    rec.log('credit',rr.TextDocument('F. Euchner, D. Kellner, P. Stephan and S. ten Brink (2025), ESPARGOS-0007 V1, https://doi.org/10.18419/DARUS-4973, CC BY 4.0. Projected reference and independent estimates, no object or beam.'),static=True)
++    for j in np.arange(-3,6):line(rec,'gridX'+str(j),[[j,-.5,-1.1],[j,7.5,-1.1]],[45,58,72],.007)
++    for j in np.arange(8):line(rec,'gridY'+str(j),[[-3.,j,-1.1],[5.,j,-1.1]],[45,58,72],.007)
++    for j in range(4):
++        line(rec,'receiver'+str(j),[A[j]-.18*dx[j],A[j]+.18*dx[j]],WHITE,.046)
++    line(rec,'reference',plane(p),[64,123,164],.013)
++    chart=pd.read_csv(RUN/'passive/quiet.csv').query("key=='empty' and metric=='decorrelation'").threshold.iloc[0]
++    for arr,label,color in [(a.error_end,'Walk background',PURPLE),(b.error_end,'Empty background',RED)]:plot(rec,'fix/'+label.replace(' ','_'),arr,timeline,color,label)
++    plot(rec,'age/mean',a.age_ms,timeline,GOLD,'Mean capture')
++    plot(rec,'age/last',a.last_gap_ms,timeline,AQUA,'Last packet')
++    plot(rec,'change/score',u.decorrelation,timeline,BLUE,'Observed')
++    plot(rec,'change/limit',np.full(len(u),chart),timeline,GOLD,'Quiet P99')
++    P,Q,S=map(plane,[p,q,stale])
++    for i,end in enumerate(timeline):
++        rec.set_time('motion',duration=float(end))
++        rec.log('world/coordinates',rr.Points3D([P[i],Q[i],S[i]],colors=[BLUE,PURPLE,RED],radii=[.096,.085,.082]))
++        rec.log('world/residual',rr.LineStrips3D([[P[i],Q[i]],[P[i],S[i]]],colors=[PURPLE,RED],radii=.025))
++        trail=slice(max(0,i-8),i+1)
++        if i:rec.log('world/history',rr.LineStrips3D([P[trail],Q[trail]],colors=[BLUE,PURPLE],radii=.028))
++    finish(rec,path)
++if __name__=='__main__':main()
+--- a/tools/rerun-view.sh
++++ b/tools/rerun-view.sh
+@@ -10,8 +10,8 @@
+ export RUST_LOG=error
+ export LP_NUM_THREADS=2
+ name="$1"
+-[[ "$name" =~ ^(four-streams|fixed-gain|pivot|cradle|centroids|twins|flight|block|order)$ ]]
+-case "$name" in four-streams) key=fusion;; fixed-gain) key=blackout;; pivot) key=pivot-log;; cradle) key=rig;; centroids) key=pixels;; twins) key=twins;; flight) key=flight;; block) key=block;; order) key=order;; esac
++[[ "$name" =~ ^(four-streams|fixed-gain|pivot|cradle|centroids|twins|flight|block|order|passive)$ ]]
++case "$name" in four-streams) key=fusion;; fixed-gain) key=blackout;; pivot) key=pivot-log;; cradle) key=rig;; centroids) key=pixels;; twins) key=twins;; flight) key=flight;; block) key=block;; order|passive) key="$name";; esac
+ export OT_RERUN_CAPTURE=yes
+ timeout 45s /usr/bin/bash "$PWD/open.sh" "$key"
+ test -s "$OUT/views/rerun-$name.png"
+--- a/tools/view-rerun.sh
++++ b/tools/view-rerun.sh
+@@ -3,7 +3,7 @@
+ set -euo pipefail
+ cd "$(dirname "$0")/.."
+ . tools/env.sh
+-if [ "$#" -eq 0 ]; then set -- four-streams fixed-gain pivot cradle centroids twins flight block order; fi
++if [ "$#" -eq 0 ]; then set -- four-streams fixed-gain pivot cradle centroids twins flight block order passive; fi
+ for name in "$@"; do
+   weston --backend=headless --renderer=pixman --width=1700 --height=1100 --fake-seat --no-config --socket="ot-rd-$$" --log="$PWD/.runtime/weston.log" -- /usr/bin/bash "$PWD/tools/rerun-view.sh" "$name"
+   test -s "runs/$OT_RUN/views/rerun-$name.png"

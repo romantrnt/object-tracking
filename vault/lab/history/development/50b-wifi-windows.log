@@ -1,0 +1,21 @@
+LB b1 59877 607.821
+LB w1 12599 129.4
+LB w2 11903 122.801
+LB w3 12567 128.36
+LB w4 12426 126.9
+LB w5 13237 135.352
+LB ww1 12411 126.35
+LB ww2 12121 123.413
+LB ww3 12699 129.55
+LB ww4 13302 136.13
+Traceback (most recent call last):
+  File "vault/lab/src/wifi.py", line 107, in <module>
+    if __name__=='__main__':ingest()
+                            ~~~~~~^^
+  File "vault/lab/src/wifi.py", line 91, in ingest
+    t,mag,r,m=decode(z,file)
+              ~~~~~~^^^^^^^^
+  File "vault/lab/src/wifi.py", line 29, in decode
+    assert t[0]==0 and (np.diff(t)>0).all(),f
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: wallhack1.8k/LOS/BQ/ww5.csv

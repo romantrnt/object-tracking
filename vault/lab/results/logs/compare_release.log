@@ -1,0 +1,19 @@
+lab/tools/compare_release.py:61: UserWarning: You are merging on int and float columns where the float values are not equal to their int representation.
+  merged=axes.merge(spin,on=['depth_m','roll_deg','offset_mm','tilt_deg'],validate='one_to_one')
+P95 on distances versus root of interpolated squared distances 0.0 3.154999999921415e-06
+                                     count     max_delta         limit
+image reports                        120.0  0.000000e+00  0.000000e+00
+camera and rail                      120.0  4.953476e-06  1.000000e-03
+Joseph vs square root               3776.0  4.999017e-07  1.000000e-06
+dependence                           420.0  5.000000e-10  2.000000e-08
+radii fixed-tip                       10.0  4.750433e-09  1.000000e-06
+radii 8                               20.0  4.901535e-09  1.000000e-06
+ingestion rule                       306.0  0.000000e+00  0.000000e+00
+sequential range residuals centred     9.0  4.310260e-08  1.000000e-06
+sequential pose centred                1.0  0.000000e+00  1.000000e-07
+sequential range residuals drifted     9.0  4.258799e-08  1.000000e-06
+sequential pose drifted                1.0  0.000000e+00  1.000000e-07
+opposite walls                         2.0  0.000000e+00  1.000000e-06
+axial rotation                      2190.0  5.000004e-09  1.000000e-06
+moving frame 15                     8704.0  4.990795e-09  1.000000e-06
+moving frame 21                     1152.0  4.959986e-09  1.000000e-06

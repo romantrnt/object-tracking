@@ -1,0 +1,94 @@
+--- a/image_chain.py
++++ b/image_chain.py
+@@ -51,6 +51,23 @@
+             survivor=A if profile=='first' else B
+             yield replace(c,devices=(survivor,))
+     for profile in ('first','second'):yield Policy(profile=profile,mask='mixed')
++def worker_plans():
++    for mask in ('clear','mixed'):
++        for cost in ('serial','parallel','slot10','slot20'):
++            p=Policy(mask=mask,cost=cost)
++            yield p
++            for d in IDS:yield replace(p,devices=(d,))
++            if cost=='parallel':yield replace(p,sweep=False)
++        for profile in ('first','second','alternate','joint'):
++            p=Policy(mask=mask,cost='parallel',profile=profile)
++            yield p
++            if profile in ('first','second'):
++                yield replace(p,order='reverse')
++                yield replace(p,cost='slot10')
++                yield replace(p,cost='slot20')
++                yield replace(p,devices=(A if profile=='first' else B,))
++        for case in ('soft','drag','late','jpeg','plain'):
++            yield Policy(mask=mask,cost='parallel',case=case)
+ class Bank:
+     def __init__(self,key):
+         q=find_run(key);u=get(q/'setup.json')
+@@ -82,6 +99,7 @@
+             work=8.;wait=0.;lag=1
+         else:
+             mode='serial' if p.cost=='uncropped' else p.cost
++            if mode.startswith('slot'):mode='parallel'
+             work=self.input.cost[case,p.method,k][mode]
+             wait=max(0.,self.next_free-k*10.);self.next_free=k*10.+wait+work
+             lag=int(math.ceil((wait+work+2.)/10.))
+@@ -90,6 +108,11 @@
+         raw=[r for r in items if r.sensor!='camera']
+         # Camera entries are exposure slots with an imposed visibility mask. Their simulated
+         # poses are never inspected. A decoded device key has to exist independently in the bank.
++        if p.cost in ('slot10','slot20'):
++            bound=1 if p.cost=='slot10' else 2
++            self.jobs[-1].update(late=int(lag>bound),release_ticks=bound)
++            if lag>bound:return raw
++            lag=bound
+         slots={identify(e.pattern):e for e in items if e.sensor=='camera'}
+         for d in (IDS if p.order=='forward' else IDS[::-1]):
+             if d not in slots:continue
+@@ -157,12 +180,18 @@
+     return scores,detail,recovery,out
+ def write(out,name,rows):
+     pd.DataFrame(rows).to_csv(out/name,index=False,float_format='%.11g',compression=dict(method='gzip',compresslevel=5,mtime=0) if name.endswith('.gz') else None)
+-def main(keys,key,probe):
++def main(keys,key,probe,worker=False):
+     assert re.fullmatch('XE-[A-Za-z0-9-]+',key)
+     banks=[Bank(k) for k in keys]
+-    work=list(plans())
++    if worker:
++        assert len(keys)==1
++        meta=get(find_run(keys[0])/'setup.json')
++        assert meta['workers']==2 and bool(meta['probe'])==probe
++    work=list(worker_plans() if worker else plans())
+     assert len(set(p.label for p in work))==len(work)
+-    if probe:work=[Policy(cost='fixed'),Policy(sweep=False,cost='uncropped'),Policy(profile='first',cost='fixed'),Policy(profile='first',cost='fixed',order='reverse')]
++    if worker and probe:
++        work=[Policy(cost=m) for m in ('serial','parallel','slot10','slot20')]
++    elif probe:work=[Policy(cost='fixed'),Policy(sweep=False,cost='uncropped'),Policy(profile='first',cost='fixed'),Policy(profile='first',cost='fixed',order='reverse')]
+     n=2 if probe else 32
+     inp={d:samples(d,n=n,shift=17) for d in IDS}
+     raw={d:v[0] for d,v in inp.items()}
+@@ -170,7 +199,7 @@
+     out=ROOT/'runs'/key;out.mkdir(exist_ok=False,parents=True)
+     dump(out/'setup.json',dict(inputs={s:b.sig for s,b in zip(keys,banks)},seed=ROOT_NOISE,draws=n,shift=17,policies=[asdict(p) for p in work],
+         start=datetime.datetime.now(datetime.timezone.utc).isoformat(),exposures='A 40 ms stereo cadence. Pre-rendered shared images, both devices or either alone according to visit state. Mixed mask removes observations after reading.',
+-        timings='Stereo work charged every request, then 2 ms transport, round up to a 10 ms tick. Parallel uses the slower lens service plus both solves. One CPU filter tick to predicted presentation is hypothetical.',
++        timings=('Measured service on one and two workers. One FIFO of stereo jobs plus 2 ms transport and an assumed 10 ms receiver-to-display step. Slot10 and slot20 hold completed camera results until that offset from capture, discarding late completions. Work still consumes capacity.' if worker else 'Stereo work charged every request, then 2 ms transport, round up to a 10 ms tick. Parallel uses the slower lens service plus both solves. One CPU filter tick to predicted presentation is hypothetical.'),
+         safety='The wire stream is the producer at tick k. Display scores use prediction to k+1, cancellation on departures, and a new evidence age. Preview includes current and predicted. Only current or a stricter guard is evaluated for ink.',
+         coverage='Present at each display tick 1 through 799. Current requires at most 30 ms of age. Preview requires at most 80 ms. Guard requires 20 ms continuous eligibility and 7 mm nominal tip SD. Diagnostic errors remain internal.',
+         limitations='Shared image sequence across all inertial and radio draws. Synthetic, clean registry and extrinsics. The sweep is a pose service with independent Gaussian noise. The filter noise scale stays at the proxy value.'))
+@@ -178,6 +207,8 @@
+     scores=[];display=[];recovery=[];jobs=[];audit=[];joint=[];streams={}
+     archive=['room-photo-serial-dual-clear-'+q for q in ('both','first','second','alternate','joint')]
+     archive+=['room-photo-serial-dual-mixed-both','room-photo-fixed-dual-mixed-both','room-native-serial-dual-mixed-both']
++    if worker:
++        archive=['room-photo-parallel-dual-'+m+'-'+q for m in ('clear','mixed') for q in ('both','first','second','alternate','joint')]
+     for i,p in enumerate(work):
+         cfg=Experiment(p.label,budget='common',mask=p.mask,profile=p.profile,blind_sweep=not p.sweep,
+                     fast_optics=True,on_demand=True,reverse=p.order=='reverse')
+@@ -211,4 +242,6 @@
+         shutil.copyfile(Path(__file__).with_name(name),src/name)
+     dump(out/'manifest.json',{str(f.relative_to(out)):sha(f) for f in sorted(out.rglob('*')) if f.is_file()})
+     print('Sealed',key,sha(out/'manifest.json'))
+-if __name__=='__main__':main(sys.argv[1:3],sys.argv[3],'--probe' in sys.argv)
++if __name__=='__main__':
++    if '--workers' in sys.argv:main([sys.argv[1]],sys.argv[2],'--probe' in sys.argv,True)
++    else:main(sys.argv[1:3],sys.argv[3],'--probe' in sys.argv)

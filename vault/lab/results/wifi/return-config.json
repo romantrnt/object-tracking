@@ -1,0 +1,60 @@
+{
+  "keys": [
+    "case",
+    "root",
+    "motion_rate",
+    "gap_start_ticks",
+    "gap_duration_ticks",
+    "jitter_seed"
+  ],
+  "cases": [
+    [
+      "original",
+      6319,
+      1.0,
+      150,
+      200,
+      0
+    ],
+    [
+      "short",
+      41298,
+      1.0,
+      167,
+      75,
+      0
+    ],
+    [
+      "late",
+      52906,
+      1.0,
+      133,
+      200,
+      85
+    ],
+    [
+      "fast",
+      85316,
+      1.6,
+      101,
+      250,
+      86
+    ],
+    [
+      "slow",
+      202701,
+      0.72,
+      62,
+      300,
+      87
+    ]
+  ],
+  "units": "10 ms ticks, jitter 0 to 4 additional ticks when seeded, one route per condition",
+  "fixed_ms": [
+    20,
+    70,
+    90,
+    150
+  ],
+  "design": "The first condition sets development values. Matched hold on others uses a retrospective count. Fixed holds start at first fresh optical receipt after age >80 ms."
+}

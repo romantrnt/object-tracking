@@ -1,0 +1,251 @@
+--- a/CITATION.cff
++++ b/CITATION.cff
+@@ -13,7 +13,9 @@
+   Paired numerical studies compare camera geometry, inertial propagation and
+   ultra-wideband ranging, distinguishing tip error from projection error.
+   A four-stream error-state filter tests delayed updates and display prediction
+-  against known motion under clean and biased ranging.
++  against known motion under clean and biased ranging. Controlled comparisons
++  isolate viewpoint diversity, dependence, missing output and an optional
++  moving reference. Two open stationary records give bounds on return error.
+ keywords:
+   - object tracking
+   - 6DoF
+--- a/README.md
++++ b/README.md
+@@ -12,7 +12,7 @@
+ 
+ [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
+ 
+-**56-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
++**69-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
+ 
+ ![Nine mounts and the oriented object in a room](docs/figures/room.png)
+ 
+@@ -32,8 +32,14 @@
+ | What do extra viewpoints buy? | [Four rays](https://romantrnt.github.io/object-tracking/?lang=en#rays) | [40–43](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=40) | [comparison.md](docs/comparison.md) |
+ | When do ranges hurt? | [Biased ranges](https://romantrnt.github.io/object-tracking/?lang=en#nlos) | [44–46](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=44) | [inertial.md](docs/inertial.md) |
+ | How does time affect the hit? | [Clock offset](https://romantrnt.github.io/object-tracking/?lang=en#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=47) | [trials.json](docs/trials.json) |
+-
+-[Citation](CITATION.cff) · [Physical validation protocol](docs/fieldwork.md)
++| Can two motions give the same record? | [Two rays](https://romantrnt.github.io/object-tracking/?lang=en#twins) | [57–59](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=57) | [opposite.csv](docs/opposite.csv) |
++| Does a stationary tracker return to one point? | [Measured returns](https://romantrnt.github.io/object-tracking/?lang=en#returns) | [60](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=60) | [returns.csv](docs/returns.csv) |
++| How old is this pose? | [A pose query](https://romantrnt.github.io/object-tracking/?lang=en#runtime) | [61–62](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=61) | [pose-policy.csv](docs/pose-policy.csv) |
++| Can a gate accept the wrong paths? | [Rejection](https://romantrnt.github.io/object-tracking/?lang=en#masking) | [63–64](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=63) | [boundaries.py](docs/boundaries.py) |
++| What can we do with the same 50 updates? | [Equal budgets](https://romantrnt.github.io/object-tracking/?lang=en#budgets) | [65–66](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=65) | [budgets.csv](docs/budgets.csv) |
++| Can one wearable block help? | [Moving reference](https://romantrnt.github.io/object-tracking/?lang=en#relative) | [67–69](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=67) | [bridge.csv](docs/bridge.csv) |
++
++[Citation](CITATION.cff) · [Physical validation protocol](docs/fieldwork.md) · [Methods, data and licences](docs/bounds.md)
+ 
+ ## What happens between two radio bursts?
+ 
+@@ -80,6 +86,44 @@
+ ![Peak tip errors for six treatments of the range data](docs/figures/range-test.png)
+ 
+ [Compare biased ranges](https://romantrnt.github.io/object-tracking/?lang=en#nlos) · [Check covariance](https://romantrnt.github.io/object-tracking/?lang=en#consistency) · [Shift the clock](https://romantrnt.github.io/object-tracking/?lang=en#skew) · [Methods and raw data](docs/comparison.md)
++
++## Two motions leave the same record
++
++A radio tag moves on a straight line. The body can rotate around it in either direction. Choose opposite gyro biases and an admissible initial velocity in each case. All nine ranges and all six IMU channels agree. Which mark belongs on the wall?
++
++![Same tag path, opposite turns and the growing separation on a wall](docs/figures/opposite.png)
++
++*With an 80 mm offset and opposite yaw rates of 0.5°/s, two seconds separate the tips by 9.08 mm and the hits by 174.55 mm. The left sketch expands the horizontal scale. [Change the motion](https://romantrnt.github.io/object-tracking/?lang=en#twins) · [Check the assumptions](docs/bounds.md#twins).*
++
++[Eight image points](https://romantrnt.github.io/object-tracking/?lang=en#centroids) show how another viewpoint changes depth precision. A common 30 mm shift in camera locations still passes every image check on the N3 + N4 pair. All 601 reconstructed tips then miss the limit. Monitor an independent point in the room.
++
++## What returns after an interruption?
++
++A low jitter reading during a hold says little about the next hold. Suppose the instrument stays still between occlusions. How small could a ball enclosing all returned positions be, even if we could choose its centre after the test?
++
++![Minimum radius covering k stationary returns in two public records](docs/figures/stationary.png)
++
++*Measured data. [K. Rijnieks](https://doi.org/10.5281/zenodo.23338806) recorded ten individual readings. [Niehorster, Li and Lappe](https://doi.org/10.5281/zenodo.569884) recorded 20 holds of 180 frames. We averaged each hold and centred each series separately. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Data and derivation](docs/bounds.md#returns).*
++
++[Try a 20 mm radius](https://romantrnt.github.io/object-tracking/?lang=en#returns). At most three of ten single readings fit. The other record fits sixteen of twenty means. The protocols and instruments differ. Both sampled after waiting several seconds. A [valid runtime pose](https://romantrnt.github.io/object-tracking/?lang=en#runtime) can also lack the timestamp of the last optical fix. Check [what happens if successive reports share an error](https://romantrnt.github.io/object-tracking/?lang=en#dependence).
++
++## Fifty corrections in two seconds
++
++Keep the IMU trace and all 50 pose errors fixed in 64 paired simulations. When both optical streams go dark together for one second, 37 trajectories stay within 20 mm at every sampled instant. Move one stream into that second and all 64 pass. A single 25 Hz stream without a gap also passes all 64.
++
++![Median tip error and observation times for two schedules with the same noise](docs/figures/schedules.png)
++
++*The ticks mark capture times. [Move the observations](https://romantrnt.github.io/object-tracking/?lang=en#budgets) · [Count missing time](https://romantrnt.github.io/object-tracking/?lang=en#availability) · [Reproduce](docs/bounds.md#budgets).*
++
++An 80 ms age limit during the shared loss keeps every released point within tolerance while withholding 930 ms per run. Radio has its own failure modes. [Move the prior](https://romantrnt.github.io/object-tracking/?lang=en#masking) until four clean ranges are rejected, or [close a loop of radio differences](https://romantrnt.github.io/object-tracking/?lang=en#closure) at the wrong position.
++
++## Does one block on the body help?
++
++The primary design tracks the object from the room. A single wearable block can give relative position and direction. To put them on a wall we also need the block’s pose relative to the room or the surface. No headset is assumed.
++
++![Room, local and combined observations from a moving reference](docs/figures/reference.png)
++
++*In a two-second optical gap with radio, a simulated attitude update via a visible block reduces median peak direction error from 0.200° to 0.173°. The tip still misses 20 mm in 58 of 64 runs. A full pose via that block reaches 7.78 mm median peak tip error. A surviving direct view reaches 5.59 mm. [Move the reference](https://romantrnt.github.io/object-tracking/?lang=en#relative) · [Compare inputs](https://romantrnt.github.io/object-tracking/?lang=en#bridge) · [Lose both views](https://romantrnt.github.io/object-tracking/?lang=en#coast) · [Assumptions and sources](docs/bounds.md#relative).*
+ 
+ ## The first 98 milliseconds behind a screen
+ 
+@@ -316,6 +360,8 @@
+ | [build.py](build.py) | Embeds Rust WASM and fonts into the HTML |
+ | [docs/experiment.mjs](docs/experiment.mjs) | Runs the same WASM core under Node |
+ | [docs/report.py](docs/report.py) | Typesets all three editions using vector graphics |
++| [docs/bounds.md](docs/bounds.md) | Reproduce the observation, coverage and moving-reference tests |
++| [evidence.py](evidence.py) | Build the interactive figures with the same sources as the printed report |
+ | [sources.json](sources.json) | Primary references linked in the web application |
+ | [FONT-LICENSE.txt](FONT-LICENSE.txt) | Computer Modern Unicode attribution and OFL terms |
+ 
+--- a/README.ru.md
++++ b/README.ru.md
+@@ -10,11 +10,11 @@
+ 
+ Как восстановить положение и ориентацию предмета, если человек закрывает его собой? В комнате 10 × 10 м отслеживаем один рабочий конец и вычисляем, куда он указывает на стене. Проверяем жёсткий критерий. **Ошибка кончика по XYZ не должна превышать 20 мм ни в одном кадре.**
+ 
+-[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Техдок, 56 страниц](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
++[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Техдок, 69 страниц](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
+ 
+ ![Расположение девяти узлов](docs/figures/room-RU.png)
+ 
+-Модель использует заданную траекторию. Все числа ниже получены в симуляции. При полном перекрытии на две секунды система **не выдерживает** допуск. Результат на реальном оборудовании ещё предстоит измерить.
++При полном перекрытии на две секунды базовая модель **не выдерживает** допуск. Отдельно разобраны две открытые серии физических измерений после возврата видимости. Для предлагаемой системы ещё нужны испытания в комнате.
+ 
+ ## Навигация по исследованию
+ 
+@@ -30,8 +30,14 @@
+ | Что дают дополнительные ракурсы? | [Четыре луча](https://romantrnt.github.io/object-tracking/?lang=ru#rays) | [40–43](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=40) | [comparison.md](docs/comparison.md) |
+ | Когда радио мешает? | [Смещение дальности](https://romantrnt.github.io/object-tracking/?lang=ru#nlos) | [44–46](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=44) | [inertial.md](docs/inertial.md) |
+ | Как задержка влияет на попадание? | [Сдвиг часов](https://romantrnt.github.io/object-tracking/?lang=ru#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=47) | [trials.json](docs/trials.json) |
+-
+-[Цитирование](CITATION.cff) · [Методика физических измерений](docs/fieldwork.md)
++| Могут ли два движения дать одинаковые отсчёты? | [Два луча](https://romantrnt.github.io/object-tracking/?lang=ru#twins) | [57–59](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=57) | [opposite.csv](docs/opposite.csv) |
++| Куда вернулся неподвижный трекер? | [Измерения](https://romantrnt.github.io/object-tracking/?lang=ru#returns) | [60](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=60) | [returns.csv](docs/returns.csv) |
++| Как давно измерена поза? | [Запрос позы](https://romantrnt.github.io/object-tracking/?lang=ru#runtime) | [61–62](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=61) | [pose-policy.csv](docs/pose-policy.csv) |
++| Когда фильтр принимает ложные дальности? | [Проверка невязок](https://romantrnt.github.io/object-tracking/?lang=ru#masking) | [63–64](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=63) | [boundaries.py](docs/boundaries.py) |
++| Как использовать те же 50 обновлений? | [Равный бюджет](https://romantrnt.github.io/object-tracking/?lang=ru#budgets) | [65–66](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=65) | [budgets.csv](docs/budgets.csv) |
++| Что даст один блок на теле? | [Подвижная опора](https://romantrnt.github.io/object-tracking/?lang=ru#relative) | [67–69](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=67) | [bridge.csv](docs/bridge.csv) |
++
++[Цитирование](CITATION.cff) · [Методика физических измерений](docs/fieldwork.md) · [Методики, данные и лицензии](docs/bounds.ru.md)
+ 
+ ## Что происходит между двумя пакетами UWB?
+ 
+@@ -78,6 +84,44 @@
+ ![Шесть способов обработки дальностей и ошибка кончика](docs/figures/range-test-RU.png)
+ 
+ [Ошибки дальности](https://romantrnt.github.io/object-tracking/?lang=ru#nlos) · [Проверка неопределённости](https://romantrnt.github.io/object-tracking/?lang=ru#consistency) · [Сдвиг часов](https://romantrnt.github.io/object-tracking/?lang=ru#skew) · [Методика и данные](docs/comparison.md)
++
++## Два движения с одинаковыми измерениями
++
++Радиометка движется по прямой. Корпус может поворачиваться вокруг неё в любую сторону. Для каждого варианта подберём допустимую начальную скорость и противоположное смещение гироскопа. Все девять дальностей и шесть показаний IMU совпадут. Где на стене поставить точку?
++
++![Два поворота вокруг одной метки и расхождение на стене](docs/figures/opposite-RU.png)
++
++*При смещении метки на 80 мм и противоположных скоростях поворота по 0,5°/с за две секунды кончики разойдутся на 9,08 мм, а точки на стене на 174,55 мм. Слева растянут горизонтальный масштаб. [Изменить движение](https://romantrnt.github.io/object-tracking/?lang=ru#twins) · [Проверить допущения](docs/bounds.ru.md#twins).*
++
++[Восемь точек на снимках](https://romantrnt.github.io/object-tracking/?lang=ru#centroids) показывают, как второй ракурс уточняет глубину. Общий сдвиг камер на 30 мм проходит все проверки изображений для пары N3 + N4. Ошибка кончика превышает допуск во всех 601 кадрах. Нужна независимая контрольная точка в комнате.
++
++## Куда возвращается неподвижная точка?
++
++Малый разброс во время удержания не предсказывает положение после следующего перекрытия. Допустим, прибор неподвижен. Каков минимальный радиус шара, который охватит все вернувшиеся точки, если даже центр разрешено выбрать после опыта?
++
++![Минимальный радиус для заданного числа возвратов в двух открытых сериях](docs/figures/stationary-RU.png)
++
++*Открытые измерения. [K. Rijnieks](https://doi.org/10.5281/zenodo.23338806) записал десять отдельных отсчётов. [Niehorster, Li и Lappe](https://doi.org/10.5281/zenodo.569884) записали 20 серий по 180 кадров. Взяты средние по сериям, а данные каждого прибора центрированы отдельно. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Данные и расчёт](docs/bounds.ru.md#returns).*
++
++[Задайте радиус 20 мм](https://romantrnt.github.io/object-tracking/?lang=ru#returns). В него попадает не более трёх из десяти отдельных точек. Во второй серии помещаются шестнадцать из двадцати средних. Приборы и условия разные. В обоих опытах ждали несколько секунд. Даже [допустимая поза в API](https://romantrnt.github.io/object-tracking/?lang=ru#runtime) может приходить без времени последнего оптического отсчёта. Проверьте, [как влияет общая ошибка](https://romantrnt.github.io/object-tracking/?lang=ru#dependence).
++
++## Пятьдесят коррекций за две секунды
++
++В 64 парных симуляциях сохраняем показания IMU и все 50 ошибок позы. При общем перерыве на одну секунду 37 траекторий целиком укладываются в 20 мм. Перенесём один из потоков в эту секунду. Теперь проходят все 64. Единственный непрерывный поток 25 Гц тоже проходит все 64 раза.
++
++![Медиана ошибки кончика и моменты наблюдений при одинаковом шуме](docs/figures/schedules-RU.png)
++
++*Штрихи обозначают моменты съёмки. [Переместить наблюдения](https://romantrnt.github.io/object-tracking/?lang=ru#budgets) · [Посчитать пропуски](https://romantrnt.github.io/object-tracking/?lang=ru#availability) · [Воспроизвести](docs/bounds.ru.md#budgets).*
++
++Порог давности 80 мс при общем перерыве оставляет только точки в допуске ценой 930 мс пропуска за прогон. У радио свои отказы. [Сдвиньте начальную оценку](https://romantrnt.github.io/object-tracking/?lang=ru#masking), пока фильтр не отвергнет четыре верные дальности, или [замкните контур разностей](https://romantrnt.github.io/object-tracking/?lang=ru#closure) при ложной позиции.
++
++## Что даст один блок на теле?
++
++В основной схеме за объектом следит комната. Один блок на теле может дать относительные положение и направление. Для точки на стене нужна ещё поза блока относительно комнаты или поверхности. Гарнитура не требуется.
++
++![Измерения со стороны комнаты, локальная связь и сочетание двух путей](docs/figures/reference-RU.png)
++
++*В модели при двухсекундном перерыве оптики и работающем радио поправка ориентации через видимый блок снижает медиану пика ошибки направления с 0,200° до 0,173°. В 58 из 64 прогонов кончик всё ещё выходит за 20 мм. Для полной позы через блок медиана максимальной ошибки кончика равна 7,78 мм, для сохранившегося прямого обзора — 5,59 мм. [Сдвинуть опору](https://romantrnt.github.io/object-tracking/?lang=ru#relative) · [Сравнить входы](https://romantrnt.github.io/object-tracking/?lang=ru#bridge) · [Скрыть оба устройства](https://romantrnt.github.io/object-tracking/?lang=ru#coast) · [Условия и источники](docs/bounds.ru.md#relative).*
+ 
+ ## Первые 98 мс за ширмой
+ 
+--- a/README.zh-CN.md
++++ b/README.zh-CN.md
+@@ -10,11 +10,11 @@
+ 
+ 在 10 × 10 米的房间里，当人或织物挡住视线时，能否持续跟踪刚体的工作端并确定它指向墙面上的哪一点？本研究要求**每个采样时刻的尖端三维误差均不超过 20 毫米**。
+ 
+-[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 56 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
++[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 69 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
+ 
+ ![九个节点的空间分布](docs/figures/room-ZH.png)
+ 
+-以下结果来自已知轨迹的数值仿真。两条光路同时中断两秒时，模型未达到精度要求。实际设备仍需独立验证。
++两条光路同时中断两秒时，基线模型未达到精度要求。另行分析了两组视线恢复后的公开实测记录。所提系统仍需在房间中独立验证。
+ 
+ ## 阅读索引
+ 
+@@ -30,8 +30,14 @@
+ | 增加视角有何作用？ | [四条射线](https://romantrnt.github.io/object-tracking/?lang=zh#rays) | [40–43](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=40) | [comparison.md](docs/comparison.md) |
+ | 测距何时产生负面影响？ | [测距偏差](https://romantrnt.github.io/object-tracking/?lang=zh#nlos) | [44–46](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=44) | [inertial.md](docs/inertial.md) |
+ | 时间偏差如何影响落点？ | [时钟偏差](https://romantrnt.github.io/object-tracking/?lang=zh#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=47) | [trials.json](docs/trials.json) |
+-
+-[引用](CITATION.cff) · [实测方案](docs/fieldwork.md)
++| 两种运动能否产生相同记录？ | [两条射线](https://romantrnt.github.io/object-tracking/?lang=zh#twins) | [57–59](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=57) | [opposite.csv](docs/opposite.csv) |
++| 静止跟踪器恢复后会回到原点吗？ | [实测恢复](https://romantrnt.github.io/object-tracking/?lang=zh#returns) | [60](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=60) | [returns.csv](docs/returns.csv) |
++| 这个位姿有多新？ | [位姿查询](https://romantrnt.github.io/object-tracking/?lang=zh#runtime) | [61–62](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=61) | [pose-policy.csv](docs/pose-policy.csv) |
++| 门限何时接受错误测距？ | [残差检验](https://romantrnt.github.io/object-tracking/?lang=zh#masking) | [63–64](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=63) | [boundaries.py](docs/boundaries.py) |
++| 如何利用同样的 50 次更新？ | [相同预算](https://romantrnt.github.io/object-tracking/?lang=zh#budgets) | [65–66](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=65) | [budgets.csv](docs/budgets.csv) |
++| 一个可穿戴模块有何帮助？ | [移动参考系](https://romantrnt.github.io/object-tracking/?lang=zh#relative) | [67–69](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=67) | [bridge.csv](docs/bridge.csv) |
++
++[引用](CITATION.cff) · [实测方案](docs/fieldwork.md) · [方法、数据与许可](docs/bounds.zh-CN.md)
+ 
+ ## 两次测距之间发生了什么？
+ 
+@@ -78,6 +84,44 @@
+ ![六种测距处理方式的尖端误差](docs/figures/range-test-ZH.png)
+ 
+ [测距偏差](https://romantrnt.github.io/object-tracking/?lang=zh#nlos) · [协方差检验](https://romantrnt.github.io/object-tracking/?lang=zh#consistency) · [时钟偏差](https://romantrnt.github.io/object-tracking/?lang=zh#skew) · [方法与数据](docs/comparison.md)
++
++## 相同记录，两种运动
++
++无线电标签沿直线运动，物体可绕它向两个方向转动。分别选取合理的初速度和符号相反的陀螺仪偏置。九条测距和六路 IMU 读数全部相同。应该在墙上哪一处落笔？
++
++![同一标签轨迹、相反转向和逐渐分离的墙面交点](docs/figures/opposite-ZH.png)
++
++*标签偏移 80 毫米，分别以 0.5°/秒向相反方向旋转，两秒后尖端相距 9.08 毫米，墙面交点相距 174.55 毫米。左图放大横向尺度。[改变运动](https://romantrnt.github.io/object-tracking/?lang=zh#twins) · [核对假设](docs/bounds.zh-CN.md#twins)。*
++
++[八个图像点](https://romantrnt.github.io/object-tracking/?lang=zh#centroids)展示第二个视角如何提高深度精度。相机位置共同偏移 30 毫米时，N3 + N4 的所有图像检验仍通过，但 601 帧的尖端全部超差。应保留独立的房间控制点。
++
++## 遮挡解除后位置是否恢复？
++
++静止期间的低抖动很难预测下一次恢复的位置。假设设备在遮挡前后保持静止。即使允许试验后再选择球心，要覆盖所有恢复位置，球的半径至少多大？
++
++![两组公开记录中覆盖指定数量恢复点所需的最小半径](docs/figures/stationary-ZH.png)
++
++*实测数据。[K. Rijnieks](https://doi.org/10.5281/zenodo.23338806) 记录了十个单次读数。[Niehorster、Li 和 Lappe](https://doi.org/10.5281/zenodo.569884) 记录了 20 组，每组 180 帧。本分析对每组取均值，再按设备分别中心化。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [数据与推导](docs/bounds.zh-CN.md#returns)。*
++
++[将半径设为 20 毫米](https://romantrnt.github.io/object-tracking/?lang=zh#returns)。十个单次读数最多容纳三个。另一组二十个均值中可容纳十六个。两项试验的设备和步骤不同，且均等待数秒后才采样。[接口返回的有效位姿](https://romantrnt.github.io/object-tracking/?lang=zh#runtime)也可能缺少末次光学采样时间。[查看连续报告共享误差的影响](https://romantrnt.github.io/object-tracking/?lang=zh#dependence)。
++
++## 两秒内的五十次校正
++
++在 64 组配对模拟中，保持 IMU 记录和全部 50 个位姿误差不变。两路光学观测同时中断一秒时，37 条轨迹每个采样时刻均满足 20 毫米要求。若将一路观测移入该空档，64 条全部达标。单路连续 25 赫兹也全部达标。
++
++![相同噪声下两种时序的尖端误差中位数及观测时刻](docs/figures/schedules-ZH.png)
++
++*短线表示采样时刻。[移动观测时刻](https://romantrnt.github.io/object-tracking/?lang=zh#budgets) · [计算缺失时间](https://romantrnt.github.io/object-tracking/?lang=zh#availability) · [复现](docs/bounds.zh-CN.md#budgets)。*
++
++在共同中断时设置 80 毫秒时限，所有已输出点都符合要求，代价是每次缺失 930 毫秒。无线电也有自己的失效方式。[移动先验](https://romantrnt.github.io/object-tracking/?lang=zh#masking)直至四条正确测距被拒，或在错误位置[闭合距离差环路](https://romantrnt.github.io/object-tracking/?lang=zh#closure)。
++
++## 一个可穿戴模块能带来什么？
++
++主要方案由房间跟踪手持物体。一个可穿戴模块可以提供相对位置和方向。要把它们映射到墙面，还需知道模块相对房间或墙面的位姿。本方案无需头显。
++
++![房间观测、局部测量和两者组合](docs/figures/reference-ZH.png)
++
++*在持续两秒的光学中断模拟中仍有无线电测距。通过可见模块修正姿态，使方向误差峰值中位数从 0.200° 降至 0.173°。64 次中仍有 58 次尖端超出 20 毫米。经模块获得完整位姿时，尖端误差峰值中位数为 7.78 毫米。仍有直接视线时为 5.59 毫米。[移动参考系](https://romantrnt.github.io/object-tracking/?lang=zh#relative) · [比较输入](https://romantrnt.github.io/object-tracking/?lang=zh#bridge) · [同时遮挡](https://romantrnt.github.io/object-tracking/?lang=zh#coast) · [条件与来源](docs/bounds.zh-CN.md#relative)。*
+ 
+ ## 遮挡后的前 98 毫秒
+ 

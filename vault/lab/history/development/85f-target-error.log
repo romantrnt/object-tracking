@@ -1,0 +1,7 @@
+spread RMS / mm fit, targets, Eq.46 2.568 2.338 2.394
+cluster RMS / mm fit, targets, Eq.46 2.598 39.063 42.311
+spread 4096 fits, RMS / mm 2.446 2.38
+cluster 4096 fits, RMS / mm 2.448 41.9
+both additional hold 875 good samples withheld 21 errors withheld 10 35
+second additional hold 1122 good samples withheld 30 errors withheld 17 44
+Sealed GR-001 719cb2676c33894e3d6fdde69f40c36e8c832d07db47a27cbc4908af80477910

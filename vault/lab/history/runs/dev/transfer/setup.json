@@ -1,0 +1,467 @@
+{
+  "plans": [
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "coast",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [],
+        "ir_deg": [],
+        "optical": "",
+        "radio": false,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "pose",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "ranges",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [],
+        "ir_deg": [],
+        "optical": "",
+        "radio": true,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "pose",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "first_imu",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [],
+        "ir_deg": [],
+        "optical": "",
+        "radio": true,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "pose",
+      "imu": "first"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "clear",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [],
+        "ir_deg": [],
+        "optical": "il",
+        "radio": false,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "pose",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "pixels_clear",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [],
+        "ir_deg": [],
+        "optical": "il",
+        "radio": false,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "raw",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "pixels_tuned",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [
+          0.00025982773985708886,
+          0.00011174017837904256,
+          0.000208925671364965
+        ],
+        "ir_deg": [
+          0.11129194592015274,
+          0.7733088316988926,
+          0.07188196495129093
+        ],
+        "optical": "il",
+        "radio": false,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "tuned",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "pixels_only",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [
+          0.00025982773985708886,
+          0.00011174017837904256,
+          0.000208925671364965
+        ],
+        "ir_deg": [
+          0.11129194592015274,
+          0.7733088316988926,
+          0.07188196495129093
+        ],
+        "optical": "i",
+        "radio": false,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "tuned",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "pixels_blackout",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [
+          0.00025982773985708886,
+          0.00011174017837904256,
+          0.000208925671364965
+        ],
+        "ir_deg": [
+          0.11129194592015274,
+          0.7733088316988926,
+          0.07188196495129093
+        ],
+        "optical": "",
+        "radio": false,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "tuned",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "pixels_ranges",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [
+          0.00025982773985708886,
+          0.00011174017837904256,
+          0.000208925671364965
+        ],
+        "ir_deg": [
+          0.11129194592015274,
+          0.7733088316988926,
+          0.07188196495129093
+        ],
+        "optical": "",
+        "radio": true,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "tuned",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "untuned_ranges",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [],
+        "ir_deg": [],
+        "optical": "",
+        "radio": true,
+        "bias": 0.0,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "raw",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "pixels_gate",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [
+          0.00025982773985708886,
+          0.00011174017837904256,
+          0.000208925671364965
+        ],
+        "ir_deg": [
+          0.11129194592015274,
+          0.7733088316988926,
+          0.07188196495129093
+        ],
+        "optical": "",
+        "radio": true,
+        "bias": 0.45,
+        "hard": true,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "tuned",
+      "imu": "rotate"
+    },
+    {
+      "plan": {
+        "family": "chain",
+        "mode": "pixels_biased",
+        "duration": 200,
+        "onset": 150,
+        "ir_sd": [
+          0.00025982773985708886,
+          0.00011174017837904256,
+          0.000208925671364965
+        ],
+        "ir_deg": [
+          0.11129194592015274,
+          0.7733088316988926,
+          0.07188196495129093
+        ],
+        "optical": "",
+        "radio": true,
+        "bias": 0.45,
+        "hard": false,
+        "cauchy": false,
+        "assumed_sd": 0.06,
+        "at_receipt": "",
+        "anchors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "extra_delay": 0,
+        "jitter_seed": 0,
+        "reject_mod": 0,
+        "common_pose": 0.0
+      },
+      "optics": "tuned",
+      "imu": "rotate"
+    }
+  ],
+  "draws": 32,
+  "noise_seed": 100347,
+  "centroid_seed": 570006,
+  "trajectory": "MuJoCo rail [0,4.20]s plus truth 30 ms. Optical weight fit on [4.21,6.00]s of a separate pixel draw, offline.",
+  "clocks": "100 Hz IMU aggregated from 1 kHz. Pose schedules 50,25 Hz and ranges 10 Hz. Same optical capture gap as chain.",
+  "raw": "rig-sensors contains dense arrays for counterfactuals. p0 v0 r0 per draw. time/draw dimensions. IMU intervals end at ticks 1..420. Poses [m,xyzw]. See raw/chain_schema.json in the run.",
+  "treatment": "The camera sees the screen during the entire motion. The imposed gap additionally disables external pose delivery at capture. Lighthouse still uses synthetic pose noise. UWB is numeric range noise on simulated antenna distances."
+}

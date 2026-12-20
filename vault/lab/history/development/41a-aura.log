@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "vault/lab/tools/annotate.py", line 49, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "vault/lab/tools/annotate.py", line 47, in main
+    index[label]=mark(label,recipe[label])
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/tools/annotate.py", line 25, in mark
+    raise ValueError((label,page,anchor,len(matches)))
+ValueError: ('Aura-2019', 1, 'controller with respect to the head-mounted display', 13)

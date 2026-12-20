@@ -1,0 +1,211 @@
+--- a/docs/chain.py
++++ b/docs/chain.py
+@@ -16,12 +16,12 @@
+ HPOSE = E[[0, 1, 2, 6, 7, 8]]
+ 
+ 
+-def movement():
+-    t = np.arange(LAST+LEAD+1) * DT
++def movement(rate=1.):
++    t = np.arange(LAST+LEAD+1) * DT * rate
+     rot = Rotation.from_euler('ZXY', np.stack((.33*np.sin(3*t), .104*np.cos(4.2*t),
+                                                 .54*np.sin(2*t)), -1)).as_matrix()
+-    a = np.stack((-2.4*np.sin(2*t), .7*np.cos(1.8*t), -.94*np.sin(2.5*t)), -1)
+-    v = np.array([1.2, 0., .376])+np.vstack((np.zeros(3), np.cumsum(DT*a[:-1], axis=0)))
++    a = np.stack((-2.4*np.sin(2*t), .7*np.cos(1.8*t), -.94*np.sin(2.5*t)), -1)*rate**2
++    v = np.array([1.2, 0., .376])*rate+np.vstack((np.zeros(3), np.cumsum(DT*a[:-1], axis=0)))
+     p = np.array([4.8, 4.9, 1.5])+np.vstack((np.zeros(3), np.cumsum(
+         DT*(v[:-1]+DT*a[:-1]/2), axis=0)))
+     return p, rot, v, mv(T(rot), a-G), log(T(rot[:-1])@rot[1:])/DT
+@@ -35,14 +35,26 @@
+     return point, q[..., [0, 2]]
+ 
+ 
+-def run():
+-    p, rot, v, force, omega = movement()
++def run(stress=None):
++    """With no argument, reproduce the original paired chain and write its outputs.
++    A re-entry experiment can request the same propagation and packet history with
++    a different motion rate, optical loss window, innovation draws and receipt jitter.
++    In that mode the original files are never written.
++    """
++    if stress is None:
++        root, rate, start, end, extra = 6319, 1., START, END, 0
++        names = MODES
++    else:
++        root, rate, start, end, extra = stress
++        names = ['biased','gate','ranges','inertial']
++    jitter = np.random.default_rng(extra)
++    p, rot, v, force, omega = movement(rate)
+     tp, wall = hit(p, rot)
+     assert np.all(wall > 0) and np.all(wall < [10, 3])
+     rnd = np.stack([np.random.default_rng(seed).normal(size=(LAST+1, 33))
+-                    for seed in np.random.SeedSequence(6319).spawn(N)], 1)
+-    seed = np.tile(np.arange(N), len(MODES))
+-    mode = np.repeat(MODES, N)
++                    for seed in np.random.SeedSequence(root).spawn(N)], 1)
++    seed = np.tile(np.arange(N), len(names))
++    mode = np.repeat(names, N)
+     n = len(mode)
+     e = rnd[0, :, :15]*INITIAL
+     ba, bg = e[:, 9:12].copy(), e[:, 12:].copy()
+@@ -58,16 +70,24 @@
+     history = {0: deepcopy(f)}
+     arrived = [[] for _ in range(LAST+1)]
+     updates = [[] for _ in range(LAST+1)]
++    capture = np.full(LAST+1,-10000,dtype=int)
+     for h, (period, lag) in enumerate([x[:2] for x in POSE]+[RADIO]):
+-        for s in range(period, LAST-lag+1, period):
+-            blind = START <= s < END
++        for s in range(period, LAST+1, period):
++            blind = start <= s < end
+             if h < 2:
+                 # Single-view controls retain one optical system during loss.
+                 valid = (~np.full(n, blind)) | (mode=='visible') | (mode==MODES[h+1])
+             else:
+                 valid = np.full(n, blind) & np.isin(mode, MODES[4:])
+-            if valid.any():
+-                arrived[s+lag].append((h, s, valid))
++            if not valid.any():
++                continue
++            now = s+lag+(int(jitter.integers(0,5)) if extra else 0)
++            if now > LAST:
++                continue
++            arrived[now].append((h, s, valid))
++            if h < 2:
++                capture[now] = max(capture[now],s)
++    quality, centre = [], []
+     gate = mode == 'gate'
+     corrupt = (mode == 'biased') | gate
+     rows, metrics = [], []
+@@ -111,7 +131,7 @@
+         for j in range(earliest, k+1):
+             step(f, j, k, rejected)
+             history[j] = deepcopy(f)
+-        if k in (155, 351, LAST):
++        if stress is None and k in (155, 351, LAST):
+             # Reference replay from time zero using only already received packets.
+             check = Filter(p[0], v[0], rot[0], e[seed])
+             scratch = np.zeros(n, int)
+@@ -121,7 +141,7 @@
+                 np.testing.assert_allclose(getattr(f, key), getattr(check, key),
+                                            rtol=0, atol=1e-12)
+             np.testing.assert_array_equal(rejected, scratch)
+-        history.pop(k-6, None)
++        history.pop(k-(10 if extra else 6), None)
+         tip, spot = hit(f.p, f.R)
+         future_r = f.R @ exp((wm[k][seed]-f.bg)*DT*LEAD)
+         _, future = hit(f.p+DT*LEAD*f.v, future_r)
+@@ -129,11 +149,21 @@
+         cols = np.column_stack([err(tip-tp[k]), err(spot-wall[k]), err(spot-wall[k+LEAD]),
+                                 err(future-wall[k+LEAD]), np.rad2deg(np.linalg.norm(
+                                 log(T(f.R)@rot[k]), axis=-1))])
++        if stress is not None:
++            # Linearized tip covariance with a local, right-multiplicative attitude error.
++            H = np.broadcast_to(E[:3], (n, 3, 15)).copy()
++            H[:,:,6:9] = -f.R@hat(TIP)
++            quality.append(1000*np.sqrt(np.trace(H@f.P@T(H),axis1=1,axis2=2)))
++            centre.append(err(f.p-p[k]))
+         metrics.append(cols)
+         rows.append(np.column_stack((np.full(n, k*10), packets, rejected, cols, tip, spot,
+                                     future, f.R[:, :, 1]))[::N])
+         assert np.all(np.isfinite(cols))
+-    m = np.array(metrics).reshape(LAST, len(MODES), N, 5)
++    m = np.array(metrics).reshape(LAST, len(names), N, 5)
++    if stress is not None:
++        age = 10*(np.arange(1,LAST+1)-np.maximum.accumulate(capture)[1:])
++        shape = (LAST,len(names),N)
++        return names, age, np.array(quality).reshape(shape), np.array(centre).reshape(shape), m[:,:,:,0], m[:,:,:,3]
+     rows = np.array(rows).transpose(1, 0, 2)
+     assert np.array_equal(rows[4, :, 1], rows[5, :, 1])
+     np.testing.assert_allclose(m[:START-1, 0], m[:START-1, 4])
+--- /dev/null
++++ b/docs/reentry.py
+@@ -0,0 +1,87 @@
++"""When does an exact optical interruption signal help a consumer?
++All measurements here are synthetic. This signal makes no pose correction.
++Rebuild with python docs/reentry.py. See bounds.md#reentry.
++"""
++import csv
++import json
++import numpy as np
++from chain import run, N, LAST, ROOT
++
++# name, innovation seed, rate, first missing capture, first allowed capture, jitter seed
++CASES = [('original',6319,1.,150,350,0),('short',41298,1.,167,242,0),
++         ('late',52906,1.,133,333,85),('fast',85316,1.6,101,351,86),
++         ('slow',202701,.72,62,362,87)]
++HOLD = [20,70,90,150]
++
++
++def policies(t, age, rms, loss, end):
++    """Two oracle comparisons and fixed holds that use only observable age."""
++    trusted = (t>=60)[:,None] & (rms<=20) & (age<100000)[:,None]
++    fresh = age<=80
++    valid = trusted & fresh[:,None]
++    # A stale-to-fresh transition after initial acquisition starts the hold timer.
++    acquired = fresh & ~np.r_[False,fresh[:-1]]
++    acquired[np.flatnonzero(acquired)[0]] = False
++    elapsed = t-np.maximum.accumulate(np.where(acquired,t,-100000))
++    # Retrospective matched-count control. Skip the same number per draw at re-entry.
++    post = valid & (t>=end)[:,None]
++    withheld = post & (np.cumsum(post,axis=0)<=valid[loss].sum(0))
++    veto = valid & ~loss[:,None]
++    matched = valid & ~withheld
++    np.testing.assert_array_equal(matched.sum(0), veto.sum(0))
++    return {'confidence':trusted,'confidence_hint':trusted & ~loss[:,None],
++            'fresh80':valid,'exact':veto,'equal':matched,
++            **{'hold'+str(k):valid & (elapsed>=k)[:,None] for k in HOLD}}
++
++
++def evaluate():
++    t = np.arange(1,LAST+1)*10
++    results, by_trial, panels = [], [], {}
++    signals = ['centre','tip','forecast','any']
++    for case,*settings in CASES:
++        names,age,rms,p,tip,wall = run(settings)
++        begin,end = 10*settings[2],10*settings[3]
++        loss = (t>=begin)&(t<end)
++        rows = {}
++        for j,name in enumerate(names):
++            rules = policies(t,age,rms[:,j],loss,end)
++            errors = [p[:,j]>20,tip[:,j]>20,wall[:,j]>50]
++            assert np.isfinite(np.stack([p[:,j],tip[:,j],wall[:,j]])).all()
++            errors.append(np.logical_or.reduce(errors))
++            modes = {}
++            for rule,accept in rules.items():
++                sent = int(accept.sum())
++                wrong = [int((accept & bad).sum()) for bad in errors]
++                bad = accept & errors[-1]
++                first = np.where(accept & (t>=end)[:,None], t[:,None]-end, np.inf).min(0)
++                assert np.all(np.isfinite(first))
++                per = [int(bad[t<begin].sum()),int(bad[loss].sum()),int(bad[t>=end].sum())]
++                assert sum(per) == wrong[-1]
++                modes[rule] = [sent,*wrong,*per,int(first.min()),int(first.max()),int(bad.any(0).sum())]
++                results.append([case,name,rule,int(N*(t>=60).sum()),*modes[rule]])
++                for r in range(N):
++                    by_trial.append([case,name,rule,r,int(accept[:,r].sum()),int(bad[:,r].sum()),int(first[r])])
++            # A release policy need not know when the reference becomes accurate.
++            start = (t>=end-50)&(t<=end+180)
++            profiles = np.column_stack([t-end,age,*[(rules['fresh80'] & b).sum(1) for b in errors],
++                                        rules['fresh80'].sum(1)])[start]
++            rows[name] = dict(rules=modes,profile=profiles.tolist())
++        panels[case] = dict(settings=settings,modes=rows)
++        print(case,rows['biased']['rules']['exact'],rows['biased']['rules']['hold90'],flush=True)
++    table = panels['original']['modes']['biased']['rules']
++    assert [(table[k][0],table[k][4]) for k in ('fresh80','exact','equal','hold70','hold90')] == [
++            (7072,88),(6848,88),(6848,1),(6848,1),(6784,0)]
++    assert table['exact'][7]==88
++    assert panels['original']['modes']['gate']['rules']['fresh80'][4] == 0
++    names = ['case','mode','rule','requested','sent',*signals,'before','during','after','first_min_ms','first_max_ms','affected_draws']
++    for stem,head,data in [('reentry',names,results),('reentry-trials',['case','mode','rule','draw','sent','wrong','first_ms'],by_trial)]:
++        with (ROOT/(stem+'.csv')).open('w', newline='') as file:
++            writer = csv.writer(file,lineterminator='\n')
++            writer.writerow(head)
++            writer.writerows(data)
++    (ROOT/'reentry.json').write_text(json.dumps(dict(requested=int(N*(t>=60).sum()),cases=panels),
++                                                allow_nan=False,separators=(',',':'))+'\n')
++
++
++if __name__ == '__main__':
++    evaluate()

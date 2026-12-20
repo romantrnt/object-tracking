@@ -1,0 +1,12 @@
+test_ages (__main__.Contract.test_ages) ... ok
+test_bad_frames (__main__.Contract.test_bad_frames) ... ok
+test_crossings_permutations (__main__.Contract.test_crossings_permutations) ... ok
+test_disruption (__main__.Contract.test_disruption) ... ok
+test_episodes (__main__.Contract.test_episodes) ... ok
+test_no_hit (__main__.Contract.test_no_hit) ... ok
+test_route_errors_do_not_steal_a_track (__main__.Contract.test_route_errors_do_not_steal_a_track) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.090s
+
+OK

@@ -1,0 +1,14 @@
+--- a/tools/compare_release.py
++++ b/tools/compare_release.py
+@@ -32,7 +32,10 @@
+     b=pub('dependence')
+     a['case']=a['case'].replace({'independent':'iid'})
+     a=a.set_index(['case','n_reports','method']).loc[list(zip(b['case'],b.n,b.method))]
+-    check('dependence',a[['actual_axis_std_mm','within_95','mean_nees','p95_mm']],b[['actual_mm','empirical','nees','p95_mm']],2e-8)
++    check('dependence',a[['actual_axis_std_mm','within_95','mean_nees','p95_mm']],b[['actual_mm','empirical','nees','root_q95_squared_mm']],2e-8)
++    delta=b.root_q95_squared_mm-b.p95_mm
++    print('P95 on distances versus root of interpolated squared distances',delta.min(),delta.max())
++    assert delta.min() >= -1e-8 and delta.max()<.00001
+     z=local('vive/radius')
+     for data,tag in zip(get(docs/'returns.json'),['fixed-tip','8']):
+         check('radii '+tag,z[z.fig==tag].r_mm,[x['radius'] for x in data['bounds']],1e-6)

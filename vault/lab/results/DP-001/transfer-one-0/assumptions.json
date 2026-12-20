@@ -1,0 +1,47 @@
+{
+  "plan": {
+    "key": "transfer-one-0",
+    "profile": "both",
+    "mask": "mixed",
+    "budget": "common",
+    "optics": "coded",
+    "rf": "one",
+    "blind_sweep": false,
+    "codes": "ok",
+    "physical_overlap": false,
+    "reverse": false,
+    "segment": 0
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 800,
+      "camera": 108,
+      "sweep": 108,
+      "radio": 175,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 391,
+      "ambiguous": 0,
+      "transitions": 2028,
+      "draw0_segments": 4,
+      "draw0_append": 419
+    },
+    "OT-42": {
+      "present": 800,
+      "camera": 136,
+      "sweep": 135,
+      "radio": 176,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 443,
+      "ambiguous": 0,
+      "transitions": 2154,
+      "draw0_segments": 3,
+      "draw0_append": 529
+    }
+  }
+}

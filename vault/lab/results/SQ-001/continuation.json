@@ -1,0 +1,7 @@
+{
+  "completed": 149,
+  "start": "2026-12-20T12:47:45+00:00",
+  "before_sha256": "df5407f2db9fddf3a234617660960e1ca6bdc40432d3579c67ab2cb6248c38e0",
+  "length": 945074,
+  "description": "Stopped between complete folds. Timing totals for the completed prefix come from the live log to 1 ms. Readout subtotals and alpha were in memory only and remain blank. All before-prefix labels, fold membership, case order, correctness and reference agreement verified. No classifier rerun for these predictions."
+}

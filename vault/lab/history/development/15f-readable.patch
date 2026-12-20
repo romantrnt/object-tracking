@@ -1,0 +1,13 @@
+--- a/tools/map_vault.py
++++ b/tools/map_vault.py
+@@ -61,8 +61,8 @@
+         ('path:"Journal/" OR file:"Lab Notebook"','b7ad9a')]
+     graph.update({'colorGroups':[dict(query=q,color=dict(a=1,rgb=int(c,16))) for q,c in groups],
+         'collapse-color-groups':True,'hideUnresolved':False,'showTags':False,'showAttachments':False,
+-        'showArrow':False,'textFadeMultiplier':.05,'nodeSizeMultiplier':1.18,'lineSizeMultiplier':1.0,
+-        'centerStrength':.54,'repelStrength':11.5,'linkStrength':.74,'linkDistance':112,'scale':1.0,'close':True})
++        'showArrow':False,'textFadeMultiplier':-1.0,'nodeSizeMultiplier':1.04,'lineSizeMultiplier':1.0,
++        'centerStrength':.54,'repelStrength':11.5,'linkStrength':.74,'linkDistance':112,'scale':.78,'close':True})
+     dump(HIST/'graph-preset.json',graph)
+     dump(p,graph)
+ def main():

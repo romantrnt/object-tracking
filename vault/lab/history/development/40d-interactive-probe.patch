@@ -1,0 +1,100 @@
+--- /dev/null
++++ b/tools/site.cjs
+@@ -0,0 +1,97 @@
++// Probe a fresh, isolated Chromium instance. Exercise the shipped HTML, never a mock DOM.
++const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
++const {pathToFileURL}=require('node:url');
++const {chromium}=require(path.join(process.env.LAB,'.toolchains/browser/node_modules/playwright-core'));
++const base=path.resolve('publication/work/dist');
++const mode=process.argv[2]||'local',live=mode==='live';
++const dest=path.resolve('publication/audit/'+mode);
++fs.mkdirSync(dest,{recursive:true});
++const url=live?'https://romantrnt.github.io/object-tracking/':pathToFileURL(path.join(base,'index.html')).href;
++const anchors='twins incidence centroids returns runtime dependence masking closure budgets availability'.split(' ');
++const log={mode,browser:null,rows:[],errors:[],faults:[]};
++async function test(){
++ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-background-networking']});
++ log.browser=await browser.version();
++ try{
++  for(const [lang,vw,dark] of [['en',1320,false],['ru',1280,true],['zh',390,false],['ru',360,true],['en',320,true],['zh',1400,true]]){
++   const page=await browser.newPage({viewport:{width:vw,height:970},offline:!live,acceptDownloads:true,reducedMotion:'reduce',deviceScaleFactor:1});
++   page.setDefaultTimeout(8000);
++   page.on('pageerror',e=>{log.errors.push(String(e.stack).slice(0,450));console.log('Page error',e.message)});
++   if(live)await page.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());
++   await page.goto(url+'?lang='+lang+'&moment=radio'+(live?'&v='+process.argv[3]:'')+'#fusion',{waitUntil:'load',timeout:45000});
++   await page.evaluate(()=>document.fonts.ready);
++   const el=key=>page.locator('#'+key), value=async k=>el(k).innerText();
++   if(log.errors.length)throw Error('Startup failed');
++   if(dark)await el('theme').click();
++   assert.equal(await page.locator('html').getAttribute('lang'),lang);
++   const time=await value('time');
++   assert.match(time,/4[.,]098/);
++   await el('step').click();assert.match(await value('time'),/4[.,]118/);
++   assert.equal(await page.locator('.proofQ').count(),10);
++   let screenshots=0;
++   const name=lang+'-'+vw;
++   for(let i=0;i<anchors.length;i++){
++    const section=el(anchors[i]);
++    const c=await value('readQ'+i);
++    if(!c||/undefined|NaN|Infinity|\|/.test(c))throw Error(anchors[i]+' '+c);
++    const ref=await section.locator('[data-page]').getAttribute('href');
++    assert.equal(ref,'Object-Tracking-'+lang.toUpperCase()+'.pdf#page='+(57+i));
++    if((mode==='first'&&(vw>500||[0,1,4,8].includes(i)))||(mode!=='first'&&[0,1,2,3,8,9].includes(i))){
++     await section.screenshot({path:path.join(dest,name+'-'+anchors[i]+'.png'),animations:'disabled'});
++     screenshots++
++    }
++   }
++   const result=await page.evaluate(()=>{
++    const out=[];
++    for(const e of document.querySelectorAll('.proofQ,.chooseQ,.proofQ button,.proofQ label,.proofQ summary,.proofQ .books,.proofQ .reading,.proofQ canvas')){
++     if(e.clientWidth&&e.scrollWidth>e.clientWidth+1)out.push([e.parentElement.id,e.nodeName,e.id,e.scrollWidth,e.clientWidth]);
++    }
++    if(document.documentElement.scrollWidth>innerWidth+1)out.push(['document',document.documentElement.scrollWidth,innerWidth]);
++    for(const e of document.querySelectorAll('.proofQ, #evidence')){
++      if(/\||undefined|NaN/.test(e.textContent))out.push([e.id,'translation']);
++    }
++    return out;
++   });
++   log.faults.push(...result.map(row=>[name,...row]));
++   const initial=await page.locator('.proofQ .reading').allTextContents();
++   const set=async(id,v)=>el(id).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}))},v);
++   const choose=async(id,j)=>el(id).locator('button').nth(j).click();
++   assert.match(initial[0],/174[.,]55/);
++   assert.match(initial[1],/17[.,]45/);
++   assert.match(initial[2],/2[.,]24/);
++   assert.match(initial[3],/3 \/ 10/);
++   assert.match(initial[8],/37\/64/);
++   assert.match(initial[9],/930/);
++   await set('timeQ',0);assert.doesNotMatch(await value('readQ0'),/174[.,]55/);
++   await set('angleQ',90);assert.doesNotMatch(await value('readQ1'),/17[.,]45/);
++   await choose('surveyQ',2);assert.match(await value('readQ2'),/601 \/ 601/);
++   await choose('recordQ',1);assert.match(await value('readQ3'),/16 \/ 20/);
++   await el('stateQ').selectOption('3');assert.notEqual(initial[4],await value('readQ4'));
++   await set('deadlineQ',135);assert.match(await value('readQ4'),/30/);
++   await choose('reportsQ',0);assert.notEqual(initial[5],await value('readQ5'));
++   await set('priorQ',0);assert.match(await value('readQ6'),/0\/4/);
++   await set('fakeQ',-200);assert.match(await value('readQ7'),/200/);
++   await el('scheduleQ').selectOption('1');assert.match(await value('readQ8'),/64\/64/);
++   await choose('ageQ',0);assert.match(await value('readQ9'),/37\/64/);
++   if(vw>500){
++    for(const id of ['compare','rays','eskf','chain','replay','fusion','study','room']){
++     assert.equal(await el(id).count(),1);
++    }
++    const file=page.waitForEvent('download');await el('csv').click();
++    const download=await file;await download.saveAs(path.join(dest,name+'-original.csv'));
++    const n=fs.readFileSync(path.join(dest,name+'-original.csv'),'utf8').trim().split('\n').length;
++    assert.equal(n,6002);
++    await el('flag').click();assert.notEqual(await page.locator('html').getAttribute('lang'),lang);
++    assert.match(await value('readQ8'),/64\/64/);
++   }
++   log.rows.push({name,screenshots,initial,time,ok:true});console.log(name,'ok',result);
++   await page.close();
++  }
++  assert.equal(log.errors.length,0);
++  assert.equal(log.faults.length,0)
++ }finally{
++  fs.writeFileSync(path.join(dest,'inspection.json'),JSON.stringify(log,null,2));
++  await browser.close()
++ }
++}
++test().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,100 @@
+{
+  "data": {
+    "latestVersion": {
+      "files": [
+        {
+          "dataFile": {
+            "filename": "espargos-0007-circle-1.tfrecords",
+            "id": 378526,
+            "filesize": 1070739792,
+            "checksum": {
+              "type": "MD5",
+              "value": "26c885143833bc39dd9a4c872a363a9d"
+            }
+          }
+        },
+        {
+          "dataFile": {
+            "filename": "espargos-0007-empty-room.tfrecords",
+            "id": 378511,
+            "filesize": 2689903515,
+            "checksum": {
+              "type": "MD5",
+              "value": "b1aa03876afe638f83a84ddea65814ff"
+            }
+          }
+        },
+        {
+          "dataFile": {
+            "filename": "espargos-0007-human-helmet-circle-1.tfrecords",
+            "id": 378525,
+            "filesize": 83685408,
+            "checksum": {
+              "type": "MD5",
+              "value": "053443d447ae82cfbf95a6b792e5bb26"
+            }
+          }
+        },
+        {
+          "dataFile": {
+            "filename": "espargos-0007-human-helmet-meanders-nw-se-1.tfrecords",
+            "id": 378521,
+            "filesize": 128598244,
+            "checksum": {
+              "type": "MD5",
+              "value": "77354ff609451be15d1ad7937f217f21"
+            }
+          }
+        },
+        {
+          "dataFile": {
+            "filename": "espargos-0007-human-helmet-meanders-sw-ne-1.tfrecords",
+            "id": 378522,
+            "filesize": 238164448,
+            "checksum": {
+              "type": "MD5",
+              "value": "1ae78fafa57e8599e79b2009755540c6"
+            }
+          }
+        },
+        {
+          "dataFile": {
+            "filename": "espargos-0007-human-helmet-randomwalk-1.tfrecords",
+            "id": 378523,
+            "filesize": 458588812,
+            "checksum": {
+              "type": "MD5",
+              "value": "c262722639e8ed0959aec2eae6706954"
+            }
+          }
+        },
+        {
+          "dataFile": {
+            "filename": "espargos-0007-human-helmet-standing-center-1.tfrecords",
+            "id": 378524,
+            "filesize": 70029572,
+            "checksum": {
+              "type": "MD5",
+              "value": "a09140670f8d4a6e391d0383995f6890"
+            }
+          }
+        },
+        {
+          "dataFile": {
+            "filename": "spec.json",
+            "id": 378510,
+            "filesize": 9785,
+            "checksum": {
+              "type": "MD5",
+              "value": "73cd9756227b8a259048e64f93505515"
+            }
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY 4.0"
+      },
+      "versionNumber": 1
+    }
+  }
+}

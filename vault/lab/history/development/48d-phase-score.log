@@ -1,0 +1,21 @@
+{'test': 2, 'kind': 'archive'} {'test': 2, 'kind': 'archive', 'original': 1664, 'all_packets': 2070, 'reference': 2555, 'angles': array([ 4,  5, -3]), 'unique_matches': 962, 'regressions': np.int64(42), 'rate_hz': np.float64(77.603886709726), 'radio_duration': np.float64(21.429339051282057), 'reference_duration': np.float64(21.283333)}
+{'test': 1, 'kind': 'replay'} {'test': 1, 'kind': 'replay', 'original': 606, 'all_packets': 904, 'reference': 932, 'angles': array([-1, -1,  1]), 'unique_matches': 468, 'regressions': np.int64(45), 'rate_hz': np.float64(77.61694178985954), 'radio_duration': np.float64(7.7946899999999975), 'reference_duration': np.float64(7.758333)}
+{'test': 2, 'kind': 'replay'} {'test': 2, 'kind': 'replay', 'original': 1664, 'all_packets': 2070, 'reference': 2555, 'angles': array([ 4,  5, -3]), 'unique_matches': 960, 'regressions': np.int64(42), 'rate_hz': np.float64(77.603886709726), 'radio_duration': np.float64(21.429339051282057), 'reference_duration': np.float64(21.283333)}
+{'test': 3, 'kind': 'replay'} {'test': 3, 'kind': 'replay', 'original': 1140, 'all_packets': 1405, 'reference': 1748, 'angles': array([ 4,  3, -2]), 'unique_matches': 845, 'regressions': np.int64(57), 'rate_hz': np.float64(77.60863986600037), 'radio_duration': np.float64(14.67620102564103), 'reference_duration': np.float64(14.558333000000001)}
+kind                    archive   replay                  
+test                          2        1        2        3
+segment method                                            
+crop    shape            14.626   17.721   14.623    6.400
+        reverse_shape    14.626   17.721   14.623    6.400
+        reverse_query    13.783   17.591   13.785    6.036
+later   shape            15.436   15.624   15.433    5.780
+crop    paired           15.430   21.640   15.428    8.305
+        reversed        340.311  322.960  340.313  410.150
+later   paired           15.793   42.862   15.790    7.988
+crop    paired_last100   23.897   47.491   23.899   23.430
+        grid_paired      16.456   21.484   16.456    8.806
+        grid_reversed   340.027  323.150  340.028  410.808
+later   prefix           21.619   54.768   21.619   21.641
+        prefix_early     22.779   48.807   22.780   22.175
+        prefix_late      21.037   55.716   21.036   22.659
+        crop_start       21.106   52.285   21.107   27.041

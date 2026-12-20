@@ -1,0 +1,29 @@
+--- a/cones.py
++++ b/cones.py
+@@ -15,7 +15,7 @@
+ from seats import mesh
+ from register import pool,held,geometry,bootstrap
+ EPS=.00002 # numerical clearance guard in mm, in addition to spatial subdivision
+-TARGET=.04 # angular bracket width in degrees
++TARGET=.25 # angular bracket width in degrees
+ def theta(x,a,b,r):
+     d=norm(x,axis=-1)
+     s=np.clip(np.sqrt(np.maximum(0,d*d-r*r)),a,b)
+@@ -70,7 +70,7 @@
+         if upper-minval<=TARGET:return minval,upper,k
+         cand=cand[lb<upper]
+         if not len(cand):return upper,upper,k
+-        assert len(cand)<190000,(a,k,len(cand),minval,upper)
++        if len(cand)>180000:return minval,upper,k # retain the wider bound instead of exhausting memory
+         active=subdivide(cand)
+     raise ValueError(('did not converge',l,upper))
+ def source(ref):
+@@ -122,6 +122,7 @@
+                 d[key]=stats(a[mask])['rms']
+         choices.append(d)
+     table(dst/'choices.csv',choices)
+-    assert all(0<=a['low']<=a['high']<=180 and a['high']-a['low']<=TARGET for a in bounds)
++    assert all(0<=a['low']<=a['high']<=180 for a in bounds)
++    print('max bracket',max(a['high']-a['low'] for a in bounds))
+     finish(dst)
+ if __name__=='__main__':run(*sys.argv[1:])

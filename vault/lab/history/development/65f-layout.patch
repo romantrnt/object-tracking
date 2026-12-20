@@ -1,0 +1,108 @@
+--- a/docs/boundaries.txt
++++ b/docs/boundaries.txt
+@@ -92,7 +92,7 @@
+ One path, two clocks|Один путь, две шкалы времени|同一条路径，两种时间尺度
+ Reverse the radio samples while the reference clock runs forward. A nearest point on the same path can belong to a different stroke.|Развернём порядок радиоточек и сохраним ход опорных часов. Ближайшая точка той же траектории может относиться к другому штриху.|倒置无线电定位的样本顺序，让参考时钟继续前进。同一路径上距离最近的点可能来自另一笔。
+ Which distance is small?|Какое расстояние мало?|哪个距离很小？
+-In the second UTrack3D example, 1,664 radio positions choose only 962 distinct optical samples. The closest reference time moves backwards 42 times. Reversing the radio order leaves the 3D distance P90 at 14.63 mm. A drawing could therefore earn the same score while playing backwards.|В примере 2 из UTrack3D на 1664 позиции приходится всего 962 разные ближайшие оптические точки. Время выбранного кадра 42 раза идёт назад. При обращении порядка радиоточек P90 пространственной ошибки остаётся равным 14,63 мм. Штрих можно проиграть задом наперёд и получить ту же оценку.|在 UTrack3D 的第二个示例中，1664 个无线电位置仅选中了 962 个不同的光学样本。所选参考时间倒退了 42 次。倒置顺序后，三维最近点距离的 P90 仍为 14.63 毫米。反向画一笔也能得到相同的分数。
++In the second UTrack3D example, 1,664 radio positions choose only 962 distinct optical samples. The closest reference time moves backwards 42 times. Reversing the radio order leaves the 3D distance P90 at 14.63 mm. A drawing could therefore earn the same score while playing backwards.|В примере 2 из UTrack3D на 1664 позиции приходится всего 962 разные ближайшие оптические точки. Время выбранного кадра 42 раза идёт назад. При обращении порядка радиоточек P90 расстояния до ближайшей точки остаётся равным 14,63 мм. Штрих можно проиграть задом наперёд и получить ту же оценку.|在 UTrack3D 的第二个示例中，1664 个无线电位置仅选中了 962 个不同的光学样本。所选参考时间倒退了 42 次。倒置顺序后，三维最近点距离的 P90 仍为 14.63 毫米。反向画一笔也能得到相同的分数。
+ How much does timing change the score?|Насколько важен момент сравнения?|比较时刻有多大影响？
+ Keep the archived spatial fit. Set both crop starts to zero and interpolate by elapsed time. P90 is 16.35 mm forward and 340.15 mm in reverse. Shifting just the reference query forward by 100 ms gives 27.12 mm in the original order. These are alignment tests. The actual clock offset is unknown.|Сохраним пространственную привязку из архива, совместим начала фрагментов и интерполируем по времени. P90 равен 16,35 мм в прямом порядке и 340,15 мм в обратном. Сдвиг опорного времени на 100 мс вперёд даёт 27,12 мм в прямом порядке. Реальное смещение часов неизвестно.|保留存档中的空间配准，将两个片段的起点设为零，按经过时间插值。正序和倒序的 P90 分别为 16.35 和 340.15 毫米。正序下仅将参考查询时刻向后移 100 毫秒，P90 就达到 27.12 毫米。这是对配准方式的检验，实际时钟偏差未知。
+ 
+@@ -100,13 +100,13 @@
+ Two antennas measure a path difference modulo 75.08 mm. Hide consecutive packets from all three receivers. At the first return, count the changes still possible on each board.|Две антенны измеряют разность путей по модулю 75,08 мм. Скроем несколько пакетов подряд на трёх платах и при возврате посчитаем допустимые изменения для каждой.|双天线测得路径差，周期为 75.08 毫米。在三块接收板上同时隐藏连续数据包，恢复时逐板计算可能的路径差变化。
+ When is there one answer?|Когда ответ однозначен?|何时只有一个解？
+ At speed at most v, either path can change by vΔt. Add an allowance for phase error. Keep the return only if each board has exactly one admissible cycle count. With 0.65 m/s, 4 mm allowance and three hidden slots, 525 of 1,866 archived windows qualify. With four slots none qualify.|При ограничении скорости v каждый путь меняется не более чем на vΔt. Добавим запас на ошибку фазы. Принимаем возврат лишь при одном допустимом числе периодов на каждой плате. При 0,65 м/с, запасе 4 мм и трёх пропусках подходят 525 из 1866 архивных окон. При четырёх не подходит ни одно.|当速度不超过 v 时，每条路径的变化不超过 vΔt。再留出相位误差余量。每块板都只有一个可行的周期数时才接受。在 0.65 米/秒、余量 4 毫米、隐藏三个时隙时，存档中的 1866 个窗口有 525 个符合条件。隐藏四个时隙时没有一个符合。
+-Why separate prediction from observation?|Что можно посчитать дважды?|为什么要区分预测与观测？
+-The phase change since the last real peak spans the entire gap. Adding it to an extrapolated state counts the extrapolation again. In this recording 41 of 42 natural returns show a discrepancy above 0.1 mm modulo one period. The artificial gaps keep peak choices fixed and test continuity against the uninterrupted record.|Изменение фазы с последнего измеренного пика охватывает весь перерыв. Прибавив его к прогнозу, повторно учтём экстраполяцию. В 41 из 42 естественных возвратов невязка по модулю периода больше 0,1 мм. В искусственных пропусках пики фиксированы. Сравниваем с непрерывной записью.|从最后一个实测峰算起的相位变化已覆盖整个中断区间。把它加在预测值上会重复计入外推。在 42 次自然恢复中，41 次对一个周期取模后的差异超过 0.1 毫米。人为缺包试验固定峰值选择，以连续记录为对照。
++Can a single answer be wrong?|Бывает ли единственный ответ неверным?|唯一解也可能错吗？
++Adding a full-gap change to a prediction can count motion twice. In 41 of 42 natural returns the residual exceeds 0.1 mm modulo a period. A wrong bound can also give false certainty. Assume 0.10 m/s, allow 4 mm and hide 12 packets. All 1,783 windows have one answer, but 266 disagree with the uninterrupted record.|Прибавляя к прогнозу изменение за весь перерыв, можно дважды учесть движение. В 41 из 42 возвратов невязка по модулю периода выше 0,1 мм. Неверный предел скорости создаёт ложную уверенность. При 0,10 м/с, запасе 4 мм и 12 пропусках все 1783 окна однозначны, но 266 ответов расходятся с непрерывной записью.|将整个中断区间的变化加到预测值上可能重复计算运动。42 次自然恢复中有 41 次取模残差超过 0.1 毫米。错误的上限也会造成虚假的确定性。假设速度上限为 0.10 米/秒，余量为 4 毫米，隐藏 12 个数据包，1783 个窗口都有唯一解，其中 266 个与完整记录不符。
+ 
+ After the curtain lifts|Когда занавес поднят|遮挡解除之后
+ An ideal signal marks exactly when both optical paths are blocked. It can silence output. It cannot correct a biased range or decide when the estimate has recovered.|Идеальный сигнал точно указывает, когда закрыты оба оптических канала. Он может приостановить выдачу. Смещение дальности и момент восстановления оценки остаются неизвестны.|理想信号精确标记两路光学观测同时中断的区间。它可以暂停输出，却无法修正测距偏差或判断估计何时恢复。
+ Which errors escape the veto?|Какие ошибки пройдут?|哪些错误能绕过屏蔽？
+-Simulate 32 draws with two ranges biased by 450 mm. A 20 mm tip RMS limit alone lets 2,007 wrong outputs through. The ideal veto cuts this to 88. Require an optical age at most 80 ms and all 88 already fall after reopening. The same veto then removes 224 good outputs and catches no errors.|В 32 прогонах две дальности завышены на 450 мм. Ограничение расчётной СКО кончика в 20 мм пропускает 2007 ошибок. Запрет во время перекрытия оставляет 88. При ограничении возраста оптики в 80 мс все 88 уже приходятся на возврат. Запрет снимает 224 верных отсчёта и не ловит ни одной ошибки.|模拟 32 次，两条距离都偏大 450 毫米。只限制尖端估计均方根误差不超过 20 毫米时，放行 2007 个错误输出。理想屏蔽将其降至 88 个。再要求光学观测不超过 80 毫秒时，剩下的 88 个错误全在恢复之后。此时屏蔽仅删去 224 个正确输出。
++Simulate 32 draws with two ranges biased by 450 mm. A 20 mm tip RMS limit alone lets 2,007 wrong outputs through. The ideal veto cuts this to 88. Require an optical age at most 80 ms and all 88 already fall after reopening. The same veto then removes 224 good outputs and catches no errors.|В 32 прогонах две дальности завышены на 450 мм. Ограничение расчётного СКО кончика в 20 мм пропускает 2007 ошибок. Запрет во время перекрытия оставляет 88. При ограничении возраста оптики в 80 мс все 88 уже приходятся на возврат. Запрет снимает 224 верных отсчёта и не ловит ни одной ошибки.|模拟 32 次，两条距离都偏大 450 毫米。只限制尖端估计均方根误差不超过 20 毫米时，放行 2007 个错误输出。理想屏蔽将其降至 88 个。再要求光学观测不超过 80 毫秒时，剩下的 88 个错误全在恢复之后。此时屏蔽仅删去 224 个正确输出。
+ Where should the check sit?|Где проверять данные?|应当在哪里检查？
+ Holding for 70 ms after the first fresh report leaves one wrong output at the same coverage as the veto. A 90 ms hold leaves none here but 76 on a faster route. Testing each range innovation first leaves two there. Count centre or tip above 20 mm or a 30 ms wall forecast above 50 mm once per request. All inputs are synthetic.|Пауза 70 мс с первого свежего кадра оставляет одну ошибку при том же объёме выдачи. При 90 мс ошибок здесь уже нет, но на быстрой траектории их 76. Проверка невязки каждой дальности оставляет там две. За одну ошибку считаем превышение 20 мм для центра или кончика либо 50 мм для прогноза на стене через 30 мс. Это модель.|从首个新鲜观测起等待 70 毫秒，在相同输出量下只剩一次错误。等待 90 毫秒在此处消除全部错误，但快速轨迹仍有 76 次。先检验每条距离的新息，快速轨迹只剩两次。中心或尖端超过 20 毫米、提前 30 毫秒的墙面预测超过 50 毫米，任一超限每次请求只计一次。输入均为模拟数据。
+ 
+--- a/docs/order.py
++++ b/docs/order.py
+@@ -210,9 +210,9 @@
+                     w.writerow(row)
+                     rows.append(row)
+     # A tight, violated bound can leave one plausible cycle count on every board.
+-    slow = next(r for r in rows if r[:3]==[12,.1,4])
+-    assert slow[3:8]==[1783,0,0,1783,266]
+-    print('Deliberately low speed',slow)
++    slow = next(r for r in rows if r[:3] == [12, 0.1, 4])
++    assert slow[3:8] == [1783, 0, 0, 1783, 266]
++    print('Deliberately low speed', slow)
+     print('Phase returns', len(events), 'above 0.1 mm', changed)
+     print('0.65 m/s, guard 4 mm', [q for q in rows if q[1:3] == [0.65, 4]])
+     return dict(wavelength=WAVELENGTH, returns=len(events), changed=changed, gaps=rows)
+--- a/docs/proof_plates.py
++++ b/docs/proof_plates.py
+@@ -429,15 +429,15 @@
+     dot(*p,V,3.7)
+     dot(*q,M,4.6,True)
+     qtext(center,395,'P90   '+dec(orderQ['scores'][flip*3+1][1],2)+' '+unitQ,228,12.1,M if not flip else R,'b')
+-noteQ(A('At 20.102 s. UWB in violet, reference in blue. X and Z grid at 100 mm. Scores use XYZ.',
+-        'Момент 20,102 с. UWB фиолетовым, эталон синим. Сетка XZ через 100 мм. Оценка по XYZ.',
+-        '时刻 20.102 秒。紫色为 UWB，蓝色为参考。XZ 网格间距 100 毫米，按 XYZ 计分。'))
++noteQ(A('At 20.102 s. UWB violet, reference blue. XZ grid 100 mm. P90 uses the full XYZ trace.',
++        'В 20,102 с. UWB фиолетовым, эталон синим. Сетка XZ через 100 мм. P90 по всей записи XYZ.',
++        '时刻 20.102 秒。紫色为 UWB，蓝色为参考。XZ 网格间距 100 毫米，按完整的 XYZ 轨迹计算 P90。'))
+ endQ()
+ 
+ # 71. Counts after fixed-peak erasures, without treating overlaps as independent trials.
+ startQ(14)
+ gapQ=dataQ['order']['phase']['gaps']
+-for j,v in enumerate([.35,.65,1.45]):
++for j,v in enumerate([.10,.35,.65]):
+     left=48+j*171
+     group=[r for r in gapQ if r[1:3]==[v,4]]
+     qtext(left+78,193,dec(v,2)+' '+A('m/s','м/с','米/秒'),140,12,ink,'b')
+@@ -445,12 +445,12 @@
+         y=213+22*b
+         text(left+14,y+4.5,str(row[0]),10,mut,'s','r')
+         pos=left+21
+-        for n,col in [(row[6],B),(row[5],Y),(row[4],R)]:
++        for n,col in [(row[6]-row[7],B),(row[5],Y),(row[4]+row[7],R)]:
+             dx=104*n/row[3]
+             if n:box(pos,y-4,dx,10,col)
+             pos+=dx
+         text(left+159,y+4.5,str(row[6]),10,ink,'s','r')
+-for x0,lab,clr in [(68,A('One answer','Один ответ','唯一解'),B),(236,A('Several','Несколько','多解'),Y),(393,A('Impossible','Невозможно','无解'),R)]:
++for x0,lab,clr in [(68,A('One, agrees','Один, совпал','唯一且一致'),B),(236,A('Several','Несколько','多解'),Y),(393,A('Wrong or none','Ошибка или нет ответа','错误或无解'),R)]:
+     box(x0,375,12,9,clr)
+     qtext(x0+19,384,lab,137,11.1,clr,'s','l')
+ noteQ(A('Left, missing packets. Right, windows with one answer. Each bar spans all trials. Allowance 4 mm.',
+@@ -515,7 +515,7 @@
+ for i,session in enumerate(radioQ['sessions']):
+     bins=session['bins']
+     y=188+i*98
+-    qtext(46,y,A('Train','Обучение','训练')+' '+str(i+1)+'  →  '+A('test','тест','测试')+' '+str(2-i),244,11,ink,'b','l')
++    qtext(46,y,A('Train','Уч.','训练')+' '+str(i+1)+'  →  '+A('test','тест','测试')+' '+str(2-i),91,11,ink,'b','l')
+     for m in [0,100,200,300,400,490]:
+         ct(150+331*m/491,y,str(m),9.5,mut)
+     for j,titleQ in enumerate([A('Labels','Метки','标签'),A('Time only','Часы','仅时间'),A('Signal','Сигнал','信号')]):
+@@ -561,13 +561,17 @@
+ itemsQ=walkQ['rows']
+ mapQ=floorQ(48,209,21.3)
+ qtext(146,193,A('Group 264','Группа 264','第 264 组'),209,12,ink,'b')
+-line([mapQ(r[2:4]) for r in itemsQ],M,.7)
++c.saveState()
++c.setStrokeAlpha(.62)
++line([mapQ(r[2:4]) for r in itemsQ],M,.65)
++c.restoreState()
+ rowQ=itemsQ[walkQ['worst']]
+ assert walkQ['worst']==264
+ pa,pb=mapQ(rowQ[2:4]),mapQ(rowQ[6:8])
+ line([pa,pb],R,1.5,[3,2])
+ dot(*pa,M,4.5,True)
+ dot(*pb,V,3.85)
++box((pa[0]+pb[0])/2-23,pa[1]-22,46,15,bg)
+ ct((pa[0]+pb[0])/2,pa[1]-11,dec(walkQ['scores'][0][0][2],2)+' '+A('m','м','米'),11.2,R)
+ xq,yq=chartQ(312,539,214,361,1,[0,.25,.5,.75,1],
+             [(j/6,str(j)) for j in [0,1,2,3,4,5,6]],

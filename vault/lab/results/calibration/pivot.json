@@ -1,0 +1,20 @@
+{
+  "seed": 23430,
+  "trials": 96,
+  "training": 400,
+  "testing": 601,
+  "sample_s": 0.01,
+  "sig_p_m": 0.0004,
+  "sig_rotation_deg": 0.08,
+  "reference_lever_m": [
+    0.0032,
+    0.179,
+    0.0017
+  ],
+  "centre_m": [
+    5.0,
+    5.0,
+    1.5
+  ],
+  "note": "Unweighted pivot least squares, both position and orientation noisy. Solve even when physical rank is deficient, solely to expose the failure. Yaw poses and compressed controls are synthetic."
+}

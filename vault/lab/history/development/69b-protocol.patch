@@ -1,0 +1,232 @@
+--- a/tools/compare_measurements.py
++++ b/tools/compare_measurements.py
+@@ -3,7 +3,7 @@
+ import pandas as pd
+ 
+ def review():
+-    docs=ROOT/'publication'/'work'/'docs'
++    docs=ROOT/'publication'/'work'/'docs' if RUN.name=='dev' else RUN/'source'/'published'/'docs'
+     local=lambda x:pd.read_csv(RUN/(x+'.csv'))
+     pub=lambda x:pd.read_csv(docs/(x+'.csv'))
+     checks={}
+--- a/tools/compare_release.py
++++ b/tools/compare_release.py
+@@ -4,7 +4,7 @@
+ from common import *
+ import pandas as pd
+ import subprocess
+-docs=ROOT/'publication'/'work'/'docs'
++docs=ROOT/'publication'/'work'/'docs' if RUN.name=='dev' else RUN/'source'/'published'/'docs'
+ def verify():
+     local=lambda k:pd.read_csv(RUN/(k+'.csv'))
+     pub=lambda k:pd.read_csv(docs/(k+'.csv'))
+--- a/tools/protocol.py
++++ b/tools/protocol.py
+@@ -2,6 +2,7 @@
+ from pathlib import Path
+ from datetime import datetime,timezone
+ import os,sys,subprocess as sp,re,time,platform,shlex,shutil,json
++from settings import BOOKS,VIEWS,STUDIOS,RELEASE,REFERENCE_BRANCH,SOURCE_TREES
+ from common import ROOT,RUN,LAB,REPO,COMMIT,BUILT,sha,dump,get
+ 
+ def utc():return datetime.now(timezone.utc).isoformat(timespec='seconds')
+@@ -14,12 +15,26 @@
+         yield x,['python',f'src/{x}.py']
+     yield 'surface',[str(LAB/'.geometry/bin/python'),'src/surface.py']
+     yield 'pad',['node','tools/pad.cjs']
+-    for x in 'output stroke endpoint plates optical_plates calibration_plots transfer_plates surface_plot diagrams recordings rig_view'.split():
++    for x in ('output stroke endpoint matched scalar solution_check diversity_plot stylus stylus_plot '
++              'opaque dependence_plot twins sensitivity ambiguity_plot cttc radio_control radio_plot '
++              'vive returns_check vive_plot clusters cluster_holdout cluster_plot mixture mixture_plot '
++              'tdoa tdoa_windows tdoa_refine tdoa_guard tdoa_dual tdoa_plot pnp pnp_pair leverage pnp_plot '
++              'block carried block_plot axial axial_plot channel shape path_plot reentry branches phase_plot '
++              'wifi esp air trial_transfer air_plot cue return_cue confirmed cue_plot chip chip_transfer chip_plot '
++              'joints presence presence_plot passrec passive passive_plot planar planar_eval').split():
+         yield x,['python',f'src/{x}.py']
++    for x in ('planar','planar_eval'):
++        yield x+'_empty',['python',f'src/{x}.py','empty']
++    for x in ('planar_plot passive_alarm passive_age passive_robot passive_speed passive_alarm_plot '
++              'plates optical_plates calibration_plots transfer_plates surface_plot diagrams recordings '
++              'rig_view twin_view flight_view block_view path_view passive_view').split():
++        yield x,['python',f'src/{x}.py']
++    for x in ['compare_release','compare_measurements']:
++        yield x,['python',f'tools/{x}.py']
+     yield 'books',['python','tools/workbooks.py']
+-    yield 'studio',['node','tools/studio.cjs','pivot','rail','cradle']
+-    yield 'viewer',['bash','tools/view-rerun.sh']
+-    yield 'jupyter',['node','tools/jupyter.cjs','01-Blackout','06-Mechanics','14-Sweeps']
++    yield 'studio',['node','tools/studio.cjs',*STUDIOS]
++    yield 'viewer',['bash','tools/view-rerun.sh',*VIEWS]
++    yield 'jupyter',['node','tools/jupyter.cjs',*BOOKS]
+     yield 'validate',['python','tools/validate.py']
+ def packages():
+     report=dict(architecture=platform.machine(),kernel=platform.release(),run=RUN.name,commit=COMMIT,lab=str(LAB),
+@@ -34,6 +49,9 @@
+     pkgcode="import json,sys,importlib.metadata as m;print(json.dumps({'python':sys.version,'packages':dict(sorted((p.name,p.version) for p in m.distributions()))}))"
+     for v in ['.repro','.research','.geometry']:
+         report[v]=json.loads(capture([str(LAB/v/'bin/python'),'-c',pkgcode]))
++    report['release']=RELEASE
++    report['record_parser']=json.loads(capture([sys.executable,'-c',
++        "import importlib.metadata as m,json;print(json.dumps({d.name:d.version for d in m.distributions(path=['.runtime/ot-record'])}))"]))
+     return report
+ def paths(root):
+     return sorted(x for x in root.rglob('*') if x.is_file() and not x.name.startswith('.'))
+@@ -44,18 +62,32 @@
+             out=RUN/'source'/p.relative_to(ROOT)
+             out.parent.mkdir(exist_ok=True,parents=True)
+             shutil.copyfile(p,out)
++    # The expanded publication is an external comparison, separate from the pinned upstream reference.
++    source=ROOT/'publication'/'work'
++    names=sp.check_output(['git','-C',source,'ls-tree','--name-only',RELEASE+':docs']).decode().splitlines()
++    for name in names:
++        if Path(name).suffix in ('.py','.csv','.json','.md','.sh','.txt'):
++            target=RUN/'source'/'published'/'docs'/name
++            target.parent.mkdir(parents=True,exist_ok=True)
++            target.write_bytes(sp.check_output(['git','-C',source,'show',RELEASE+':docs/'+name]))
+     for f in ['run.sh','open.sh','README.md']:
+         if (ROOT/f).is_file():shutil.copyfile(ROOT/f,RUN/'source'/f)
+ def preflight():
+     if not __debug__:raise RuntimeError('Assertions must remain enabled')
+     if Path.cwd()!=ROOT:raise RuntimeError('Start from project root')
+     if shutil.disk_usage(ROOT).free<2*1024**3:raise RuntimeError('Insufficient working space for archive, renderers and outputs')
++    if len(dict(steps()))!=len(list(steps())):raise ValueError('Duplicate log name')
++    if COMMIT!=REFERENCE_BRANCH:raise ValueError('Wrong study version')
+     for label,cmd in steps():
+         if not shutil.which(cmd[0]):raise FileNotFoundError(cmd[0])
+         for x in cmd[1:]:
+             if x.endswith(('.sh','.py','.cjs')) and not Path(x).is_file():raise FileNotFoundError(x)
+     if sp.check_output(['git','--no-optional-locks','-C',REPO,'rev-parse','HEAD'],text=True).strip()!=COMMIT:raise ValueError('Source commit mismatch')
+     if sp.check_output(['git','--no-optional-locks','-C',REPO,'status','--porcelain']):raise ValueError('Checkout contains local changes')
++    src=ROOT/'publication'/'work'
++    if sp.check_output(['git','--no-optional-locks','-C',src,'rev-parse',RELEASE+'^{commit}']).decode().strip()!=RELEASE:raise ValueError('Missing release')
++    for tree in SOURCE_TREES:
++        if not paths(ROOT/tree):raise FileNotFoundError(tree)
+     return packages()
+ def seal():
+     paths0=paths(RUN)
+@@ -70,6 +102,11 @@
+     extra=sorted(inventory-set(listed));missing=sorted(set(listed)-inventory)
+     bad=[n for n in sorted(inventory&set(listed)) if (RUN/n).is_symlink() or sha(RUN/n)!=listed[n]]
+     if bad or missing or extra:raise ValueError(dict(changed=bad,missing=missing,added=extra))
++    if '--inputs' in sys.argv:
++        locked=get(RUN/'inputs.json')['files']
++        changed=[p for p,r in locked.items() if not (ROOT/p).is_file() or sha(ROOT/p)!=r['sha256']]
++        if changed:raise ValueError(dict(external_inputs=changed))
++        print('Verified',len(locked),'external resources')
+     print('Verified',len(listed),'files in',RUN)
+     print('Manifest SHA-256',sha(RUN/'manifest.json'))
+ def run():
+@@ -77,7 +114,12 @@
+     v=preflight()
+     RUN.mkdir(exist_ok=False)
+     (RUN/'logs').mkdir()
++    print('Archiving code and calculating external data digests',flush=True)
+     archive_source()
++    inputs={str(p.relative_to(ROOT)):dict(bytes=p.stat().st_size,sha256=sha(p))
++            for tree in SOURCE_TREES for p in paths(ROOT/tree) if '__pycache__' not in p.parts}
++    dump(RUN/'inputs.json',dict(release=RELEASE,files=inputs,
++        note='Local data and catalogue inventory. The per-study scripts and logs identify the specific subset used in each analysis.'))
+     dump(RUN/'environment.json',v)
+     rec=dict(id=RUN.name,began_utc=utc(),source=COMMIT,working_directory=str(ROOT),state='running',steps=[])
+     ledger=RUN/'execution.json'
+--- /dev/null
++++ b/tools/settings.py
+@@ -0,0 +1,7 @@
++"""Application checks and external data for this laboratory version."""
++BOOKS=["01-Blackout","06-Mechanics","14-Sweeps","18-Returns","25-Block","26-Axis","27-Order","29-Channel","31-Cue","33-Prism","34-Empty","36-Confirmed","37-Winding"]
++VIEWS=["four-streams","fixed-gain","pivot","cradle","centroids","twins","flight","block","order","passive"]
++STUDIOS=["pivot","rail","cradle","balance"]
++RELEASE='a1b4f0b02a072add1b7d21f3f60de26fedce2664'
++REFERENCE_BRANCH='5e98fcf37e4c6dd621b0ee91a004971c18347181'
++SOURCE_TREES=['library/datasets','library/catalog','.runtime/ot-record/tensorflow']
+--- a/tools/validate.py
++++ b/tools/validate.py
+@@ -3,12 +3,13 @@
+ import re,subprocess as sp,json,xml.etree.ElementTree as ET
+ import nbformat,numpy as np,pandas as pd
+ from PIL import Image,ImageStat
++from settings import BOOKS,STUDIOS,VIEWS,RELEASE
+ from common import RUN,ROOT,REPO,COMMIT,get,dump,sha,folder
+ def table(name):return pd.read_csv(RUN/(name+'.csv'))
+ def obj(name):return get(RUN/(name+'.json'))
+ def validate():
+     assert not (RUN/'manifest.json').exists(),'Run protocol.py verify for a sealed archive'
+-    report=dict(id=RUN.name,provenance='Simulation, calculation and local application sessions only',commit=COMMIT)
++    report=dict(id=RUN.name,provenance='Synthetic experiments, third-party measurements, analytical checks and application sessions. No new hardware measurements.',commit=COMMIT)
+     report['tracked_files']=len(obj('reference/checkout_sha256'))
+     for k,v in obj('reference/checkout_sha256').items():assert v==sha(REPO/k),k
+     assert not sp.check_output(['git','--no-optional-locks','-C',REPO,'status','--porcelain'])
+@@ -28,7 +29,16 @@
+                         'geometry/bounds':30,'timing/unseen_onsets':1536,'sync/against_source':12,'chain/against_source':8,
+                         'extensions/summary':52,'extensions/trials':3328,'transfer/summary':12,'field/observations-SYNTHETIC':2520,
+                         'field/source-parity':32,'field/planned-matrix':2268,'mujoco/cradle':10001,'mujoco/rail':6001,'mujoco/pivot':6001,
+-                        'abi/grip-direct':130,'sweeps/frames':2700,'output/receiver':420,'surface/residuals':6001}.items():
++                        'abi/grip-direct':130,'sweeps/frames':2700,'output/receiver':420,'surface/residuals':6001,
++                        'diversity/pose-trials':640,'diversity/scalar-trials':16,'stylus/captures':480,'stylus/recoveries':10,
++                        'radio-data/links':233,'radio-data/epochs':95915,'clusters/draws':5888,'clusters/holdout-draws':4800,
++                        'tdoa/flights':39,'tdoa/static':97,'pnp/results':72,'pnp/leverage-summary':24,
++                        'channel/erasures':27837,'channel/returns':320,'vive/pairs':995,'vive/return-trials':110,
++                        'ambiguity/paths':2001,'ambiguity/window':105,'axis/roll':32445,'block/coast-trials':576,'block/trials':1536,
++                        'mixture/draws':15360,'opaque/controls':140,'opaque/policy':18,'passive/records':7,
++                        'passive/paper-track':556,'passive/poses-empty':16497,'passive/poses-nw':20977,
++                        'wifi/transfer':12,'wifi/records':44,'wifi/trials':2240,'wifi/c3-clips':8944,'wifi/confirmed':5760,
++                        'wifi/return-cue':140,'wifi/keypoint-control':4}.items():
+         u=table(name);dims[name]=list(u.shape)
+         assert len(u)==total,(name,len(u),total)
+     report['dimensions']=dims
+@@ -49,7 +59,30 @@
+     assert max(obj('output/display-check')['pad_worst_px'].values())<1.e-9
+     assert obj('surface/audit')['blocked']==905
+     assert (RUN/'output/poses.oscstream').stat().st_size==420*92
+-    names=['four-streams','fixed-gain','pivot','cradle','centroids']
++    names=VIEWS
++    report['release']=RELEASE
++    report['comparisons']={}
++    pub=ROOT/'publication'/'work'/'docs' if RUN.name=='dev' else RUN/'source'/'published'/'docs'
++    for key in ['new-chapters','measurements']:
++        checks=obj('comparison/'+key)
++        for file,digest in checks['inputs'].items():assert sha(pub/file)==digest,file
++        report['comparisons'][key]=dict(series=len(checks['results']),values=0)
++        for name,row in checks['results'].items():
++            assert row['max_delta']<=row['limit'],(key,name)
++            report['comparisons'][key]['values']+=int(row.get('count',row.get('n')))
++    assert table('wifi/records').frames.sum()==737281
++    late=table('wifi/confirmed').query("mode=='biased' and rule=='fresh80' and case=='slow'")
++    assert len(late)==32 and late.later_wrong.sum()==43 and (late.later_wrong>0).sum()==16
++    if RUN.name!='dev':
++        assert (RUN/'logs/tests.log').is_file()
++        assert re.search(r'\d+ passed',(RUN/'logs/tests.log').read_text())
++        assert obj('inputs')['release']==RELEASE
++        assert obj('environment')['commit']==COMMIT
++        assert obj('environment')['record_parser']['google-crc32c']
++        for stem in ('src','tests','tools'):
++            for p in (RUN/'source'/stem).rglob('*'):
++                if p.is_file():assert sha(p)==sha(ROOT/p.relative_to(RUN/'source')),p
++        for k in ('run.sh','open.sh','README.md'):assert sha(ROOT/k)==sha(RUN/'source'/k)
+     for key in names:
+         f=RUN/'rerun'/key
+         assert f.with_suffix('.rrd').stat().st_size>10000
+@@ -67,11 +100,11 @@
+                 for link in re.findall(r'\]\(([^ )]+\.ipynb)\)',c.source):
+                     assert (path.parent/link).is_file(),link
+         books[path.stem]=len(code)
+-    assert sorted(k[:2] for k in books)==[f'{i:02}' for i in range(16)]
++    assert sorted(k[:2] for k in books)==[f'{i:02}' for i in range(38)]
+     report['executed_cells']=sum(books.values());report['notebooks']=books
+     report['screens']={}
+-    for x in (['browser/simulator-'+key for key in ['dark','light']]+['views/studio-'+j for j in ['pivot','rail','cradle']]+
+-              ['views/rerun-'+j for j in names]+['views/jupyter-'+j for j in ['01-Blackout','06-Mechanics','14-Sweeps']]):
++    for x in (['browser/simulator-'+key for key in ['dark','light']]+['views/studio-'+j for j in STUDIOS]+
++              ['views/rerun-'+j for j in names]+['views/jupyter-'+j for j in BOOKS]):
+         with Image.open(RUN/(x+'.png')) as im:
+             d=ImageStat.Stat(im.convert('L')).stddev[0]
+             assert im.width>=1200 and im.height>=800 and d>10,(x,im.size,d)
+@@ -82,7 +115,7 @@
+         assert 'prefers-color-scheme:dark' in path.read_text()
+         with Image.open(path.with_suffix('.png')) as im:im.verify()
+         figs.append(path.stem)
+-    assert len(figs)>=21
++    assert len(figs)>=56
+     report['figures']=figs
+     dump(RUN/'validation.json',report)
+     print('Verified source, publication, field fixture, dimensions and cross-tool checks',flush=True)

@@ -1,0 +1,21 @@
+robot 77076 77076 1290.2283 1 0
+   key  records  unknown  zero_rows  usable  out_of_order  duplicates   span_s     hz  gap_max_ms  min_db  max_db     rms   tx0   tx1   tx2   tx3  x_min  x_max  y_min  y_max  z_min  z_max
+    nw     9257        0          0    9257             0           0  156.729 59.064     102.248 -51.062 -42.438 104.158  2459  2417  2248  2133 -2.486  3.647  0.223  6.475 -0.535 -0.493
+    sw    17144        0          0   17144             0           0  288.937 59.335      99.966 -52.594 -42.375 104.019  4627  4493  4094  3930 -2.054  3.955  0.186  6.426 -0.523 -0.494
+ still     5041        0          0    5041             0           0   82.905 60.804     115.513 -50.406 -42.938 104.085  1384  1327  1180  1150  0.810  0.831  3.458  3.533 -0.506 -0.503
+circle     6024        0          0    6024             0           0   99.905 60.297      99.947 -50.594 -42.625 104.060  1631  1588  1417  1388 -1.279  2.638  0.996  4.890 -0.525 -0.495
+  walk    33011        0          0   33011             0           0  560.002 58.948     115.894 -52.719 -42.438 103.992  8695  8761  7920  7635 -2.244  3.819  0.449  6.305 -0.568 -0.495
+ empty   194287        1          0  194286             0           0 3135.760 61.959     115.108 -73.188 -42.500 104.252 52121 51800 46633 43732    NaN    NaN    NaN    NaN    NaN    NaN
+ robot    77076        0          0   77076             1           0 1290.228 59.738     118.030 -52.250 -42.562 104.124 20456 20331 18465 17824 -0.892  2.293  1.772  4.746 -1.410 -1.400
+Traceback (most recent call last):
+  File "vault/lab/src/passive_robot.py", line 56, in <module>
+    if '--append' in sys.argv:add_recording()
+                              ~~~~~~~~~~~~~^^
+  File "vault/lab/src/passive_robot.py", line 46, in add_recording
+    d=extract('robot',cross_basis('empty'))
+  File "vault/lab/src/passive_alarm.py", line 6, in extract
+    f=table_for(key)
+  File "vault/lab/src/passive.py", line 24, in table_for
+    assert (np.diff(f.t)>0).all() and (f.used==(f.valid&(f.zero==0)&(f.tx>=0))).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

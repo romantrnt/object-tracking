@@ -1,0 +1,8 @@
+{
+  "enabledCssSnippets": [
+    "object-tracking"
+  ],
+  "baseFontSize": 18,
+  "theme": "system",
+  "showRibbon": true
+}

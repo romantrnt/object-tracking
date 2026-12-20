@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "key": "room-photo-serial-dual-clear-joint",
+    "profile": "joint",
+    "mask": "clear",
+    "budget": "common",
+    "optics": "coded",
+    "rf": "clean",
+    "blind_sweep": false,
+    "codes": "ok",
+    "physical_overlap": false,
+    "reverse": false,
+    "segment": 0,
+    "fast_optics": true,
+    "on_demand": true
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 625,
+      "camera": 156,
+      "sweep": 157,
+      "radio": 313,
+      "expired": 11,
+      "wrong_input": 0,
+      "received": 414,
+      "ambiguous": 0,
+      "transitions": 1335,
+      "draw0_segments": 143,
+      "draw0_append": 308
+    },
+    "OT-42": {
+      "present": 625,
+      "camera": 156,
+      "sweep": 157,
+      "radio": 312,
+      "expired": 14,
+      "wrong_input": 0,
+      "received": 342,
+      "ambiguous": 0,
+      "transitions": 1193,
+      "draw0_segments": 148,
+      "draw0_append": 298
+    }
+  }
+}

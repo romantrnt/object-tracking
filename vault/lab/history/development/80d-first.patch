@@ -1,0 +1,26 @@
+--- a/measure.py
++++ b/measure.py
+@@ -201,8 +201,8 @@
+         for p in files:assert sha(p)==completed[p.name]
+         calc.append(detail);timings.append(apptime)
+         print(stem,len(detail),int(detail.pose.sum()),round(time.monotonic()-t,2),flush=True)
+-    all=pd.concat(calc,ignore_index=True)
+-    tables=scores(all)
++    table=pd.concat(calc,ignore_index=True)
++    tables=scores(table)
+     dest.mkdir(parents=True,exist_ok=False)
+     dump(dest/'layout.json',dict(source=src.name,manifest=sha(src/'manifest.json') if not partial else None,input_hashes=completed,
+        control_max=mx,run=datetime.datetime.now(datetime.timezone.utc).isoformat(),opencv=cv.__version__,
+@@ -211,10 +211,10 @@
+        exposure='Physical reference labels used only after all fits for each setup. Finite-wall errors condition on an intersection. Counts always use all requested frames.'))
+     def save(f,n):
+         f.to_csv(dest/n,index=False,float_format='%.12g',compression=dict(method='gzip',mtime=0,compresslevel=5) if n.endswith('.gz') else None)
+-    save(all,'poses.csv.gz');save(tables,'scores.csv');save(pd.concat(timings),'load.csv')
++    save(table,'poses.csv.gz');save(tables,'scores.csv');save(pd.concat(timings),'load.csv')
+     shutil.copyfile(Path(__file__),dest/'measure.py')
+     dump(dest/'manifest.json',{f.name:sha(f) for f in dest.iterdir() if f.is_file()})
+-    print('Sealed',dest.name,sha(dest/'manifest.json'),len(all),len(tables))
++    print('Sealed',dest.name,sha(dest/'manifest.json'),len(table),len(tables))
+ if __name__=='__main__':
+     if len(sys.argv)==1:verify()
+     else:

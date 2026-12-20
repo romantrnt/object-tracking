@@ -1,0 +1,74 @@
+--- /dev/null
++++ b/tools/check-obsidian.sh
+@@ -0,0 +1,5 @@
++#!/bin/bash
++set -euo pipefail
++cd "$(dirname "$0")/.."
++. tools/env.sh
++weston --backend=headless --renderer=pixman --width=1600 --height=1100 --fake-seat --no-config --socket="ot-obs-$$" --log="$PWD/.runtime/weston-obs.log" -- /usr/bin/node "$PWD/tools/obsidian.cjs" "$@"
+--- /dev/null
++++ b/tools/obsidian.cjs
+@@ -0,0 +1,63 @@
++// Inspect exclusively a staged copy of the authored vault, on a fresh offline Electron profile.
++const fs=require('node:fs'),path=require('node:path');
++const {_electron}=require(path.join(process.env.LAB,'.toolchains/browser/node_modules/playwright-core'));
++const src=path.join(process.env.HOME,'Documents/Obsidian/Object Tracking R&D');
++const test=fs.mkdtempSync(path.resolve('.runtime/obs-')),v=path.join(test,'Object Tracking R&D');
++const cfg=path.join(test,'.config'),obs=path.join(cfg,'obsidian');
++const out=path.resolve('runs',process.env.OT_RUN,'views');
++const get=p=>JSON.parse(fs.readFileSync(p,'utf8')),put=(p,x)=>fs.writeFileSync(p,JSON.stringify(x,null,2));
++fs.mkdirSync(obs,{recursive:true});fs.mkdirSync(out,{recursive:true});
++fs.cpSync(src,v,{recursive:true,filter:(s)=>!s.includes('/.trash')&&!fs.lstatSync(s).isSymbolicLink()});
++const [palette='dark',first='graph',...next]=process.argv.slice(2);
++const appear=path.join(v,'.obsidian/appearance.json');
++put(appear,{...get(appear),theme:palette==='dark'?'obsidian':'moonstone'});
++const workspace=path.join(v,'.obsidian/workspace.json'),ws=get(workspace);
++ws.main.children=[{id:'4785095bc3fb137b',type:'tabs',children:[{id:'e50e49f2b1f34403',type:'leaf',state:first==='graph'?{type:'graph',state:{},title:'Graph view'}:{type:'markdown',state:{file:first+'.md',mode:'preview',source:false},title:path.basename(first)}}]}];
++ws.active='e50e49f2b1f34403';ws.left.collapsed=true;ws.right.collapsed=true;ws.lastOpenFiles=[];
++put(workspace,ws);
++put(path.join(obs,'obsidian.json'),{vaults:{'45ad89ab12345678':{path:v,ts:Date.now(),open:true}},disableGpu:true,updateDisabled:true});
++const env={...process.env,HOME:test,XDG_CONFIG_HOME:cfg,XDG_CACHE_HOME:path.join(test,'.cache'),XDG_DATA_HOME:path.join(test,'.local-share'),DBUS_SESSION_BUS_ADDRESS:'disabled:',GTK_USE_PORTAL:'0'};
++delete env.DISPLAY;delete env.ELECTRON_RUN_AS_NODE;
++const slug=s=>s.toLowerCase().split('/').at(-1).replaceAll(/[^a-z0-9]+/g,'-');
++async function main(){
++ let app;
++ try{
++  app=await _electron.launch({executablePath:'/usr/bin/electron43',args:['/usr/lib/obsidian/app.asar','--ozone-platform=wayland','--disable-background-networking','--disable-component-update','--disable-sync','--disable-gpu','--host-resolver-rules=MAP * ~NOTFOUND'],env,cwd:test,timeout:25000});
++  const page=await app.firstWindow({timeout:23000});
++  await page.waitForTimeout(3300);
++  console.log('Profile',await page.title(), 'window count',app.windows().length,'palette',palette);
++  console.log('UI sample',(await page.locator('body').innerText()).slice(0,220));
++  const wid=await app.browserWindow(page);
++  await wid.evaluate(w=>w.setSize(1400,960));
++  await page.waitForTimeout(1000);
++  const check=async name=>{
++   await page.waitForTimeout(name==='graph'?4600:1400);
++   const state=await page.evaluate(()=>({
++    theme:document.body.classList.contains('theme-dark')?'dark':'light',
++    title:document.querySelector('.workspace-leaf.mod-active .view-header-title')?.innerText,
++    canvas:[...document.querySelectorAll('canvas')].map(e=>[e.width,e.height]),
++    headings:[...document.querySelectorAll('.markdown-preview-view h1')].map(e=>e.textContent),
++    images:[...document.querySelectorAll('.markdown-preview-view img')].map(e=>[e.naturalWidth,e.naturalHeight]),
++    mathErrors:document.querySelectorAll('mjx-merror').length,
++    unresolved:[...document.querySelectorAll('.markdown-preview-view .is-unresolved')].map(e=>e.textContent),
++    family:getComputedStyle(document.querySelector('.markdown-preview-view h1')??document.body).fontFamily
++   }));
++   console.log('Check',name,JSON.stringify(state));
++   await page.screenshot({path:path.join(out,'obsidian-'+palette+'-'+slug(name)+'.png')});
++   if(name==='graph'?!state.canvas.length:!state.headings.length)throw Error('Selected page has no rendered content');
++   if(state.mathErrors||state.unresolved.length)throw Error('Inspect staged links or formula');
++  };
++  await check(first);
++  for(const name of next){
++   await page.keyboard.press('Control+o');
++   await page.locator('input.prompt-input').waitFor({timeout:4200});
++   await page.locator('input.prompt-input').fill(path.basename(name));
++   await page.waitForTimeout(600);await page.keyboard.press('Enter');await check(name);
++  }
++ }finally{
++  if(app)await app.close();
++  if(fs.existsSync(path.join(v,'.obsidian/graph.json')))put(path.join(out,'observed-graph-'+palette+'.json'),get(path.join(v,'.obsidian/graph.json')));
++  fs.rmSync(test,{recursive:true,force:true});
++ }
++}
++main().catch(e=>{console.error(e.message.slice(0,760));process.exitCode=1});

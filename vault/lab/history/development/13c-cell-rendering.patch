@@ -1,0 +1,81 @@
+--- /dev/null
++++ b/tools/install_books.py
+@@ -0,0 +1,17 @@
++"""Mirror own generated books into the installed Jupyter root. Preserve user edits."""
++from common import LAB,ROOT,RUN,sha,dump,get
++from pathlib import Path
++import shutil
++dest=LAB/'notebooks'/'Object Tracking R&D'
++dest.mkdir(parents=True,exist_ok=True)
++inventory=ROOT/'development/installed-books.json'
++old=get(inventory) if inventory.exists() else {}
++for src in sorted((RUN/'notebooks').glob('*.ipynb')):
++    p=dest/src.name
++    if p.exists() and (p.is_symlink() or sha(p)!=old.get(src.name)):
++        print('Preserved user file',p)
++        continue
++    shutil.copyfile(src,p)
++    old[src.name]=sha(p)
++    print('Installed',p.name,sha(p)[:12])
++    dump(inventory,old)
+--- a/tools/jupyter.cjs
++++ b/tools/jupyter.cjs
+@@ -23,6 +23,9 @@
+   }
+   browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-background-networking']});
+   for(const name of process.argv.slice(2).length?process.argv.slice(2):['01-Blackout']){
++   const trialFile=path.join(data,name+'.ipynb'),book=JSON.parse(fs.readFileSync(trialFile,'utf8'));
++   for (const c of book.cells)if(c.cell_type==='code'){c.outputs=[];c.execution_count=null}
++   fs.writeFileSync(trialFile,JSON.stringify(book));
+    const page=await browser.newPage({viewport:{width:1520,height:1070}});
+    await page.route('**/*',r=>r.request().url().startsWith(url+'/')?r.continue():r.abort());
+    try{
+@@ -30,7 +33,7 @@
+     const nb=page.locator('.jp-NotebookPanel:not(.lm-mod-hidden) .jp-Notebook');
+     await nb.first().waitFor({timeout:25000});
+     await page.waitForTimeout(2800);
+-    for(const choice of ['No, thanks','Disable','Select']){
++    for(const choice of ['No, thanks','No','Disable','Select']){
+       const b=page.getByRole('button',{name:choice,exact:true});
+       if(await b.isVisible())await b.click();
+     }
+@@ -39,15 +42,17 @@
+     await page.locator('.lm-Menu-item').filter({hasText:/^Run All Cells$/}).first().click({timeout:5000});
+     await page.waitForTimeout(1000);
+     const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':'';
+-    if(target)await nb.getByText(target,{exact:false}).first().waitFor({timeout:25000});
++    if(target)await nb.locator('.jp-OutputArea-output').filter({hasText:target}).first().waitFor({timeout:25000});
+     await page.waitForTimeout(3600);
+     if(await nb.locator('.jp-OutputArea-error').count())throw Error('Error output');
++    const info=page.getByRole('button',{name:'No',exact:true});
++    if(await info.isVisible())await info.click();
+     const active=nb.locator('.jp-OutputArea-output img').first();
+     if(await active.count())await active.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+     await page.waitForTimeout(600);
+     const lines=await nb.innerText();
+     console.log(name,'visible cells',await nb.locator('.jp-Cell').count(),'outputs',await nb.locator('.jp-OutputArea-output').count(),lines.split('\n').filter(x=>x.includes('fields checked')||x.includes('Release +')||x.includes('Fixed tip')).slice(-6));
+-    if(!lines.includes(target))throw Error('Missing expected result');
++    if(!lines.includes(target)||lines.includes('\\n\\n'))throw Error('Missing expected result');
+     await page.screenshot({path:path.join(out,'jupyter-'+name+'.png')});
+    }catch(e){
+     console.error(scrub((await page.locator('body').innerText()).slice(-540)));
+--- a/tools/workbooks.py
++++ b/tools/workbooks.py
+@@ -37,7 +37,7 @@
+     np.testing.assert_allclose(tip_mm, web.tip_mm, atol=1e-8, rtol=0)
+     print(f'{web.size:,} fields checked. First breach at {web.time_ms[tip_mm > 20].min()} ms.')
+     """),
+-    md('### A longer gap reveals a false recovery\\n\\nIn this additional experiment optical capture returns at 6.822 s. Read the delivery mask, take the third distinct update and inspect all 51 state samples through +100 ms.'),
++    md('### A longer gap reveals a false recovery\n\nIn this additional experiment optical capture returns at 6.822 s. Read the delivery mask, take the third distinct update and inspect all 51 state samples through +100 ms.'),
+     py("""
+     trace = pd.read_csv(run / 'timing/counterexample.csv').set_index('since_end_ms')
+     arrivals = trace.loc[(trace.index >= 0) & ((trace.arrivals & 3) != 0)]
+@@ -47,7 +47,7 @@
+     print(f'Release +{release} ms  ·  {window.iloc[0]:.2f} mm     Peak +{window.idxmax()} ms  ·  {window.max():.2f} mm')
+     figure('return-test')
+     """),
+-    md('### A repair that can run online\\n\\nRefit only the velocity. Centre packet times to avoid subtracting large epochs. Weight the rows by inverse noise amplitude. The arrays below contain no reference positions.'),
++    md('### A repair that can run online\n\nRefit only the velocity. Centre packet times to avoid subtracting large epochs. Weight the rows by inverse noise amplitude. The arrays below contain no reference positions.'),
+     py("""
+     data = pd.read_csv(run / 'timing/optical_before_mask.csv')
+     fresh = data.query('capture_ms >= 6822 and arrival_ms <= 6822 + @release')

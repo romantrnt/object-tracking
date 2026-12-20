@@ -1,0 +1,17 @@
+--- a/src/axial.py
++++ b/src/axial.py
+@@ -1,4 +1,4 @@
+-"""A signed direction is enough for a centred ray. It cannot identify the axial rotation.
++"""A known origin and signed direction specify a centred ray. It cannot identify the axial rotation.
+ All vectors are in metres. No measured emitter, frequency or noise parameters are fitted.
+ """
+ from common import *
+@@ -36,7 +36,7 @@
+     Offset is in mm and angles are in degrees. Roll is about body +Y, tilt about local −Z.
+     """
+     pivot=np.array([5.,10.-depth,1.5])
+-    R=Rotation.from_euler('z',-theta,degrees=True).as_matrix()@Rotation.from_euler('y',roll,degrees=True).as_matrix()
++    R=Rotation.from_euler('z',-theta,degrees=True).as_matrix()@Rotation.from_rotvec(np.deg2rad(roll)[...,None]*Y).as_matrix()
+     if flip:R=R@np.diag([-1.,-1.,1.])
+     t=pivot+R@(TIP+X*(offset*.001))
+     u=R@(np.sin(np.deg2rad(tilt))*X+np.cos(np.deg2rad(tilt))*Y)

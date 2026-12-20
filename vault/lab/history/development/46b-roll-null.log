@@ -1,0 +1,29 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_valid_intersection_and_cheirality ____________________
+
+    def test_valid_intersection_and_cheirality():
+        assert project(.5,90,13)[-1]=='parallel'
+        assert project(5,0,0,flip=True)[-1]=='behind'
+        assert project(5,45,30)[-1]=='ok'
+        assert project(5,45.1,90)[-1]=='outside'
+>       t,d,q,state=project(5,0,[0,180],12,.3)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_axial.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/axial.py:39: in project
+    R=Rotation.from_euler('z',-theta,degrees=True).as_matrix()@Rotation.from_euler('y',roll,degrees=True).as_matrix()
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.research/lib/python3.13/site-packages/scipy/spatial/transform/_rotation.py:814: in from_euler
+    quat = backend.from_euler(seq, angles, degrees=degrees)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   ValueError: Expected last dimension of `angles` to match number of sequence axes specified, got 2.
+
+scipy/spatial/transform/_rotation_cy.pyx:454: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_axial.py::test_valid_intersection_and_cheirality - ValueErr...
+1 failed, 1 passed in 0.68s

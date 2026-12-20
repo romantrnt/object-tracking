@@ -1,0 +1,32 @@
+--- a/cover.py
++++ b/cover.py
+@@ -67,23 +67,24 @@
+         line([P(3,10,z),P(7,10,z)],RULE,.9)
+     line([P(3,10,.8),P(3,10,2.2),P(7,10,2.2),P(7,10,.8),P(3,10,.8)],MUTED,1.05)
+     word(59,116,'Y = 10 '+u,20,MUTED)
+-    line([(141,117),P(3,10,1.5)],MUTED,.9)
++    line([(164,117),P(3,10,1.5)],MUTED,.9)
+     for x in [4.4,4.7,5.,5.3,5.6]:
+         line([Q(x,.9),Q(x,2.1)],RULE,.91)
+         word(Q(x,0)[0],363,fmt(x),17.3,MUTED,'center')
+     for z in [.9,1.2,1.5,1.8,2.1]:
+         line([Q(4.4,z),Q(5.6,z)],RULE,.91)
+         word(745,Q(5,z)[1],fmt(z),17.3,MUTED,'right')
+-    word(723,203,'Z, '+u,17,MUTED,'right')
+-    word(1047,363,'X, '+u,17,MUTED)
++    word(714,208,'Z, '+u,17,MUTED,'right')
++    word(1051,363,'X, '+u,17,MUTED)
+     for i,d in enumerate(IDS):
+         rows=pair[d]
+         col=C[i]
+         # Issued current observations only. Never join across an absence, prediction, visit or stroke.
+-        for key,t in groupby(rows,lambda m:(m['status'],m['visit'],m['stroke'])):
+-            if key[0]!='current':continue
++        for key,t in groupby(rows,lambda m:(m['status'],m['visit'],m['stroke'],m['trigger'],m['valid']['wall'])):
++            if key[0]!='current' or not all(key[3:]):continue
+             vals=list(t)
+             for m,n in zip(vals,vals[1:]):
++                assert n['seq']==m['seq']+1
+                 a=m['wall_xz_m'];b=n['wall_xz_m']
+                 prior=n['pose_us']<=F*10000
+                 line([Q(*a),Q(*b)],col,2.1 if prior else 1.5,1. if prior else .28,3)

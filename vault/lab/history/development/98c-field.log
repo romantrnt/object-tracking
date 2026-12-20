@@ -1,0 +1,19 @@
+plain 14 56 elapsed 0.8
+room 28 112 elapsed 1.6
+soft 42 168 elapsed 2.4
+jpeg 56 224 elapsed 3.2
+drag 70 280 elapsed 4.0
+late 84 336 elapsed 4.8
+solo17 98 392 elapsed 5.3
+solo42 112 448 elapsed 5.9
+method  axes  iso  locked  photo
+case                            
+drag       5    5       5      5
+jpeg       8    7       9      9
+late       7    8       8      8
+plain     13   13      13     13
+room      10    9       9      9
+soft       2    2       2      2
+solo17     5    4       4      4
+solo42     5    5       5      5
+Sealed YA-probe 27458ba6667bd8725961f69bf3b49787b6a2af06f2b721a5d51c263f75adc824

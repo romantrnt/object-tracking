@@ -1,0 +1,6 @@
+{
+  "seed": 12701,
+  "source": "Wallhack S3 per-link early 55%, fixed 1 s, threshold as links.csv or P99 calibration on first 120 s target empty, held-out suffix preserved",
+  "target": "ESP-Fi C3 action-only. Report flag fraction among available complete seconds, one vote per clip. No empty baseline in this corpus.",
+  "axis": "Receiver microsecond clock, observed packet index lags. Independent channel layouts and different workloads."
+}

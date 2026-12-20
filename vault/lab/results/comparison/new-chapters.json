@@ -1,0 +1,92 @@
+{
+  "results": {
+    "image reports": {
+      "count": 120,
+      "max_delta": 0.0,
+      "limit": 0
+    },
+    "camera and rail": {
+      "count": 120,
+      "max_delta": 4.953475562174958e-06,
+      "limit": 0.001
+    },
+    "Joseph vs square root": {
+      "count": 3776,
+      "max_delta": 4.99901723793883e-07,
+      "limit": 1e-06
+    },
+    "dependence": {
+      "count": 420,
+      "max_delta": 5.000000413701855e-10,
+      "limit": 2e-08
+    },
+    "radii fixed-tip": {
+      "count": 10,
+      "max_delta": 4.750432935907156e-09,
+      "limit": 1e-06
+    },
+    "radii 8": {
+      "count": 20,
+      "max_delta": 4.90153517773706e-09,
+      "limit": 1e-06
+    },
+    "ingestion rule": {
+      "count": 306,
+      "max_delta": 0.0,
+      "limit": 0
+    },
+    "sequential range residuals centred": {
+      "count": 9,
+      "max_delta": 4.310260326434445e-08,
+      "limit": 1e-06
+    },
+    "sequential pose centred": {
+      "count": 1,
+      "max_delta": 0.0,
+      "limit": 1e-07
+    },
+    "sequential range residuals drifted": {
+      "count": 9,
+      "max_delta": 4.258798558254284e-08,
+      "limit": 1e-06
+    },
+    "sequential pose drifted": {
+      "count": 1,
+      "max_delta": 0.0,
+      "limit": 1e-07
+    },
+    "opposite walls": {
+      "count": 2,
+      "max_delta": 0.0,
+      "limit": 1e-06
+    },
+    "axial rotation": {
+      "count": 2190,
+      "max_delta": 5.000003966415534e-09,
+      "limit": 1e-06
+    },
+    "moving frame 15": {
+      "count": 8704,
+      "max_delta": 4.990795332560083e-09,
+      "limit": 1e-06
+    },
+    "moving frame 21": {
+      "count": 1152,
+      "max_delta": 4.959986199537525e-09,
+      "limit": 1e-06
+    }
+  },
+  "inputs": {
+    "sight.csv": "a11094107c00026f86e378610931ac541f6f43cd0a71bcca708a32c959bd69d2",
+    "returns.csv": "88107054f796335648638bee70566154bafeedca1f40c001c55c1606a2fc30d9",
+    "axial.csv": "cef629f79769397805fa3bc376e78bf92aab74be136e1e74c053745b74590cef",
+    "budgets.csv": "4e1cbcdb62f7d25e4b4434483fd6143a5cbd7398bc4e36ec549b244640460d07",
+    "budget-trials.csv": "d35c49e297ebfc793417d7ce7501493c1bcd5b2c5786f6c3569912c9700f39ae",
+    "dependence.csv": "bcfd9c6b2c364b98d14bdd8c4f30e95616137ee90ec6f38ea91beaa38d6b9ba1",
+    "bridge-trials.csv": "43f5378af4c5ab32075e52f5d360db9a657948ffc351a4a9c7b51ef115464e66",
+    "bridge.csv": "0ebbf47a79ed0dc93405b06bae3c3f006a5551b5a203fb054de07a79a62bb9d5",
+    "returns.json": "47935fe5b1cf0f8f137bbe0f5520b3a0f861ec59c71d560c41de24a19a714f14",
+    "boundaries.json": "68d940119714fa9a9ebb0ad0d746a7ce2228b32457dd28f8fe7d7663c21f07a6",
+    "bridge.json": "58cb6b65c537410f59a80b1ca48526a98b6a465dbf8d3a9e437e0ecc35167c81"
+  }
+}

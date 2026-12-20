@@ -1,0 +1,74 @@
+{
+  "seed": 251120,
+  "sha256": "866ad73ac6a66f0a6732c79919b87b6d183535497a4a947e2be878f29734460e",
+  "comparisons": {
+    "pose": {
+      "rows": 2084,
+      "finite": 21508,
+      "max_abs": 4.440892098500626e-15
+    },
+    "rotation_deg": {
+      "rows": 1024,
+      "finite": 1024,
+      "max_abs": 1.4921397450962104e-13
+    },
+    "imu": {
+      "rows": 1024,
+      "finite": 10240,
+      "max_abs": 6.661338147750939e-15
+    },
+    "alpha": {
+      "rows": 1024,
+      "finite": 1024,
+      "max_abs": 2.220446049250313e-16
+    }
+  },
+  "masks": 4096,
+  "valid_hits": 167,
+  "slices": [
+    [
+      [
+        0,
+        1031,
+        545
+      ],
+      [
+        0,
+        0,
+        558,
+        946,
+        72
+      ]
+    ],
+    [
+      [
+        0,
+        1031,
+        545
+      ],
+      [
+        0,
+        0,
+        558,
+        946,
+        72
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        1600
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1600
+      ]
+    ]
+  ],
+  "grip_checks": 130,
+  "unit_note": "Column groups preserve the Rust export units. Pose inputs in m and deg. rotation_error takes radians. Null results indicate invalid intersections."
+}

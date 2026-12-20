@@ -1,0 +1,17 @@
+{
+  "from_run": "XI-001",
+  "initial_start": "2026-12-20T13:26:03.784917+00:00",
+  "verified": 2400,
+  "restored": [
+    "plain",
+    "room",
+    "soft",
+    "jpeg",
+    "drag",
+    "late"
+  ],
+  "recomputed": [
+    "solo17",
+    "solo42"
+  ]
+}

@@ -1,0 +1,30 @@
+plain lost 0 new 0 p50/95 ms 2.543 2.802 time 0.9
+room lost 0 new 0 p50/95 ms 2.423 2.894 time 1.8
+soft lost 0 new 0 p50/95 ms 2.438 2.992 time 2.8
+jpeg lost 0 new 0 p50/95 ms 2.305 2.844 time 3.9
+drag lost 0 new 0 p50/95 ms 2.579 3.401 time 4.9
+late lost 0 new 0 p50/95 ms 2.41 2.911 time 5.8
+solo17 lost 0 new 0 p50/95 ms 2.354 2.746 time 6.7
+solo42 lost 0 new 0 p50/95 ms 1.832 2.318 time 7.3
+Sealed XR-probe 7f00c01ec2399f9bd5fb37376369991666d6a82a9a60a42f162e9cfd33e0c107
+Ideal projection round trip max RMS px, centre/tip/wall mm, attitude/axis deg: [1.98897698e-10 8.07089894e-08 8.25505500e-08 1.73927254e-07
+ 1.49125103e-09 1.46830939e-09]
+                n  pose  centre20  tip20  wall50  joint  other  shift_bad  swap_bad
+case   method                                                                      
+drag   native  14    10        10     10       4      4      0         10        10
+       photo   14    10        10     10       5      5      0         10        10
+jpeg   native  14    14        14     14       4      4      0         14        14
+       photo   14    14        14     14       9      9      0         14        14
+late   native  14    14        14     14       7      7      0         14        14
+       photo   14    14        14     14       8      8      0         14        14
+plain  native  14    14        14     14       1      1      0         14        14
+       photo   14    14        14     14      13     13      0         14        14
+room   native  14    14        14     14       7      7      0         14        14
+       photo   14    14        14     14       9      9      0         14        14
+soft   native  14    12        12     12       2      2      0         12        12
+       photo   14    12        12     12       2      2      0         12        12
+solo17 native   7     7         7      7       7      7      0          7         7
+       photo    7     7         7      7       4      4      0          7         7
+solo42 native   7     7         7      7       0      0      0          7         7
+       photo    7     7         7      7       5      5      0          7         7
+Sealed XS-probe2 4a7ca3f1a2255100e5645f35aa2fd3fc86698a0d8ec1fc626a0f02ca79274950

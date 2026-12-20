@@ -1,0 +1,10 @@
+['BSD 3-Clause License', '', 'Copyright (c) 2023, Powei Lin'] 52e3aa4de23cb5c67edd1610897be095ac46d563f282a98cd2ad7f7bf75e9181
+from dataclasses import dataclass
+from typing import List
+import numpy as np
+
+
+@dataclass
+class Detection:
+    tag_id: int
+    corners: List[np.ndarray]

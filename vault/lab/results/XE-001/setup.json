@@ -1,0 +1,768 @@
+{
+  "inputs": {
+    "XS-003": "6eeb1c17acb13785a3e394c0f5af99f164c0804c3a514253ad08fec0fba38f85",
+    "XS-002": "5d7ede1c953f13dad1ef925471ad089a2bef207fe2b6e1f6c0d67f9bbbd6eb59"
+  },
+  "seed": {
+    "OT-17": 308221,
+    "OT-42": 935371
+  },
+  "draws": 32,
+  "shift": 17,
+  "policies": [
+    {
+      "case": "room",
+      "method": "proxy",
+      "cost": "fixed",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "fixed",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "fixed",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "parallel",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "parallel",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "uncropped",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "off",
+      "cost": "none",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "proxy",
+      "cost": "fixed",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "fixed",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "fixed",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "parallel",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "parallel",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "uncropped",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "clear",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "proxy",
+      "cost": "fixed",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "fixed",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "fixed",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "parallel",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "parallel",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "uncropped",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "off",
+      "cost": "none",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "soft",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "drag",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "late",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "jpeg",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "plain",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "proxy",
+      "cost": "fixed",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "fixed",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "fixed",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "native",
+      "cost": "parallel",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "parallel",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "uncropped",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "soft",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "drag",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "late",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "jpeg",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "plain",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": false,
+      "mask": "mixed",
+      "profile": "both",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "first",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "first",
+      "order": "reverse",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "first",
+      "order": "forward",
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "second",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "second",
+      "order": "reverse",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "second",
+      "order": "forward",
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "alternate",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "clear",
+      "profile": "joint",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "first",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "case": "room",
+      "method": "photo",
+      "cost": "serial",
+      "sweep": true,
+      "mask": "mixed",
+      "profile": "second",
+      "order": "forward",
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    }
+  ],
+  "start": "2026-12-20T14:03:46.266931+00:00",
+  "exposures": "A 40 ms stereo cadence. Pre-rendered shared images, both devices or either alone according to visit state. Mixed mask removes observations after reading.",
+  "timings": "Stereo work charged every request, then 2 ms transport, round up to a 10 ms tick. Parallel uses the slower lens service plus both solves. One CPU filter tick to predicted presentation is hypothetical.",
+  "safety": "The wire stream is the producer at tick k. Display scores use prediction to k+1, cancellation on departures, and a new evidence age. Preview includes current and predicted. Only current or a stricter guard is evaluated for ink.",
+  "coverage": "Present at each display tick 1 through 799. Current requires at most 30 ms of age. Preview requires at most 80 ms. Guard requires 20 ms continuous eligibility and 7 mm nominal tip SD. Diagnostic errors remain internal.",
+  "limitations": "Shared image sequence across all inertial and radio draws. Synthetic, clean registry and extrinsics. The sweep is a pose service with independent Gaussian noise. The filter noise scale stays at the proxy value."
+}

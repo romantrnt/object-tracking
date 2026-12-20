@@ -1,0 +1,19 @@
+          tip_peak_mm  max_angle_deg    max_dv_mps
+method                                            
+first       81.588137       0.145672  2.572690e-02
+mean        13.991001       0.014469  4.343262e-03
+midpoint    11.431155       0.001056  3.535852e-03
+rotate       0.042924       0.000021  4.676153e-07
+Disjoint optical calibration [0.25982774 0.11174018 0.20892567] mm [0.11129195 0.77330883 0.07188196] deg
+coast 61.977 2 16.69
+ranges 36.822 1 16.26
+first_imu 47.786 0 29.05
+clear 3.969 32 15.66
+pixels_clear 3.048 32 210.91
+pixels_tuned 0.736 32 32.55
+pixels_only 0.727 32 41.1
+pixels_blackout 38.102 7 17.92
+pixels_ranges 29.68 3 18.53
+untuned_ranges 42.143 0 97.15
+pixels_gate 33.287 3 19.11
+pixels_biased 302.608 0 473.15

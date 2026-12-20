@@ -1,0 +1,76 @@
+--- a/plates.py
++++ b/plates.py
+@@ -8,7 +8,6 @@
+ def source(ref):
+     f=ROOT/'runs'/ref
+     return f if f.exists() else ROOT/'results'/ref
+-def read(name):return pd.read_csv(str(source(name))+'.csv')
+ def df(batch,name):return pd.read_csv(source(batch)/(name+'.csv'))
+ def head(label,title,sub,stamp='F. Salerno   /   Mendeley Data v2   ·   10.17632/jxww2xj2dr.2   ·   CC BY 4.0    /    Independent analysis'):
+     f=plt.figure(figsize=(11.5,6.55))
+@@ -24,7 +23,7 @@
+     s=df('TF-001','summary').query('panel=="full36"')
+     lim=1+int(r.rms.max())
+     for i,(system,c,title) in enumerate([('HoloLens',IR,'A    HoloLens 2  /  planar marker'),('RealSense',UWB,'B    SR305 pair  /  spherical markers')]):
+-        a=f.add_axes([.085+.487*i,.193,.332,.457])
++        a=f.add_axes([.103+.484*i,.22,.274,.444])
+         tab=r[r.system==system].pivot(index=['operator','run'],columns='method',values='rms')
+         g=s[s.system==system].set_index('method')
+         a.plot([0,lim],[0,lim],ls=(0,(4,3)),color=MUTED,lw=.85)
+@@ -38,8 +37,8 @@
+         a.set_xticks(range(0,lim+1,2));a.set_yticks(range(0,lim+1,2))
+         a.text(.035,.90,'Pooled RMS',transform=a.transAxes,color=MUTED,size=11.4)
+         a.text(.035,.78,'%.2f  →  %.2f mm'%(g.loc['directed3','rms'],g.loc['rigid3','rms']),transform=a.transAxes,color=c,size=14.5)
+-        a.text(.97,.04,'%d / 60 improved'%int((tab.rigid3<tab.directed3).sum()),transform=a.transAxes,color=c,ha='right',size=11.3)
+-        a.legend(loc='upper left',bbox_to_anchor=(-.016,-.235),ncol=3,fontsize=10.5,handlelength=.8,columnspacing=1.25)
++        a.text(.98,.045,'%d / 60 improved'%int((tab.rigid3<tab.directed3).sum()),transform=a.transAxes,color=c,ha='right',size=11.3)
++        a.legend(loc='upper left',bbox_to_anchor=(-.016,-.199),ncol=3,fontsize=10.5,handlelength=.8,columnspacing=1.25)
+     save(f,'fixture-frame')
+ def ranks():
+     f=head('02    /    REGISTRATION    ·    TG-001','Where a small residual misleads',
+@@ -57,11 +56,11 @@
+             a.fill_between(x,low,high,color=c,alpha=.16,lw=0)
+             a.plot(x,mid,color=c,lw=1.6)
+             a.scatter(x,mid,color=c,s=9,linewidths=0)
+-            a.set_ylim(1.8,7.9);a.set_xlim(.3,31);a.set_ylabel('RMS (mm)');a.set_yticks([2,4,6])
++            a.set_ylim(1.8,9.25);a.set_xlim(.3,31);a.set_ylabel('RMS (mm)');a.set_yticks([2,4,6,8])
+             ticks=[1,8,15,22,30];a.set_xticks(ticks,['%.2f'%np.median(bounds[b-1]) for b in ticks],fontsize=10.5)
+             if i==0:a.set_title(('A    ' if not j else 'B    ')+label,loc='left',size=15)
+             rho=g[(g.system==system)&(g.score==('predicted' if not j else 'fit residual'))].rho.item()
+-            a.text(.03,.80,title+'    /    Spearman ρ = %+.2f'%rho,transform=a.transAxes,color=c,size=12.2)
++            a.text(.03,.83,title+'    /    Spearman ρ = %+.2f'%rho,transform=a.transAxes,color=c,size=12.2)
+     f.text(.043,.066,'30 equal-count groups in rank order per panel. Ticks mark group medians. Bands span test RMS P10–P90. Ranks use all 4,845 sets.',size=10.6,color=MUTED)
+     save(f,'fixture-ranking')
+ def fixture():
+@@ -88,18 +87,18 @@
+         b.plot([0,row.low],[4-k]*2,color=c,lw=2)
+         b.scatter([row.low],[4-k],s=32,color=c,zorder=5)
+         b.text(row.low+1.7,4-k,'%.1f°'%row.low,va='center',fontsize=12.2,color=c)
+-    b.axvline(10,color=MUTED,ls=(0,(3,3)),lw=.85);b.text(11.5,3.96,'10° test',va='bottom',size=11.3,color=MUTED)
+-    b.set_ylim(-.62,4.56);b.set_xlim(-.8,71);b.set_yticks(range(5),['21','27','32','10','9'])
++    b.axvline(10,color=MUTED,ls=(0,(3,3)),lw=.85);b.text(11.5,4.16,'10° test',va='bottom',size=11.3,color=MUTED)
++    b.set_ylim(-.62,4.76);b.set_xlim(-.8,71);b.set_yticks(range(5),['21','27','32','10','9'])
+     b.set_ylabel('Seat ID');b.set_xlabel('Lower bound on first contact tilt (°)',labelpad=6)
+     b.set_title('A single substitution    /    27 → 21',fontsize=15.7,loc='left')
+     f.text(.537,.151,'Nominal 1.25 mm shaft and 10 mm grip radii.',fontsize=12.3)
+     f.text(.537,.106,'Tilt from the base normal. Any azimuth can limit travel.',fontsize=11.3,color=MUTED)
+-    f.text(.537,.067,'The widest numerical bracket is 0.242°. No build tolerance.',fontsize=11.3,color=MUTED)
++    f.text(.537,.067,'Nominal dimensions only. All brackets are under 0.242°.',fontsize=11.3,color=MUTED)
+     save(f,'fixture-clearance')
+ def wifi():
+-    f=head('04    /    WI-FI CHANNELS   ·   SQ-001','Timing survives the move better than the ranking',
++    f=head('04    /    WI-FI CHANNELS   ·   SQ-001','Packet order matters in all 32 held-out groups',
+         'Each cell holds out a person and a site. Positive values favour MiniRocket on the same trials with 741 packets.',
+-        'ESP-Fi HAR   /   CC BY 4.0    ·    2,236 distinct clips    /    Seven activity codes. A clip classifier has no tip or wall output.')
++        'Wen et al.   /   ESP-Fi HAR   ·   CC BY 4.0    ·    2,236 distinct clips    /    Seven activity codes. A clip classifier has no tip or wall output.')
+     x=df('SQ-001','cells').query("split=='joint' and packets==741").pivot(index=['site','person'],columns='model',values='accuracy')
+     for j,(k,title,c) in enumerate([('tree','A    Change from the tree model',IR),('scrambled','B    Change from shuffled time',LH)]):
+         a=f.add_axes([.072+.475*j,.268,.396,.364])
+@@ -114,6 +113,6 @@
+         a.grid(False);a.set_title(title,loc='left',fontsize=15)
+         row=df('SQ-001','pairs').query("split=='joint' and packets==741 and right==@k").iloc[0]
+         f.text(.074+.475*j,.118,'%d / 32 higher     ·     %+.1f pp    [%+.1f, %+.1f]'%(row.ahead,100*row.equal_cell,100*row.low,100*row.high),color=c,fontsize=13.2)
+-    f.text(.042,.065,'Accuracy difference in percentage points. Intervals resample site and participant indices jointly over fixed predictions.',fontsize=10.8,color=MUTED)
++    f.text(.042,.065,'Accuracy difference in percentage points. Intervals cross resampled sites and participants with predictions held fixed.',fontsize=10.8,color=MUTED)
+     save(f,'sequence-order')
+ if __name__=='__main__':frame();ranks();fixture();wifi()

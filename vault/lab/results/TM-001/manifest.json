@@ -1,0 +1,9 @@
+{
+ "all.npz": "a8580f4682f4348fc0504a789db1b9e9cce4cf86eb7fb399d5ff563eb26829fb",
+ "clear.csv": "fadf7fbcfd4f995cf3f5550cd0496a6afab50a87ce4658cb133b1c2b753bce56",
+ "setup.json": "7e4539cdd4a18adca95ade84a06243a5a22b479ce1b13fa23d29c35a823f5a57",
+ "source/access.py": "746358ac3d9ae119c81b3468b25bed3cbc39c5370e382a30c601a8b790faed1e",
+ "source/fetch.py": "87cf335dd56203f20fa098f63ec345d527c1191835b8114823e2547beab79176",
+ "source/v2.json": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf",
+ "view.npz": "d70410c1a20a15135f3da44d84cd29dc65b467cd153dcb4e39e10ee6b246a144"
+}

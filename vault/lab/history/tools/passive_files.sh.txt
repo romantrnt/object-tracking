@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [ "$#" = "0" ]; then set -- 378510 378521 378522 378523 378524 378525 378511 378526; fi
+umask 077
+cd library/datasets/Passive
+if [ ! -e record.json ]; then
+    curl --proto "=https" --proto-redir "=https" --max-filesize 100000 -fsSL "https://darus.uni-stuttgart.de/api/datasets/:persistentId?persistentId=doi:10.18419/DARUS-4973" -o record.json
+fi
+python -u - "$@" <<'PY'
+import json,hashlib,subprocess as sp
+from pathlib import Path
+import sys,shutil
+d=json.load(open('record.json'))['data']['latestVersion']
+assert d['versionNumber']==1 and d['license']['name']=='CC BY 4.0'
+db={str(f['dataFile']['id']):f['dataFile'] for f in d['files']}
+for k in sys.argv[1:]:
+ r=db[k];name=Path(r['filename'])
+ assert name.name==str(name)
+ b=name.with_suffix(name.suffix+'.part')
+ if name.is_file(): print('preserve',k);continue
+ assert shutil.disk_usage('.').free-r['filesize']>26000000000
+ print('opening',name,flush=True)
+ args=['curl','-fLsS','--proto','=https','--proto-redir','=https','--connect-timeout','18','--speed-limit','1500','--speed-time','60','--max-time','5400','--limit-rate','6M','--retry','2','--max-filesize',str(r['filesize']),'https://darus.uni-stuttgart.de/api/access/datafile/'+k,'-o',str(b)]
+ if b.exists():args+=['-C','-']
+ sp.run(args,check=True)
+ assert b.stat().st_size==r['filesize']
+ with b.open('rb') as f:assert hashlib.file_digest(f,'md5').hexdigest()==r['checksum']['value']
+ b.rename(name)
+ print('checked',k,name,name.stat().st_size,flush=True)
+PY

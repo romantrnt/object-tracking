@@ -1,0 +1,289 @@
+{
+  "id": "OT-001",
+  "began_utc": "2026-12-20T09:48:12+00:00",
+  "source": "5e98fcf37e4c6dd621b0ee91a004971c18347181",
+  "working_directory": "vault/lab",
+  "state": "failed",
+  "steps": [
+    {
+      "index": 1,
+      "step": "reference",
+      "command": "python src/reference.py",
+      "log": "logs/reference.log",
+      "start_utc": "2026-12-20T09:48:12+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:48:45+00:00",
+      "elapsed_s": 32.345
+    },
+    {
+      "index": 2,
+      "step": "browser",
+      "command": "node tools/simulator.cjs",
+      "log": "logs/browser.log",
+      "start_utc": "2026-12-20T09:48:45+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:48:50+00:00",
+      "elapsed_s": 4.957
+    },
+    {
+      "index": 3,
+      "step": "tests",
+      "command": "python -m pytest -q -p no:cacheprovider tests",
+      "log": "logs/tests.log",
+      "start_utc": "2026-12-20T09:48:50+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:48:55+00:00",
+      "elapsed_s": 5.694
+    },
+    {
+      "index": 4,
+      "step": "timing",
+      "command": "python src/timing.py",
+      "log": "logs/timing.log",
+      "start_utc": "2026-12-20T09:48:55+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:49:11+00:00",
+      "elapsed_s": 15.809
+    },
+    {
+      "index": 5,
+      "step": "restart",
+      "command": "python src/restart.py",
+      "log": "logs/restart.log",
+      "start_utc": "2026-12-20T09:49:11+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:49:16+00:00",
+      "elapsed_s": 5.141
+    },
+    {
+      "index": 6,
+      "step": "return_plot",
+      "command": "python src/return_plot.py",
+      "log": "logs/return_plot.log",
+      "start_utc": "2026-12-20T09:49:16+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:49:20+00:00",
+      "elapsed_s": 3.24
+    },
+    {
+      "index": 7,
+      "step": "geometry",
+      "command": "python src/geometry.py",
+      "log": "logs/geometry.log",
+      "start_utc": "2026-12-20T09:49:20+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:49:28+00:00",
+      "elapsed_s": 7.846
+    },
+    {
+      "index": 8,
+      "step": "challenges",
+      "command": "python src/challenges.py",
+      "log": "logs/challenges.log",
+      "start_utc": "2026-12-20T09:49:28+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:49:33+00:00",
+      "elapsed_s": 5.405
+    },
+    {
+      "index": 9,
+      "step": "refit",
+      "command": "python src/refit.py",
+      "log": "logs/refit.log",
+      "start_utc": "2026-12-20T09:49:33+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:49:41+00:00",
+      "elapsed_s": 8.221
+    },
+    {
+      "index": 10,
+      "step": "navigation",
+      "command": "python src/navigation.py",
+      "log": "logs/navigation.log",
+      "start_utc": "2026-12-20T09:49:41+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:49:57+00:00",
+      "elapsed_s": 16.347
+    },
+    {
+      "index": 11,
+      "step": "ablations",
+      "command": "python src/ablations.py",
+      "log": "logs/ablations.log",
+      "start_utc": "2026-12-20T09:49:57+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:07+00:00",
+      "elapsed_s": 69.469
+    },
+    {
+      "index": 12,
+      "step": "physics",
+      "command": "python src/physics.py",
+      "log": "logs/physics.log",
+      "start_utc": "2026-12-20T09:51:07+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:08+00:00",
+      "elapsed_s": 1.533
+    },
+    {
+      "index": 13,
+      "step": "gimbal",
+      "command": "python src/gimbal.py",
+      "log": "logs/gimbal.log",
+      "start_utc": "2026-12-20T09:51:08+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:10+00:00",
+      "elapsed_s": 1.644
+    },
+    {
+      "index": 14,
+      "step": "camera",
+      "command": "python src/camera.py",
+      "log": "logs/camera.log",
+      "start_utc": "2026-12-20T09:51:10+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:11+00:00",
+      "elapsed_s": 1.217
+    },
+    {
+      "index": 15,
+      "step": "pixels",
+      "command": "python src/pixels.py",
+      "log": "logs/pixels.log",
+      "start_utc": "2026-12-20T09:51:11+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:16+00:00",
+      "elapsed_s": 4.889
+    },
+    {
+      "index": 16,
+      "step": "calibration",
+      "command": "python src/calibration.py",
+      "log": "logs/calibration.log",
+      "start_utc": "2026-12-20T09:51:16+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:18+00:00",
+      "elapsed_s": 1.511
+    },
+    {
+      "index": 17,
+      "step": "transfer",
+      "command": "python src/transfer.py",
+      "log": "logs/transfer.log",
+      "start_utc": "2026-12-20T09:51:18+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:40+00:00",
+      "elapsed_s": 21.963
+    },
+    {
+      "index": 18,
+      "step": "correlation",
+      "command": "python src/correlation.py",
+      "log": "logs/correlation.log",
+      "start_utc": "2026-12-20T09:51:40+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:47+00:00",
+      "elapsed_s": 7.15
+    },
+    {
+      "index": 19,
+      "step": "capture",
+      "command": "python src/capture.py",
+      "log": "logs/capture.log",
+      "start_utc": "2026-12-20T09:51:47+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:52+00:00",
+      "elapsed_s": 5.295
+    },
+    {
+      "index": 20,
+      "step": "field",
+      "command": "python src/field.py",
+      "log": "logs/field.log",
+      "start_utc": "2026-12-20T09:51:52+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:54+00:00",
+      "elapsed_s": 1.906
+    },
+    {
+      "index": 21,
+      "step": "readiness",
+      "command": "python src/readiness.py",
+      "log": "logs/readiness.log",
+      "start_utc": "2026-12-20T09:51:54+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:57+00:00",
+      "elapsed_s": 2.581
+    },
+    {
+      "index": 22,
+      "step": "wasm_audit",
+      "command": "python src/wasm_audit.py",
+      "log": "logs/wasm_audit.log",
+      "start_utc": "2026-12-20T09:51:57+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:51:58+00:00",
+      "elapsed_s": 0.984
+    },
+    {
+      "index": 23,
+      "step": "grip",
+      "command": "python src/grip.py",
+      "log": "logs/grip.log",
+      "start_utc": "2026-12-20T09:51:58+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:52:01+00:00",
+      "elapsed_s": 2.895
+    },
+    {
+      "index": 24,
+      "step": "grip_direct",
+      "command": "python src/grip_direct.py",
+      "log": "logs/grip_direct.log",
+      "start_utc": "2026-12-20T09:52:01+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:52:07+00:00",
+      "elapsed_s": 6.097
+    },
+    {
+      "index": 25,
+      "step": "sweeps",
+      "command": "python src/sweeps.py",
+      "log": "logs/sweeps.log",
+      "start_utc": "2026-12-20T09:52:07+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:52:09+00:00",
+      "elapsed_s": 2.794
+    },
+    {
+      "index": 26,
+      "step": "sweep_checks",
+      "command": "python src/sweep_checks.py",
+      "log": "logs/sweep_checks.log",
+      "start_utc": "2026-12-20T09:52:09+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:52:13+00:00",
+      "elapsed_s": 4.019
+    },
+    {
+      "index": 27,
+      "step": "surface",
+      "command": "lab-environment/.geometry/bin/python src/surface.py",
+      "log": "logs/surface.log",
+      "start_utc": "2026-12-20T09:52:13+00:00",
+      "exit": 0,
+      "stop_utc": "2026-12-20T09:52:15+00:00",
+      "elapsed_s": 1.218
+    },
+    {
+      "index": 28,
+      "step": "pad",
+      "command": "node tools/pad.cjs",
+      "log": "logs/pad.log",
+      "start_utc": "2026-12-20T09:52:15+00:00",
+      "exit": 1,
+      "stop_utc": "2026-12-20T09:52:17+00:00",
+      "elapsed_s": 2.008
+    }
+  ]
+}

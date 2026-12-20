@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "vault/lab/development/markers/images.py", line 157, in <module>
+    execute(dest,'--probe' in sys.argv)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/markers/images.py", line 105, in execute
+    sanity();rev=ready()
+    ~~~~~~^^
+  File "vault/lab/development/markers/images.py", line 39, in sanity
+    assert max(err)<.72,(fam,key,k,err)
+           ^^^^^^^^^^^^
+AssertionError: ('APRILTAG_36h11', 'cv-subpix', 1, array([169.60811384, 169.60811654, 169.60811384, 169.60811114]))

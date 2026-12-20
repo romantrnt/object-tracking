@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "vault/lab/src/tdoa.py", line 178, in <module>
+    if __name__=='__main__':evaluate()
+                            ~~~~~~~~^^
+  File "vault/lab/src/tdoa.py", line 106, in evaluate
+    static(dest)
+    ~~~~~~^^^^^^
+  File "vault/lab/src/tdoa.py", line 57, in static
+    orientation=int(re.search(r'(\d+)$',stem)[1]),truth_m=d,between_m=gap,
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable

@@ -1,0 +1,47 @@
+{
+  "plan": {
+    "key": "identity-degraded",
+    "profile": "both",
+    "mask": "clear",
+    "budget": "enough",
+    "optics": "coded",
+    "rf": "off",
+    "blind_sweep": true,
+    "codes": "degraded",
+    "physical_overlap": false,
+    "reverse": false,
+    "segment": 0
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 800,
+      "camera": 400,
+      "sweep": 0,
+      "radio": 0,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 383,
+      "ambiguous": 17,
+      "transitions": 1181,
+      "draw0_segments": 18,
+      "draw0_append": 756
+    },
+    "OT-42": {
+      "present": 800,
+      "camera": 400,
+      "sweep": 0,
+      "radio": 0,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 383,
+      "ambiguous": 17,
+      "transitions": 1181,
+      "draw0_segments": 18,
+      "draw0_append": 756
+    }
+  }
+}

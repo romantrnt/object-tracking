@@ -1,0 +1,132 @@
+--- a/open.sh
++++ b/open.sh
+@@ -21,7 +21,7 @@
+   help|--help)
+     echo 'Usage: bash open.sh [--show] <target>'
+     echo 'Reading       vault  journal  research  map  simulator  results'
+-    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-20'
++    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-21'
+     echo 'MuJoCo        pivot  rail  cradle  balance'
+     echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins'
+     echo 'Integrity     verify'
+--- a/src/vive.py
++++ b/src/vive.py
+@@ -84,7 +84,7 @@
+                 trials=len(v),frames=r.shape[1],quiet_max_mm=baseline.max(),quiet_p95_mm=np.percentile(baseline,95),
+                 within_p95_mm=np.percentile(internal,95),median_from_mean_mm=np.median(dist),max_from_mean_mm=max(dist),
+                 diameter_mm=D.max(),half_mm=D.max()/2,first=lo+1,second=hi+1,
+-                best_delete_half_mm=min(drop),max_compatible20=threshold,min_misses=len(D)-threshold,
++                best_delete_half_mm=min(drop),pair_limit20=threshold,pair_min_misses=len(D)-threshold,
+                 pitch_span_deg=np.ptp(v[:,4]),roll_span_deg=np.ptp(v[:,5])))
+     np.testing.assert_equal(raw['base8'],raw['base9']);np.testing.assert_equal(raw['base8'],raw['base10'])
+     S=pd.DataFrame(summary);T=pd.DataFrame(rows);P=pd.DataFrame(pairs)
+--- /dev/null
++++ b/src/vive_plot.py
+@@ -0,0 +1,44 @@
++"""Return spread, without forcing the instruments into a common origin."""
++from plates import *
++def plot():
++    t=csv('vive/return-trials')
++    s=csv('vive/summary')
++    f,(a,b)=two(h=4.5)
++    head(a,'A.  From a quiet hold to a return')
++    y=np.arange(6)
++    for k,color,marker,name in [('within_p95_mm',IR,'o','Inside holds, P95'),('diameter_mm',LH,'D','Return diameter')]:
++        a.scatter(s[k],y,marker=marker,c=color,s=48,zorder=3,label=name)
++    a.hlines(y,s.within_p95_mm,s.diameter_mm,lw=2,color=RULE)
++    a.set(yticks=y,yticklabels=['8   Fixed','9   Moved','10   Moving','11c   5 m','12c   New unit','13c   PPT'],xscale='log',xlim=(.18,4010),ylim=(5.55,-1.35),xlabel='3D distance (mm)')
++    a.set_xticks([.3,1,10,100,1000],['0.3','1','10','100','1,000'])
++    a.legend(loc='upper center',ncol=2,fontsize=10.4,handletextpad=.15,columnspacing=.5)
++    head(b,'B.  One stand, two instruments')
++    u=t.query('fig=="12c"')
++    v=t.query('fig=="13c"')
++    b.vlines(u.trial,v.offset_mm,u.offset_mm,lw=1.4,color=RULE)
++    b.scatter(u.trial,u.offset_mm,c=LH,marker='D',label='Vive 2',s=38,zorder=3)
++    b.scatter(v.trial,v.offset_mm,c=IR,label='WorldViz',s=37,zorder=3)
++    b.set(xlim=(.1,20.9),xticks=[1,5,10,15,20],yscale='log',ylim=(.14,1300),xlabel='Return trial',ylabel='Distance to the instrument mean (mm)')
++    b.set_yticks([.2,1,10,100,1000],['0.2','1','10','100','1,000'])
++    b.legend(loc='upper right',ncol=2,fontsize=10.6,columnspacing=.6,handletextpad=.2)
++    save(f,'paired-returns')
++    r=csv('vive/radius')
++    f,(a,b)=two(h=4.2)
++    head(a,'A.  Checking the trial number')
++    q=t.query('fig=="11c"')
++    a.plot(q.trial,q.y_mm/10,ls='-',lw=1.,c=MUTED)
++    a.scatter(q.trial,q.y_mm/10,c=LH,s=29,zorder=3)
++    for i,dx,dz,color in [(16,-3,15,LH),(18,-1,27,BAD),(19,0,16,LH)]:
++        val=q[q.trial==i].y_mm.item()/10
++        a.annotate(str(i),(i,val),xytext=(i+dx,val+dz),ha='center',fontsize=11.5,color=color,
++            arrowprops=dict(arrowstyle='-',lw=.9,color=color,shrinkA=0,shrinkB=4))
++    a.set(xlim=(.5,20.5),ylim=(-45,187),xticks=[1,5,10,15,20],xlabel='Trial in the original file',ylabel='Vertical offset from mean (cm)')
++    head(b,'B.  One reference for several returns')
++    for k,c,m,label in [('8',LH,'o','Fixed HMD'),('fixed-tip',UWB,'D','Fixed tip'),('13c',IR,'s','PPT')]:
++        g=r[r.fig==k].iloc[1:]
++        b.plot(g.n,g.r_mm,marker=m,markersize=4,lw=1.5,c=c,label=label)
++    b.axhline(20,c=BAD,ls='--',lw=1)
++    b.set(xlim=(1,20.6),ylim=(-3,104),xticks=[2,5,10,15,20],ylabel='Smallest radius (mm)',xlabel='Number of returns to include')
++    b.legend(loc='upper right',fontsize=10.1)
++    save(f,'return-radius')
++if __name__=='__main__':plot()
+--- /dev/null
++++ b/tools/book_vive.py
+@@ -0,0 +1,49 @@
++from workbooks import chapter,md,py
++def chapters():
++    yield chapter(21,'Reentry','Where the room returns',
++        'How far apart can two reports be after tracking resumes? Reanalyse [Niehorster, Li and Lappe, v1.0.0](https://doi.org/10.5281/zenodo.569884) and [Rijnieks, v2.1.0](https://doi.org/10.5281/zenodo.23338806). Both datasets are CC BY 4.0. Keep the experiments separate.',
++        md('### Read a raw MAT file directly\n\nThe caption of Fig. 11c reports a large event at trial 18. MATLAB stores the time axis in the middle. Read it in place with h5py and compare five printed components.'),
++        py("""
++        import h5py, zipfile,io
++        z = project/'library/datasets/ViveTestCodeData-v1.0.0.zip'
++        with zipfile.ZipFile(z) as archive:
++            path, = [k for k in archive.namelist() if '/figure 11c/cover_' in k]
++            with h5py.File(io.BytesIO(archive.read(path))) as f:
++                d = f['data'][:].mean(axis=1).T
++        assert d.shape==(20,6)
++        v = (d-d.mean(0))[:,1:]*[100,100,1,1,1]
++        rows = np.flatnonzero((abs(v-[153,-57,6.2,18.6,-3.9]) <= [.5,.5,.05,.05,.05]).all(1))+1
++        np.testing.assert_equal(rows,[19])
++        display(pd.DataFrame(v,columns=['y cm','z cm','yaw °','pitch °','roll °'],index=range(1,21)).tail(5))
++        """),
++        md('### Compare a pair without aligning frames\n\nFor the two concurrent instruments, subtract positions in the same instrument and compare the lengths. Different lever arms and physical remount errors can still matter. In this file timeStamp is constant across 450 frames in a trial.'),
++        py("""
++        from scipy.io import loadmat
++        with zipfile.ZipFile(z) as archive:
++            k, = [k for k in archive.namelist() if k.endswith('20170111105759_20trials.mat')]
++            data = loadmat(io.BytesIO(archive.read(k)),simplify_cells=True)['data']
++        assert data.shape == (20,450)
++        assert all(len({rec.timeStamp for rec in row})==1 for row in data)
++        pair = []
++        for name in ['vive','optical_heading']:
++            p = np.array([[getattr(rec,name)[:3] for rec in row] for row in data]).mean(1)
++            pair.append(1000*np.linalg.norm(p[2]-p[4]))
++        np.testing.assert_allclose(pair,[817.349616,5.414888],atol=1e-5)
++        print('Trials 3 and 5, separations in mm',np.round(pair,3))
++        figure('paired-returns')
++        """),
++        md('### How many could share one centre?\n\nAny inlier set in a 20 mm ball must have pair distances at most 40 mm. This condition is necessary. An enclosing ball in three dimensions has at most four defining points. Verify the tighter result for the three and four best tip returns.'),
++        py("""
++        from scipy.spatial.distance import cdist
++        from itertools import combinations
++        a = pd.read_csv(run/'stylus/recoveries.csv')[['X_m','Y_m','Z_m']].to_numpy()*1000
++        a -= a.mean(0)
++        D = cdist(a,a)
++        assert all(D[np.ix_(K,K)].max()>40 for K in combinations(range(10),4))
++        center = (a[1]+a[4])/2
++        assert set(np.flatnonzero(np.linalg.norm(a-center,axis=1)<=20)+1) == {2,5,10}
++        radii = pd.read_csv(run/'vive/radius.csv')
++        display(radii.query('fig=="fixed-tip"')[['n','r_mm','support','includes']].head())
++        figure('return-radius')
++        """),
++        md('The shared centre is a hypothetical reference. These returns cannot reveal absolute tip error on a different device, the time to regain tracking, or the event frequency in a new installation.'))
+--- a/tools/workbooks.py
++++ b/tools/workbooks.py
+@@ -71,7 +71,7 @@
+     articles.sort()
+     assert len(set(k[:2] for k,_ in articles))==len(articles)
+     links=['## Object Tracking  /  Numerical laboratory',
+-        'Open any experiment and choose **Run → Run All Cells** with Python 3. Each notebook starts from files on this SSD. Most trials are synthetic. Chapters 18 and 20 reanalyse public measurements. Each chapter identifies its inputs.']
++        'Open any experiment and choose **Run → Run All Cells** with Python 3. Each notebook starts from files on this SSD. Most trials are synthetic. Chapters 18, 20 and 21 reanalyse public measurements. Each chapter identifies its inputs.']
+     for name,cells in articles:
+         line=cells[0].source.split('\n')[0].split('·  ')[-1]
+         links.append(f'**{name[:2]}**   [{line}]({name}.ipynb)  \n{cells[0].source.splitlines()[2]}')

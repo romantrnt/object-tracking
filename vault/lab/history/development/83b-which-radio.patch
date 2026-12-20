@@ -1,0 +1,106 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1176,5 +1176,103 @@
+         "Crowding is a documented failure case. A person mask alone cannot authenticate either device during a crossing."
+       ]
+     ]
++  },
++  "Wi-Vi": {
++    "source": "F. Adib and D. Katabi. See Through Walls with Wi-Fi! ACM SIGCOMM 2013.",
++    "access": "Author-hosted paper. Personal reading copy with publication notice preserved. The public record links to the original.",
++    "use": "Separate a purpose-built OFDM sensor from the CSI available through a network interface. Distinguish counting movement over a long trial from assigning current handheld poses.",
++    "marks": [
++      [
++        4,
++        "If no object moves",
++        "§4.1, static background",
++        "Static reflectors are suppressed. A stationary person and an empty room require different tests from a movement counter."
++      ],
++      [
++        5,
++        "cannot pinpoint the location",
++        "§5.1, Fig. 3",
++        "The emulated spatial sampling depends on motion. A sign of approach or recession is a weaker output than room coordinates."
++      ],
++      [
++        8,
++        "USRP N210 software radios",
++        "§7.1, instruments",
++        "Three software radios with directional antennas and a common clock. This is a custom OFDM platform."
++      ],
++      [
++        8,
++        "to 5 MHz so that",
++        "§7.1, implemented bandwidth",
++        "Although the introduction discusses a 20 MHz channel, the real-time prototype reduced the transmitted bandwidth to 5 MHz. Post-processing was offline."
++      ],
++      [
++        9,
++        "Each experiment lasts for 25 seconds",
++        "§7.4, moving subjects",
++        "Eighty balanced trials cover zero to three movers. Excluding the initial calibration, each count uses a whole trial."
++      ],
++      [
++        10,
++        "their number in 85%",
++        "§7.4, Table 2",
++        "The two-person count is correct on 17 of 20 trials across the two room directions. Counting two movers supplies no stable object labels."
++      ]
++    ]
++  },
++  "RF-Pose": {
++    "source": "M. Zhao et al. Through-Wall Human Pose Estimation Using Radio Signals. CVPR 2018. doi:10.1109/CVPR.2018.00768.",
++    "access": "CVF Open Access proceedings. Link at source. Original imagery stays outside the research copy.",
++    "use": "Examine what the receiver and deadline see. RF-Pose estimates image-plane skeletons with custom hardware, and its temporal context can include future observations.",
++    "marks": [
++      [
++        3,
++        "generates an FMCW signal",
++        "§3, Fig. 2",
++        "Horizontal and vertical arrays provide complex projections. The hardware is a frequency-swept instrument operating in a similar band to Wi-Fi."
++      ],
++      [
++        3,
++        "depth resolution about 10 cm",
++        "§3, resolution",
++        "Resolution is a property of the radio. Do not substitute it for inferred joint accuracy or a wall error bound."
++      ],
++      [
++        5,
++        "3.3 seconds",
++        "§4.3, input sequence",
++        "One hundred RF frames enter the encoder. Output frequency alone does not determine the age of information."
++      ],
++      [
++        5,
++        "eight-camera system",
++        "§6.1, through-wall reference",
++        "The separate test rig reconstructs the human, then projects to the reference image. The score is in that view."
++      ],
++      [
++        6,
++        "58.1",
++        "Table 1, through-wall set",
++        "Average precision over OKS thresholds on 1,000 test examples through walls. OpenPose supervises training in visible settings."
++      ],
++      [
++        7,
++        "metal and crowd",
++        "Fig. 7b",
++        "A metal obstacle or overlapping reflections can defeat this method. RF and optical failures need not be independent."
++      ],
++      [
++        8,
++        "before it and after it",
++        "§6.3, Fig. 10",
++        "Sensitivity extends to neighbouring frames in both directions. Recompute a causal system at its deadline before comparing to live output."
++      ],
++      [
++        8,
++        "inter-person occlusion",
++        "§7, scope",
++        "People can also shield the RF path. Separate a two-person demonstration from controlled two-device identity tests."
++      ]
++    ]
+   }
+ }

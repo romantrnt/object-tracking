@@ -1,0 +1,834 @@
+--- a/docs/office_import.py
++++ b/docs/office_import.py
+@@ -3,7 +3,7 @@
+ python docs/office_import.py wallhack1.8k.zip zycty7ksky-1.zip
+ Both archives and the adapted summaries in links-csi.csv / schedule.csv are CC BY 4.0.
+ J. Strohmayer and M. Kampel (2024), Wallhack1.8k, doi:10.5281/zenodo.13950918.
+-S. Dubal and S. Vispute (2026), ESP32 presence, doi:10.17632/zycty7ksky.1.
++S. Dubal, S. Vispute, A. Deshmane and G. Ghumare (2026), ESP32 presence, doi:10.17632/zycty7ksky.1.
+ Re-window, hold out in time or by recording, train new baselines and score negative controls.
+ No radio identifiers, device addresses, absolute dates or raw participant records exported.
+ """
+--- a/docs/order.py
++++ b/docs/order.py
+@@ -6,6 +6,7 @@
+ Changes include a fixed crop, interpolation, reversed order and artificial phase gaps.
+ Read the optional ZIP without extracting or running any code from it.
+ """
++
+ import csv
+ import hashlib
+ import io
+@@ -21,7 +22,7 @@
+ ROOT = Path(__file__).parent
+ SOURCE = 'f4733fe402ebfeb97bd27ac7a4cab622f3feb9430dc11e1b26141bf1f27eaf7a'
+ WAVELENGTH = 299792458e3 / 3.993e9
+-TAU = 2*np.pi
++TAU = 2 * np.pi
+ RAD = WAVELENGTH / TAU
+ GAPS = (1, 2, 3, 4, 6, 8, 12)
+ 
+@@ -31,7 +32,7 @@
+ 
+ 
+ def wrap(x):
+-    return (x+np.pi) % TAU - np.pi
++    return (x + np.pi) % TAU - np.pi
+ 
+ 
+ def phase_track(z):
+@@ -42,12 +43,12 @@
+     returns = []
+     for i in range(1, len(z)):
+         good = np.isfinite(z[i])
+-        forecast = c[i-1] if i == 1 else 2*c[i-1] - c[i-2]
+-        delta = wrap(z[i]-z[last, board])
+-        c[i] = np.where(good, c[i-1]+delta, forecast)
+-        for b in board[good & (i-last > 1)]:
+-            residual = wrap(c[i, b] - c[last[b], b] - delta[b])*RAD
+-            returns.append((i+1, b+1, i-last[b]-1, residual))
++        forecast = c[i - 1] if i == 1 else 2 * c[i - 1] - c[i - 2]
++        delta = wrap(z[i] - z[last, board])
++        c[i] = np.where(good, c[i - 1] + delta, forecast)
++        for b in board[good & (i - last > 1)]:
++            residual = wrap(c[i, b] - c[last[b], b] - delta[b]) * RAD
++            returns.append((i + 1, b + 1, i - last[b] - 1, residual))
+         last[good] = i
+     return c, returns
+ 
+@@ -56,121 +57,169 @@
+     with open(path, 'rb') as f:
+         assert hashlib.file_digest(f, 'sha256').hexdigest() == SOURCE
+     with zipfile.ZipFile(path) as archive:
++
+         def read(name):
+-            return archive.read('UTrack3D-main/'+name)
++            return archive.read('UTrack3D-main/' + name)
++
+         saved = loadmat(io.BytesIO(read('matlab_analysis_scripts/results/tmp.mat')), squeeze_me=True)
+         log = loadmat(io.BytesIO(read('output/tracking_results.mat')), squeeze_me=True)
+         folder = 'raw_data/test2/'
+-        config = json.loads(read(folder+'expr_description.json'))
+-        epochs = np.full((len(log['est_positions'])+1, 3), np.nan)
++        config = json.loads(read(folder + 'expr_description.json'))
++        epochs = np.full((len(log['est_positions']) + 1, 3), np.nan)
+         for b, name in enumerate(config['cir_files']):
+-            rows = [line.split(',') for line in read(folder+name).decode().splitlines()]
++            rows = [line.split(',') for line in read(folder + name).decode().splitlines()]
+             sequence, ticks = np.array([[v[3], v[5]] for v in rows if len(v) == 209], int).T
+             assert sequence[0] == 1 and np.all(np.diff(sequence) > 0)
+-            seconds = ticks*1e-6 + np.r_[0, np.cumsum(np.diff(ticks) < 0)]*(2**40/(499.2e6*128))
++            seconds = ticks * 1e-6 + np.r_[0, np.cumsum(np.diff(ticks) < 0)] * (
++                2**40 / (499.2e6 * 128)
++            )
+             assert (np.diff(seconds) > 0).all()
+-            epochs[sequence-1, b] = seconds-seconds[0]
++            epochs[sequence - 1, b] = seconds - seconds[0]
+     # The released tracker stops before the final packet.
+     clock = np.nanmedian(epochs, axis=1)[:-1]
+     assert (np.diff(clock) > 0).all()
+     start, tail, first, cut = log['align_indices']
+-    t = clock[start:-tail]-clock[start]
+-    ts = log['gt_time']-log['gt_time'][first]
+-    marker = log['gt_marker_positions'][:, [8, 6, 7]]*[1., -1., 1.]
++    t = clock[start:-tail] - clock[start]
++    ts = log['gt_time'] - log['gt_time'][first]
++    marker = log['gt_marker_positions'][:, [8, 6, 7]] * [1.0, -1.0, 1.0]
+     marker -= marker[first:-cut].mean(axis=0)
+     np.testing.assert_allclose(marker[first:-cut], saved['aligned_true'], atol=1e-10)
+-    radio = saved['aligned_est']*1000
++    radio = saved['aligned_est'] * 1000
+     marker *= 1000
+     dist, nearest = cKDTree(marker[first:-cut]).query(radio)
+     nearest += first
+-    np.testing.assert_allclose(dist, 1000*saved['errors'], atol=1e-7)
+-    assert ts[0] <= t[0] and t[-1]+.1 <= ts[-1] and (np.diff(ts) > 0).all()
++    np.testing.assert_allclose(dist, 1000 * saved['errors'], atol=1e-7)
++    assert ts[0] <= t[0] and t[-1] + 0.1 <= ts[-1] and (np.diff(ts) > 0).all()
++
+     def sample(dt):
+-        return np.stack([np.interp(t+dt, ts, y) for y in marker.T], axis=1)
+-    np.savetxt(ROOT/'order.csv',
+-               np.c_[t, radio, ts[nearest], marker[nearest], sample(0.), sample(.1)],
+-               fmt='%.10f', delimiter=',', comments='',
+-               header='t_s,x_mm,y_mm,z_mm,near_s,near_x,near_y,near_z,same_x,same_y,same_z,later_x,later_y,later_z')
++        return np.stack([np.interp(t + dt, ts, y) for y in marker.T], axis=1)
++
++    np.savetxt(
++        ROOT / 'order.csv',
++        np.c_[t, radio, ts[nearest], marker[nearest], sample(0.0), sample(0.1)],
++        fmt='%.10f',
++        delimiter=',',
++        comments='',
++        header='t_s,x_mm,y_mm,z_mm,near_s,near_x,near_y,near_z,same_x,same_y,same_z,later_x,later_y,later_z',
++    )
+     ok = np.vectorize(lambda a: bool(np.all(a)))(log['peak_indices'])
+     z = np.where(ok, log['peak_phasediffs'].astype(float), np.nan)
+     np.testing.assert_allclose(phase_track(z)[0], log['accum_phasediff'], atol=1e-9)
+-    with (ROOT/'phase.csv').open('w', newline='') as f:
++    with (ROOT / 'phase.csv').open('w', newline='') as f:
+         w = csv.writer(f, lineterminator='\n')
+-        w.writerow(['t_s','first_rad','second_rad','third_rad'])
+-        w.writerows([format(v,'.15g') if np.isfinite(v) else '' for v in r] for r in np.c_[clock,z])
++        w.writerow(['t_s', 'first_rad', 'second_rad', 'third_rad'])
++        w.writerows([format(v, '.15g') if np.isfinite(v) else '' for v in r] for r in np.c_[clock, z])
+ 
+ 
+ def path():
+-    table = np.loadtxt(ROOT/'order.csv', delimiter=',', skiprows=1)
+-    t, p, near, q, ref, late = (table[:, i] for i in (0, slice(1,4), 4, slice(5,8), slice(8,11), slice(11,14)))
+-    assert len(t) == 1664 and (np.diff(t)>0).all()
++    table = np.loadtxt(ROOT / 'order.csv', delimiter=',', skiprows=1)
++    t, p, near, q, ref, late = (
++        table[:, i] for i in (0, slice(1, 4), 4, slice(5, 8), slice(8, 11), slice(11, 14))
++    )
++    assert len(t) == 1664 and (np.diff(t) > 0).all()
+     # Even restricting the reference to the 962 selected points recovers every minimum.
+-    assert len(np.unique(near)) == 962 and (np.diff(near)<0).sum() == 42
+-    np.testing.assert_allclose(cKDTree(q).query(p)[0], norm(p-q), atol=1e-7)
++    assert len(np.unique(near)) == 962 and (np.diff(near) < 0).sum() == 42
++    np.testing.assert_allclose(cKDTree(q).query(p)[0], norm(p - q), atol=1e-7)
+     scores = []
+     for reverse in [False, True]:
+         x = p[::-1] if reverse else p
+         for j, target in enumerate([(q[::-1] if reverse else q), ref, late]):
+-            err = norm(x-target)
+-            scores.append([*np.percentile(err, [50, 90, 95, 100]).round(5).tolist(), int((err>20).sum())])
++            err = norm(x - target)
++            scores.append(
++                [*np.percentile(err, [50, 90, 95, 100]).round(5).tolist(), int((err > 20).sum())]
++            )
+     assert scores[0] == scores[3]
+-    np.testing.assert_allclose(np.array(scores)[:5,1], [14.626,16.349,27.116,14.626,340.153], atol=.00051)
++    np.testing.assert_allclose(
++        np.array(scores)[:5, 1], [14.626, 16.349, 27.116, 14.626, 340.153], atol=0.00051
++    )
+     # Short format for the interactive figure. Input CSV retains higher precision.
+     rows = table.round(3)
+-    rows[:,[0,4]] = table[:,[0,4]].round(7)
++    rows[:, [0, 4]] = table[:, [0, 4]].round(7)
+     print('Order and timing. n =', len(t), 'P90 mm', [s[1] for s in scores])
+     return dict(rows=rows.tolist(), scores=scores)
+ 
+ 
+ def phase():
+-    raw = np.genfromtxt(ROOT/'phase.csv', delimiter=',', skip_header=1)
++    raw = np.genfromtxt(ROOT / 'phase.csv', delimiter=',', skip_header=1)
+     t, z = raw[:, 0], raw[:, 1:]
+-    assert z.shape == (2070, 3) and np.isfinite(z[0]).all() and np.all(np.diff(t)>0)
++    assert z.shape == (2070, 3) and np.isfinite(z[0]).all() and np.all(np.diff(t) > 0)
+     c, events = phase_track(z)
+-    changed = sum(int(abs(e[-1])>.1) for e in events)
+-    assert (len(events),changed) == (42,41)
++    changed = sum(int(abs(e[-1]) > 0.1) for e in events)
++    assert (len(events), changed) == (42, 41)
+     rows = []
+-    with (ROOT/'winding.csv').open('w', newline='') as f:
++    with (ROOT / 'winding.csv').open('w', newline='') as f:
+         w = csv.writer(f, lineterminator='\n')
+-        w.writerow(['hidden','speed_m_s','guard_mm','windows','impossible','ambiguous','unique',
+-                    'wrong_unique','wrong_short','wrong_previous','wrong_prediction','median_gap_ms'])
++        w.writerow(
++            [
++                'hidden',
++                'speed_m_s',
++                'guard_mm',
++                'windows',
++                'impossible',
++                'ambiguous',
++                'unique',
++                'wrong_unique',
++                'wrong_short',
++                'wrong_previous',
++                'wrong_prediction',
++                'median_gap_ms',
++            ]
++        )
+         for L in GAPS:
+-            i = np.arange(4,len(t)-L-1)
++            i = np.arange(4, len(t) - L - 1)
+             good = np.isfinite(z).all(1)
+-            i = i[np.logical_and.reduce([good[i+j] for j in range(-4,L+2)])]
+-            j = i+1+L
+-            delta = (t[j]-t[i])[:,None]
+-            recent = (c[i]-c[i-1])*RAD
+-            observed = wrap(z[j]-z[i])*RAD
+-            target = (c[j]-c[i])*RAD
+-            np.testing.assert_allclose(wrap((target-observed)/RAD),0,atol=1e-10)
+-            nearest = observed+WAVELENGTH*np.rint(((L+1)*recent-observed)/WAVELENGTH)
++            i = i[np.logical_and.reduce([good[i + j] for j in range(-4, L + 2)])]
++            j = i + 1 + L
++            delta = (t[j] - t[i])[:, None]
++            recent = (c[i] - c[i - 1]) * RAD
++            observed = wrap(z[j] - z[i]) * RAD
++            target = (c[j] - c[i]) * RAD
++            np.testing.assert_allclose(wrap((target - observed) / RAD), 0, atol=1e-10)
++            nearest = observed + WAVELENGTH * np.rint(((L + 1) * recent - observed) / WAVELENGTH)
++
+             def wrong(q):
+-                return np.max(abs(q-target),axis=1)>WAVELENGTH/2
+-            for speed in [.35,.65,1.45]:
+-                for guard in [0,4,8]:
+-                    bound = 2000*speed*delta+guard
+-                    low = np.ceil((-bound-observed)/WAVELENGTH)
+-                    high = np.floor((bound-observed)/WAVELENGTH)
+-                    unique = (high==low).all(1)
+-                    impossible = (high<low).any(1)
+-                    ambiguous = ~(unique|impossible)
+-                    bad = unique & wrong(observed+WAVELENGTH*low)
+-                    assert not np.any(bad & (abs(target)<=bound+1e-8).all(1))
+-                    counts = [len(i),impossible.sum(),ambiguous.sum(),unique.sum(),bad.sum(),
+-                              wrong(observed).sum(),wrong(observed+L*recent).sum(),wrong(nearest).sum()]
+-                    row = [L,speed,guard,*map(int,counts),round(float(np.median(delta))*1000,4)]
++                return np.max(abs(q - target), axis=1) > WAVELENGTH / 2
++
++            for speed in [0.35, 0.65, 1.45]:
++                for guard in [0, 4, 8]:
++                    bound = 2000 * speed * delta + guard
++                    low = np.ceil((-bound - observed) / WAVELENGTH)
++                    high = np.floor((bound - observed) / WAVELENGTH)
++                    unique = (high == low).all(1)
++                    impossible = (high < low).any(1)
++                    ambiguous = ~(unique | impossible)
++                    bad = unique & wrong(observed + WAVELENGTH * low)
++                    assert not np.any(bad & (abs(target) <= bound + 1e-8).all(1))
++                    counts = [
++                        len(i),
++                        impossible.sum(),
++                        ambiguous.sum(),
++                        unique.sum(),
++                        bad.sum(),
++                        wrong(observed).sum(),
++                        wrong(observed + L * recent).sum(),
++                        wrong(nearest).sum(),
++                    ]
++                    row = [
++                        L,
++                        speed,
++                        guard,
++                        *map(int, counts),
++                        round(float(np.median(delta)) * 1000, 4),
++                    ]
+                     w.writerow(row)
+                     rows.append(row)
+     print('Phase returns', len(events), 'above 0.1 mm', changed)
+-    print('0.65 m/s, guard 4 mm', [q for q in rows if q[1:3]==[.65,4]])
++    print('0.65 m/s, guard 4 mm', [q for q in rows if q[1:3] == [0.65, 4]])
+     return dict(wavelength=WAVELENGTH, returns=len(events), changed=changed, gaps=rows)
+ 
+ 
+ if __name__ == '__main__':
+-    if len(sys.argv)>1:
+-        if len(sys.argv)!=3 or sys.argv[1]!='--from-archive':
++    if len(sys.argv) > 1:
++        if len(sys.argv) != 3 or sys.argv[1] != '--from-archive':
+             raise SystemExit('Optional argument: --from-archive UTrack3D-main.zip')
+         read_zip(sys.argv[2])
+     result = dict(doi='10.5281/zenodo.11496545', path=path(), phase=phase())
+-    (ROOT/'order.json').write_text(json.dumps(result,separators=(',',':'),allow_nan=False)+'\n')
++    (ROOT / 'order.json').write_text(
++        json.dumps(result, separators=(',', ':'), allow_nan=False) + '\n'
++    )
+--- a/docs/radio_checks.py
++++ b/docs/radio_checks.py
+@@ -2,12 +2,13 @@
+ 
+ Files and attribution:
+   links-csi.csv   J. Strohmayer & M. Kampel, doi:10.5281/zenodo.13950918
+-  schedule.csv    S. Dubal & S. Vispute, doi:10.17632/zycty7ksky.1
++  schedule.csv    S. Dubal, S. Vispute, A. Deshmane & G. Ghumare, doi:10.17632/zycty7ksky.1
+   bearings.csv, receivers.csv, quiet.csv   F. Euchner, D. Kellner, P. Stephan &
+                   S. ten Brink, doi:10.18419/DARUS-4973
+ These datasets and adapted data are CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+ The transformations and temporal controls are documented in bounds.md.
+ """
++
+ import csv
+ import json
+ from pathlib import Path
+@@ -16,150 +17,213 @@
+ from scipy.optimize import minimize
+ 
+ ROOT = Path(__file__).parent
+-A, DX, DY = np.split(np.loadtxt(ROOT/'receivers.csv', delimiter=',',skiprows=1),3,axis=1)
+-LO = A[:,:2].min(0) - 1.
+-HI = A[:,:2].max(0) + 1.
++A, DX, DY = np.split(np.loadtxt(ROOT / 'receivers.csv', delimiter=',', skiprows=1), 3, axis=1)
++LO = A[:, :2].min(0) - 1.0
++HI = A[:, :2].max(0) + 1.0
++
+ 
+ def norm(q):
+-    return np.linalg.norm(q,axis=-1)
++    return np.linalg.norm(q, axis=-1)
++
+ 
+ def unit(q):
+-    return q/norm(q)[...,None]
+-
+-FWD=unit(np.cross(DX,DY))
++    return q / norm(q)[..., None]
++
++
++FWD = unit(np.cross(DX, DY))
++
++
+ def steering(pos):
+-    direction=pos[...,None,:]-A
+-    pair=np.stack([(direction*FWD).sum(-1),(direction*DX).sum(-1)],axis=-1)
++    direction = pos[..., None, :] - A
++    pair = np.stack([(direction * FWD).sum(-1), (direction * DX).sum(-1)], axis=-1)
+     return unit(pair)
++
++
+ @lru_cache(maxsize=8)
+-def grid(h,n=100):
+-    X,Y=np.meshgrid(*np.linspace(LO,HI,n).T)
+-    xy=np.column_stack([X.ravel(),Y.ravel()])
+-    return xy,steering(np.column_stack([xy,np.full(len(xy),h)])).reshape(-1,8).T
+-def likelihood(q,z,w):
+-    p=np.array([*q,z])-A
+-    b=np.stack([(p*FWD).sum(-1),(p*DX).sum(-1)],axis=-1)
+-    d=norm(b)[:,None]
+-    u=b/d
+-    scalar=(u*w).sum(-1,keepdims=True)
+-    grad=(w-scalar*u)/d
+-    return (-scalar.sum(), -(grad[:,:1]*FWD+grad[:,1:]*DX).sum(0)[:2])
+-def observed(z,spacing=np.pi):
+-    a=np.arcsin(np.clip(np.angle(z)/spacing,-1,1))
+-    return np.stack([np.cos(a),np.sin(a)],axis=-1)*(5*np.abs(z)**6)[...,None]
+-def solve(w,h,exact=False,side=100):
+-    xy,g=grid(float(h),side)
+-    best=np.concatenate([np.argmax(w[j:j+192].reshape(-1,8)@g,axis=1) for j in range(0,len(w),192)])
+-    q=xy[best].copy()
++def grid(h, n=100):
++    X, Y = np.meshgrid(*np.linspace(LO, HI, n).T)
++    xy = np.column_stack([X.ravel(), Y.ravel()])
++    return xy, steering(np.column_stack([xy, np.full(len(xy), h)])).reshape(-1, 8).T
++
++
++def likelihood(q, z, w):
++    p = np.array([*q, z]) - A
++    b = np.stack([(p * FWD).sum(-1), (p * DX).sum(-1)], axis=-1)
++    d = norm(b)[:, None]
++    u = b / d
++    scalar = (u * w).sum(-1, keepdims=True)
++    grad = (w - scalar * u) / d
++    return (-scalar.sum(), -(grad[:, :1] * FWD + grad[:, 1:] * DX).sum(0)[:2])
++
++
++def observed(z, spacing=np.pi):
++    a = np.arcsin(np.clip(np.angle(z) / spacing, -1, 1))
++    return np.stack([np.cos(a), np.sin(a)], axis=-1) * (5 * np.abs(z) ** 6)[..., None]
++
++
++def solve(w, h, exact=False, side=100):
++    xy, g = grid(float(h), side)
++    best = np.concatenate(
++        [np.argmax(w[j : j + 192].reshape(-1, 8) @ g, axis=1) for j in range(0, len(w), 192)]
++    )
++    q = xy[best].copy()
+     if exact:
+-        for i,row in enumerate(w):
+-            opt=minimize(likelihood,q[i],args=(h,row),method='BFGS',jac=True,options=dict(gtol=1e-8))
+-            q[i]=opt.x
++        for i, row in enumerate(w):
++            opt = minimize(
++                likelihood, q[i], args=(h, row), method='BFGS', jac=True, options=dict(gtol=1e-8)
++            )
++            q[i] = opt.x
+     return q
+ 
++
+ def table(name):
+-    with (ROOT/name).open() as f:
++    with (ROOT / name).open() as f:
+         return list(csv.DictReader(f))
+ 
++
+ def links():
+-    groups=['LB','LP','NB','NP']
+-    pairs=[(s,t) for s in groups for t in groups if s!=t]
+-    index={(row['train'],row['target'],row['method'],row['condition']):row for row in table('links-csi.csv')}
+-    assert len(index)==48
+-    sets=[]
+-    for method in ['tree','ratio']:
+-        results=[]
+-        for source,target in pairs:
+-            measures=[]
+-            for rule in ['source','local']:
+-                x=index[source,target,method,rule]
+-                counts=[int(x[k]) for k in 'n_cal empty motion empty_ok motion_ok fp tp fp_starts'.split()]
+-                measures.append([*counts,float(x['threshold'])])
+-            assert measures[0][1:5]==measures[1][1:5]
+-            assert measures[1][0] in (119,120)
++    groups = ['LB', 'LP', 'NB', 'NP']
++    pairs = [(s, t) for s in groups for t in groups if s != t]
++    index = {
++        (row['train'], row['target'], row['method'], row['condition']): row
++        for row in table('links-csi.csv')
++    }
++    assert len(index) == 48
++    sets = []
++    for method in ['tree', 'ratio']:
++        results = []
++        for source, target in pairs:
++            measures = []
++            for rule in ['source', 'local']:
++                x = index[source, target, method, rule]
++                counts = [
++                    int(x[k]) for k in 'n_cal empty motion empty_ok motion_ok fp tp fp_starts'.split()
++                ]
++                measures.append([*counts, float(x['threshold'])])
++            assert measures[0][1:5] == measures[1][1:5]
++            assert measures[1][0] in (119, 120)
+             results.append(measures)
+         sets.append(results)
+-    a=np.asarray(sets[0])
+-    mean=np.stack([(a[:,:,5]/a[:,:,3]).mean(0),(a[:,:,6]/a[:,:,4]).mean(0)])
+-    assert sets[0][pairs.index(('NB','NP'))][0][5:7]==[94,497]
+-    assert sets[0][pairs.index(('NB','NP'))][1][5:7]==[1,474]
+-    print('Twelve directed changes. Mean FPR and recall',mean)
+-    return dict(pairs=pairs,sets=sets,means=mean.tolist())
++    a = np.asarray(sets[0])
++    mean = np.stack([(a[:, :, 5] / a[:, :, 3]).mean(0), (a[:, :, 6] / a[:, :, 4]).mean(0)])
++    assert sets[0][pairs.index(('NB', 'NP'))][0][5:7] == [94, 497]
++    assert sets[0][pairs.index(('NB', 'NP'))][1][5:7] == [1, 474]
++    print('Twelve directed changes. Mean FPR and recall', mean)
++    return dict(pairs=pairs, sets=sets, means=mean.tolist())
++
+ 
+ def sessions():
+-    rows=np.loadtxt(ROOT/'schedule.csv',delimiter=',',skiprows=1,dtype=int)
+-    outputs=[]
+-    for train in [1,2]:
+-        scored=rows[(rows[:,0]==train)&(rows[:,1]!=3)]
+-        blank=rows[(rows[:,0]==train)&(rows[:,1]==3)]
+-        assert np.all(scored[:,3]==scored[:,4]) and len(blank)==12
+-        result=np.full((491,3),-1,dtype=int)
+-        result[scored[:,2]]=scored[:,3:]
+-        outputs.append(dict(bins=result.tolist(),negative=(blank[:,4:]!=0).sum(0).tolist()))
+-    valid=rows[:,1]!=3
+-    assert valid.sum()==826 and (rows[valid,3]==rows[valid,5]).sum()==426
+-    print('Elapsed-time control correct',valid.sum(),'of',len(rows)-len(blank)*2)
++    rows = np.loadtxt(ROOT / 'schedule.csv', delimiter=',', skiprows=1, dtype=int)
++    outputs = []
++    for train in [1, 2]:
++        scored = rows[(rows[:, 0] == train) & (rows[:, 1] != 3)]
++        blank = rows[(rows[:, 0] == train) & (rows[:, 1] == 3)]
++        assert np.all(scored[:, 3] == scored[:, 4]) and len(blank) == 12
++        result = np.full((491, 3), -1, dtype=int)
++        result[scored[:, 2]] = scored[:, 3:]
++        outputs.append(dict(bins=result.tolist(), negative=(blank[:, 4:] != 0).sum(0).tolist()))
++    valid = rows[:, 1] != 3
++    assert valid.sum() == 826 and (rows[valid, 3] == rows[valid, 5]).sum() == 426
++    print('Elapsed-time control correct', valid.sum(), 'of', len(rows) - len(blank) * 2)
+     return outputs
+ 
++
+ def prism():
+-    a=np.loadtxt(ROOT/'bearings.csv',delimiter=',',skiprows=1)
+-    assert len(a)==556 and a[0,0]==0 and a[-1,1]==33011
+-    assert np.array_equal(a[1:,0],a[:-1,1])
+-    w=observed(a[:,11::2]*np.exp(1j*a[:,10::2]))
++    a = np.loadtxt(ROOT / 'bearings.csv', delimiter=',', skiprows=1)
++    assert len(a) == 556 and a[0, 0] == 0 and a[-1, 1] == 33011
++    assert np.array_equal(a[1:, 0], a[:-1, 1])
++    w = observed(a[:, 11::2] * np.exp(1j * a[:, 10::2]))
+     # As in the reference method, the height is supplied. Only the first setting uses label height.
+-    q=[solve(w,h,True) for h in [a[0,9],-.50,-.75,-.25]]
+-    err=np.asarray([[norm(p-a[:,i:i+2]) for i in [5,7]] for p in q])
+-    e=err[0,0]
+-    stats=[e.mean(), np.mean(e*e)**.5,np.median(e),np.quantile(e,.95)]
+-    np.testing.assert_allclose(stats,[.322,.499,.227,.775],rtol=0,atol=.0005)
+-    print('Planar human triangulation. MAE, RMS, median and P95 in m',np.round(stats,5))
+-    opt=np.column_stack([a[:,[3,4,5,6,7,8]],*q])
++    q = [solve(w, h, True) for h in [a[0, 9], -0.50, -0.75, -0.25]]
++    err = np.asarray([[norm(p - a[:, i : i + 2]) for i in [5, 7]] for p in q])
++    e = err[0, 0]
++    stats = [e.mean(), np.mean(e * e) ** 0.5, np.median(e), np.quantile(e, 0.95)]
++    np.testing.assert_allclose(stats, [0.322, 0.499, 0.227, 0.775], rtol=0, atol=0.0005)
++    print('Planar human triangulation. MAE, RMS, median and P95 in m', np.round(stats, 5))
++    opt = np.column_stack([a[:, [3, 4, 5, 6, 7, 8]], *q])
+     # Plane-major, then target time. Retain distances above 20 mm in the denominator.
+-    scores=np.concatenate([np.percentile(err,[50,95,100],axis=-1).transpose(1,2,0),
+-                            (err<=.02).sum(-1)[...,None]],axis=-1)
+-    with (ROOT/'prism.csv').open('w',newline='') as f:
+-        write=csv.writer(f,lineterminator='\n')
+-        write.writerow(['plane_m','target','groups','median_m','p95_m','max_m','within_20mm'])
+-        for i,height in enumerate([a[0,9],-.5,-.75,-.25]):
+-            for j,target in enumerate(['mean','last']):
+-                write.writerow([height,target,len(e),*np.round(scores[i,j,:3],6),int(scores[i,j,3])])
+-    return dict(height=a[0,9],receivers=A[:,:2].tolist(),rows=opt.round(5).tolist(),
+-                scores=scores.round(6).tolist(),worst=int(e.argmax()))
++    scores = np.concatenate(
++        [
++            np.percentile(err, [50, 95, 100], axis=-1).transpose(1, 2, 0),
++            (err <= 0.02).sum(-1)[..., None],
++        ],
++        axis=-1,
++    )
++    with (ROOT / 'prism.csv').open('w', newline='') as f:
++        write = csv.writer(f, lineterminator='\n')
++        write.writerow(['plane_m', 'target', 'groups', 'median_m', 'p95_m', 'max_m', 'within_20mm'])
++        for i, height in enumerate([a[0, 9], -0.5, -0.75, -0.25]):
++            for j, target in enumerate(['mean', 'last']):
++                write.writerow(
++                    [height, target, len(e), *np.round(scores[i, j, :3], 6), int(scores[i, j, 3])]
++                )
++    return dict(
++        height=a[0, 9],
++        receivers=A[:, :2].tolist(),
++        rows=opt.round(5).tolist(),
++        scores=scores.round(6).tolist(),
++        worst=int(e.argmax()),
++    )
++
+ 
+ def quiet():
+-    rows=table('quiet.csv')
+-    groups=['empty','still','walk','robot']
+-    calibration=[r for r in rows if r['split']=='threshold' and r['eligible']=='True']
+-    assert len(calibration)==358
+-    targets=[[r for r in rows if r['split']=='test' and r['key']==g] for g in groups]
+-    assert list(map(len,targets))==[2605,82,560,1290]
+-    positions=np.array([[float(q['ungated_x']),float(q['ungated_y'])] for q in targets[0]])
+-    assert np.isfinite(positions).all() and len(positions)==2605
+-    out=[]
+-    with (ROOT/'trigger.csv').open('w',newline='') as f:
+-        writer=csv.writer(f,lineterminator='\n')
+-        writer.writerow(['metric','condition','consecutive','threshold','seconds','eligible','marked','starts'])
+-        for field in ['decorrelation','residual','rssi_sd']:
+-            cut=float(np.quantile([float(q[field]) for q in calibration],.99,method='higher'))
+-            result=[]
+-            for width in [1,2,3]:
+-                values=[]
+-                for k,g in enumerate(targets):
+-                    valid=np.array([r['eligible']=='True' for r in g])
+-                    alarms=np.array([bool(r[field]) and float(r[field])>cut for r in g]) & valid
++    rows = table('quiet.csv')
++    groups = ['empty', 'still', 'walk', 'robot']
++    calibration = [r for r in rows if r['split'] == 'threshold' and r['eligible'] == 'True']
++    assert len(calibration) == 358
++    targets = [[r for r in rows if r['split'] == 'test' and r['key'] == g] for g in groups]
++    assert list(map(len, targets)) == [2605, 82, 560, 1290]
++    positions = np.array([[float(q['ungated_x']), float(q['ungated_y'])] for q in targets[0]])
++    assert np.isfinite(positions).all() and len(positions) == 2605
++    out = []
++    with (ROOT / 'trigger.csv').open('w', newline='') as f:
++        writer = csv.writer(f, lineterminator='\n')
++        writer.writerow(
++            [
++                'metric',
++                'condition',
++                'consecutive',
++                'threshold',
++                'seconds',
++                'eligible',
++                'marked',
++                'starts',
++            ]
++        )
++        for field in ['decorrelation', 'residual', 'rssi_sd']:
++            cut = float(np.quantile([float(q[field]) for q in calibration], 0.99, method='higher'))
++            result = []
++            for width in [1, 2, 3]:
++                values = []
++                for k, g in enumerate(targets):
++                    valid = np.array([r['eligible'] == 'True' for r in g])
++                    alarms = np.array([bool(r[field]) and float(r[field]) > cut for r in g]) & valid
++
+                     def runs(mask):
+-                        return np.convolve(mask.astype(int),np.ones(width,dtype=int))[:len(mask)]==width
+-                    hit=runs(alarms)
+-                    v=[len(g),int(runs(valid).sum()),int(hit.sum()),int((hit&~np.r_[False,hit[:-1]]).sum())]
++                        return (
++                            np.convolve(mask.astype(int), np.ones(width, dtype=int))[: len(mask)]
++                            == width
++                        )
++
++                    hit = runs(alarms)
++                    v = [
++                        len(g),
++                        int(runs(valid).sum()),
++                        int(hit.sum()),
++                        int((hit & ~np.r_[False, hit[:-1]]).sum()),
++                    ]
+                     values.append(v)
+-                    writer.writerow([field,groups[k],width,cut,*v])
++                    writer.writerow([field, groups[k], width, cut, *v])
+                 result.append(values)
+-            out.append(dict(cut=cut,counts=result))
+-    assert [x[2] for x in out[0]['counts'][0]]==[26,1,474,31]
+-    assert out[1]['counts'][0][0][2]==1215
+-    print('Empty one-second positions',len(positions),'two-slot trigger',out[0]['counts'][1])
+-    return dict(scores=out,falseXY=positions.round(3).tolist())
+-
+-if __name__=='__main__':
+-    doc=dict(links=links(),sessions=sessions(),prism=prism(),quiet=quiet())
+-    (ROOT/'radio_checks.json').write_text(json.dumps(doc,allow_nan=False,separators=(',',':'))+'\n')
++            out.append(dict(cut=cut, counts=result))
++    assert [x[2] for x in out[0]['counts'][0]] == [26, 1, 474, 31]
++    assert out[1]['counts'][0][0][2] == 1215
++    print('Empty one-second positions', len(positions), 'two-slot trigger', out[0]['counts'][1])
++    return dict(scores=out, falseXY=positions.round(3).tolist())
++
++
++if __name__ == '__main__':
++    doc = dict(links=links(), sessions=sessions(), prism=prism(), quiet=quiet())
++    (ROOT / 'radio_checks.json').write_text(
++        json.dumps(doc, allow_nan=False, separators=(',', ':')) + '\n'
++    )
+--- a/docs/reentry.py
++++ b/docs/reentry.py
+@@ -2,85 +2,142 @@
+ All measurements here are synthetic. This signal makes no pose correction.
+ Rebuild with python docs/reentry.py. See bounds.md#reentry.
+ """
++
+ import csv
+ import json
+ import numpy as np
+ from chain import run, N, LAST, ROOT
+ 
+ # name, innovation seed, rate, first missing capture, first allowed capture, jitter seed
+-CASES = [('original',6319,1.,150,350,0),('short',41298,1.,167,242,0),
+-         ('late',52906,1.,133,333,85),('fast',85316,1.6,101,351,86),
+-         ('slow',202701,.72,62,362,87)]
+-HOLD = [20,70,90,150]
++CASES = [
++    ('original', 6319, 1.0, 150, 350, 0),
++    ('short', 41298, 1.0, 167, 242, 0),
++    ('late', 52906, 1.0, 133, 333, 85),
++    ('fast', 85316, 1.6, 101, 351, 86),
++    ('slow', 202701, 0.72, 62, 362, 87),
++]
++HOLD = [20, 70, 90, 150]
+ 
+ 
+ def policies(t, age, rms, loss, end):
+     """Two oracle comparisons and fixed holds that use only observable age."""
+-    trusted = (t>=60)[:,None] & (rms<=20) & (age<100000)[:,None]
+-    fresh = age<=80
+-    valid = trusted & fresh[:,None]
++    trusted = (t >= 60)[:, None] & (rms <= 20) & (age < 100000)[:, None]
++    fresh = age <= 80
++    valid = trusted & fresh[:, None]
+     # A stale-to-fresh transition after initial acquisition starts the hold timer.
+-    acquired = fresh & ~np.r_[False,fresh[:-1]]
++    acquired = fresh & ~np.r_[False, fresh[:-1]]
+     acquired[np.flatnonzero(acquired)[0]] = False
+-    elapsed = t-np.maximum.accumulate(np.where(acquired,t,-100000))
++    elapsed = t - np.maximum.accumulate(np.where(acquired, t, -100000))
+     # Retrospective matched-count control. Skip the same number per draw at re-entry.
+-    post = valid & (t>=end)[:,None]
+-    withheld = post & (np.cumsum(post,axis=0)<=valid[loss].sum(0))
+-    veto = valid & ~loss[:,None]
++    post = valid & (t >= end)[:, None]
++    withheld = post & (np.cumsum(post, axis=0) <= valid[loss].sum(0))
++    veto = valid & ~loss[:, None]
+     matched = valid & ~withheld
+     np.testing.assert_array_equal(matched.sum(0), veto.sum(0))
+-    return {'confidence':trusted,'confidence_hint':trusted & ~loss[:,None],
+-            'fresh80':valid,'exact':veto,'equal':matched,
+-            **{'hold'+str(k):valid & (elapsed>=k)[:,None] for k in HOLD}}
++    return {
++        'confidence': trusted,
++        'confidence_hint': trusted & ~loss[:, None],
++        'fresh80': valid,
++        'exact': veto,
++        'equal': matched,
++        **{'hold' + str(k): valid & (elapsed >= k)[:, None] for k in HOLD},
++    }
+ 
+ 
+ def evaluate():
+-    t = np.arange(1,LAST+1)*10
++    t = np.arange(1, LAST + 1) * 10
+     results, by_trial, panels = [], [], {}
+-    signals = ['centre','tip','forecast','any']
+-    for case,*settings in CASES:
+-        names,age,rms,p,tip,wall = run(settings)
+-        begin,end = 10*settings[2],10*settings[3]
+-        loss = (t>=begin)&(t<end)
++    signals = ['centre', 'tip', 'forecast', 'any']
++    for case, *settings in CASES:
++        names, age, rms, p, tip, wall = run(settings)
++        begin, end = 10 * settings[2], 10 * settings[3]
++        loss = (t >= begin) & (t < end)
+         rows = {}
+-        for j,name in enumerate(names):
+-            rules = policies(t,age,rms[:,j],loss,end)
+-            errors = [p[:,j]>20,tip[:,j]>20,wall[:,j]>50]
+-            assert np.isfinite(np.stack([p[:,j],tip[:,j],wall[:,j]])).all()
++        for j, name in enumerate(names):
++            rules = policies(t, age, rms[:, j], loss, end)
++            errors = [p[:, j] > 20, tip[:, j] > 20, wall[:, j] > 50]
++            assert np.isfinite(np.stack([p[:, j], tip[:, j], wall[:, j]])).all()
+             errors.append(np.logical_or.reduce(errors))
+-            modes = {}
+-            for rule,accept in rules.items():
++            modes, profiles = {}, {}
++            view = (t >= end-50) & (t <= end+180)
++            for rule, accept in rules.items():
+                 sent = int(accept.sum())
+                 wrong = [int((accept & bad).sum()) for bad in errors]
+                 bad = accept & errors[-1]
+-                first = np.where(accept & (t>=end)[:,None], t[:,None]-end, np.inf).min(0)
++                first = np.where(accept & (t >= end)[:, None], t[:, None] - end, np.inf).min(0)
+                 assert np.all(np.isfinite(first))
+-                per = [int(bad[t<begin].sum()),int(bad[loss].sum()),int(bad[t>=end].sum())]
++                per = [int(bad[t < begin].sum()), int(bad[loss].sum()), int(bad[t >= end].sum())]
+                 assert sum(per) == wrong[-1]
+-                modes[rule] = [sent,*wrong,*per,int(first.min()),int(first.max()),int(bad.any(0).sum())]
+-                results.append([case,name,rule,int(N*(t>=60).sum()),*modes[rule]])
++                # Offline score only. Do not give truth to any release policy.
++                ok = accept & ~errors[-1] & (t>=end)[:,None]
++                five = np.lib.stride_tricks.sliding_window_view(ok,5,axis=0).all(-1)
++                confirmed = np.where(five,t[4:,None]-end,np.inf).min(0)
++                seen = np.isfinite(confirmed)
++                assert np.all(confirmed[seen] >= first[seen]+40)
++                pct = np.percentile(confirmed[seen],[50,95]) if seen.any() else [None,None]
++                profiles[rule] = np.column_stack([t-end,age,*[(accept&b).sum(1) for b in errors],accept.sum(1)])[view].tolist()
++                modes[rule] = [
++                    sent,
++                    *wrong,
++                    *per,
++                    int(first.min()),
++                    int(first.max()),
++                    int(bad.any(0).sum()),
++                    int(seen.sum()),*pct,
++                ]
++                results.append([case, name, rule, int(N * (t >= 60).sum()), *modes[rule]])
+                 for r in range(N):
+-                    by_trial.append([case,name,rule,r,int(accept[:,r].sum()),int(bad[:,r].sum()),int(first[r])])
+-            # A release policy need not know when the reference becomes accurate.
+-            start = (t>=end-50)&(t<=end+180)
+-            profiles = np.column_stack([t-end,age,*[(rules['fresh80'] & b).sum(1) for b in errors],
+-                                        rules['fresh80'].sum(1)])[start]
+-            rows[name] = dict(rules=modes,profile=profiles.tolist())
+-        panels[case] = dict(settings=settings,modes=rows)
+-        print(case,rows['biased']['rules']['exact'],rows['biased']['rules']['hold90'],flush=True)
++                    by_trial.append(
++                        [
++                            case,
++                            name,
++                            rule,
++                            r,
++                            int(accept[:, r].sum()),
++                            int(bad[:, r].sum()),
++                            int(first[r]),
++                            int(confirmed[r]) if seen[r] else None,
++                        ]
++                    )
++            rows[name] = dict(rules=modes, profiles=profiles)
++        panels[case] = dict(settings=settings, modes=rows)
++        print(case, rows['biased']['rules']['exact'], rows['biased']['rules']['hold90'], flush=True)
+     table = panels['original']['modes']['biased']['rules']
+-    assert [(table[k][0],table[k][4]) for k in ('fresh80','exact','equal','hold70','hold90')] == [
+-            (7072,88),(6848,88),(6848,1),(6848,1),(6784,0)]
+-    assert table['exact'][7]==88
++    assert [
++        (table[k][0], table[k][4]) for k in ('fresh80', 'exact', 'equal', 'hold70', 'hold90')
++    ] == [(7072, 88), (6848, 88), (6848, 1), (6848, 1), (6784, 0)]
++    assert table['exact'][7] == 88
+     assert panels['original']['modes']['gate']['rules']['fresh80'][4] == 0
+-    names = ['case','mode','rule','requested','sent',*signals,'before','during','after','first_min_ms','first_max_ms','affected_draws']
+-    for stem,head,data in [('reentry',names,results),('reentry-trials',['case','mode','rule','draw','sent','wrong','first_ms'],by_trial)]:
+-        with (ROOT/(stem+'.csv')).open('w', newline='') as file:
+-            writer = csv.writer(file,lineterminator='\n')
++    names = [
++        'case',
++        'mode',
++        'rule',
++        'requested',
++        'sent',
++        *signals,
++        'before',
++        'during',
++        'after',
++        'first_min_ms',
++        'first_max_ms',
++        'affected_draws','confirmed_draws','confirmed50_ms','confirmed95_ms',
++    ]
++    for stem, head, data in [
++        ('reentry', names, results),
++        ('reentry-trials', ['case', 'mode', 'rule', 'draw', 'sent', 'wrong', 'first_ms','confirmed_ms'], by_trial),
++    ]:
++        with (ROOT / (stem + '.csv')).open('w', newline='') as file:
++            writer = csv.writer(file, lineterminator='\n')
+             writer.writerow(head)
+             writer.writerows(data)
+-    (ROOT/'reentry.json').write_text(json.dumps(dict(requested=int(N*(t>=60).sum()),cases=panels),
+-                                                allow_nan=False,separators=(',',':'))+'\n')
++    (ROOT / 'reentry.json').write_text(
++        json.dumps(
++            dict(requested=int(N * (t >= 60).sum()), cases=panels),
++            allow_nan=False,
++            separators=(',', ':'),
++        )
++        + '\n'
++    )
+ 
+ 
+ if __name__ == '__main__':

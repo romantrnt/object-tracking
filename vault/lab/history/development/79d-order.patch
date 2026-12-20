@@ -1,0 +1,11 @@
+--- a/images.py
++++ b/images.py
+@@ -35,7 +35,7 @@
+                 for k in range(4):
+                     row,=scan(np.ascontiguousarray(np.rot90(mat,k)))
+                     assert row[0]==marker
+-                    err=norm(correspondence(key,row[1])-np.roll(centred,-k,axis=0))
++                    err=norm(correspondence(key,row[1])-np.roll(centred,k,axis=0))
+                     assert max(err)<.72,(fam,key,k,err)
+             assert scan(np.full_like(mat,171))==[]
+             print(fam,key,'identity and canonical corners: 8/8. Uniform field empty.')

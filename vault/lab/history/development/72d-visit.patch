@@ -1,0 +1,56 @@
+--- a/test_wire.py
++++ b/test_wire.py
+@@ -65,6 +65,16 @@
+             self.assertEqual(s.lanes[stay].segments,1)
+             self.assertEqual(s.lanes[leave].segments,2)
+             with self.assertRaises(ValueError):s.begin(leave,1,40000)
++    def test_late_or_closed(self):
++        s=Sink()
++        s.begin(A,1,0)
++        self.assertEqual(s.receive(A,encode(sample(A,10000,3.,age=10000)),40000),'late')
++        self.assertIsNone(s.view(A,40000)['pose'])
++        self.assertEqual(s.receive(A,encode(make(A,1,2,50000,None,reason='absent')),50000),'hold')
++        self.assertEqual(s.receive(A,encode(sample(A,60000,3.,seq=3)),60000),'closed_visit')
++        self.assertEqual(s.view(A,60000)['status'],'unavailable')
++        s.begin(A,2,70000)
++        self.assertEqual(s.receive(A,encode(sample(A,70000,3.,visit=2,seq=0)),70000),'start')
+     def test_disruption(self):
+         s=Sink()
+         for k in IDS:s.begin(k,1,0)
+--- a/wire.py
++++ b/wire.py
+@@ -82,17 +82,20 @@
+     return validate(json.loads(b.decode('utf8'),object_pairs_hook=unique))
+ class Lane:
+     def __init__(self):
+-        self.visit=0;self.start=0;self.seq=-1;self.pose=-1;self.evidence=-1
++        self.closed=True;self.visit=0;self.start=0;self.seq=-1;self.pose=-1;self.evidence=-1
+         self.active=None;self.last=None;self.segments=0
+     def begin(self,visit,start):
+         require(integer(start) and start>self.pose and start>=self.start and integer(visit) and visit>self.visit,'visit')
+-        self.visit=visit;self.start=start;self.seq=-1;self.active=None;self.last=None;self.evidence=-1
++        self.closed=False;self.visit=visit;self.start=start;self.seq=-1;self.active=None;self.last=None;self.evidence=-1
+     def tick(self,now):
+-        if self.last is not None and now-self.pose>TTL:
+-            self.active=None;self.last=None
++        if self.last is not None:
++            age_limit={'current':LIVE,'predicted':BRIDGE}.get(self.last['status'])
++            if now-self.pose>TTL or (age_limit is not None and now-self.last['optical_us']>age_limit):
++                self.active=None;self.last=None
+     def accept(self,d,now):
+         # Never infer a binding from the first pose or advance a generation from a data packet.
+         if d['visit']!=self.visit:return 'wrong_visit'
++        if self.closed and d['reason']!='absent':return 'closed_visit'
+         if d['seq']<=self.seq or d['pose_us']<=self.pose or d['pose_us']<self.start:return 'old'
+         if not 0<=now-d['pose_us']<=TTL:return 'time'
+         cap=d['optical_us']
+@@ -100,6 +103,9 @@
+         if d['seq']!=self.seq+1:self.active=None
+         self.seq=d['seq'];self.pose=d['pose_us'];self.last=d
+         if cap is not None:self.evidence=cap
++        if d['reason']=='absent':self.closed=True
++        self.tick(now)
++        if self.last is None:return 'late'
+         if d['status']!='current' or not d['trigger'] or not d['valid']['wall']:
+             self.active=None;return 'hold'
+         if self.active!=d['stroke']:

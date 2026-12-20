@@ -1,0 +1,16 @@
+--- before/reconstructed-test.py
++++ after/validate.py
+@@ -21,7 +21,12 @@
+     for lang in ['EN','RU','ZH']:
+         assert {p[k][lang]['pages'] for k in p}=={56}
+         assert len({p[k][lang]['text'] for k in p})==1
+-    assert p['fresh']['wasm_sha256']==p['commit']['wasm_sha256']==sha(RUN/'reference/engine.wasm')
++    # The published commit and the rebuild used different Rust builds in the archived experiment.
++    assert p['fresh']['wasm_sha256']==sha(RUN/'reference/engine.wasm')
++    archive=get(ROOT/'results/reference/comparison.json')['publication']
++    assert p['commit']['wasm_sha256']==archive['commit']['wasm_sha256']
++    report['engine']={k:v['wasm_sha256'] for k,v in p.items()}
++    report['same_as_original_rebuild']=p['fresh']['wasm_sha256']==archive['fresh']['wasm_sha256']
+     report['max_reference_delta']=max(f['vs_commit']['max_delta'] for f in reference['numerics'].values())
+     assert report['max_reference_delta']<1e-6
+     assert '15 passed' in (RUN/'reference/rebuild.log').read_text()

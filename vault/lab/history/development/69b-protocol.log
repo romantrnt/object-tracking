@@ -1,0 +1,90 @@
+122 development/69b-plan.tsv
+{
+ "git --version": [
+  "git version 2.56.1"
+ ],
+ "rustc --version": [
+  "rustc 1.100.1 (20ddd0171 2026-11-25)"
+ ],
+ "cargo --version": [
+  "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+ ],
+ "node --version": [
+  "v26.15.0"
+ ],
+ "octave-cli --version": [
+  "GNU Octave (x86_64-pc-linux-gnu) version 11.3.0",
+  "Copyright (C) 1993-2026 The Octave Project Developers."
+ ],
+ "chromium --version": [
+  "Chromium 159.0.8154.58 Arch Linux"
+ ],
+ "weston --version": [
+  "weston 15.0.1"
+ ],
+ "pdftotext -v": [
+  "pdftotext version 26.12.0",
+  "Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org"
+ ],
+ "pacman -Q obsidian electron43": [
+  "obsidian 1.15.1-1",
+  "electron43 43.8.9-1"
+ ],
+ "rerun --version": [
+  "rerun-cli 0.47.0 (audio base db_local lance map_view nasm native_viewer perf_telemetry re_db_local release_full release_no_web_viewer web_viewer) [rustc 1.98.1 (48a229cea 2026-09-01), LLVM 22.1.8] x86_64-unknown-linux-gnu prepare-release-0.47.0 fd1f608, built 2026-12-16T14:02:34.388833464Z",
+  "Video features: av1 ffmpeg nasm"
+ ],
+ "playwright-core": "1.66.1"
+}
+vault/lab/tools/compare_release.py:61: UserWarning: You are merging on int and float columns where the float values are not equal to their int representation.
+  merged=axes.merge(spin,on=['depth_m','roll_deg','offset_mm','tilt_deg'],validate='one_to_one')
+P95 on distances versus root of interpolated squared distances 0.0 3.154999999921415e-06
+                                     count     max_delta         limit
+image reports                        120.0  0.000000e+00  0.000000e+00
+camera and rail                      120.0  4.953476e-06  1.000000e-03
+Joseph vs square root               3776.0  4.999017e-07  1.000000e-06
+dependence                           420.0  5.000000e-10  2.000000e-08
+radii fixed-tip                       10.0  4.750433e-09  1.000000e-06
+radii 8                               20.0  4.901535e-09  1.000000e-06
+ingestion rule                       306.0  0.000000e+00  0.000000e+00
+sequential range residuals centred     9.0  4.310260e-08  1.000000e-06
+sequential pose centred                1.0  0.000000e+00  1.000000e-07
+sequential range residuals drifted     9.0  4.258799e-08  1.000000e-06
+sequential pose drifted                1.0  0.000000e+00  1.000000e-07
+opposite walls                         2.0  0.000000e+00  1.000000e-06
+axial rotation                      2190.0  5.000004e-09  1.000000e-06
+moving frame 15                     8704.0  4.990795e-09  1.000000e-06
+moving frame 21                     1152.0  4.959986e-09  1.000000e-06
+Re-extracted phases differing by >0.1 mrad 162 unique-count deltas by gap hidden  speed_m_s  guard_mm
+3       0.65       4           1
+4       0.35       4          -1
+Name: unique, dtype: int64
+                              max_delta         limit        n
+elapsed s                  4.000000e-11  1.000000e-07   1664.0
+nearest reference s        0.000000e+00  1.000000e-07   1664.0
+registered path mm         5.000231e-10  1.000000e-06   4992.0
+nearest mm                 1.396927e-10  1.000000e-06   1664.0
+paired mm                  1.379110e-10  1.000000e-06   1664.0
+reversed mm                5.905463e-10  1.000000e-06   1664.0
+archive phases             4.973799e-14  1.000000e-12   8175.0
+phase alternatives         0.000000e+00  0.000000e+00    420.0
+return                     0.000000e+00  0.000000e+00   1680.0
+return-trials              0.000000e+00  0.000000e+00  13440.0
+time to five               0.000000e+00  0.000000e+00  28800.0
+transfer counts            0.000000e+00  0.000000e+00    384.0
+transfer cut               0.000000e+00  1.000000e-09     48.0
+session dynamics           0.000000e+00  0.000000e+00   1700.0
+session schedule           0.000000e+00  0.000000e+00   1700.0
+paper trajectory           1.000046e-09  2.000000e-09   5004.0
+bearing and concentration  0.000000e+00  1.000000e-10   4448.0
+planar solver m            4.882064e-05  1.000000e-04   4448.0
+passive slots              1.972000e-08  1.000000e-07  39489.0
+trigger counts             0.000000e+00  0.000000e+00    144.0
+Traceback (most recent call last):
+  File "vault/lab/tools/validate.py", line 124, in <module>
+    if __name__=='__main__':validate()
+                            ~~~~~~~~^^
+  File "vault/lab/tools/validate.py", line 99, in validate
+    assert '\\n\\n' not in c.source
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,701 @@
+--- /dev/null
++++ b/docs/camera-model.json
+@@ -0,0 +1,481 @@
++{
++  "reference": {
++    "K": [
++      [
++        1370.0,
++        0.0,
++        962.0
++      ],
++      [
++        0.0,
++        1376.0,
++        594.0
++      ],
++      [
++        0.0,
++        0.0,
++        1.0
++      ]
++    ],
++    "D": [
++      -0.174,
++      0.045,
++      0.0008,
++      -0.00055,
++      0.0
++    ],
++    "centres_m": [
++      [
++        0.6,
++        0.6,
++        2.75
++      ],
++      [
++        9.4,
++        0.6,
++        2.75
++      ],
++      [
++        9.4,
++        9.4,
++        2.75
++      ],
++      [
++        0.6,
++        9.4,
++        2.75
++      ],
++      [
++        0.6,
++        0.6,
++        0.65
++      ],
++      [
++        9.4,
++        0.6,
++        0.65
++      ],
++      [
++        9.4,
++        9.4,
++        0.65
++      ],
++      [
++        0.6,
++        9.4,
++        0.65
++      ],
++      [
++        5.0,
++        5.0,
++        2.9
++      ]
++    ],
++    "world_to_camera": [
++      [
++        [
++          0.7071067811865476,
++          -0.7071067811865476,
++          0.0
++        ],
++        [
++          -0.13926334015901232,
++          -0.13926334015901232,
++          -0.9804139147194467
++        ],
++        [
++          0.6932573274677702,
++          0.6932573274677702,
++          -0.1969481043942529
++        ]
++      ],
++      [
++        [
++          0.7071067811865476,
++          0.7071067811865476,
++          -0.0
++        ],
++        [
++          0.13926334015901232,
++          -0.13926334015901232,
++          -0.9804139147194467
++        ],
++        [
++          -0.6932573274677702,
++          0.6932573274677702,
++          -0.1969481043942529
++        ]
++      ],
++      [
++        [
++          -0.7071067811865476,
++          0.7071067811865476,
++          0.0
++        ],
++        [
++          0.13926334015901232,
++          0.13926334015901232,
++          -0.9804139147194467
++        ],
++        [
++          -0.6932573274677702,
++          -0.6932573274677702,
++          -0.1969481043942529
++        ]
++      ],
++      [
++        [
++          -0.7071067811865476,
++          -0.7071067811865476,
++          0.0
++        ],
++        [
++          -0.13926334015901232,
++          0.13926334015901232,
++          -0.9804139147194467
++        ],
++        [
++          0.6932573274677702,
++          -0.6932573274677702,
++          -0.1969481043942529
++        ]
++      ],
++      [
++        [
++          0.7071067811865476,
++          -0.7071067811865476,
++          0.0
++        ],
++        [
++          0.09570215357767137,
++          0.09570215357767137,
++          -0.990798766451186
++        ],
++        [
++          0.7006005265488999,
++          0.7006005265488999,
++          0.13534328353785566
++        ]
++      ],
++      [
++        [
++          0.7071067811865476,
++          0.7071067811865476,
++          -0.0
++        ],
++        [
++          -0.09570215357767137,
++          0.09570215357767137,
++          -0.990798766451186
++        ],
++        [
++          -0.7006005265488999,
++          0.7006005265488999,
++          0.13534328353785566
++        ]
++      ],
++      [
++        [
++          -0.7071067811865476,
++          0.7071067811865476,
++          0.0
++        ],
++        [
++          -0.09570215357767137,
++          -0.09570215357767137,
++          -0.990798766451186
++        ],
++        [
++          -0.7006005265488999,
++          -0.7006005265488999,
++          0.13534328353785566
++        ]
++      ],
++      [
++        [
++          -0.7071067811865476,
++          -0.7071067811865476,
++          0.0
++        ],
++        [
++          0.09570215357767137,
++          -0.09570215357767137,
++          -0.990798766451186
++        ],
++        [
++          0.7006005265488999,
++          -0.7006005265488999,
++          0.13534328353785566
++        ]
++      ],
++      [
++        [
++          1.0,
++          -0.0,
++          0.0
++        ],
++        [
++          0.0,
++          -1.0,
++          -0.0
++        ],
++        [
++          0.0,
++          0.0,
++          -1.0
++        ]
++      ]
++    ]
++  },
++  "survey": {
++    "K": [
++      [
++        1370.6309121919526,
++        0.0,
++        962.9444192384824
++      ],
++      [
++        0.0,
++        1376.5469689484823,
++        593.4468100875274
++      ],
++      [
++        0.0,
++        0.0,
++        1.0
++      ]
++    ],
++    "D": [
++      -0.17390003827480985,
++      0.04444542541415494,
++      0.0007304499346929429,
++      -0.000718579483637388,
++      0.0
++    ],
++    "centres_m": [
++      [
++        0.5986363580404864,
++        0.599296539734572,
++        2.7506610429202514
++      ],
++      [
++        9.401510114308504,
++        0.598397850318368,
++        2.750803054374507
++      ],
++      [
++        9.401214503251198,
++        9.401406811929165,
++        2.7505344723940346
++      ],
++      [
++        0.598627222150693,
++        9.401364353036293,
++        2.7507775907308765
++      ],
++      [
++        0.5988451952509993,
++        0.5983724926159227,
++        0.6498167315755872
++      ],
++      [
++        9.401087534596652,
++        0.5987180376089816,
++        0.6499180675443204
++      ],
++      [
++        9.401404576388906,
++        9.401472875616594,
++        0.6500127569550809
++      ],
++      [
++        0.5981788238546093,
++        9.401287931935755,
++        0.649701405974774
++      ],
++      [
++        5.000046532903998,
++        5.000052493469366,
++        2.900616767068261
++      ]
++    ],
++    "world_to_camera": [
++      [
++        [
++          0.7066641162654959,
++          -0.7075491372379161,
++          0.00021254784498736523
++        ],
++        [
++          -0.13894608641206913,
++          -0.13906682736905696,
++          -0.9804868191853855
++        ],
++        [
++          0.6937721613422346,
++          0.6928453188983712,
++          -0.19658472022804538
++        ]
++      ],
++      [
++        [
++          0.707541876104091,
++          0.7066714028855448,
++          0.00014799621213906766
++        ],
++        [
++          0.13902903941646338,
++          -0.13899495419976016,
++          -0.9804852517534071
++        ],
++        [
++          -0.6928603176384387,
++          0.6937549502892089,
++          -0.19659259698976245
++        ]
++      ],
++      [
++        [
++          -0.7067017739610895,
++          0.7075115360874419,
++          0.0001702452285995415
++        ],
++        [
++          0.13895405576482267,
++          0.13903095082892858,
++          -0.9804907776711166
++        ],
++        [
++          -0.6937322055856683,
++          -0.6928909156676778,
++          -0.19656501702605023
++        ]
++      ],
++      [
++        [
++          -0.7075285188072679,
++          -0.7066847738991808,
++          0.00015941598741259222
++        ],
++        [
++          -0.13904468277219595,
++          0.13898951453848907,
++          -0.980483804578706
++        ],
++        [
++          0.6928708185998114,
++          -0.6937424199134851,
++          -0.19659980555791146
++        ]
++      ],
++      [
++        [
++          0.7067208903566334,
++          -0.7074924551126525,
++          -9.53530210599518e-05
++        ],
++        [
++          0.0959660020640522,
++          0.09599487380223985,
++          -0.9907449271389355
++        ],
++        [
++          0.7009537142931548,
++          0.7001709863757306,
++          0.13573680509083375
++        ]
++      ],
++      [
++        [
++          0.7075572049377756,
++          0.7066560642801213,
++          -9.250281784262127e-05
++        ],
++        [
++          -0.09597408542888863,
++          0.09596678240464242,
++          -0.9907468655519371
++        ],
++        [
++          -0.7001084035110068,
++          0.7010189608641331,
++          0.13572265780716308
++        ]
++      ],
++      [
++        [
++          -0.7066778137464542,
++          0.7075354873433815,
++          -4.133153044971749e-05
++        ],
++        [
++          -0.09599075319902284,
++          -0.09593226909517516,
++          -0.9907485932599327
++        ],
++        [
++          -0.7009937537944372,
++          -0.7001360824125655,
++          0.13571007053704398
++        ]
++      ],
++      [
++        [
++          -0.7075000727133561,
++          -0.7067132680274151,
++          -6.248685318577252e-05
++        ],
++        [
++          0.09597273828142155,
++          -0.09599198695171873,
++          -0.9907445543367004
++        ],
++        [
++          0.7001663235384588,
++          -0.700957841267984,
++          0.1357395452606438
++        ]
++      ],
++      [
++        [
++          0.9999998319978549,
++          -5.5585925142521575e-05,
++          0.0005769874061614556
++        ],
++        [
++          -5.534885587124396e-05,
++          -0.9999999140562015,
++          -0.0004108820924112766
++        ],
++        [
++          0.0005770101958341975,
++          0.0004108500877894206,
++          -0.9999997491306882
++        ]
++      ]
++    ]
++  },
++  "seed": 440719,
++  "stream": {
++    "bit_generator": "PCG64",
++    "state": {
++      "state": 45060022813445566375039976458352838473,
++      "inc": 84071978621224215357629074448038241243
++    },
++    "has_uint32": 0,
++    "uinteger": 0
++  },
++  "opencv": "5.1.0",
++  "board_rms_px": 0.16331924265241757,
++  "check_rms_px": [
++    0.2922147265648147,
++    0.3090802416952195,
++    0.2810592905948424,
++    0.27585250789857624,
++    0.30292455084517106,
++    0.29984107154143913,
++    0.3105468179054532,
++    0.3061405737839359,
++    0.362294527043768
++  ]
++}
+--- /dev/null
++++ b/docs/sight.py
+@@ -0,0 +1,214 @@
++"""Eight image observations of a moving rigid pattern. SI units except pixels, mm in outputs.
++Run from the project root. No external data or graphics hardware is required.
++"""
++from pathlib import Path
++import csv
++import json
++import numpy as np
++from scipy.spatial.transform import Rotation
++
++DOC = Path(__file__).parent
++TIP = np.array([0., .18, 0.])
++CONFIG = json.loads((DOC / 'camera-model.json').read_text())
++LAYOUTS = {
++    'N3×2': (3, 3), 'N4×2': (4, 4), 'N7×2': (7, 7),
++    'N3+N7': (3, 7), 'N4+N7': (4, 7), 'N3+N4': (3, 4),
++    'N3+N4*': (3, 4), 'N3+N4+N7+N8*': (3, 4, 7, 8),
++}
++SIGMA_PX = .18
++
++
++def norm(x):
++    return np.linalg.norm(x, axis=-1)
++
++
++def tr(x):
++    return np.swapaxes(x, -1, -2)
++
++
++def skew(x):
++    return -np.cross(x[..., None, :], np.eye(3))
++
++
++def motion():
++    """Step response of a sliding carriage and independent vertical torsion spring, both from rest."""
++    t = np.arange(601) / 100
++
++    def step(inertia, stiffness, damping, equilibrium):
++        a = damping / (2 * inertia)
++        w = np.sqrt(stiffness / inertia - a*a)
++        return equilibrium * (1 - np.exp(-a*t)*(np.cos(w*t) + a/w*np.sin(w*t)))
++
++    x = 4.35 + step(.5, 2., .025, .65)
++    yaw = step(.002398, .046, .00055, -.12)
++    p = np.column_stack((x, 5 + 0*t, 1.5 + 0*t))
++    r = Rotation.from_euler('z', yaw).as_matrix()
++    axial = np.array([9, 31, 56, 87, 18, 38, 67, 78])
++    phi = np.deg2rad([20, 149, 276, 87, 217, 345, 61, 205])
++    obj = np.column_stack((.021*np.cos(phi), -.18 + .0036*axial, .021*np.sin(phi)))
++    return t, p, r, obj, (axial < 28) | (axial > 72)
++
++
++def cameras(key, ids, shift=0.):
++    s = CONFIG[key]
++    return (np.array(s['K']), np.array(s['D']), np.array(s['world_to_camera'])[ids],
++            np.array(s['centres_m'])[ids] + [shift, 0., 0.])
++
++
++def project(p, r, obj, cams, derivative=False):
++    """Brown–Conrady projection. The last columns differentiate a right rotation increment."""
++    K, D, C, A = cams
++    fx, fy = K[0, 0], K[1, 1]
++    k1, k2, p1, p2, k3 = D
++    xyz = p[:, None] + obj @ tr(r)
++    v = np.einsum('ntji,jki->ntjk', xyz[:, :, None] - A, C)
++    x, y, z = np.moveaxis(v, -1, 0)
++    assert z.min() > 0
++    x = x/z
++    y = y/z
++    s = x*x + y*y
++    radial = 1 + s*(k1 + s*(k2 + s*k3))
++    u = fx*(x*radial + 2*p1*x*y + p2*(s + 2*x*x)) + K[0, 2]
++    v = fy*(y*radial + 2*p2*x*y + p1*(s + 2*y*y)) + K[1, 2]
++    xy = np.stack([u, v], -1)
++    if not derivative:
++        return xy
++    g = 2*(k1 + s*(2*k2 + 3*s*k3))
++    cross = x*y*g + 2*(p1*x + p2*y)
++    xx = radial + x*x*g + 2*p1*y + 6*p2*x
++    yy = radial + y*y*g + 2*p2*x + 6*p1*y
++    du = fx*np.stack([xx, cross, -xx*x - cross*y], -1)
++    dv = fy*np.stack([cross, yy, -cross*x - yy*y], -1)
++    J = (np.stack([du, dv], -2) / z[..., None, None]) @ C
++    dtheta = -r[:, None] @ skew(obj)
++    return xy, np.concatenate([J, J @ dtheta[:, :, None]], -1)
++
++
++def observe(p, r, obj):
++    lens = cameras('reference', np.arange(9))
++    ideal = project(p, r, obj, lens)
++    directed = (obj * [1, 0, 1] / .021) @ tr(r)
++    v = lens[3] - (p[:, None] + obj @ tr(r))[:, :, None]
++    visible = (v*directed[:, :, None]).sum(-1)/norm(v) > .05
++    visible &= ((ideal > 1) & (ideal < [1919, 1199])).all(-1)
++    # The compared views are at Y = 9.4 m. All segments stay north of the screen.
++    assert (p[:, None] + obj @ tr(r))[..., 1].min() > 3.435
++    rng = np.random.default_rng(CONFIG['seed'])
++    rng.bit_generator.state = CONFIG['stream']
++    first = ideal + rng.normal(0., SIGMA_PX, ideal.shape)
++    second = ideal + np.random.default_rng(706352).normal(0., SIGMA_PX, ideal.shape)
++    return first, second, visible
++
++
++def solve(y, mask, obj, cams):
++    """Each sample starts at the room centre, identity orientation and no tracking prior."""
++    n = len(y)
++    p = np.tile([5., 5., 1.5], (n, 1))
++    r = np.tile(np.eye(3), (n, 1, 1))
++    lm = np.full(n, .001)
++    frozen = np.zeros(n, bool)
++    for _ in range(45):
++        pixel, J = project(p, r, obj, cams, True)
++        J = (J*mask[..., None, None]).reshape(n, -1, 6)
++        e = ((y-pixel)*mask[..., None]).reshape(n, -1, 1)
++        a, b = tr(J)@J, tr(J)@e
++        a_lm = a + lm[:, None, None]*np.eye(6)*(a + 1e-7)
++        dx = np.linalg.solve(a_lm, b)[..., 0]
++        scale = np.maximum(norm(dx[:, :3])/.45, norm(dx[:, 3:])/.35)
++        dx /= np.maximum(scale, 1.)[:, None]
++        pn = p+dx[:, :3]
++        rn = r@Rotation.from_rotvec(dx[:, 3:]).as_matrix()
++        after = project(pn, rn, obj, cams)
++        future = (((y-after)*mask[..., None])**2).sum((1, 2, 3))
++        improve = (future <= (e**2).sum((1, 2))+1e-12) & ~frozen
++        p[improve] = pn[improve]
++        r[improve] = rn[improve]
++        frozen |= improve & (norm(dx) < 1e-7) & (lm < 1.)
++        lm = np.where(improve, lm*.25, lm*5).clip(1e-10, 1000.)
++        if frozen.all():
++            break
++    assert frozen.all(), "An unconverged solve needs explicit withholding"
++    pixel, J = project(p, r, obj, cams, True)
++    rms = np.sqrt((((y-pixel)*mask[..., None])**2).sum((1, 2, 3))/mask.sum((1, 2)))
++    J = (J*mask[..., None, None]).reshape(n, -1, 6)
++    P = np.linalg.inv(tr(J)@J)*SIGMA_PX**2
++    B = np.concatenate([np.broadcast_to(np.eye(3), r.shape), -r@skew(TIP)], axis=-1)
++    local_mm = 3000*np.sqrt(np.linalg.eigvalsh(B@P@tr(B))[:, -1])
++    return p, r, rms, local_mm
++
++
++def wall(tip, rot):
++    axis = rot[..., 1]
++    u = (10.-tip[:, 1])/axis[:, 1]
++    q = tip + u[:, None]*axis
++    assert (u > 0).all() and ((q[:, [0, 2]] >= 0) & (q[:, [0, 2]] <= [10, 3])).all()
++    return q
++
++
++def check_projection(p, r, obj, cams):
++    """Twelve central differences check all six coordinates against the pixel derivative."""
++    _, J = project(p, r, obj, cams, True)
++    for k, h in enumerate(np.eye(6)*1e-6):
++        def perturb(sign):
++            return project(p+sign*h[:3], r@Rotation.from_rotvec(sign*h[3:]).as_matrix(), obj, cams)
++        num = (perturb(1.)-perturb(-1.))/2e-6
++        np.testing.assert_allclose(J[..., k], num, atol=2e-6, rtol=0)
++
++
++def build():
++    t, p, r, obj, grip = motion()
++    tip = p+r@TIP
++    hit = wall(tip, r)
++    measured, repeat, visibility = observe(p, r, obj)
++    check_projection(p[::60], r[::60], obj, cameras('survey', np.arange(9)))
++    rows = []
++    traces = []
++    for label, nodes in LAYOUTS.items():
++        ids = np.array(nodes)-1
++        assert (cameras('reference', ids)[3][:, 1] == 9.4).all()
++        mask = visibility[:, :, ids].copy()
++        if label.endswith('*'):
++            mask &= grip[None, :, None]
++        n = mask.sum((1, 2))
++        assert np.all(n == (5 if label == 'N3+N4*' else 8))
++        y = measured[:, :, ids].copy()
++        if ids[0] == ids[1]:
++            y[:, :, 1] = repeat[:, :, ids[0]]
++        variants = []
++        for cal, key, offset in [('ideal', 'reference', 0.), ('fitted', 'survey', 0.), ('shift', 'survey', .03)]:
++            pos, rot, rms, spread = solve(y, mask, obj, cameras(key, ids, offset))
++            est = pos + rot@TIP
++            delta = (est-tip)*1000
++            d = norm(delta)
++            wall_mm = norm(wall(est, rot)-hit)*1000
++            keep = (rms < .55) & (spread <= 20)
++            q = lambda x: float(np.percentile(x, 95))
++            rows.append(dict(views=label, model=cal, n=int(n[0]), frames=len(d), rms95=q(rms),
++                             tip95=q(d), peak=d.max(), wall95=q(wall_mm), bad=int(sum(d>20)),
++                             wall50=int(sum(wall_mm <= 50)), spread95=q(spread),
++                             kept=int(sum(keep)), kept_bad=int(sum(keep & (d > 20)))))
++            # Store 10 Hz plot samples. All reported metrics use all 601 frames.
++            variants.append(np.stack([d, wall_mm, rms, spread], axis=1)[::10].round(5).tolist())
++            if key == 'survey' and not offset:
++                ref_pixel, ref_tip = rms, est
++            if offset:
++                np.testing.assert_allclose(rms, ref_pixel, atol=1e-6)
++                np.testing.assert_allclose(est, ref_tip + [.03, 0., 0.], atol=1e-5)
++        traces.append(variants)
++    with (DOC/'sight.csv').open('w', newline='') as f:
++        w = csv.DictWriter(f, fieldnames=rows[0], lineterminator='\n')
++        w.writeheader()
++        for row in rows:
++            w.writerow({k: (round(float(v), 5) if isinstance(v, (float, np.floating)) else v)
++                        for k, v in row.items()})
++    for row in rows:
++        if row['views'] == 'N3+N4':
++            print(row)
++            assert row['kept'] == 601 and row['bad'] == (601 if row['model']=='shift' else 0)
++    data = dict(rows=list(csv.DictReader((DOC/'sight.csv').read_text().splitlines())),
++                traces=traces, step_s=.1)
++    (DOC/'sight.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)+'\n')
++
++
++if __name__ == '__main__':
++    build()

@@ -1,0 +1,177 @@
+--- /dev/null
++++ b/corroborate.py
+@@ -0,0 +1,66 @@
++"""Add an independent labelled observation to the camera association decision.
++No true trajectories, object table or future capture times enter the association rule.
++"""
++from dataclasses import replace
++from collections import defaultdict,Counter
++from scipy.optimize import linear_sum_assignment
++import numpy as np
++from room import IDS,DT,identify,SYMBOL
++class Check:
++    def __init__(self,policy,missing=None,sweep_bias=None,exchange=False):
++        self.policy=policy;self.missing=missing;self.sweep_bias=sweep_bias;self.exchange=exchange
++        self.pending=defaultdict(list);self.recent={}
++        self.log=[];self.gate_speed_mps=2.;self.gate_offset_m=.060;self.max_age=6
++    def __call__(self,k,exposures,active):
++        frames=[];out=[]
++        for e in exposures:
++            if e.sensor=='camera':
++                frames.append(e);continue
++            if e.sensor=='sweep':
++                if self.missing and self.missing[0]<=k<self.missing[1]:continue
++                if self.sweep_bias:
++                    e=replace(e,value=(e.value[0]+np.asarray(self.sweep_bias),e.value[1]))
++                if self.exchange and 208<=k<341:e=replace(e,endpoint=IDS[1-IDS.index(e.endpoint)])
++                self.pending[k+2].append((e,active[e.endpoint]))
++            out.append(e)
++        for e,v in self.pending.pop(k,[]):
++            if active.get(e.endpoint)==v:self.recent[e.endpoint]=(e.tick,e.value[0],v)
++        if not frames:return out
++        # The physical order of object generation is immaterial to this solver.
++        if (k//4)%2:frames.reverse()
++        codes=[identify(e.pattern) for e in frames]
++        if self.policy=='coded':
++            for c,e in zip(codes,frames):
++                self.log.append((k,e.key,c,c,'coded',np.nan))
++            return out+frames
++        refs=[d for d in sorted(active) if d in self.recent and self.recent[d][2]==active[d] and k-self.recent[d][0]<=self.max_age]
++        if not refs:
++            for c,e in zip(codes,frames):self.log.append((k,e.key,c,None,'no_reference',np.nan))
++            return out
++        pts=np.stack([e.value[0] for e in frames])
++        pred=np.stack([self.recent[d][1] for d in refs])
++        D=np.linalg.norm(pts[:,None]-pred[None],axis=-1)
++        bound=np.array([self.gate_offset_m+self.gate_speed_mps*DT*(k-self.recent[d][0]) for d in refs])
++        good=D<=bound[None,:,None]
++        # Each draw is solved separately. Only the estimator is batched, after verifying agreement.
++        routes=[];reasons=[]
++        for j in range(pts.shape[1]):
++            ok=good[:,:,j]
++            take=[None]*len(frames);labels=['no_unique_match']*len(frames)
++            row,col=linear_sum_assignment(np.where(ok,D[:,:,j],1e3))
++            for i,h in zip(row,col):
++                if not ok[i,h] or sum(ok[i])!=1 or sum(ok[:,h])!=1:continue
++                dest=refs[h];c=codes[i]
++                if self.policy=='confirm' and (c!=dest or codes.count(c)!=1):
++                    labels[i]='conflict';continue
++                if self.policy=='repair' and c and c!=dest:
++                    labels[i]='conflict';continue
++                if self.policy=='repair' and c and codes.count(c)!=1:
++                    labels[i]='duplicate';continue
++                take[i]=dest;labels[i]='corroborated' if dest==c else 'matched'
++            routes.append(tuple(take));reasons.append(tuple(labels))
++        if len(set(routes))>1 or len(set(reasons))>1:raise RuntimeError('Rerun per draw for heterogeneous assignments')
++        for i,(e,d) in enumerate(zip(frames,routes[0])):
++            self.log.append((k,e.key,codes[i],d,reasons[0][i],float(D[i].min(axis=0).max())))
++            if d is not None:out.append(replace(e,pattern=SYMBOL[d]))
++        return out
+--- /dev/null
++++ b/crossing.py
+@@ -0,0 +1,56 @@
++"""Shared-camera exposures on and between crossings. Same inputs across association policies."""
++from evaluate_pair import *
++from corroborate import Check
++from dataclasses import replace
++def conditions():
++    for s in range(4):
++        for physical in (False,True):yield f'shift-{s}-'+('hide' if physical else 'see'),s,physical,'ok','coded',{},'clear'
++    for code in ('ok','erased','swap'):
++        for policy in ('coded','confirm','repair','assign'):
++            yield code+'-'+policy,2,True,code,policy,{},'clear'
++    for state,flags in [('sweep_gap',dict(missing=(200,360))),('local_error',dict(sweep_bias=(.12,.00,.00)))]:
++        for policy in ('coded','confirm'):yield state+'-'+policy,2,True,'ok',policy,flags,'clear'
++    for policy in ('coded','confirm','repair','assign'):
++        yield 'shared_loss-'+policy,2,True,'ok',policy,{},'mixed'
++    # Deliberately break the premise that the reference binds physical identity independently.
++    yield 'both_swapped',2,True,'swap','confirm',dict(exchange=True),'clear'
++def main(dest,n=32):
++    work=list(conditions())
++    dump(dest/'assumptions.json',dict(started=datetime.datetime.now(datetime.timezone.utc).isoformat(),draws=n,root=ROOT_NOISE,
++         rows=['case','phase shift (ticks)','overlap masks','code','policy','sweep change','visibility'],conditions=work,
++         scope='All labels simulated. Associate each camera centre with a bound sweep pose only after its 20 ms delivery. Gate at 60 mm + 2 m/s times capture span. Reject nonunique matches.'))
++    src=dest/'source';src.mkdir()
++    for p in [*Path(__file__).parent.glob('*.py'),ROOT/'src/common.py',ROOT/'src/sqrt_filter.py']:
++        shutil.copy(p,src/p.name)
++    start=time.monotonic();g={};data={};seen={};scores=[];joint=[];rec=[];sums=[];audit=[]
++    for index,(case,s,physical,code,policy,flags,mask) in enumerate(work,1):
++        for d in IDS:data[d],g[d]=samples(d,n=n,shift=s)
++        overlap=merged(g[A],g[B])
++        sampled=np.flatnonzero(overlap&(np.arange(T)%4==2))
++        # A one-draw control in DP-001 was between exposures. A shift of two ticks must hit each crossing.
++        if s==0:assert len(sampled)==0
++        if s==2:assert np.array_equal(sampled,[22,262,502,742])
++        if s not in seen:
++            seen[s]=sampled.tolist()
++            np.savez_compressed(dest/f'cross-{s}.npz',merged=overlap,**{d:projection(g[d]) for d in IDS})
++        cfg=Experiment(case,budget='common',mask=mask,codes=code,physical_overlap=physical)
++        check=Check(policy,**flags)
++        selected=case in ('shift-2-hide','swap-coded','swap-confirm','erased-repair','both_swapped','shared_loss-confirm')
++        z=simulate(cfg,IDS,data,g,export=selected,frontend=check)
++        if selected:store_run(dest/case,z,cfg,IDS)
++        a,b,c=metrics(cfg,IDS,z,g);scores.extend(a);joint.extend(c);rec.extend(b)
++        choices=Counter(l[4] for l in check.log)
++        for d in IDS:
++            sums.append(dict(plan=case,device_id=d,covered_frames=len(sampled),digest=digest(z,d),**z['summary'][d],**choices))
++            if case not in ('swap-coded','both_swapped'):assert not z['summary'][d]['wrong_input']
++        audit.extend([(case,*l) for l in check.log])
++        print(index,len(work),case,round(time.monotonic()-start,2),len(sampled),dict(choices),flush=True)
++    for name,rows in [('per-draw',scores),('streams',sums),('joint',joint),('recovery',rec)]:
++        pd.DataFrame(rows).to_csv(dest/(name+'.csv'),index=False,float_format='%.12g')
++    pd.DataFrame(audit,columns='plan tick observation decoded chosen decision worst_nearest_m'.split()).to_csv(dest/'association.csv',index=False)
++    dump(dest/'manifest.json',{str(p.relative_to(dest)):sha(p) for p in sorted(dest.rglob('*')) if p.is_file()})
++    print('Sealed',dest.name,sha(dest/'manifest.json'))
++if __name__=='__main__':
++    key=sys.argv[1];assert re.fullmatch('DC-[a-zA-Z0-9-]+',key)
++    dest=ROOT/'runs'/key;dest.mkdir(exist_ok=False,parents=True)
++    main(dest)
+--- a/paired.py
++++ b/paired.py
+@@ -12,7 +12,7 @@
+ from wire import Sink,make,encode,decode
+ import sqrt_filter as sf
+ 
+-def simulate(cfg,enabled,data,g,measured=None,export=False):
++def simulate(cfg,enabled,data,g,measured=None,export=False,frontend=None):
+     # State arrays have shape [request, noise draw, ...].
+     n=data[A]['imu'].shape[1]
+     if cfg.optics=='order':assert n==1,'A noisy ordering decision can differ by draw'
+@@ -37,7 +37,9 @@
+         counts.update(consumed)
+         for e,source in frames:truth_by_id[e.key]=source
+         # The dispatcher receives neither the source label table nor simulator world geometry.
+-        scheduled,drops,decisions=disp.receive(k,{d:data[d]['imu'][k] for d in live},[e for e,_ in frames])
++        exposures=[e for e,_ in frames]
++        if frontend is not None:exposures=frontend(k,exposures,dict(live))
++        scheduled,drops,decisions=disp.receive(k,{d:data[d]['imu'][k] for d in live},exposures)
+         for key,reason in drops:counts[truth_by_id[key],reason]+=1
+         if export:
+             for at,obs in scheduled:
+--- a/room.py
++++ b/room.py
+@@ -20,11 +20,11 @@
+  'second':{B:[(0,T)],A:[(102,387),(389,621),(682,T)]},
+  'alternate':{A:[(113,361),(420,620),(755,T)],B:[(0,235),(303,564),(755,T)]},
+  'joint':{A:[(0,102),(105,357),(462,733)],B:[(0,102),(105,357),(462,733)]}}
+-def truth(device):
++def truth(device,shift=0):
+     """Piecewise constant specific force on the previous orientation. The two projections cross, the bodies do not."""
+     sign=1 if device==A else -1
+     t=np.arange(T+4)*DT
+-    phase=np.pi*(t-2.6)/2.4
++    phase=np.pi*(t-2.6-DT*shift)/2.4
+     v=np.column_stack((sign*1.25*np.pi/2.4*np.cos(phase),.19*np.cos(1.4*t),
+                        sign*.10*np.pi/2.4*np.cos(phase)+.05*np.cos(2.3*t)))
+     p=np.zeros_like(v)
+@@ -38,8 +38,8 @@
+     wall=hit(tip,axis)
+     assert np.isfinite(wall).all()
+     return dict(p=p,v=v,r=r,force=f,omega=w,tip=tip,axis=axis,wall=wall)
+-def samples(device,n=32):
+-    g=truth(device)
++def samples(device,n=32,shift=0):
++    g=truth(device,shift)
+     t=np.arange(T)
+     # The same physical IMU keeps its bias evolution while the host [local] blind or a device is away.
+     rng=np.random.SeedSequence(ROOT_NOISE[device]).spawn(n)

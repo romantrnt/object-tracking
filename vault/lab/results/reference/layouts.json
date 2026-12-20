@@ -1,0 +1,193 @@
+{
+  "pattern": [
+    [
+      9,
+      20
+    ],
+    [
+      31,
+      149
+    ],
+    [
+      56,
+      276
+    ],
+    [
+      87,
+      87
+    ],
+    [
+      18,
+      217
+    ],
+    [
+      38,
+      345
+    ],
+    [
+      67,
+      61
+    ],
+    [
+      78,
+      205
+    ]
+  ],
+  "grips": [
+    {
+      "count": 4,
+      "center": 20,
+      "span": 36,
+      "lo": 2,
+      "hi": 38,
+      "free": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "remaining": 2
+    },
+    {
+      "count": 4,
+      "center": 50,
+      "span": 36,
+      "lo": 32,
+      "hi": 68,
+      "free": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "remaining": 3
+    },
+    {
+      "count": 4,
+      "center": 80,
+      "span": 36,
+      "lo": 62,
+      "hi": 98,
+      "free": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "remaining": 3
+    },
+    {
+      "count": 8,
+      "center": 20,
+      "span": 36,
+      "lo": 2,
+      "hi": 38,
+      "free": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "remaining": 4
+    },
+    {
+      "count": 8,
+      "center": 50,
+      "span": 36,
+      "lo": 32,
+      "hi": 68,
+      "free": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "remaining": 5
+    },
+    {
+      "count": 8,
+      "center": 80,
+      "span": 36,
+      "lo": 62,
+      "hi": 98,
+      "free": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "remaining": 5
+    }
+  ],
+  "slices": [
+    {
+      "counts": [
+        [
+          0,
+          1031,
+          545
+        ],
+        [
+          0,
+          0,
+          558,
+          946,
+          72
+        ]
+      ],
+      "z": 0.65,
+      "screenY": 3.4,
+      "exterior": 1576
+    },
+    {
+      "counts": [
+        [
+          0,
+          1031,
+          545
+        ],
+        [
+          0,
+          0,
+          558,
+          946,
+          72
+        ]
+      ],
+      "z": 1.5,
+      "screenY": 3.4,
+      "exterior": 1576
+    },
+    {
+      "counts": [
+        [
+          0,
+          0,
+          1600
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1600
+        ]
+      ],
+      "z": 2.5,
+      "screenY": 3.4,
+      "exterior": 1600
+    }
+  ]
+}

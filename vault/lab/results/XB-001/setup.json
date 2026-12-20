@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "XR-001": "1a91b2183348a8c59e6401327a2889d43105417c600f0e960a121f0c2358b566",
+    "XS-003": "6eeb1c17acb13785a3e394c0f5af99f164c0804c3a514253ad08fec0fba38f85"
+  },
+  "phase": 17,
+  "probe": false,
+  "cv": "5.1.0",
+  "cpu": "x86_64",
+  "logical_processors": 8,
+  "workers": 2,
+  "python": "3.13.16",
+  "order": "Serial first on even pair index, alternating. Detector for each lens. OpenCV internal parallelism off. All data preloaded per exposure, no dropped timer samples.",
+  "measured": "Monotonic host timer before dispatch to after stereo pose solutions. Serial = single caller. Parallel = one task per eye and both pose solves in caller. Same frames, warm cache effects possible. Excludes image synthesis, checksum, audits, transfer, filter, display.",
+  "run_utc": "2026-12-20T14:19:08.467787+00:00"
+}

@@ -1,0 +1,22 @@
+--- a/open.sh
++++ b/open.sh
+@@ -20,8 +20,8 @@
+ case "$key" in
+   help|--help)
+     echo 'Usage: bash open.sh [--show] <target>'
+-    echo 'Reading       vault  journal  research  map  simulator  results'
+-    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-35'
++    echo 'Reading       vault  journal  research  map  simulator  published  results'
++    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-37'
+     echo 'MuJoCo        pivot  rail  cradle  balance'
+     echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins  flight  block  order  passive'
+     echo 'Integrity     verify'
+@@ -43,6 +43,8 @@
+     SITE="$(cat "$LAB/verify/reproduction-path.txt")/dist/index.html"
+     test -s "$SITE"
+     launch /usr/bin/xdg-open "file://$SITE?lang=en&moment=radio#fusion" ;;
++  published)
++    launch /usr/bin/xdg-open "https://romantrnt.github.io/object-tracking/?lang=en#reentry" ;;
+   results) test -d "$OUT"; launch /usr/bin/xdg-open "$OUT" ;;
+   jupyter|jupyter-[0-9][0-9])
+     book=00

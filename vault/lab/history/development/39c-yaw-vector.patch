@@ -1,0 +1,11 @@
+--- a/docs/sight.py
++++ b/docs/sight.py
+@@ -42,7 +42,7 @@
+     x = 4.35 + step(.5, 2., .025, .65)
+     yaw = step(.002398, .046, .00055, -.12)
+     p = np.column_stack((x, 5 + 0*t, 1.5 + 0*t))
+-    r = Rotation.from_euler('z', yaw).as_matrix()
++    r = Rotation.from_euler('z', yaw[:, None]).as_matrix()
+     axial = np.array([9, 31, 56, 87, 18, 38, 67, 78])
+     phi = np.deg2rad([20, 149, 276, 87, 217, 345, 61, 205])
+     obj = np.column_stack((.021*np.cos(phi), -.18 + .0036*axial, .021*np.sin(phi)))

@@ -1,0 +1,18 @@
+en-1320 ok []
+ru-1280 ok []
+zh-390 ok []
+ru-360 ok []
+en-320 ok []
+zh-1400 ok []
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+15 !== 0
+
+    at test (vault/lab/tools/site.cjs:110:10) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 15,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

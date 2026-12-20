@@ -1,0 +1,12 @@
+{
+  "origin": "Relative seconds to first recording by packet clock. Different recordings, no verified common epoch error bound.",
+  "delta_s": {
+    "nw": 33277.12845015526,
+    "sw": 33495.786856651306,
+    "still": 34413.54928135872,
+    "circle": 34529.83212018013,
+    "walk": 33819.263150691986,
+    "empty": 0.0,
+    "robot": 35100.27731847763
+  }
+}

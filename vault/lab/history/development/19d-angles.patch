@@ -1,0 +1,13 @@
+--- a/src/rig_view.py
++++ b/src/rig_view.py
+@@ -17,8 +17,8 @@
+     f=d.iloc[::20]
+     cen=vecs(f,'centre_m');tip=vecs(f,'tip_m');tag=vecs(f,'tag_m')
+     R=Rotation.from_quat(f[['attitude_wxyz_'+x for x in 'xyzw']].to_numpy()).as_matrix()
+-    A=Rotation.from_euler('Z',f.yaw_rad).as_matrix()
+-    B=A@Rotation.from_euler('X',f.pitch_rad).as_matrix()
++    A=Rotation.from_rotvec(f.yaw_rad.to_numpy()[:,None]*[0.,0.,1.]).as_matrix()
++    B=A@Rotation.from_rotvec(f.pitch_rad.to_numpy()[:,None]*[1.,0.,0.]).as_matrix()
+     def circle(i,j,r):
+         v=np.zeros((65,3));z=np.linspace(0,2*np.pi,65)
+         v[:,i]=r*np.cos(z);v[:,j]=r*np.sin(z)

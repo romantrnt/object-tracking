@@ -1,0 +1,13 @@
+--- a/compare.py
++++ b/compare.py
+@@ -40,7 +40,9 @@
+         counts=d.groupby(['camera','tick']).size().to_dict()
+         j['count']=[counts.get(pair,0) for pair in zip(j.camera,j.tick)]
+         bundle.append(j)
+-        d['method']=method;observations.append(d[['camera','tick','code','method',*corners]])
++        d['method']=method
++        # Retain all requested times even when a quality condition rejects every candidate.
++        if not d.empty:observations.append(d[['camera','tick','code','method',*corners]])
+     params=dict(scale=spec['scale'],side_mm=spec['side_mm'],shutter_ms=spec['shutter_ms'],family=spec['family'])
+     out.mkdir(parents=True,exist_ok=False)
+     with TemporaryDirectory(dir=out) as td:

@@ -1,0 +1,519 @@
+--- a/docs/check_publication.py
++++ b/docs/check_publication.py
+@@ -25,12 +25,13 @@
+             self.pages.add(int(info['data-page']))
+ 
+ 
++last = 56 + len(Path('docs/boundaries.txt').read_text().strip().split('\n\n'))
+ site = Publication()
+ html = Path('dist/index.html').read_text()
+ site.feed(html)
+ assert not re.search(r'@@[A-Z]+@@', html)
+ assert all(n == 1 for n in site.ids.values()), site.ids.most_common(5)
+-assert set(range(37, 57)) <= site.pages
++assert set(range(37, last+1)) <= site.pages
+ 
+ 
+ def check(url, base, lang=None):
+@@ -50,8 +51,10 @@
+         target = u.path
+     if target:
+         assert (base / target).exists(), (url, base)
++    if target and target.endswith('.md') and Path(target).stem.startswith('bounds') and u.fragment:
++        assert f'id="{u.fragment}"' in (base/target).read_text(), url
+     if u.fragment.startswith('page='):
+-        assert 1 <= int(u.fragment[5:]) <= 56, url
++        assert 1 <= int(u.fragment[5:]) <= last, url
+     elif u.fragment and not target and base == Path('dist'):
+         assert u.fragment in site.ids, url
+ 
+@@ -63,9 +66,9 @@
+         check(href, md.parent)
+ for lang in ('en', 'ru', 'zh'):
+     with fitz.open(f'dist/Object-Tracking-{lang.upper()}.pdf') as doc:
+-        assert len(doc) == 56
+-        assert [x[2] for x in doc.get_toc()] == list(range(1, 57))
+-        assert set(range(1, 57)) >= site.pages
++        assert len(doc) == last
++        assert [x[2] for x in doc.get_toc()] == list(range(1, last+1))
++        assert set(range(1, last+1)) >= site.pages
+         assert len(doc[0].get_links()) >= 4
+         for page in doc:
+             for item in page.get_links():
+--- a/docs/gallery.py
++++ b/docs/gallery.py
+@@ -1,11 +1,12 @@
+ """Render only our own technical figures. All coordinates are PDF points."""
+ import fitz
+ from pathlib import Path
++last = 56 + len(Path('docs/boundaries.txt').read_text().strip().split('\n\n'))
+ p=Path('docs/figures')
+ p.mkdir(exist_ok=True)
+ for code in ('RU','ZH','EN'):
+     d=fitz.open(f"dist/Object-Tracking-{code}.pdf")
+-    assert len(d)==56 and len(d.get_toc())==56
++    assert len(d)==last and len(d.get_toc())==last
+     for page in d:
+         assert not any(ch in page.get_text() for ch in ("\x00","�"))
+         assert all(0<=x[0]<x[2]<=596 and 0<=x[1]<x[3]<=842 for x in page.get_text('words'))
+@@ -19,3 +20,18 @@
+     d=fitz.open(f'dist/Object-Tracking-{code}.pdf')
+     for n,name,a,b in [(49,'mass',174,456),(50,'gyro',178,463),(52,'integral',165,471),(53,'queue',175,473),(54,'capture',175,458),(55,'latency',175,458),(56,'combined',160,455),(38,'phase-study',170,330),(40,'survey',170,369),(42,'four-rays',170,350),(43,'bias',170,365),(45,'range-test',171,340),(46,'consistency',171,326),(34,'body',166,408),(35,'grip',166,385),(36,'stations',168,431),(31,'packets',165,382),(32,'radio-effect',165,373),(29,'recovery',166,379),(5,'room',159,449),(7,'optics',174,360)]:
+         d[n-1].get_pixmap(matrix=fitz.Matrix(2.3,2.3),clip=fitz.Rect(40,a,556,b)).save(p/(name+'-'+code+'.png'))
++
++# Use exactly the same crops on the three language editions.
++plates = [(57,'opposite'),(59,'eight-points'),(60,'stationary'),(62,'dependence'),
++          (63,'reject'),(65,'schedules'),(66,'withheld'),(67,'reference'),(68,'one-block'),(69,'two-gyros')]
++for code in ('EN','RU','ZH'):
++    with fitz.open(f'dist/Object-Tracking-{code}.pdf') as d:
++        for n, name in plates:
++            region=fitz.Rect(40,174,556,441)
++            suffix='' if code=='EN' else '-'+code
++            words=d[n-1].get_text(clip=region)
++            if code=='EN':
++                assert not re.search('[А-Яа-яЁё一-鿿]',words)
++            else:
++                assert re.search('[А-Яа-яЁё]' if code=='RU' else '[一-鿿]',words),(name,code)
++            d[n-1].get_pixmap(matrix=fitz.Matrix(2.3,2.3),clip=region).save(p/(name+suffix+'.png'))
+--- /dev/null
++++ b/docs/proof_plates.py
+@@ -0,0 +1,406 @@
++"""Vector figures 57–69. Executed inside report.py with the same layout and type."""
++import csv
++import evidence as proof
++from pathlib import Path as File
++from math import atan, pi, radians, tan, cos, sin, log10
++
++dataQ = json.loads(proof.evidence_data())
++factsQ = dataQ['boundaries']
++unitQ = A('mm', 'мм', '毫米')
++secQ = A('s', 'с', '秒')
++domQ = A('Evidence and limits', 'Измерения и ограничения', '证据与局限')
++scoreQ = A('Tip', 'Кончик', '尖端')
++wallQ = A('Wall', 'Стена', '墙面')
++axisQ = A('Direction', 'Направление', '方向')
++timingQ = A('Time after loss', 'С начала перерыва', '中断后时间')+' ('+secQ+')'
++
++
++def qtext(x, y, value, width, size=11, col=ink, face='s', align='c'):
++    size = min(size, width/max(.01, pm.stringWidth(value, font(value, face), 1)))
++    if size < 8.4:
++        raise ValueError((pg, value, size))
++    text(x, y, value, size, col, face, align)
++
++
++def startQ(index):
++    global rowsQ
++    rowsQ = [A(*s.split('|')) for s in proof.chapters[index]]
++    route[57+index] = proof.anchors[index]
++    page(*rowsQ[:2], domQ if index < 10 else A('An optional reference', 'Дополнительная привязка', '可选参考系'))
++    assert pg == 57+index
++    assert len(wrap(rowsQ[1], 12.1, 508, 's')) <= 3
++
++
++def endQ():
++    j = pg-57
++    body(469, [(rowsQ[2], rowsQ[3]), (rowsQ[4], rowsQ[5])], end=740)
++    suffix = A('', '.ru', '.zh-CN')
++    links = [(A('Method', 'Методика', '方法'), proof.root+'bounds'+suffix+'.md#'+proof.anchors[j]),
++             *proof.papers[j], (proof.files[j], proof.root+proof.files[j])]
++    # Every printed link has its own hit area, including the two source licences.
++    gap = (508-sum(pm.stringWidth(s, font(s, 's'), 10.7) for s, _ in links))/(len(links)-1)
++    assert gap > 10
++    x = 44
++    for s, url in links:
++        width = pm.stringWidth(s, font(s, 's'), 10.7)
++        text(x, 770, s, 10.7, M)
++        c.linkURL(url, (x-4, H-778, x+width+4, H-757), thickness=0)
++        x += width+gap
++
++
++def chartQ(left, right, top, bottom, maximum, ticks, xmarks, title):
++    scale = lambda x:left+(right-left)*x
++    height = lambda v:bottom-v*(bottom-top)/maximum
++    qtext((left+right)/2, top-17, title, right-left+30, 11.8, ink, 'b')
++    for v in ticks:
++        y = height(v)
++        line([(left,y), (right,y)], grey if v == 0 else dark, .6)
++        text(left-7, y+3.2, dec(v, 0 if v == int(v) else 1), 9.8, mut, 's', 'r')
++    for f, label in xmarks:
++        x = scale(f)
++        line([(x,bottom), (x,bottom+4)], grey, .65)
++        ct(x, bottom+17, label, 9.8, mut)
++    return scale, height
++
++
++def traceQ(x, y, values, color, dash=None):
++    line([(x(j/(len(values)-1)), y(v)) for j, v in enumerate(values)], color, 1.55, dash)
++
++
++def legendQ(x, y, width, val, color, dash=None):
++    line([(x,y-3.5), (x+17,y-3.5)], color, 1.75, dash)
++    qtext(x+23, y, val, width-23, 10.5, color, 's', 'l')
++
++
++def noteQ(s):
++    qtext(298, 427, s, 505, 11.1, mut)
++
++
++# 57. A pair of admissible motions, shown with deliberately expanded lateral scale.
++startQ(0)
++q = factsQ['twin']
++span = q['wall_mm']/2
++a = 153
++qtext(a, 193, A('Two rays', 'Два луча', '两条射线'), 213, 12.2, ink, 'b')
++line([(47,237), (259,237)], ink, 1.25)
++for s, color in [(-1,M), (1,Y)]:
++    x0 = a+s*span
++    ct(x0, 224, ('+' if s == 1 else '−')+dec(span)+' '+unitQ, 10.2, color)
++    line([(a,364), (x0,237)], color, 1.6)
++    dot(x0, 237, color, 3.6)
++    dot(a+s*q['tip_mm']/2, 364-127*.26*cos(radians(1))/5, color, 2.5)
++line([(a,364), (a,237)], grey, .8, [3,3])
++ct(a, 290, '5 '+A('m', 'м', '米'), 10.5, mut)
++dot(a, 364, V, 4.5, True)
++ct(a, 385, 'UWB', 11.4, V, 'b')
++xq,yq = chartQ(320,540,210,365,200,range(0,201,50),[(i/4,dec(i/2,1)) for i in range(5)],
++                A('Separation', 'Расстояние', '间距')+' ('+unitQ+')')
++trace = [v for v in csv.DictReader(File('docs/opposite.csv').read_text().splitlines())
++         if int(v['lever_mm']) == 80 and float(v['rate_dps']) == .5]
++for key, color, label in [('wall_mm', M, wallQ), ('tip_mm', Y, scoreQ)]:
++    traceQ(xq, yq, [float(v[key]) for v in trace], color)
++    text(533, yq(q[key])-7, label+'  '+dec(q[key]), 10.2, color, 's', 'r')
++ct(432, 402, A('Time', 'Время', '时间')+' ('+secQ+')', 10.8, mut)
++noteQ(A('Left, unequal axis scales. Right, both rays start with the same direction.',
++        'Слева разные масштабы осей. Справа начальное направление лучей совпадает.',
++        '左图横纵轴比例不同。右图中两条射线的初始方向相同。'))
++endQ()
++
++# 58. Exact finite-wall geometry.
++startQ(1)
++for i, (distance, stop, maximum) in enumerate([(5., 44.8, 40.), (.5, 84., 180.)]):
++    left = 77+263*i
++    title = A('Normal distance', 'До плоскости', '法向距离')+'  '+dec(distance, 1 if i else 0)+' '+A('m','м','米')
++    xq,yq = chartQ(left,left+204,213,367,maximum,[k*maximum/4 for k in range(5)],
++                   [(j/4,dec(j*stop/4,1 if not i else 0)+'°') for j in range(5)],title)
++    values = []
++    for j in range(121):
++        t = stop*j/120
++        assert distance*tan(radians(t+.2)) <= 5+1e-8
++        values.append(1000*distance*(tan(radians(t+.2))-tan(radians(t))))
++    traceQ(xq,yq,values,M)
++    tp58 = 360*sin(radians(.2)/2)
++    line([(xq(0),yq(tp58)),(xq(1),yq(tp58))],Y,1.3,[4,3])
++    for j in (0,-1):
++        x0,y0 = xq(0 if not j else 1), yq(values[j])
++        dot(x0,y0,M,2.8)
++        text(x0+6 if not j else x0-6,y0-7,dec(values[j]),10.6,M,'s','l' if not j else 'r')
++legendQ(77,409,212,wallQ+' ('+unitQ+')',M)
++legendQ(340,409,205,scoreQ+' ('+unitQ+')',Y,[4,3])
++noteQ(A('Horizontal axis, angle to the wall normal. Stop when either hit leaves the wall.',
++        'По горизонтали угол к нормали. Сравнение заканчивается при выходе за край стены.',
++        '横轴为相对墙面法线的入射角。任一落点越界即停止比较。'))
++endQ()
++
++# 59. Matched image counts and different baselines. Draw in the horizontal plane.
++startQ(2)
++for i,(label,pair) in enumerate([('N3 × 2',(3,3)),('N3 + N7',(3,7)),('N3 + N4',(3,4))]):
++    x0=129+169*i
++    ct(x0,192,label,11.8,M,'b')
++    line([(x0-53,208),(x0+53,208),(x0+53,285),(x0-53,285),(x0-53,208)],grey,.7)
++    for j in sorted(set(pair)):
++        a=(x0-47 if j==4 else x0+47,214)
++        line([a,(x0,246)],M,1.5)
++        dot(*a,M,3.2)
++        if len(set(pair))==1 or pair==(3,7):dot(*a,V,5.2,True)
++    dot(x0,246,Y,4)
++    item=dataQ['sight']['rows'][[1,10,16][i]]
++    ct(x0,306,scoreQ+'  P95   '+dec(float(item['tip95']))+' '+unitQ,11,ink)
++qh=[A('Survey','Обмер','标定'), 'RMS P95 (px)', scoreQ+' P95 ('+unitQ+')', wallQ+' P95 ('+unitQ+')',scoreQ+' > 20 '+unitQ]
++vals=[]
++for item,label in zip(dataQ['sight']['rows'][16:18],['N3 + N4','N3 + N4   X +30 '+unitQ]):
++    vals.append([label,dec(float(item['rms95']),3),dec(float(item['tip95'])),dec(float(item['wall95'])),str(item['bad'])+' / 601'])
++table(326,qh,vals,[117,88,104,104,95],25,10.2)
++noteQ(A('Plan view. N3 and N7 share X and Y but have different heights. Eight points per fit.',
++        'Вид сверху. N3 и N7 различаются по высоте при одинаковых X и Y. В расчёте восемь точек.',
++        '俯视图。N3 和 N7 的 X、Y 相同，高度不同。每次拟合使用八个点。'))
++endQ()
++
++# 60. The minimum radius as more stationary returns must fit in one ball.
++startQ(3)
++for i,d in enumerate(dataQ['returns']):
++    n=len(d['xyz'])
++    q0=77+i*263
++    xq,yq=chartQ(q0,q0+202,217,364,110,[0,20,40,60,80,100],
++      [((j-1)/(n-1),str(j)) for j in range(1,n+1) if n==10 or j==1 or not j%2],
++      [A('Stylus','Перо','笔')+'   ·   2026','Vive   ·   2017'][i])
++    minimum=[v['radius'] for v in d['bounds']]
++    traceQ(xq,yq,minimum,mut)
++    line([(xq(0),yq(20)),(xq(1),yq(20))],M,1.25,[4,3])
++    for j,v in enumerate(minimum):
++        dot(xq(j/(n-1)),yq(v),M if v<=20 else R,2.8)
++    text(q0+194,yq(minimum[-1])-8,dec(minimum[-1])+' '+unitQ,10.8,R,'s','r')
++    ct(q0+101,402,str(sum(v<=20 for v in minimum))+' / '+str(n)+'    ·    20 '+unitQ,11.6,M,'b')
++noteQ(A('Horizontal, number of returns. Vertical, smallest enclosing radius in mm. Adapted under CC BY 4.0.',
++        'Число возвратов и наименьший радиус в мм. Пересчёт открытых данных по CC BY 4.0.',
++        '横轴为恢复次数，纵轴为最小包围半径（毫米）。按 CC BY 4.0 对公开数据进行再分析。'))
++endQ()
++
++# 61. Reading a runtime pose and deciding whether to accept a measurement.
++startQ(4)
++xq=lambda t:70+456*(t-70)/80
++line([(70,266),(526,266)],mut,1)
++for t in range(70,151,10):
++    line([(xq(t),262),(xq(t),270)],mut,.8)
++    ct(xq(t),284,str(t),10,mut)
++for t,y,label,color in [
++    (79,223,A('Old capture','Старый кадр','旧采样'),R),
++    (95,316,A('Raw capture','Кадр','采集'),M),
++    (100,201,A('Receipt','Приём','接收'),mut),
++    (110,233,A('Decision','Решение','决策'),B),
++    (120,316,A('Requested time','Время запроса позы','请求的位姿时刻'),Y)]:
++    line([(xq(t),y+6 if y<266 else y-13),(xq(t),266 if y<266 else 290)],color,.9,[3,3])
++    dot(xq(t),266,color,3.7)
++    qtext(xq(t),y,label+'   '+str(t)+' '+ms,142,10.7,color)
++for j,case in enumerate(['future_display','qualified','late']):
++    item=next(v for v in factsQ['policy'] if v['decision_ms']==110 and v['case']==case)
++    lab=[A('Predicted','Прогноз','预测'),A('Qualified','Проверен','已核验'),A('Expired','Устарел','过时')][j]
++    x0=129+169*j
++    age=item['optical_age_ms']
++    ct(x0,354,lab,11.6,ink,'b')
++    ct(x0,377,(A('Unknown age','Возраст неизвестен','时龄未知') if age is None else str(age)+' '+ms),11,mut)
++    if item['independent_update']:
++        qtext(x0,398,A('Eligible','Допустима поправка','可用于更新'),156,11.5,B)
++    else:
++        qtext(x0,398,A('Hold','Пропустить','暂缓'),156,11.5,R)
++noteQ(A('Three examples on one clock. The two raw captures are alternatives. Age limit 30 ms.',
++        'Три примера на одной шкале. Кадры показаны как варианты. Допустимый возраст 30 мс.',
++        '三个示例共用一个时钟。两次采集为不同情形。时龄上限为 30 毫秒。'))
++endQ()
++
++# 62. One correlated series with and without a systematic shift.
++startQ(5)
++for j,case in enumerate(['shared','offset']):
++    left=62+j*261
++    vals=[v for v in factsQ['dependence'] if v['case']==case and v['n']==60]
++    ct(left+106,194,A('Shared noise','Общий шум','共享噪声')+('    X + 30 '+unitQ if j else ''),11.6,ink,'b')
++    for f in [0,.5,.95]:
++        line([(left+202*f,213),(left+202*f,383)],grey if f==.95 else dark,.65, [3,3] if f==.95 else [])
++        ct(left+202*f,398,str(round(f*100))+'%',9.8,mut)
++    for i,v in enumerate(vals):
++        col=[M,Y,B][i]
++        y=234+59*i
++        text(left,y,[A('Independent','Независимо','假设独立'),'CI',A('Joint','Совместно','联合')][i],10.6,col)
++        text(left+206,y,dec(v['empirical']*100)+'%',11,col,'s','r')
++        box(left,y+9,202,10,panel)
++        box(left,y+9,202*v['empirical'],10,col)
++        dot(left+202*v['analytic'],y+14,ink,2.55)
++noteQ(A('Fraction inside the nominal 95% region. Bars show draws, dots show exact probabilities.',
++        'Доля внутри расчётной 95%-й области. Полосы показывают опыт, точки — точную вероятность.',
++        '标称 95% 区域内的比例。条形为模拟结果，圆点为精确概率。'))
++endQ()
++
++# 63. Normalized innovation at each step. The initial mean changes, packets are fixed.
++startQ(6)
++for j,prior in enumerate([0,420]):
++    d=next(v for v in factsQ['gates'] if v['gate']==3 and v['prior']==prior)
++    left=71+263*j
++    qtext(left+102,194,A('Initial error','Начальная ошибка','初始误差')+'   '+str(prior)+' '+unitQ,226,12,ink,'b')
++    fac=lambda v:291-v*13
++    box(left,fac(3),208,78,'#edf5ec')
++    for z in (0,3,-3):
++        line([(left,fac(z)),(left+208,fac(z))],grey if not z else B,.75,[] if not z else [3,3])
++        text(left-6,fac(z)+3,str(z),9.8,mut,'s','r')
++    for k,(z,keep,bad,_) in enumerate(d['nodes']):
++        xp=left+11+k*23
++        color=R if bad else V
++        line([(xp,fac(0)),(xp,fac(z))],color,1.55)
++        dot(xp,fac(z),color,3.3,not keep)
++        ct(xp,386,'N'+str(k+1),9.7,mut)
++    qtext(left+103,408,A('Final X error','Итог по X','最终 X 误差')+'   '+dec(d['after_mm'])+' '+unitQ,226,11,ink)
++noteQ(A('Red, lengthened paths. Violet, clean paths. Filled points pass the ±3σ check.',
++        'Красные пути удлинены, фиолетовые точны. Закрашенные точки прошли проверку ±3σ.',
++        '红色为路径延长，紫色为正常路径。实心点通过 ±3σ 检验。'))
++endQ()
++
++# 64. Non-negative individual delays generate signed differences around a loop.
++startQ(7)
++record=next(row for row in factsQ['cycles'] if row['shift_mm']==300)
++for j,(key,name) in enumerate([('delays_mm',A('Path increase','Удлинение пути','路径增量')),
++                              ('errors_mm',A('Error in differences','Ошибка разностей','距离差误差'))]):
++    left=79+260*j
++    title=name+' ('+unitQ+')'
++    qtext(left+100,194,title,239,12,ink,'b')
++    labels=range(-400 if j else 0,401,200)
++    fac=lambda z:(290-z*.177 if j else 367-z*.34)
++    for z in labels:
++        line([(left,fac(z)),(left+203,fac(z))],grey if z==0 else dark,.6)
++        text(left-6,fac(z)+3,str(z),9.2,mut,'s','r')
++    for k,z in enumerate(record[key]):
++        x0=left+12+25.5*k
++        color=V if z>=0 else R
++        line([(x0,fac(0)),(x0,fac(z))],color,1.6)
++        dot(x0,fac(z),color,3)
++        ct(x0,388,str(k+1)+'→'+str((k+1)%8+1) if j else 'N'+str(k+1),8.9,mut)
++ct(298,412,A('Apparent X shift','Мнимый сдвиг X','表观 X 偏移')+'   300 '+unitQ+'       ·       '+
++   A('Loop sum','Сумма по контуру','环路和')+'   '+dec(record['closure_mm'])+' '+unitQ,11.7,M)
++endQ()
++
++# 65. Each observation occurs once. The observation times alone have changed.
++startQ(8)
++seriesQ=dataQ['budgets']['series']
++for i,k in enumerate(['same_loss','reassign']):
++    d=seriesQ[k]
++    left=72+263*i
++    xq,yq=chartQ(left,left+207,212,329,20,[0,5,10,15,20],[(v/199,dec(v/100,2)) for v in [0,50,100,150,199]],
++                 A('Shared gap','Общий перерыв','同时中断') if i==0 else A('Redistributed','Разнесённые поправки','错开更新'))
++    traceQ(xq,yq,[v[0] for v in d['median']],M)
++    for col,channel in enumerate('AB'):
++        y=371+col*19
++        text(left-12,y+3,channel,10,mut,'s','r')
++        line([(left,y),(left+207,y)],dark,.7)
++        for index,sample in enumerate(d['schedule']):
++            if sample[1+col]:
++                line([(xq(index/199),y-4),(xq(index/199),y+4)],Y if col else B,1.3)
++noteQ(A('Median tip error in mm over 2 s. Marks show the two capture schedules.',
++        'Медиана ошибки кончика в мм за 2 с. Метки показывают моменты съёмки двух каналов.',
++        '两秒内各时刻尖端误差的中位数，单位为毫米。短线标出两个通道的采集时刻。'))
++endQ()
++
++# 66. All requests remain in the denominator.
++startQ(9)
++for j,(name,i) in enumerate([('same_loss',0),('same_loss',1),('reassign',1),('blind',1)]):
++    v=seriesQ[name]['stats'][i]
++    y=211+49*j
++    x0=218
++    title=[A('Shared, no cutoff','Общий, без порога','同时中断，无阈值'),
++           A('Shared, 80 ms','Общий, 80 мс','同时中断，80 毫秒'),
++           A('Redistributed, 80 ms','Разнесены, 80 мс','错开，80 毫秒'),
++           A('No poses, 80 ms','Нет поз, 80 мс','无位姿，80 毫秒')][j]
++    qtext(44,y+4,title,168,11.5,ink,'s','l')
++    box(x0,y-8,257,16,dark)
++    box(x0,y-8,257*v['issued']/v['requested'],16,R)
++    box(x0,y-8,257*v['tip20']/v['requested'],16,M)
++    text(551,y+4,dec(100*v['tip20']/v['requested'])+'%',11.6,M,'s','r')
++for x0,lab,col in [(52,A('Within 20 mm','В пределах 20 мм','20 毫米以内'),M),(233,A('Outside','За пределом','超差'),R),
++                   (405,A('Withheld','Пропуск','未输出'),dark)]:
++    box(x0,390,18,12,col)
++    qtext(x0+25,400,lab,120,11.2,mut,'s','l')
++noteQ(A('Successes per 12800 requested tip samples. Each missing tick costs 10 ms.',
++        'Успехи на 12 800 запросов положения кончика. Один пропуск длится 10 мс.',
++        '尖端位置请求共 12800 次。每次缺失为 10 毫秒。'))
++endQ()
++
++# 67. Optional branch. Positions are schematic, not three proposed installations.
++startQ(10)
++for i, title in enumerate([A('Room','Комната','房间'),A('Local','Блок','模块'),A('Hybrid','Оба пути','组合')]):
++    x0=49+171*i
++    ct(x0+78,195,title,12.6,ink,'b')
++    w0=(x0+15,236)
++    b0=(x0+15,354)
++    h0=(x0+108,354)
++    if i:
++        line([(x0-9,181),(x0-9,399)],dark,.55)
++        line([(b0[0]+5,b0[1]),(h0[0]-6,h0[1])],B,1.8)
++        dot(*b0,Y,4)
++        ct(b0[0],374,'B',11.4,Y,'b')
++    if i!=1:
++        line([(x0+4,236),(x0+150,236)],ink,1)
++        ct(x0+80,224,wallQ,11.6,mut)
++        line([h0,(x0+140,236)],ink,1.05)
++        dot(x0+140,236,ink,3.3,True)
++        line([w0,b0 if i else h0],M,1.5)
++        box(w0[0]-3.7,w0[1]-3.7,7.4,7.4,M)
++        text(w0[0]+(7 if i else -10),255,'W',11.3,M,'b')
++        if i:dot(*b0,Y,4)
++    else:
++        qtext(x0+78,235,A('Same observations','Те же измерения','相同观测'),151,11.3,mut)
++        pts=[]
++        for x,y in [b0,h0]:
++            pts.append((x+27,y-56))
++            arr((x+2,y-6),(x+24,y-50),grey,1)
++        line(pts,B,1.4,[3,3])
++        for j,(x,y) in enumerate(pts):
++            dot(x,y,Y if j==0 else ink,3.7,True)
++    dot(*h0,ink,4.5)
++    ct(h0[0],374,'H',11.4,ink,'b')
++    ct(x0+78,400,['T(W,H)','T(B,H)','T(W,B) T(B,H)'][i],11.7,ink)
++noteQ(A('W is the room frame, B the moving block and H the object. Top view, schematic.',
++        'W — комната, B — блок на теле, H — предмет в руке. Схема, вид сверху.',
++        'W 为房间参考系，B 为可穿戴模块，H 为手持物体。俯视示意图。'))
++endQ()
++
++# 68. Median per-trial maxima under the same correction timing.
++startQ(11)
++bridgeQ=dataQ['bridge']
++labels=[A('Room + radio','Комната и радио','房间与无线电'),
++        A('Direct pose','Прямая поза','直视位姿'),
++        A('Block pose','Поза через блок','模块位姿'),
++        A('Position only','Только позиция','仅位置'),
++        A('Attitude only','Только ориентация','仅姿态'),
++        A('Attitude with slip','Поворот крепления','姿态含安装偏差')]
++keys=['room','direct_pose','registered_pose','position_only','registered_axis','axis_slip']
++qtext(46,195,A('Observation','Наблюдение','观测'),129,11.2,ink,'b','l')
++for x,val,wid in [(273,wallQ+' ('+unitQ+')',165),(415,axisQ+' (°)',86),(507,scoreQ+' ('+unitQ+')',79)]:
++    qtext(x,195,val,wid,11.4,ink,'b')
++for j,key68 in enumerate(keys):
++    d=bridgeQ[key68]['summary']
++    y=222+j*32
++    col=[V,M,B,B,B,R][j]
++    qtext(46,y+3.8,labels[j],128,11.4,ink,'s','l')
++    right=179+2.82*d['wall_mm']
++    line([(179,y),(right,y)],col,1.5)
++    dot(right,y,col,3.2)
++    text(right+8,y+3.5,dec(d['wall_mm']),10.7,col)
++    ct(415,y+3.5,dec(d['direction_deg'],3),11.6,col)
++    ct(507,y+3.5,dec(d['tip_mm']),11.6,col)
++line([(44,205),(552,205)],grey,.55)
++line([(44,400),(552,400)],grey,.55)
++noteQ(A('Medians of the maxima over two seconds. The final row includes a 0.5° mounting error.',
++        'Медианы максимумов за две секунды. В последней строке перекос крепления 0,5°.',
++        '两秒内误差峰值的中位数。最后一行包含 0.5° 的安装偏差。'))
++endQ()
++
++# 69. Compare the same block with a tight, loose and underestimated prior.
++startQ(12)
++for i,(m,top,lab) in enumerate([(4,75,wallQ+' ('+unitQ+')'),(5,.30,A('Gyro bias','Смещение гироскопа','陀螺仪偏置')+' (°/'+secQ+')')]):
++    x0=74+261*i
++    xq,yq=chartQ(x0,x0+204,212,355,top,[0,25,50,75] if i==0 else [0,.1,.2,.3],
++                [(j/199,dec(j/100,2)) for j in [0,50,100,150,199]],lab)
++    for k,col,dash in [('room',V,None),('coast',B,None),('loose',Y,[4,3]),('optimistic',R,None)]:
++        traceQ(xq,yq,[row[m] for row in bridgeQ[k]['series']],col,dash)
++for x0,col,lab in [(47,V,A('Room','Комната','房间')),(158,B,A('Tight prior','Точная привязка','强先验')),
++                   (282,Y,A('Loose prior','Слабая привязка','弱先验')),(412,R,A('Overconfident','Завышена точность','过度自信'))]:
++    legendQ(x0,401,128 if x0!=412 else 139,lab,col,[4,3] if col==Y else None)
++noteQ(timingQ+'    ·    '+A('Pointwise medians across 64 trials','Медианы 64 прогонов в каждый момент','64 次试验各时刻的中位数'))
++endQ()
+--- a/docs/report.py
++++ b/docs/report.py
+@@ -36,6 +36,10 @@
+ def text(x,y,s,n=11,col=ink,f='s',a='l'):
+  s=str(s);f=font(s,f)
+  if lang!='RU':s=re.sub(r'(?<=\d),(?=\d)', '.',s)
++ if pg>=57:
++  glyphs=pm.getFont(f).face.charToGlyph
++  missing={ch for ch in s if not glyphs.get(ord(ch))}
++  if missing:raise ValueError((pg,f,sorted(missing)))
+  c.setFillColor(HexColor(col));c.setFont(f,n)
+  width=pm.stringWidth(s,f,n)
+  left=x-(0 if a=='l' else width if a=='r' else width/2)
+@@ -166,8 +170,10 @@
+ line([(44,292),(44,365)],M,1.4)
+ par(310,T(12),11.1,476,60,white,h=1.38)
+ text(44,414,T(13),18,white,'t')
+-for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Coordinates','Координаты','坐标'),A('Reference frames and sensor positions','Положение узлов и систем отсчёта','参考系与传感器位置'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28),(A('Recovery','Возврат','恢复'),A('Error peaks and interruption length','Пики и длительность перекрытия','误差峰值与遮挡时长'),29),(A('Sensor timing','Частоты','传感器时序'),A('Packets, corrections and prediction','Пакеты, поправки и прогноз','数据包、校正与预测'),31),(A('Geometry tests','Сравнение','几何实验'),A('Body, grip and station coverage','Корпус, хват и видимость станций','外壳、握持与基站可见性'),34),(A('Comparisons','Опыты','对照'),A('Sensor subsets, geometry, ESKF and limits','Состав системы, геометрия, ESKF и границы','传感器组合、几何、ESKF 与局限'),37),(A('Inside the IMU','Внутри IMU','惯性传感器'),A('From moving masses to the wall','От движения массы до точки на стене','从质量块到墙面'),49)]):
+- y=435+j*19.85;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-10,554,H-y+10),thickness=0)
++for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Coordinates','Координаты','坐标'),A('Reference frames and sensor positions','Положение узлов и систем отсчёта','参考系与传感器位置'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28),(A('Recovery','Возврат','恢复'),A('Error peaks and interruption length','Пики и длительность перекрытия','误差峰值与遮挡时长'),29),(A('Sensor timing','Частоты','传感器时序'),A('Packets, corrections and prediction','Пакеты, поправки и прогноз','数据包、校正与预测'),31),(A('Geometry tests','Сравнение','几何实验'),A('Body, grip and station coverage','Корпус, хват и видимость станций','外壳、握持与基站可见性'),34),(A('Comparisons','Опыты','对照'),A('Sensor subsets, geometry, ESKF and limits','Состав системы, геометрия, ESKF и границы','传感器组合、几何、ESKF 与局限'),37),(A('Inside the IMU','Внутри IMU','惯性传感器'),A('From moving masses to the wall','От движения массы до точки на стене','从质量块到墙面'),49),
++    (A('Evidence','Проверки','证据'),A('Geometry, failures and coverage','Геометрия, отказы и пропуски','几何、失效与覆盖率'),57),
++    (A('Moving reference','Подвижная опора','移动参考系'),A('What an optional block adds','Что даёт блок на теле','可穿戴模块带来的变化'),67)]):
++ y=436+j*17.65;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-8,554,H-y+9),thickness=0)
+ page(T(34),T(35))
+ box(44,180,508,186);o=(151,300)
+ for dest,col,k in [((236,327),R,'x'),((82,332),M,'y'),((151,210),B,'z')]:
+@@ -411,4 +417,6 @@
+ exec(Path('docs/appendix.py').read_text())
+ exec(Path('docs/pages.py').read_text())
+ exec(Path('docs/plates.py').read_text())
++exec(Path('docs/proof_plates.py').read_text())
++assert pg == 56 + len(proof.chapters)
+ c.save()

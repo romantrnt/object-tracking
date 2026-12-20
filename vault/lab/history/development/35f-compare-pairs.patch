@@ -1,0 +1,25 @@
+--- a/src/cluster_holdout.py
++++ b/src/cluster_holdout.py
+@@ -43,16 +43,19 @@
+     a=pd.DataFrame(result)
+     a.to_csv(out/'holdout.csv',index=False)
+     pd.concat(draws).to_csv(out/'holdout-draws.csv',index=False)
+-    # Paired confidence, first and final epoch separately. Treat each draw as the replication unit.
++    compare(out)
++    print(a.query('method=="side" or method=="hard"').round(3).to_string(index=False))
++
++def compare(out):
++    # Paired descriptors. Intervals conditional on shuffled histories need extra care.
+     c=pd.read_csv(out/'draws.csv')
+     records=[]
+     for case in ['clear','joint','shuffled']:
+-        def sample(name):return c.query('case==@case and method==@name').sort_values('draw').peak_mm.to_numpy()
++        def sample(name):return c.loc[(c['case']==case)&(c['method']==name)].sort_values('draw').peak_mm.to_numpy()
+         for name,ref in [('side','hard'),('side','soft'),('burst','hard'),('reverse','hard'),('soft','hard')]:
+             peak=sample(name);base=sample(ref)
+             wins=(peak<base).sum()
+             q=binomtest(int(wins),len(peak)).proportion_ci(.95)
+             records.append(dict(case=case,test=name,reference=ref,ties=(peak==base).sum(),win_l=q.low,win_h=q.high,**bootstrap(peak,base)))
+     pd.DataFrame(records).to_csv(out/'vs-hard.csv',index=False)
+-    print(a.query('method=="side" or method=="hard"').round(3).to_string(index=False))
+ if __name__=='__main__':run()

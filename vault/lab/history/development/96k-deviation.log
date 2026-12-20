@@ -1,0 +1,19 @@
+Direct windows, arbitrary boundaries, constant, ramp and white rate tests passed.
+AllanTools 2024.06 agreements 186 max relative 4.631850458736153e-13
+1048576 6.4
+9437184 29.9
+17825792 51.9
+26214400 77.4
+34603008 97.7
+42991616 120.8
+51380224 144.6
+59768832 180.0
+68157440 206.0
+76546048 228.0
+sensor  term  axes   clock    dt  n_tau   first   last  slope_fixed  slope_free  estimate  reported    ratio   kalibr
+ accel white paper nominal 0.005     17    0.02    1.0         -0.5   -0.474533  0.001343  0.001400 0.959431 0.002800
+ accel  bias paper nominal 0.005     12 1000.00 6000.0          0.5    0.811689  0.000086  0.000086 1.001410 0.000860
+  gyro white paper nominal 0.005     17    0.02    1.0         -0.5   -0.490142  0.000080  0.000080 1.006001 0.000160
+  gyro  bias paper nominal 0.005     12 1000.00 6000.0          0.5    0.733267  0.000002  0.000002 0.995882 0.000022
+79964381 401088.76274599996 0.0050158428383487745 0
+Sealed AV-001 6ef2ce80f64fd12124d33ab4349f271456eec487dd568840e99e2d522679970e

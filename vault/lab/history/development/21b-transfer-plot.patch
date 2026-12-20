@@ -1,0 +1,64 @@
+--- /dev/null
++++ b/src/transfer_plates.py
+@@ -0,0 +1,26 @@
++from ink import *
++from plates import csv,two,head
++import numpy as np
++def plate():
++    fig,(a,b)=two(h=4.04)
++    d=csv('transfer/preintegration')
++    for mode,color,name in [('first',BAD,'First'),('mean',IMU,'Mean'),('midpoint',UWB,'Midpoint'),('rotate',LH,'Rotated')]:
++        g=d[d.method==mode].iloc[1:]
++        a.plot(g.t_ms/1000,g.tip_mm,label=name,color=color)
++    head(a,'A.  Ideal inputs at 1 kHz')
++    a.set_yscale('log')
++    a.set(ylim=(.0001,5000),xlim=(0,6),xlabel='Time (s)',ylabel='Tip error at 100 Hz (mm)')
++    a.set_yticks([.0001,.001,.01,.1,1,10,100,1000],['0.0001','0.001','0.01','0.1','1','10','100','1,000'])
++    a.legend(loc='upper left',ncol=2,fontsize=10.5)
++    v=csv('transfer/draws').pivot(index='draw',columns='mode',values='tip_mm')
++    x=v.pixels_blackout.to_numpy()
++    y=v.pixels_ranges.to_numpy()
++    for mask,c,j in [((x<=20)&(y>20),BAD,'Pass lost'),((x>20)&(y<=20),LH,'Pass gained'),((x>20)==(y>20),IR,'Same outcome')]:
++        b.scatter(x[mask],y[mask],color=c,s=32,zorder=5,label=j)
++    b.axhline(20,color=MUTED,ls='--',lw=1);b.axvline(20,color=MUTED,ls='--',lw=1)
++    b.plot([0,70],[0,70],color=RULE,lw=1.4)
++    head(b,'B.  Optical loss with noisy inputs')
++    b.set(xlim=(0,max(100,x.max()+5)),ylim=(0,max(83,y.max()+10)),xlabel='Coast, peak tip error (mm)',ylabel='Radio, peak tip error (mm)')
++    b.legend(loc='upper right',fontsize=10.7)
++    save(fig,'rail-study')
++if __name__=='__main__':plate()
+--- /dev/null
++++ b/tools/book_transfer.py
+@@ -0,0 +1,32 @@
++from workbooks import chapter,py,md
++def chapters():
++    yield chapter(9,'Transfer','From the moving carriage to a decision',
++        'Check the integration of real MuJoCo sensor outputs and compare two release decisions on the same 32 synthetic streams.',
++        py("""
++        import pandas as pd
++        d=pd.read_csv(run/'transfer/preintegration.csv')
++        assert d.groupby('method').size().eq(601).all()
++        peaks=d.groupby('method').tip_mm.max()
++        print(peaks.round(4))
++        figure('rail-study')
++        """),
++        md('### Every pair has an identity\n\nIdentify a trial by its random draw. Use the same motion and noise, change only the availability of ranges, and inspect both the peak and the binary pass outcome.'),
++        py("""
++        pairs=pd.read_csv(run/'transfer/draws.csv').pivot(index='draw',columns='mode',values='tip_mm')
++        x,y=pairs.pixels_blackout,pairs.pixels_ranges
++        assert (y<x).sum()==20
++        print('Median paired change (mm)',round((y-x).median(),3))
++        display(pd.crosstab(x<=20,y<=20,rownames=['coast passes'],colnames=['radio passes']))
++        display(pairs.loc[(x<=20)!=(y<=20),['pixels_blackout','pixels_ranges']].round(2))
++        """),
++        md('### Fit the observation covariance offline\n\nUse the last 180 calibration poses. Express the local tangent errors in radians when forming the mixed-unit matrix. Read its factor back and reconstruct the covariance.'),
++        py("""
++        opt=np.load(run/'transfer/centroid-poses.npz')
++        a=np.column_stack([opt['fit_pos_error_m'],opt['fit_angle_error_rad']])
++        L=np.array(json.loads((run/'transfer/correlation.json').read_text())['train_factor'])
++        target=(a-a.mean(0)).T@(a-a.mean(0))/(len(a)-1)
++        np.testing.assert_allclose(L@L.T,target,atol=1e-16,rtol=0)
++        print('Position X vs local roll correlation',np.corrcoef(a.T)[0,4])
++        display(pd.read_csv(run/'transfer/weights.csv')[['mode','weight','median_peak_mm','pass_count','mean_nees']].round(3))
++        """),
++        md('The full covariance is mathematically coherent but its visible-state NEES exceeds that of the centred diagonal estimate. One fitted segment may not describe the geometry over an entire route.'))

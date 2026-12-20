@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "vault/lab/tools/annotate.py", line 56, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "vault/lab/tools/annotate.py", line 54, in main
+    index[label]=mark(label,recipe[label])
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/tools/annotate.py", line 26, in mark
+    raise ValueError((label,page,anchor,len(matches)))
+ValueError: ('AprilTag-2', 2, 'partially occluded tags is of limited', 2)

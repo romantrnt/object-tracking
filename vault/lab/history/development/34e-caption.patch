@@ -1,0 +1,15 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -219,6 +219,12 @@
+         "The closer 5 m station pair still had a large return deviation."
+       ],
+       [
++        16,
++        "For Trial 18, the offset was 153 cm",
++        "Fig. 11c, trial index check",
++        "In Zenodo v1.0.0 all five printed offsets for trial 18 round from trial 19. Row 18 gives −9.14 cm in Y. Both Python and Octave agree with the plotted position of the excursion."
++      ],
++      [
+         17,
+         "59 cm along the Y axis",
+         "Fig. 12c, trial 5",

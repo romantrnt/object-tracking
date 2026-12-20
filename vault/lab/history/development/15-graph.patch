@@ -1,0 +1,85 @@
+--- /dev/null
++++ b/tools/map_vault.py
+@@ -0,0 +1,82 @@
++"""Check the structure Obsidian actually sees. No plugins or external service."""
++import sys, os, re, json, hashlib
++from pathlib import Path
++from collections import defaultdict,Counter
++from urllib.parse import unquote, urlsplit
++from common import ROOT, dump, get
++VAULT=Path.home()/'Documents/Obsidian/Object Tracking R&D'
++HIST=ROOT/'development'
++def inventory(base):
++    files={p: p.relative_to(base).as_posix() for p in base.rglob('*') if p.is_file() and not any(part.startswith('.') for part in p.relative_to(base).parts)}
++    notes={p:f for p,f in files.items() if p.suffix=='.md'}
++    links=defaultdict(set)
++    for p,f in files.items():
++        for key in [f,p.name,p.stem,str(Path(f).with_suffix(''))]:links[key].add(f)
++    edges=set(); missing=[]; unreachable=[]; refs=0; images=Counter(); local=0
++    paths=set(notes.values()); pivots={}
++    for p,f in notes.items():
++        txt=p.read_text()
++        txt=re.sub(r'(?ms)^~~~.*?^~~~|^'+'`'*3+'.*?^'+'`'*3,'',txt)
++        for bang,x in re.findall(r'(!?)\[\[([^\]]+)\]\]',txt):
++            key=x.split('|')[0].rstrip('\\').split('#')[0]
++            if not key:continue
++            matched=links[key]
++            if len(matched)!=1:missing.append([f,x]);continue
++            to=next(iter(matched))
++            if to in paths:
++                refs+=1
++                if f!=to:edges.add((f,to))
++            else:images[to]+=1
++        for x in re.findall(r'\]\((file://[^)\s]+)\)',txt):
++            target=Path(unquote(urlsplit(x).path))
++            local+=1
++            if not target.exists():unreachable.append([f,str(target)])
++    undirected={tuple(sorted(pair)) for pair in edges}
++    degrees=Counter(x for pair in undirected for x in pair)
++    out=defaultdict(set)
++    for a,b in edges:out[a].add(b)
++    seen=set();q=['Start Here.md']
++    while q:
++        n=q.pop()
++        if n in seen:continue
++        seen.add(n);q.extend(out[n])
++    graph=get(base/'.obsidian/graph.json')
++    return dict(notes=len(notes),file_links=local,wiki_mentions=refs,distinct_directed=len(edges),distinct_pairs=len(undirected),
++        non_index_pairs=sum(not any(x in {'Lab Notebook.md','Start Here.md'} for x in p) for p in undirected),
++        reachable=len(seen),unreachable=sorted(paths-seen),orphans=sorted(paths-degrees.keys()),broken_wiki=missing,
++        missing_files=unreachable,embedded_assets=len(images),unembedded=sorted(set(files.values())-paths-set(images)),
++        colour_groups=len(graph['colorGroups']),scale=graph['scale'],distance=graph['linkDistance'],
++        degree=dict(degrees.most_common()),edges=sorted([list(e) for e in edges]))
++def set_graph():
++    p=VAULT/'.obsidian/graph.json'
++    graph=get(p)
++    groups=[
++        ('file:"Start Here" OR file:"Study design" OR file:"Research map"','f4db5a'),
++        ('path:"Sensors/IR"','78bce4'),('path:"Sensors/Lighthouse"','9bc879'),
++        ('path:"Sensors/UWB"','c3acf1'),('path:"Sensors/IMU"','eba84c'),
++        ('path:"Instruments/" OR file:"Instrument gallery"','61cecb'),
++        ('path:"Evidence/" OR file:"Source record" OR file:"Upstream chronology"','80abbc'),
++        ('path:"Methods/" OR path:"Research/"','799bf4'),
++        ('path:"Trials/"','ff897b'),
++        ('path:"Journal/" OR file:"Lab Notebook"','b7ad9a')]
++    graph.update({'colorGroups':[dict(query=q,color=dict(a=1,rgb=int(c,16))) for q,c in groups],
++        'collapse-color-groups':True,'hideUnresolved':False,'showTags':False,'showAttachments':False,
++        'showArrow':False,'textFadeMultiplier':.05,'nodeSizeMultiplier':1.18,'lineSizeMultiplier':1.0,
++        'centerStrength':.54,'repelStrength':11.5,'linkStrength':.74,'linkDistance':112,'scale':1.0,'close':True})
++    dump(HIST/'graph-preset.json',graph)
++    dump(p,graph)
++def main():
++    label=sys.argv[1]
++    if label=='apply':
++        set_graph()
++        return
++    data=inventory(VAULT)
++    print(json.dumps({k:v for k,v in data.items() if k not in ['degree','edges']},ensure_ascii=False))
++    if label!='check':
++        assert re.fullmatch(r'[a-z0-9-]+',label)
++        target=HIST/(label+'.json')
++        assert not target.exists()
++        dump(target,data)
++        dump(HIST/(label+'-settings.json'),get(VAULT/'.obsidian/graph.json'))
++    if data['missing_files'] or data['broken_wiki'] or data['unreachable']:sys.exit(1)
++if __name__=='__main__':main()

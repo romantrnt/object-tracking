@@ -1,0 +1,847 @@
+{
+  "mode": "work",
+  "count": 270,
+  "profiles": {
+    ".gitattributes": "547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b",
+    ".gitignore": "a1c8f72b9761ff0c450d954ab6abc3b97ab15e708560a0ab8b9739c5971c8266",
+    "CITATION.cff": "d2caefa0bf42b54f19495b061eadae62080f2147796f52eac4b666d01946eda4",
+    "Cargo.lock": "7724bbe85462d9c0cfd9567951c59e42ececdf748e8767959804abb3d2e7d325",
+    "Cargo.toml": "c8a830b14062ac2369c128bac92965e6c65cd1de0251b6b3b5a7cbb114cb52e5",
+    "FONT-LICENSE.txt": "41c1d332b883e8b3d517077220c8962159e49ee1934fe5fe2d5e05bb0b263e3d",
+    "README.md": "223daf3a217a029dbdbdd68bc1102039f938e3dec7a311668a7ac80c505f962a",
+    "README.ru.md": "f9c1f32dbd2565adb7b2e042348f62592bf02771d0dff811962baef962054918",
+    "README.zh-CN.md": "f96c14080e132ae9ec847f1363cb4026dbd82f23034dafb77fbfd66d1978c5ef",
+    "article.py": "ff37408c5bc9f59adb4b7351dd15c47e57293bd447777a6060a01493ab45c936",
+    "build.py": "376b6cae6526bbcc64d21665b0bcb144fc62d6a249e2f26338cb15622f182ee8",
+    "dist/Object-Tracking-EN.pdf": "254e06a26b59b9699d7736f61b92efd743ea35e0a61528cdd4c97fa487ba38e7",
+    "dist/Object-Tracking-RU.pdf": "ada2b3e492c58bdce40ea4e51939fc283a852e553aef62a41d4efb20bcc06215",
+    "dist/Object-Tracking-ZH.pdf": "d43b96c30b8168113ace23871790ada1f4d3d21b627d2acae442a7241b4d118b",
+    "dist/index.html": "8f48bc019abbb26d160bd72da5de6d8d3ec9de7bbc15c44e8b8cdf672b72d576",
+    "docs/analysis.py": "705dd57679e46f446359f404f0b9aab1fd00e1deaa02df05e7e0c33d541a2f79",
+    "docs/appendix.py": "82eba95085405d47ecb670f04df5aa45d4b12ec5aea770f4041ec120e1bc7698",
+    "docs/axial.csv": "cef629f79769397805fa3bc376e78bf92aab74be136e1e74c053745b74590cef",
+    "docs/bearings.csv": "33ca2cb832299200a646a2f40343bcc2f9d5574090aefab165994ccce67b30f2",
+    "docs/boundaries.json": "68d940119714fa9a9ebb0ad0d746a7ce2228b32457dd28f8fe7d7663c21f07a6",
+    "docs/boundaries.py": "f662a68e00dcbfd33c57251074c53d90fdc44ab484f8be30f21518908d7c93f2",
+    "docs/boundaries.txt": "23817f9954787070c4f5a3307840b05bb18b05c567f534cc21ff6a780d01a154",
+    "docs/bounds.md": "632e6af96ecc278c59c253007db87f1f52da44644bca8906e64c50f95bf0f737",
+    "docs/bounds.ru.md": "67fd504de74bf61471977129097f94654191c628d4d6c1ebd36f0dc2f56accfa",
+    "docs/bounds.zh-CN.md": "64cbce3bbb8bfb06325cda86b5381a1684d69b9dcffd08b72079475519a1b42f",
+    "docs/bridge-trials.csv": "43f5378af4c5ab32075e52f5d360db9a657948ffc351a4a9c7b51ef115464e66",
+    "docs/bridge.csv": "0ebbf47a79ed0dc93405b06bae3c3f006a5551b5a203fb054de07a79a62bb9d5",
+    "docs/bridge.json": "58cb6b65c537410f59a80b1ca48526a98b6a465dbf8d3a9e437e0ecc35167c81",
+    "docs/bridge.py": "378188ac8f0267b8fc1de11628680d6fd2244d63743784f0b64b61a8c75047bb",
+    "docs/budget-trials.csv": "d35c49e297ebfc793417d7ce7501493c1bcd5b2c5786f6c3569912c9700f39ae",
+    "docs/budgets.csv": "4e1cbcdb62f7d25e4b4434483fd6143a5cbd7398bc4e36ec549b244640460d07",
+    "docs/budgets.json": "a34bbf0b35d2ea7655d1983ecead5e211eb8ccdd6736a054a8f7d9b1d1095c4a",
+    "docs/budgets.py": "e75bc47d0b1e75b2d453accb2b8fc8258f6aafead04a12f5d881f6fca42c646d",
+    "docs/camera-model.json": "53b40aa4ccd9e7908190ee4b847240271a3b07704338af217f04b54d857f0fd6",
+    "docs/camera_setup.py": "0b18833e559f5183304b8e652d3958b46f22b027114a6a19243c52be6b4bd120",
+    "docs/chain.csv": "dd40cac942c7a7a8245cc1ec4ba6658ddebd24e0018f7fe0e98d18aec67b3456",
+    "docs/chain.json": "b3e1810c34a031f4feeafc1d0cc0ec86d8ace8d1a0cb182fc9a93bbc00d71502",
+    "docs/chain.md": "1d79080e25426c8600bb8b67b0ad39cd7c49411eaa8c2ddca049eed06e18aabe",
+    "docs/chain.py": "10fcc9ca201f090eab99af44582c54678a9ac158c88a225340019a4ad6835c1f",
+    "docs/check_analysis.py": "422bf32757a1bd038d406f47940184641dfd4e9b3779ee8e54801264352e343d",
+    "docs/check_publication.py": "bdde7e9ae933f533dbb277947caead561ddde6bf55274cedf305d896e881b979",
+    "docs/comparison.md": "9bfc7ca55f96c75e79c2caa093225d7b352cc640e2cb1bdb2d09aa3ac3ac795c",
+    "docs/dependence.csv": "bcfd9c6b2c364b98d14bdd8c4f30e95616137ee90ec6f38ea91beaa38d6b9ba1",
+    "docs/events.json": "7c14328c10de9860c4b1b4976989ab4752124365d5478835c12b023e8607c72e",
+    "docs/evidence/README.md": "2a03d6acf6881251ed5f3841892e6ab05bed19c7a59596ac36ea70a35469d177",
+    "docs/evidence/mobile.png": "5cd520d792e08406791ee2ec589df99eff36230f72ac5d28608c2743486fdbf9",
+    "docs/evidence/nodes.png": "5c285c5faf98501dbd7a6865772c3c342349a3a7230a7af7e1d18b3a5aa7d58f",
+    "docs/evidence/tracking.png": "a8603a0b50d6466c84a95a57e0e2ccc735287d4d8f92bfdf11936bfe2aa84033",
+    "docs/evidence/utrack.png": "f21aa7723f75a269a965d00c625cfb6c6e2fab4b29c8f1520c9398685fe7b32f",
+    "docs/experiment.mjs": "164e985a30fcbe69b69ae1bc2c903c8325404cf72f7abbdcd524b38656415532",
+    "docs/fieldwork.md": "795ffb0b3d47bfe6bbc1f6837a337eadac3fa745df374da06cd25f8716c21cc1",
+    "docs/figures/after-RU.png": "797bc59b56cdb88198fd1412559de643112b719f4eb415af0628a6d75dd0d426",
+    "docs/figures/after-ZH.png": "1b1f9a18a82b696e922b09cf8552a39fc400353b20c801e19c5866cb9f88c10d",
+    "docs/figures/after.png": "979d82485bc369a57286fc26abd739542e8ef3a46e83de2c09309e33f703ae43",
+    "docs/figures/axis.png": "4232636aebef24aa7ddd73b542823cf93ddf0eca2e48a6d4ea61771b1bb5c7c8",
+    "docs/figures/bias-RU.png": "6a89a5e94ac54caa9d097848f6b4d0d3290bd8bac5c75e76e7f601b5a6f2fcab",
+    "docs/figures/bias-ZH.png": "bb03e84578459d615904bf74463770e3ba37e21fcd4b3149cac73a5c0a5d55a2",
+    "docs/figures/bias.png": "a41c37989221fdb7f7d8faedb71cb1449c57da5a29273333579db5bf494f34c2",
+    "docs/figures/body-RU.png": "7a54c1e896110f1429f2f210a487bb8ea52645b2421948fde8caf050f1bfc3fd",
+    "docs/figures/body-ZH.png": "11ec690fadcfe993602d9d6e85c6c3450720b93fa9ea5ec855bec6fceb5e8b33",
+    "docs/figures/body.png": "7bcaca1046d49ef808ec9a482cb0e268eccbec862a6c60080136fcd720e7503e",
+    "docs/figures/calibration.png": "9d7d53a37aa27293669de17f8c2380a6ddb48308c79e686f094d7dd7a7fd96d7",
+    "docs/figures/capture-RU.png": "5d3348f6c2739bd83d2518646626f6e20f8e2d0cdc5000a2d5a573de79afa84d",
+    "docs/figures/capture-ZH.png": "247bbbdcb2e82215410090248ff0999693b62f5c20cf94f6345549601f8ed254",
+    "docs/figures/capture.png": "958b3be5c32eb4fb630e16acca5065cd720cb5c88eb97b9b3c8f3d738affd4e4",
+    "docs/figures/clock-control-RU.png": "0603b59fc7da97409af34d3df55fc4162b6967157c9187de5bb8e61f533533f9",
+    "docs/figures/clock-control-ZH.png": "e963cd840d078eeab8666257b188943feff2a761e04ca3452ce550187b6e5383",
+    "docs/figures/clock-control.png": "5ad78d8a8b8f2c78415e2f5069db991e687378ecf57badbc601a4a8a98ccde0a",
+    "docs/figures/clocks.png": "ca5c9ab7d3af0060eb6e2523df0758f52516943092e6bd1991320d06f162757d",
+    "docs/figures/combined-RU.png": "2121a5aef79167b7b633785cb1fcd3486b3d3d3c3ca42d1193a9f335a46cf684",
+    "docs/figures/combined-ZH.png": "85d4d08ded1b005f806bcb19f7f7b6c27407460ab3d83b09e12aae4257d520b4",
+    "docs/figures/combined.png": "d31775ebe7b326a779936c2f539ddcf54ac16108c6f3a28ce406e7855dea0800",
+    "docs/figures/consistency-RU.png": "ec8c63263ee77ab2c42f58cb7944df47b04dc19888b3e87d748d85792d3a22bb",
+    "docs/figures/consistency-ZH.png": "bd46dde2a95ba01846f45b2bb5b1dd59056affdc2c68c5732756fbcd9615dccf",
+    "docs/figures/consistency.png": "b65b33084f80feb05e050fde61d97f5fe014f0eb92b2f8d2265784354cb99c70",
+    "docs/figures/coverage.png": "8a7c9846fc654f70dd6aed6e2cd918b07591efa5aa15a588e53030608e05711a",
+    "docs/figures/curve.png": "baa90c231a99bc6ac51f3da3bef0a6cce5a48249fb4a5883158c4316c60e8aaf",
+    "docs/figures/dependence-RU.png": "7a850f84a8e02cac48d432db7e7960679f4aababa582ad431ecae02d6252df60",
+    "docs/figures/dependence-ZH.png": "1f8df990d920f5bcba994998952758f11a3d52e1d98935ac414333e7faefec81",
+    "docs/figures/dependence.png": "61f0d0af696eaebc9fd9690bdd4924529b5850328b3802b55c7471a2d8eed994",
+    "docs/figures/depth.png": "9a3b133cd5d2e9de9dd94a484f4b57833a5ba1118beb4046b847cb1bf60ee955",
+    "docs/figures/eight-points-RU.png": "8ec8464b4a922389acee2d64d74d3e13ff466766b1fcb241b6fbb8ce302a4a2e",
+    "docs/figures/eight-points-ZH.png": "7cf17494a06f23ce41c4313849268a8752a5ee32e11da173947422992d1823e7",
+    "docs/figures/eight-points.png": "e30c99ee830ec487f7009e4856190b0598f92ddd7e2bce9fe1a77ba8c1c82151",
+    "docs/figures/empty-RU.png": "ed994f6b48ed171260b4825f23a8235d34565d99a9aee1e90ed1bccc34a1d204",
+    "docs/figures/empty-ZH.png": "0b2f7ca4a39723a8d5fa84f7e7e5ff428fd9917b64331a4baa58297aec4e4299",
+    "docs/figures/empty.png": "128fbecd5160dfe61739dab7bf44ea28a46aea2b1c4c7cfbccfa62a754257f32",
+    "docs/figures/error.png": "48bb4136f6d1d1bdc720a2725bc2f6973587a7d462421a7207741d4efd375120",
+    "docs/figures/four-rays-RU.png": "79151f0a5ff08a09b39b5b4544ff27ea5bcb4f3ad686acc38bc0442176c8acc7",
+    "docs/figures/four-rays-ZH.png": "05d545b5717b1d3c2aa34d26ec613b972e01e2d25fbc184159497df39b704f21",
+    "docs/figures/four-rays.png": "6b855ffd8e266911c9f9b864247ef3960afd605928cbd0ea9027abb26d03ae5e",
+    "docs/figures/fusion.png": "7c13c904de41751d4e64c9638b4596003c3ac25085df746d9853e6f692652662",
+    "docs/figures/grip-RU.png": "aa64f09bd17ffd8840d491e820b900a9585e948c7b62191b188b0aa189fc2795",
+    "docs/figures/grip-ZH.png": "fd39c8b2cde89f793f7d0bb5fe470de465435f41185bebdc4b8c01ff6ce27431",
+    "docs/figures/grip.png": "425b5af31f6407fb17d349f9e6ad8426c829e57f0fee2cd1c403a5fbd6f7ffa6",
+    "docs/figures/gyro-RU.png": "97d21ff632be7c47ae33e289848194f8b1075811c8c6cddaa3f204515461452d",
+    "docs/figures/gyro-ZH.png": "5e56850529fd9fe09d66e11be2536431b28ecef02cae0c7893ff7c8034c91b18",
+    "docs/figures/gyro.png": "cddc1e3e1d8e5b10dee3c170f23db7f019fae92a3ddc74453c157c5616ccd863",
+    "docs/figures/integral-RU.png": "ad09a9386eb898f06861b32ec4a2cd4185d9644f4a7f528e2a8b39d17f12f3dd",
+    "docs/figures/integral-ZH.png": "5b90082662d3334b0cb880e1359d62831c8ee5988b28dcb9f01255a6e52074fe",
+    "docs/figures/integral.png": "24a2f76a2461057ceff8334dd21c6e3c6ac385cdb7a44a5698338b7ba3f0f16e",
+    "docs/figures/latency-RU.png": "b5a225e38be459ba345339629a5ce776e915470037ae431bcb2058aede8ff11c",
+    "docs/figures/latency-ZH.png": "bda3cb0d2f98d82abbc8581ee8ca85bb1cbebc4d0185d223b89e60e5f5cd2a6f",
+    "docs/figures/latency.png": "f5c464bcc536c2d83f7cd414c15d648d2f323a0e0fb5a58e71ea875205de83c4",
+    "docs/figures/mark.svg": "65f30a6c8714ba56f1bb61b0ec0f7fc047b1f4646f7ecc9451ebe1ee79db1dfb",
+    "docs/figures/mass-RU.png": "f35b751b635c331f27ed35a876848906019baed1a21dc396f48e797ebeb0ad2b",
+    "docs/figures/mass-ZH.png": "ea4d1d8a665a4201f71568ff1bddd499b4c499734c04ebb0a62af4dcf63abf46",
+    "docs/figures/mass.png": "95a3a21bda2bfee19986ffedb993c85c81711361398a8cb1df3bac2867e7a947",
+    "docs/figures/one-block-RU.png": "21ece4d9da35c17a4694c937dc530a374464b25574b1b88bb4ded87bc0cf3ba3",
+    "docs/figures/one-block-ZH.png": "277ea5baaa8a9420729e87f4f6e32769eb5d348d1a0fee0945bfb14a3eabe141",
+    "docs/figures/one-block.png": "56641b96968a4aadca3f02c3bda470d831feae467f6eedf8130e36e0caf24e4e",
+    "docs/figures/opposite-RU.png": "215acc70e0df437f7ac3c1b082a593650047c25d4047240c2eccc5c9a6d2fe85",
+    "docs/figures/opposite-ZH.png": "cd0cb0e25df0e1e3296c019a32a1c4a9357b173c9ad45737888cb11af188af4d",
+    "docs/figures/opposite.png": "597c0fcf7ba04948652a78498ec7523924130d82996f9d231fc243c611e57f71",
+    "docs/figures/optics-RU.png": "e6b5cfb72660ce516b8782dcb3de1800c0335e1cc426b44db90e150232c66be4",
+    "docs/figures/optics-ZH.png": "1255d89aac3930fc812557422fc0cb0dc0997a55177d60d34f3c648f5e94c46a",
+    "docs/figures/optics.png": "28cf028f6e8c2505cd2652d477bd97196b2925ec85f227d399742a453f309a0b",
+    "docs/figures/order-RU.png": "4ed77ebdc4949a36ca80cf037f4a3445064c593c70a9343e9535541159374864",
+    "docs/figures/order-ZH.png": "4ffc55686224a3f08d9f17708fa24fc6121b5f2ab3154f75726805a6c5b00cf1",
+    "docs/figures/order.png": "c608da0360a6fc883a854c5ef3df9790f7f2e5a9e8962cd3de560e731ba2c631",
+    "docs/figures/packets-RU.png": "b801ad8e6543f02c04b38a4d6f94bdde32d33b104ce20426aa8a74ba6acf955d",
+    "docs/figures/packets-ZH.png": "b801ad8e6543f02c04b38a4d6f94bdde32d33b104ce20426aa8a74ba6acf955d",
+    "docs/figures/packets.png": "b801ad8e6543f02c04b38a4d6f94bdde32d33b104ce20426aa8a74ba6acf955d",
+    "docs/figures/phase-study-RU.png": "1f72fd944a815ceb6a74382ddc950d65f9aff31fe19a778eeed4f922dab8757c",
+    "docs/figures/phase-study-ZH.png": "500e4272becfe42aa77a7fc5e1501c66932adf29414a9c02a5e198fc96847ebf",
+    "docs/figures/phase-study.png": "7399fa1a0abed0f87dc96c66d298438bd796d3cad740eb86e51ada467ed89935",
+    "docs/figures/pipeline.png": "7ac5bec59a1b36c0e418e07c54946ea2e5042d8a596e188b58bd8d055cbbf572",
+    "docs/figures/prism-RU.png": "9b7cb93a3ecc68c86b94a03ef2f40612688412dfb5e02e62f837042ee164f453",
+    "docs/figures/prism-ZH.png": "2acb49a80f81c19dd438914c9e1779bf568691bc1aeeb2d76e72b11883f98713",
+    "docs/figures/prism.png": "7f27a4c84678ba43848b5fb34f765127d6a00e158742259cce339487e2771550",
+    "docs/figures/queue-RU.png": "08ba83b1b9c970698f25f75ecfe2a0a4085c83361e16f7f0fb9e83379a8e9aeb",
+    "docs/figures/queue-ZH.png": "165b6c5f2ce29ae887943e085725adc063c13484f2e8a77e0ee3f7b6c8590013",
+    "docs/figures/queue.png": "bb4145213b09f27ec2b8454e0cf814a9f1190493249f75cb85d7539cb9fb9a54",
+    "docs/figures/radio-effect-RU.png": "1c207b67d1f89f3b44dfea4919876b23e81f0fba59fda1aed78dac8f0f627da9",
+    "docs/figures/radio-effect-ZH.png": "be29d0dcc12f489079fad52510496682e1b0d08aafd1fd87faa85721f3638329",
+    "docs/figures/radio-effect.png": "be29d0dcc12f489079fad52510496682e1b0d08aafd1fd87faa85721f3638329",
+    "docs/figures/radio.png": "84f0af833265f5b627a7d42778d13035cf330e4e23bddb1214aa0f2e22400099",
+    "docs/figures/range-test-RU.png": "7bd53e6986084c8078407850ab41400b57e241fb8f2f333d2ca652daf46f30d1",
+    "docs/figures/range-test-ZH.png": "fcefc193b9297328aaca37d5cb796f7f01545973fe66145d951fe2256138114e",
+    "docs/figures/range-test.png": "79ae9f1be34a00d770796693138673903b98fe66f1fe7536cb6e3983d46df0ad",
+    "docs/figures/recovery-RU.png": "8b08be41a4db60f3d7f1b73b93dae0f7bc4bb201d3f2766c5e9164cd999ff97c",
+    "docs/figures/recovery-ZH.png": "92ec46a37b637d97d2328519562b84b40f07448a754071cba0446d80c6850b3e",
+    "docs/figures/recovery.png": "76f12b169843af0534666c921b73d1f2d2d835051de54c3936d4893189f06ad8",
+    "docs/figures/reference-RU.png": "158e664463dd98b2469b23e72ae16237c16290f023d463e5d11b4d8115aa5aec",
+    "docs/figures/reference-ZH.png": "565ce76dd59f71478f09e6a3f54c1d398123d9da586641b7733d26eaffddd571",
+    "docs/figures/reference.png": "7de859ddaad7985f470e099b46d0294aff34e097464caa2be444bac75a42684d",
+    "docs/figures/reject-RU.png": "9ddb897f3c075769bfb526024f659e5d26e9338f1becfeff887f8a6de967dd6f",
+    "docs/figures/reject-ZH.png": "12000e4e48ace127340e8cecc8decfd63e22a63964b6e72b14aacf00afd0df15",
+    "docs/figures/reject.png": "9310773f593075a2f020533130e50019b78a2e1b80ba823ed892409c0968c388",
+    "docs/figures/replay.png": "cb75bb4dc109329a23e4ba2fcc344288b45787cf177a748b2a7ba6c326c5757f",
+    "docs/figures/room-RU.png": "418ad1b00dc160bc6513dbd1f1c4ba6eb70349688d7d824332583a551c72ee95",
+    "docs/figures/room-ZH.png": "ee68341c49e91565706bd4b818874ccf73bf001e718bcc07f05fed1b2c705e4d",
+    "docs/figures/room.png": "76b3cd832cc69a0913b13f81bd2da990211c1e59ef5b5a4b5d0298a5fd7bbe67",
+    "docs/figures/schedules-RU.png": "66c70d57de53a32d0af125f5ea0c345be712c85056aaceebd15c638b1b6e11a9",
+    "docs/figures/schedules-ZH.png": "b49d5855a5beb221dac146223f3751927c99cf571fd2ab380ef005d0f975ed19",
+    "docs/figures/schedules.png": "c4e8d4c67df6e070fc5290488fac4cde4ed84ff496bdb5ff5bf52556912c444e",
+    "docs/figures/shielding.png": "4fc48d0aed09ae64dadef37f4ce582363a00fdbbdd7261dfaf661b6c027fdaca",
+    "docs/figures/stationary-RU.png": "d9e4fee697d6c02b22c00a29db8c8edf76144af0e0432a2c041e80fe0a152372",
+    "docs/figures/stationary-ZH.png": "4e30bc447676a5bb806d43d889842b558d9061dfc6d60b8b299febf3202a86e6",
+    "docs/figures/stationary.png": "50fe85767890df13fc7648fedfe27528272499b767aa48777648285d765f0fef",
+    "docs/figures/stations-RU.png": "0ea80845cb64c732c5cfec8945624bef1aebda3ef9107748e7f76f2762c8ace7",
+    "docs/figures/stations-ZH.png": "0ea80845cb64c732c5cfec8945624bef1aebda3ef9107748e7f76f2762c8ace7",
+    "docs/figures/stations.png": "0ea80845cb64c732c5cfec8945624bef1aebda3ef9107748e7f76f2762c8ace7",
+    "docs/figures/survey-RU.png": "2282b1317c04e99815c2c28b35daf82d4b18f041c5327ce6c457399467a46a81",
+    "docs/figures/survey-ZH.png": "c7bf638f57c57a9d3a48584f9d0627a951c88e54e9903148a16832c561199163",
+    "docs/figures/survey.png": "df3cc869ee98bd47af73d1baeaae78aaa6bc26bbc1d5d9e4941479b318ba53fe",
+    "docs/figures/two-gyros-RU.png": "b13b0e55571ceed3d0df4c4f4afef83947fb8fe568b5789b3be0460fc14ff77a",
+    "docs/figures/two-gyros-ZH.png": "695797528227e1c45d3aac1c5a5580b6cafb4b99318547a3f37cc3297d43d9a5",
+    "docs/figures/two-gyros.png": "fc0f198975955f2bcc4b1e71047cbedb53019387fe865e82022202687021f545",
+    "docs/figures/two-minutes-RU.png": "3d210dc91e1dc200be66ac62a1e058f03758f7ff5c96d6e3584f9a27ac3880df",
+    "docs/figures/two-minutes-ZH.png": "372bd715c5a6d505fcbcc13e56c9c7da0abf75af591ca6b809a8e76ea41e8663",
+    "docs/figures/two-minutes.png": "42deae87d3581cddd38a19bfa5e8c8918571a5fd3fa6459b73e9de1dae80c856",
+    "docs/figures/winding-RU.png": "6d29b7b2a8397a62a178abe9e35183a541f4ef3633c58ab0dd23f5739270fcb9",
+    "docs/figures/winding-ZH.png": "7ee68e023fb4e3730901d42db89c0f59a075d57a99069bc0def38753623d5f46",
+    "docs/figures/winding.png": "8a2701a7f89c120f1bce41684ded81053106809d27ad2b640b2cbc1c2c3028c1",
+    "docs/figures/withheld-RU.png": "003a1fdaa9135f42df7694579eaa85c636fa3733313a2541e06b64900f182f2d",
+    "docs/figures/withheld-ZH.png": "c29f85df6d2a28fd86a4fdeaf86ea7894ed1e50b3a7516efcd718dba8cb5a311",
+    "docs/figures/withheld.png": "79d2fc2eeba5f3559e3647a5dc7619d92163190530cb0f2febe74ef8bfc8e702",
+    "docs/gallery.py": "d9e332ecb891f2b2db420c221c7b194fd6d5e844a6c60949d3cb181f3b727fcd",
+    "docs/imu.txt": "ad63712b528a42d2f99c2d87559b519a869801d3678a674d80d06d45b3067917",
+    "docs/incidence.csv": "2666815d44262dc79b357d9609f7cfed466f0e48d05ad2d2cb4330d81cc36844",
+    "docs/inertial.json": "447bdb728195daee32b42c56cfebad0c8205af4e3f1011586a0d2a84a3d5f2c2",
+    "docs/inertial.md": "d0098f6384fc45a7a5618bfb88634701d88c725a6972b0f42f86aa6569e74269",
+    "docs/inertial.py": "8bd4e4a690f3f155498cc6dc13bd3fde466d08c7ed23ba9ec39299b3dc8f4f7b",
+    "docs/layouts.json": "57d3bf101f3d4ebea4c3b0825a624fe32dfe676007d4597abf266c88a931c4e3",
+    "docs/links-csi.csv": "ea59b3aaf3b9fb5cae34f04091e0cdd9484635a9667536e9be9ca444c829a16f",
+    "docs/locales.txt": "db021208678c9af920e33494c1e7a71db3dffc6227b3656169c0bd83bbad8e64",
+    "docs/observations.csv": "2529f06d992ebc568ea8408a48e59f89c2192232176b5c14c084d7b3e0022f3b",
+    "docs/office_import.py": "f6bc5c2882c5f62b826264de713c5e9344825948e706bd7ce1d4e3ce9a831145",
+    "docs/opposite.csv": "202462ea6d6e5c99e12f044189875cc0dbc15b26a07caca620a09da8d5682055",
+    "docs/optical-trials.json": "6c42db77a3c240601e6b990913f3545d599718368a72c413b791c3f4f853cbe1",
+    "docs/order.csv": "ac06e04fcc3fdf0b5db84ec9ebb48e04f934f6fe287df790710384b8bb0d4847",
+    "docs/order.json": "725253cd2883360939d377f7b754101f0ec4dd11877efcf77666ee841a5c8e95",
+    "docs/order.py": "e17d474f926ccfa3f31e0ced9e01ac082c2e93d4345a1dc4c07e61f4842939c3",
+    "docs/pages.py": "a93d66ece0e75a5b29c7a858dfdefc5ed265e042660aa0071cc7aeea40992b31",
+    "docs/paired.csv": "e03e7fe45372c380306ec68d8960f0cf8e5cc69f895dac83043ebd12084b8d52",
+    "docs/passive_import.py": "4230420ed090d77086a453da12ee2f593d7d1a29bd240c12299773243aa89839",
+    "docs/peaks.csv": "dbd8a79657f737c0ceecb6e4784faa69875022c76684901fbcc88cbf00215063",
+    "docs/phase.csv": "c1f721a881e08bfab6bf32b5970cb15c7802aa225a57edfd27b2bc57a404000c",
+    "docs/plates.py": "25297df0b36a833b6e05752b56dc6d2a0a26d913a53ce95639f975a57a73cdc2",
+    "docs/pose-policy.csv": "893ae4ec94aed8786f8b1c5cc707cb2517cf99a70c2bba581387c1e3db2ae5d8",
+    "docs/prism.csv": "3d3988f6f43ca6199c0aa53c3a9d4f48bf84220c9584847503b7f91c02c87ff0",
+    "docs/proof_plates.py": "4fe86560ee138846e0b4da4621a706cb5abcab65b3d9bca4f085b5632b57c4f8",
+    "docs/quiet.csv": "4931c92c096be70e5df0868e4507ba85f59898c01a6f13e566523190acbb4352",
+    "docs/radio.csv": "ab7f555c1ee5e1f7b4ec93de8616a3c5e226544bef521a0f7572e1203b0d34f9",
+    "docs/radio_checks.json": "c132ac7d166296aa37774b33292b21028b13401095d1304573aabb34dd0f3c46",
+    "docs/radio_checks.py": "8998f41622e1d1eaa9ede72c98a3671bd878757f17d013ae5aacbcb7f9450db7",
+    "docs/rates.json": "4ba4e748ce6b05b20fcff553fd7af5516c648d92ee8fcc716efb63ac565e9fe1",
+    "docs/rays.json": "828c68b82b9e84d52fff8c5528c8e5e6df7709c4f8d928d1b7dfb1fd48321769",
+    "docs/rays.py": "5bc8c6a2bd253a32135fea5db079ed7535d0ba924f0a840b3021f5cc30e46eb7",
+    "docs/receivers.csv": "dcbb3e1cfb7e58ae8b5f6c4d00b0c0c5d35572901b13e08288c81cddab135efa",
+    "docs/record_schemas.sh": "e91e2ac7a66f319c606c303571fda5b669079cf786173acfecff274f5a628ab5",
+    "docs/reentry-trials.csv": "aba0eb7e674dc65abbc24a816d9d89eff068b7e0f77b14896033a52e3c98008f",
+    "docs/reentry.csv": "f323cf16c8f7df592cdc3cf139bd3113c02f7b93d554f93e77afcd824f0053ea",
+    "docs/reentry.json": "94a882757b1f53fa0d56e6c62c1bcf5658d13b486c922b45c479d17b0f75d7ba",
+    "docs/reentry.py": "76dc095786d80e20b78f3677b1645d8541a04987e656710cc13b87bac91dc623",
+    "docs/report.py": "3e19e7eb2861110579297749c64f92fed06f3c72c6cbabac6d827473e3149dec",
+    "docs/reproduce.sh": "e82e9f04d2525174b73cf2062c1bdd63d379b6a1950d3a5596f7f874a5137902",
+    "docs/requirements-raw.txt": "500dc1f42d00ea017d551f9381b32f22f95316123781817a90d0b28d3121da11",
+    "docs/requirements.txt": "cd244b1b274a9da3bc7ba3cdf3721d8f3065da107534d13111cd7725b4980f6a",
+    "docs/restart.csv": "3e2ebd205ca87bbef958211b3f2f4339f1725d1e713b10b01b72db79292bdde2",
+    "docs/returns.csv": "88107054f796335648638bee70566154bafeedca1f40c001c55c1606a2fc30d9",
+    "docs/returns.json": "47935fe5b1cf0f8f137bbe0f5520b3a0f861ec59c71d560c41de24a19a714f14",
+    "docs/returns.py": "fde53b38020da67981f9d47090b4a896d46153bdd6fb0e658acfe18d3d0b78a2",
+    "docs/ru.json": "8367901701f9ae261009358bf5d344f91c3a85ed656f7f8a821adc053dc89400",
+    "docs/schedule.csv": "024376b466d125aec79d0bed451a1664d85d987294113935d507ce566ec63e4a",
+    "docs/sight.csv": "a11094107c00026f86e378610931ac541f6f43cd0a71bcca708a32c959bd69d2",
+    "docs/sight.json": "77dbf9d2e3dae66bbc8b4081a4c26af63548ceb83dca86a8e5af3a962aa8b67d",
+    "docs/sight.py": "9330f123b13ba74e39dbf6ca933f7ef0827771c104c1b22e6975e0f22f4a77b1",
+    "docs/study.txt": "d90d17f9fe08d68d1660fa6832477dc264234fdb505c1d07590ebc1f73f06ead",
+    "docs/subset.py": "7d610f320af7976d6beb5485812286e6f931beb312889b074d334ecb73e00404",
+    "docs/subsets.csv": "44058d87fdff87588b116a7ec4f05576fb8d682a280383fd02e10c40b289f6bd",
+    "docs/survey.json": "062090ec5c5d5d25685a02113f0bf023954f563fc1760d4619528867e803c38f",
+    "docs/survey.md": "cc763b7a1c6bb0d6f16e2cf8124965d48de7d914377db551c98ffc972299a715",
+    "docs/survey.py": "7ef096dba2081a3d6e84b19ae89518b6cb28c270294c61183fbfffbf8ecb8d68",
+    "docs/timing.md": "ca4f4ffbcc5861fddec1c14d42f038d83bef55b68f0a30f86ce3a56cc8d9d7ee",
+    "docs/trials.json": "9da2edbe1711832ae772d9aeb138f5374594255aa217fe06f0de7549ab2a8ef7",
+    "docs/trials.mjs": "d39a623ebe0b929e7493de71914f7aa6c4d53efa9b85f4f25cf8c6afafe39731",
+    "docs/trigger.csv": "b4d7854f3e2cbbbd5584505ca5fcb85aa8ca4aa9a74f2860e3e246f50e2e83de",
+    "docs/winding.csv": "ffa480cf82837ab10d7c323643803b5a2b527a141dc21a1bf0fc0dbad604fd90",
+    "evidence.py": "6d8b6501ce12c89f7b11f2094b976c3d76ea25e92471a7941206e97051c2e47b",
+    "fonts/NotoSerifSC-OFL.txt": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
+    "fonts/SC.ttf": "215571e7b1fe6fa37bd694825219dc810780c2b411e0fa666d846bd50efab1eb",
+    "fonts/cmunbx.ttf": "82d500c7092f44de9de332b8ffdc16a6e7ce5b042832b7aa0203a6cea8f4f263",
+    "fonts/cmunrm.ttf": "cf2b28d1f36b680bc5851196c0da97d32ed564d8a703a9636f094092934babe6",
+    "fonts/cmunti.ttf": "0473b87393141b7ba311e8a590c568e8a82e29dc417574eb748c0093cce0911d",
+    "fonts/rm.woff": "c7006aab44cbb07498d7ea41a64afd417886e756deb56ccdf341616772d077a9",
+    "fonts/ti.woff": "fcbfed703b6509e21cdcea135cbde1bd68a1fe2b53163d36b971065fbc4b3bb0",
+    "index.html": "4e183ccb75fa26b4d772d04d90d21b6d785cf87114d1b88eb6f9ba48821e57b8",
+    "inside.py": "1cfd556448e6a9a2d84b19231202afb924ea59e26de4db35b0f5883c6e5ca28c",
+    "sources.json": "889e97b7af33b4a2012dfdd3372e4744bbe79ce571f492fd48327b21f41822ba",
+    "src/lib.rs": "3f3f4144ad04b529263c2ab17ffe6b3b19ba4c656a8da8232f461140af73213c",
+    "src/room.rs": "d39afe164b3af941769df93e2f8ec217bd78260dc870280662c0b2faab217817",
+    "src/studies.rs": "9657909e428e0422317289fb5a63e1eb1864b233e19a28c44f190abfccf854cf",
+    "web/app.js": "db101984a6678a8fffac3c3cd13d79b19c8b34ce3f8835fc41e829a29cfeee2e",
+    "web/evidence.js": "8332cd73897f022e7d402080a99d24035430f50444d69358d14c4be99561d84e",
+    "web/fusion.html": "230a6c5eaef0b8922ec495e9e7b47da837f6454d6e9fc50ca9968448d040ea5b",
+    "web/fusion.js": "138d119a859b7cb4b85ae6c0ab4bd720a8fe088d7f775278da2844b03d44f751",
+    "web/inside.js": "5aa97faa5c0ad015b0ada0eac6a45d17d5d6d63b0ac2eca9fdf64ed8668bbaea",
+    "web/lab.js": "ce4843d0c743bdbb0f118caa538c94870262f338e5d6005d446dadfc0abb633b",
+    "web/layout.html": "368d8d0b9609ccd0a75787a042b3a47eba2acf5224f5f476543b50b4d21a2529",
+    "web/layout.js": "9308046cbd3b297b69082346f63ee511c82f65570b508052f500b8ab59eae958",
+    "web/layout.mjs": "2bc6cb80c7a27ca86de276ce9b31a3815449db1a9186346b95ee945d6bb65b55",
+    "web/measure.mjs": "b437ce3e9fc4b52d1b9fbbddebd1ef233857241c0502f834c8c2ac8a38a10786",
+    "web/optics.js": "e0c2654b20f74f475671c61f5536c1c9b9a01353c0bb1232da54e7c069a34da1",
+    "web/page.html": "b421056a513ead5db266882baa49f7ee06b2a20a4bf35bce516ef1524f607e43",
+    "web/research.js": "63f315c7d669fd7c9b907d6e3b3ceded8cbdad50c3410ee091c89f36125e69c5",
+    "web/results.js": "373d8f59d7ac0bb2a4e47b7cfb9e8e352c822aa30255f150f555a14580b75622",
+    "web/style.css": "b43aadda41f0ca2d6fc4270afb9333f401d92cd20ae9cbfd1b67845678ffe8be",
+    "web/trials.mjs": "b89a159069f36902fa0d1a99ef7f3b321033521435f24d9537b482bb7676c76d"
+  },
+  "metadata": {
+    "dist/index.html#svg-65f30a6c8714": {
+      "bytes": 669,
+      "sha256": "65f30a6c8714ba56f1bb61b0ec0f7fc047b1f4646f7ecc9451ebe1ee79db1dfb",
+      "type": "svg"
+    },
+    "dist/index.html#woff-c7006aab44cb": {
+      "bytes": 69268,
+      "sha256": "c7006aab44cbb07498d7ea41a64afd417886e756deb56ccdf341616772d077a9",
+      "type": "woff"
+    },
+    "dist/index.html#woff-fcbfed703b65": {
+      "bytes": 89860,
+      "sha256": "fcbfed703b6509e21cdcea135cbde1bd68a1fe2b53163d36b971065fbc4b3bb0",
+      "type": "woff"
+    },
+    "dist/index.html#png-f21aa7723f75": {
+      "bytes": 180298,
+      "sha256": "f21aa7723f75a269a965d00c625cfb6c6e2fab4b29c8f1520c9398685fe7b32f",
+      "type": "png"
+    },
+    "dist/index.html#png-5cd520d792e0": {
+      "bytes": 187982,
+      "sha256": "5cd520d792e08406791ee2ec589df99eff36230f72ac5d28608c2743486fdbf9",
+      "type": "png"
+    },
+    "dist/index.html#wasm-866ad73ac6a6": {
+      "bytes": 46852,
+      "sha256": "866ad73ac6a66f0a6732c79919b87b6d183535497a4a947e2be878f29734460e",
+      "type": "wasm"
+    },
+    "dist/index.html#png-7bcaca1046d4": {
+      "bytes": 43290,
+      "sha256": "7bcaca1046d49ef808ec9a482cb0e268eccbec862a6c60080136fcd720e7503e",
+      "type": "png"
+    },
+    "dist/index.html#png-7a54c1e89611": {
+      "bytes": 44262,
+      "sha256": "7a54c1e896110f1429f2f210a487bb8ea52645b2421948fde8caf050f1bfc3fd",
+      "type": "png"
+    },
+    "dist/index.html#png-11ec690fadcf": {
+      "bytes": 42050,
+      "sha256": "11ec690fadcfe993602d9d6e85c6c3450720b93fa9ea5ec855bec6fceb5e8b33",
+      "type": "png"
+    },
+    "docs/evidence/mobile.png": [
+      "dpi"
+    ],
+    "docs/evidence/nodes.png": [
+      "dpi"
+    ],
+    "docs/evidence/tracking.png": [
+      "dpi"
+    ],
+    "docs/evidence/utrack.png": [
+      "dpi"
+    ],
+    "docs/figures/after-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/after-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/after.png": [
+      "dpi"
+    ],
+    "docs/figures/axis.png": [
+      "dpi"
+    ],
+    "docs/figures/bias-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/bias-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/bias.png": [
+      "dpi"
+    ],
+    "docs/figures/body-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/body-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/body.png": [
+      "dpi"
+    ],
+    "docs/figures/calibration.png": [
+      "dpi"
+    ],
+    "docs/figures/capture-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/capture-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/capture.png": [
+      "dpi"
+    ],
+    "docs/figures/clock-control-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/clock-control-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/clock-control.png": [
+      "dpi"
+    ],
+    "docs/figures/clocks.png": [
+      "dpi"
+    ],
+    "docs/figures/combined-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/combined-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/combined.png": [
+      "dpi"
+    ],
+    "docs/figures/consistency-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/consistency-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/consistency.png": [
+      "dpi"
+    ],
+    "docs/figures/coverage.png": [
+      "dpi"
+    ],
+    "docs/figures/curve.png": [
+      "dpi"
+    ],
+    "docs/figures/dependence-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/dependence-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/dependence.png": [
+      "dpi"
+    ],
+    "docs/figures/depth.png": [
+      "dpi"
+    ],
+    "docs/figures/eight-points-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/eight-points-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/eight-points.png": [
+      "dpi"
+    ],
+    "docs/figures/empty-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/empty-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/empty.png": [
+      "dpi"
+    ],
+    "docs/figures/error.png": [
+      "dpi"
+    ],
+    "docs/figures/four-rays-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/four-rays-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/four-rays.png": [
+      "dpi"
+    ],
+    "docs/figures/fusion.png": [
+      "dpi"
+    ],
+    "docs/figures/grip-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/grip-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/grip.png": [
+      "dpi"
+    ],
+    "docs/figures/gyro-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/gyro-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/gyro.png": [
+      "dpi"
+    ],
+    "docs/figures/integral-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/integral-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/integral.png": [
+      "dpi"
+    ],
+    "docs/figures/latency-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/latency-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/latency.png": [
+      "dpi"
+    ],
+    "docs/figures/mass-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/mass-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/mass.png": [
+      "dpi"
+    ],
+    "docs/figures/one-block-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/one-block-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/one-block.png": [
+      "dpi"
+    ],
+    "docs/figures/opposite-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/opposite-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/opposite.png": [
+      "dpi"
+    ],
+    "docs/figures/optics-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/optics-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/optics.png": [
+      "dpi"
+    ],
+    "docs/figures/order-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/order-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/order.png": [
+      "dpi"
+    ],
+    "docs/figures/packets-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/packets-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/packets.png": [
+      "dpi"
+    ],
+    "docs/figures/phase-study-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/phase-study-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/phase-study.png": [
+      "dpi"
+    ],
+    "docs/figures/pipeline.png": [
+      "dpi"
+    ],
+    "docs/figures/prism-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/prism-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/prism.png": [
+      "dpi"
+    ],
+    "docs/figures/queue-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/queue-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/queue.png": [
+      "dpi"
+    ],
+    "docs/figures/radio-effect-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/radio-effect-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/radio-effect.png": [
+      "dpi"
+    ],
+    "docs/figures/radio.png": [
+      "dpi"
+    ],
+    "docs/figures/range-test-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/range-test-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/range-test.png": [
+      "dpi"
+    ],
+    "docs/figures/recovery-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/recovery-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/recovery.png": [
+      "dpi"
+    ],
+    "docs/figures/reference-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/reference-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/reference.png": [
+      "dpi"
+    ],
+    "docs/figures/reject-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/reject-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/reject.png": [
+      "dpi"
+    ],
+    "docs/figures/replay.png": [
+      "dpi"
+    ],
+    "docs/figures/room-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/room-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/room.png": [
+      "dpi"
+    ],
+    "docs/figures/schedules-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/schedules-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/schedules.png": [
+      "dpi"
+    ],
+    "docs/figures/shielding.png": [
+      "dpi"
+    ],
+    "docs/figures/stationary-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/stationary-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/stationary.png": [
+      "dpi"
+    ],
+    "docs/figures/stations-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/stations-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/stations.png": [
+      "dpi"
+    ],
+    "docs/figures/survey-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/survey-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/survey.png": [
+      "dpi"
+    ],
+    "docs/figures/two-gyros-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/two-gyros-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/two-gyros.png": [
+      "dpi"
+    ],
+    "docs/figures/two-minutes-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/two-minutes-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/two-minutes.png": [
+      "dpi"
+    ],
+    "docs/figures/winding-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/winding-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/winding.png": [
+      "dpi"
+    ],
+    "docs/figures/withheld-RU.png": [
+      "dpi"
+    ],
+    "docs/figures/withheld-ZH.png": [
+      "dpi"
+    ],
+    "docs/figures/withheld.png": [
+      "dpi"
+    ]
+  },
+  "pdf": {
+    "dist/Object-Tracking-EN.pdf": {
+      "info": {
+        "format": "PDF 1.4",
+        "title": "Object Tracking. Position and orientation in a 10 × 10 m room",
+        "author": "Object Tracking",
+        "subject": "How does accuracy change when a moving object leaves the field of view? A reproducible numerical study of tip position, axis direction and projection onto a wall.",
+        "keywords": "6DoF, infrared tracking, sensor fusion, Lighthouse, UWB, IMU, ESKF, occlusion, Rust, WebAssembly",
+        "creator": "Object Tracking · github.com/romantrnt/object-tracking",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "creationDate": "D:20261220000000+00'00'",
+        "modDate": "D:20261220000000+00'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "urls": 234,
+      "hosts": [
+        "arxiv.org",
+        "business.vive.com",
+        "creativecommons.org",
+        "developers.meta.com",
+        "doc.orbbec.com",
+        "docs.derivative.ca",
+        "docs.optitrack.com",
+        "docs.px4.io",
+        "doi.org",
+        "faculty.cc.gatech.edu",
+        "gery.casiez.net",
+        "github.com",
+        "polhemus.com",
+        "romantrnt.github.io",
+        "tundra-labs.github.io",
+        "www.analog.com",
+        "www.itl.nist.gov",
+        "www.microsoft.com",
+        "www.optitrack.com",
+        "www.orbbec.com",
+        "www.qorvo.com",
+        "www.valvesoftware.com"
+      ],
+      "pages": 76
+    },
+    "dist/Object-Tracking-RU.pdf": {
+      "info": {
+        "format": "PDF 1.4",
+        "title": "Object Tracking. Положение и ориентация в комнате 10 × 10 м",
+        "author": "Object Tracking",
+        "subject": "Как меняется точность, когда движущийся объект исчезает из поля зрения? Исследуем положение наконечника, направление оси и проекцию на стену в воспроизводимой численной модели.",
+        "keywords": "6DoF, infrared tracking, sensor fusion, Lighthouse, UWB, IMU, ESKF, occlusion, Rust, WebAssembly",
+        "creator": "Object Tracking · github.com/romantrnt/object-tracking",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "creationDate": "D:20261220000000+00'00'",
+        "modDate": "D:20261220000000+00'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "urls": 234,
+      "hosts": [
+        "arxiv.org",
+        "business.vive.com",
+        "creativecommons.org",
+        "developers.meta.com",
+        "doc.orbbec.com",
+        "docs.derivative.ca",
+        "docs.optitrack.com",
+        "docs.px4.io",
+        "doi.org",
+        "faculty.cc.gatech.edu",
+        "gery.casiez.net",
+        "github.com",
+        "polhemus.com",
+        "romantrnt.github.io",
+        "tundra-labs.github.io",
+        "www.analog.com",
+        "www.itl.nist.gov",
+        "www.microsoft.com",
+        "www.optitrack.com",
+        "www.orbbec.com",
+        "www.qorvo.com",
+        "www.valvesoftware.com"
+      ],
+      "pages": 76
+    },
+    "dist/Object-Tracking-ZH.pdf": {
+      "info": {
+        "format": "PDF 1.4",
+        "title": "Object Tracking：10 米见方房间中的位置与姿态",
+        "author": "Object Tracking",
+        "subject": "当运动物体离开视野时，精度会怎样变化？本研究通过可复现的数值实验分析尖端位置、轴向和墙面投影。",
+        "keywords": "6DoF, infrared tracking, sensor fusion, Lighthouse, UWB, IMU, ESKF, occlusion, Rust, WebAssembly",
+        "creator": "Object Tracking · github.com/romantrnt/object-tracking",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "creationDate": "D:20261220000000+00'00'",
+        "modDate": "D:20261220000000+00'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "urls": 234,
+      "hosts": [
+        "arxiv.org",
+        "business.vive.com",
+        "creativecommons.org",
+        "developers.meta.com",
+        "doc.orbbec.com",
+        "docs.derivative.ca",
+        "docs.optitrack.com",
+        "docs.px4.io",
+        "doi.org",
+        "faculty.cc.gatech.edu",
+        "gery.casiez.net",
+        "github.com",
+        "polhemus.com",
+        "romantrnt.github.io",
+        "tundra-labs.github.io",
+        "www.analog.com",
+        "www.itl.nist.gov",
+        "www.microsoft.com",
+        "www.optitrack.com",
+        "www.orbbec.com",
+        "www.qorvo.com",
+        "www.valvesoftware.com"
+      ],
+      "pages": 76
+    }
+  },
+  "binaries": {
+    "svg": 1,
+    "woff": 2,
+    "png": 5,
+    "wasm": 1
+  },
+  "source_images": 130,
+  "distinct_pdf_images": 4,
+  "findings": []
+}

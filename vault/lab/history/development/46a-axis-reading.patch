@@ -1,0 +1,75 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -499,5 +499,72 @@
+         "A room measurement must locate the moving origin to determine an absolute point on a wall."
+       ]
+     ]
++  },
++  "AuraRing-2019": {
++    "source": "Salemi Parizi, Whitmire & Patel. AuraRing. Proc. ACM IMWUT 3(4), article 150, 2019. DOI 10.1145/3369831",
++    "access": "University of Washington authors’ PDF for individual study under the p. 1 notice. Keep copyright and citation intact. No public copy.",
++    "use": "Distinguish a single magnetic axis from a 6D pose. Test reach, direction sign and dependence on an external wrist reference.",
++    "marks": [
++      [
++        5,
++        "insensitive to changes in the roll",
++        "§3, magnetic axis",
++        "The transmitter supplies one axis. A rotation around it leaves the centred dipole field unchanged. Test the actual tool alignment."
++      ],
++      [
++        10,
++        "in- or out-of-phase with the transmitter",
++        "§4.2, Fig. 6",
++        "Rectification loses the channel sign. Finger constraints limit possible directions. A free handheld tool can reverse."
++      ],
++      [
++        12,
++        "interpolation to 240 Hz",
++        "§5.1, Eqs. 4–5",
++        "A 472 Hz sensor stream and optical data were aligned offline. Dropped optical frames cannot measure performance during reference loss."
++      ],
++      [
++        16,
++        "8.1 cm and the furthest distance was 15.6 cm",
++        "§7.1.1, Fig. 10",
++        "The observed distances are much shorter than the 46–61 cm in the optional block experiment. Avoid transferring noise parameters."
++      ],
++      [
++        16,
++        "we dropped data from two participants",
++        "§7.1.1, Table 1",
++        "Twelve of fourteen participants remained after reference occlusions. Table 1 reports means over retained data."
++      ],
++      [
++        17,
++        "forward direction of the finger",
++        "§7.1.2, Figs. 11–12",
++        "The iterative means of 4.41 mm and 4.65 degrees refer to position and direction in the wrist frame. Axial roll is absent."
++      ],
++      [
++        20,
++        "wristband 125 mm away",
++        "§7.2, Fig. 17",
++        "One voltage channel responded to a staged displacement. The resolution experiment does not determine 3D accuracy."
++      ],
++      [
++        22,
++        "wrist position from the motion capture",
++        "§8.2, Fig. 19",
++        "The plotted global handwriting examples use an optical wrist reference. Relative handwriting can also be recorded locally."
++      ],
++      [
++        24,
++        "two minutes of data from that",
++        "§9, session calibration",
++        "A per-session calibration change accompanies the 1.5 mm result. Keep this separate from the cross-user error."
++      ],
++      [
++        24,
++        "magnetic field is 30 cm",
++        "§9, range",
++        "This is detection of field changes. No pose accuracy at this range is reported."
++      ]
++    ]
+   }
+ }

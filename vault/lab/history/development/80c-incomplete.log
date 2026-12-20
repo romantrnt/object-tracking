@@ -1,0 +1,10 @@
+Ideal projection round trip max RMS px, centre/tip/wall mm, attitude/axis deg: [1.98897698e-10 8.07089894e-08 8.25505500e-08 1.73927254e-07
+ 1.49125103e-09 1.46830939e-09]
+Traceback (most recent call last):
+  File "vault/lab/development/markers/measure.py", line 225, in <module>
+    execute(src,ROOT/'runs'/b,'--partial' in sys.argv)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/markers/measure.py", line 198, in execute
+    if partial and not all(f.is_file() for f in files):continue
+                       ^^^
+UnboundLocalError: cannot access local variable 'all' where it is not associated with a value

@@ -1,0 +1,33 @@
+APRILTAG_36h11 cv-subpix identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 cv-default identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 april-full identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 april-half identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 april-contrast identity and canonical corners: 8/8. Uniform field empty.
+4X4_50 cv-subpix identity and canonical corners: 8/8. Uniform field empty.
+4X4_50 cv-default identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 False both 3.9
+APRILTAG_36h11 False OT-17 7.5
+APRILTAG_36h11 False OT-42 11.2
+APRILTAG_36h11 True both 14.9
+APRILTAG_36h11 True OT-17 18.6
+APRILTAG_36h11 True OT-42 22.1
+4X4_50 False both 24.7
+4X4_50 False OT-17 27.2
+4X4_50 False OT-42 29.9
+4X4_50 True both 32.9
+4X4_50 True OT-17 35.3
+4X4_50 True OT-42 37.7
+        family         method device_id  code   n  solo  joint  loss  gain  wrong_present  phantom
+        4X4_50      cv-subpix     OT-17    17 200   177    177     0     0              0        0
+        4X4_50      cv-subpix     OT-17    42 200   148    148     0     0              0        0
+        4X4_50      cv-subpix     OT-42    17 200   150    146     4     0              0        0
+        4X4_50      cv-subpix     OT-42    42 200   115    111     4     0              0        0
+APRILTAG_36h11 april-contrast     OT-17    17 200   147    147     0     0              0        0
+APRILTAG_36h11 april-contrast     OT-17    42 200     6      6     0     0              0        0
+APRILTAG_36h11 april-contrast     OT-42    17 200    21     21     0     0              0        0
+APRILTAG_36h11 april-contrast     OT-42    42 200     0      0     0     0              0        0
+APRILTAG_36h11      cv-subpix     OT-17    17 200    40     40     0     0              0        0
+APRILTAG_36h11      cv-subpix     OT-17    42 200     8      8     0     0              0        0
+APRILTAG_36h11      cv-subpix     OT-42    17 200     5      4     1     0              0        0
+APRILTAG_36h11      cv-subpix     OT-42    42 200     0      0     0     0              0        0
+Sealed MC-001 6fec4cbcc12d48e7b1a494226a9a76737de5a61da260d8b568195fe12f507e4a

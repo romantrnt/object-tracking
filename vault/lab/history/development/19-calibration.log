@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "vault/lab/src/calibration.py", line 131, in <module>
+    dump(out/'design.json',dict(root=SEED,clocks=clocks(a,out),axes=inertial(b,out),radio=radio(c,out)))
+                                                 ~~~~~~^^^^^^^
+  File "vault/lab/src/calibration.py", line 33, in clocks
+    frame=pd.DataFrame(dict(truth_s=t,device_s=td,changed_device_s=change,arrival_s=delayed,train=train,
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pulse_s=np.where(sync,real_pulse,np.nan),**{k+'_s':v for k,v in pred.items()}))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'pulse_s'

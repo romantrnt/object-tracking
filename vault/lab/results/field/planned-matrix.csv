@@ -1,0 +1,2269 @@
+order,status,partition,repeat,motion,zone,outage_ms,cover,radio
+1,PLANNED,development,1,reversal,low,20,complete wrap,clear
+2,PLANNED,development,1,reversal,centre,100,complete wrap,off
+3,PLANNED,development,1,reversal,corner,20,screen,clear
+4,PLANNED,development,1,straight,centre,250,hand,body-shadowed
+5,PLANNED,development,1,reversal,low,2000,screen,off
+6,PLANNED,development,1,roll,centre,20,screen,off
+7,PLANNED,development,1,straight,low,50,complete wrap,body-shadowed
+8,PLANNED,development,1,roll,corner,500,hand,clear
+9,PLANNED,development,1,straight,centre,20,complete wrap,clear
+10,PLANNED,development,1,roll,low,50,hand,clear
+11,PLANNED,development,1,straight,low,250,hand,clear
+12,PLANNED,development,1,roll,corner,250,hand,clear
+13,PLANNED,development,1,roll,centre,2000,hand,off
+14,PLANNED,development,1,straight,corner,2000,screen,body-shadowed
+15,PLANNED,development,1,reversal,low,1000,complete wrap,off
+16,PLANNED,development,1,straight,low,1000,complete wrap,body-shadowed
+17,PLANNED,development,1,reversal,low,50,complete wrap,clear
+18,PLANNED,development,1,reversal,corner,100,complete wrap,off
+19,PLANNED,development,1,reversal,corner,50,hand,off
+20,PLANNED,development,1,reversal,centre,2000,hand,body-shadowed
+21,PLANNED,development,1,reversal,corner,1000,hand,clear
+22,PLANNED,development,1,roll,centre,100,hand,off
+23,PLANNED,development,1,roll,low,500,screen,off
+24,PLANNED,development,1,straight,corner,2000,complete wrap,clear
+25,PLANNED,development,1,reversal,corner,250,screen,off
+26,PLANNED,development,1,roll,low,20,hand,off
+27,PLANNED,development,1,roll,centre,250,screen,off
+28,PLANNED,development,1,roll,low,100,screen,body-shadowed
+29,PLANNED,development,1,reversal,corner,50,complete wrap,body-shadowed
+30,PLANNED,development,1,straight,low,1000,screen,off
+31,PLANNED,development,1,roll,corner,1000,hand,clear
+32,PLANNED,development,1,reversal,low,2000,hand,clear
+33,PLANNED,development,1,roll,corner,50,screen,off
+34,PLANNED,development,1,reversal,centre,500,complete wrap,off
+35,PLANNED,development,1,reversal,centre,20,screen,clear
+36,PLANNED,development,1,reversal,centre,500,screen,clear
+37,PLANNED,development,1,reversal,corner,50,screen,off
+38,PLANNED,development,1,straight,corner,20,complete wrap,body-shadowed
+39,PLANNED,development,1,straight,centre,250,hand,off
+40,PLANNED,development,1,reversal,centre,1000,screen,off
+41,PLANNED,development,1,roll,low,20,screen,off
+42,PLANNED,development,1,roll,corner,50,complete wrap,body-shadowed
+43,PLANNED,development,1,straight,corner,1000,screen,off
+44,PLANNED,development,1,straight,corner,1000,screen,body-shadowed
+45,PLANNED,development,1,straight,corner,1000,complete wrap,body-shadowed
+46,PLANNED,development,1,roll,centre,500,complete wrap,body-shadowed
+47,PLANNED,development,1,roll,centre,250,complete wrap,off
+48,PLANNED,development,1,reversal,centre,250,hand,clear
+49,PLANNED,development,1,reversal,centre,1000,complete wrap,body-shadowed
+50,PLANNED,development,1,roll,corner,2000,complete wrap,clear
+51,PLANNED,development,1,straight,corner,100,complete wrap,clear
+52,PLANNED,development,1,reversal,corner,100,complete wrap,clear
+53,PLANNED,development,1,reversal,low,100,screen,clear
+54,PLANNED,development,1,roll,low,1000,screen,body-shadowed
+55,PLANNED,development,1,roll,corner,250,complete wrap,body-shadowed
+56,PLANNED,development,1,reversal,low,2000,hand,body-shadowed
+57,PLANNED,development,1,roll,corner,250,complete wrap,off
+58,PLANNED,development,1,reversal,corner,1000,complete wrap,off
+59,PLANNED,development,1,roll,low,50,screen,body-shadowed
+60,PLANNED,development,1,reversal,low,250,hand,clear
+61,PLANNED,development,1,straight,low,50,hand,clear
+62,PLANNED,development,1,straight,centre,250,screen,body-shadowed
+63,PLANNED,development,1,reversal,centre,50,screen,off
+64,PLANNED,development,1,roll,centre,100,complete wrap,off
+65,PLANNED,development,1,reversal,corner,20,complete wrap,off
+66,PLANNED,development,1,straight,low,2000,complete wrap,body-shadowed
+67,PLANNED,development,1,roll,centre,100,hand,clear
+68,PLANNED,development,1,roll,centre,1000,hand,body-shadowed
+69,PLANNED,development,1,roll,low,250,complete wrap,off
+70,PLANNED,development,1,straight,centre,20,complete wrap,body-shadowed
+71,PLANNED,development,1,straight,low,100,complete wrap,body-shadowed
+72,PLANNED,development,1,straight,low,50,screen,off
+73,PLANNED,development,1,roll,corner,1000,complete wrap,body-shadowed
+74,PLANNED,development,1,roll,centre,50,screen,off
+75,PLANNED,development,1,straight,centre,2000,screen,clear
+76,PLANNED,development,1,reversal,centre,2000,complete wrap,body-shadowed
+77,PLANNED,development,1,roll,centre,500,hand,off
+78,PLANNED,development,1,roll,low,20,complete wrap,body-shadowed
+79,PLANNED,development,1,reversal,low,50,hand,clear
+80,PLANNED,development,1,reversal,centre,250,screen,body-shadowed
+81,PLANNED,development,1,reversal,low,20,hand,body-shadowed
+82,PLANNED,development,1,roll,centre,50,complete wrap,off
+83,PLANNED,development,1,roll,centre,250,screen,clear
+84,PLANNED,development,1,reversal,low,20,hand,off
+85,PLANNED,development,1,roll,low,250,complete wrap,clear
+86,PLANNED,development,1,roll,low,50,screen,off
+87,PLANNED,development,1,reversal,corner,500,hand,off
+88,PLANNED,development,1,reversal,low,50,complete wrap,off
+89,PLANNED,development,1,straight,corner,500,complete wrap,clear
+90,PLANNED,development,1,reversal,low,100,complete wrap,off
+91,PLANNED,development,1,roll,centre,100,screen,body-shadowed
+92,PLANNED,development,1,straight,low,2000,complete wrap,clear
+93,PLANNED,development,1,straight,centre,500,complete wrap,body-shadowed
+94,PLANNED,development,1,reversal,centre,1000,complete wrap,off
+95,PLANNED,development,1,roll,low,1000,screen,off
+96,PLANNED,development,1,reversal,corner,2000,complete wrap,clear
+97,PLANNED,development,1,reversal,corner,2000,hand,off
+98,PLANNED,development,1,roll,low,250,hand,body-shadowed
+99,PLANNED,development,1,roll,centre,2000,complete wrap,off
+100,PLANNED,development,1,roll,low,500,screen,body-shadowed
+101,PLANNED,development,1,straight,low,20,hand,clear
+102,PLANNED,development,1,roll,corner,250,screen,off
+103,PLANNED,development,1,roll,low,20,screen,clear
+104,PLANNED,development,1,reversal,centre,50,complete wrap,off
+105,PLANNED,development,1,straight,corner,50,screen,clear
+106,PLANNED,development,1,reversal,centre,50,complete wrap,body-shadowed
+107,PLANNED,development,1,reversal,low,100,complete wrap,body-shadowed
+108,PLANNED,development,1,straight,corner,1000,complete wrap,off
+109,PLANNED,development,1,straight,corner,100,complete wrap,body-shadowed
+110,PLANNED,development,1,reversal,corner,20,hand,off
+111,PLANNED,development,1,roll,low,250,hand,clear
+112,PLANNED,development,1,reversal,corner,250,hand,body-shadowed
+113,PLANNED,development,1,reversal,low,250,screen,clear
+114,PLANNED,development,1,straight,centre,100,hand,off
+115,PLANNED,development,1,straight,centre,500,screen,clear
+116,PLANNED,development,1,roll,centre,50,hand,off
+117,PLANNED,development,1,reversal,corner,20,hand,body-shadowed
+118,PLANNED,development,1,roll,corner,2000,screen,off
+119,PLANNED,development,1,roll,centre,100,hand,body-shadowed
+120,PLANNED,development,1,reversal,low,500,complete wrap,off
+121,PLANNED,development,1,roll,corner,100,screen,body-shadowed
+122,PLANNED,development,1,roll,centre,1000,hand,off
+123,PLANNED,development,1,roll,corner,50,screen,body-shadowed
+124,PLANNED,development,1,straight,centre,50,hand,body-shadowed
+125,PLANNED,development,1,straight,low,500,hand,body-shadowed
+126,PLANNED,development,1,straight,corner,50,hand,body-shadowed
+127,PLANNED,development,1,straight,centre,2000,complete wrap,clear
+128,PLANNED,development,1,reversal,corner,100,screen,body-shadowed
+129,PLANNED,development,1,roll,corner,500,complete wrap,off
+130,PLANNED,development,1,reversal,centre,2000,screen,off
+131,PLANNED,development,1,straight,corner,100,screen,clear
+132,PLANNED,development,1,roll,low,250,screen,body-shadowed
+133,PLANNED,development,1,straight,centre,250,complete wrap,clear
+134,PLANNED,development,1,reversal,corner,2000,screen,clear
+135,PLANNED,development,1,reversal,corner,1000,complete wrap,body-shadowed
+136,PLANNED,development,1,straight,low,50,complete wrap,clear
+137,PLANNED,development,1,roll,low,2000,complete wrap,body-shadowed
+138,PLANNED,development,1,reversal,corner,250,hand,off
+139,PLANNED,development,1,roll,centre,50,complete wrap,clear
+140,PLANNED,development,1,reversal,low,50,hand,off
+141,PLANNED,development,1,roll,centre,500,screen,clear
+142,PLANNED,development,1,reversal,low,1000,screen,body-shadowed
+143,PLANNED,development,1,roll,low,250,screen,clear
+144,PLANNED,development,1,straight,corner,500,complete wrap,off
+145,PLANNED,development,1,straight,low,500,complete wrap,body-shadowed
+146,PLANNED,development,1,reversal,centre,100,hand,body-shadowed
+147,PLANNED,development,1,roll,centre,2000,complete wrap,body-shadowed
+148,PLANNED,development,1,roll,corner,500,screen,off
+149,PLANNED,development,1,straight,centre,500,complete wrap,clear
+150,PLANNED,development,1,straight,corner,2000,screen,clear
+151,PLANNED,development,1,reversal,low,100,screen,off
+152,PLANNED,development,1,reversal,corner,100,complete wrap,body-shadowed
+153,PLANNED,development,1,roll,centre,50,complete wrap,body-shadowed
+154,PLANNED,development,1,roll,corner,20,complete wrap,clear
+155,PLANNED,development,1,roll,corner,500,hand,off
+156,PLANNED,development,1,straight,low,2000,hand,clear
+157,PLANNED,development,1,straight,low,2000,screen,clear
+158,PLANNED,development,1,straight,corner,20,screen,off
+159,PLANNED,development,1,straight,low,250,screen,body-shadowed
+160,PLANNED,development,1,reversal,centre,20,complete wrap,body-shadowed
+161,PLANNED,development,1,reversal,corner,2000,hand,body-shadowed
+162,PLANNED,development,1,reversal,corner,250,complete wrap,clear
+163,PLANNED,development,1,reversal,centre,2000,hand,clear
+164,PLANNED,development,1,straight,corner,250,screen,clear
+165,PLANNED,development,1,reversal,corner,500,screen,clear
+166,PLANNED,development,1,straight,low,2000,hand,body-shadowed
+167,PLANNED,development,1,roll,centre,500,screen,body-shadowed
+168,PLANNED,development,1,straight,corner,20,complete wrap,off
+169,PLANNED,development,1,reversal,corner,1000,screen,off
+170,PLANNED,development,1,straight,centre,1000,hand,body-shadowed
+171,PLANNED,development,1,roll,centre,1000,hand,clear
+172,PLANNED,development,1,straight,centre,100,screen,off
+173,PLANNED,development,1,roll,low,50,hand,off
+174,PLANNED,development,1,roll,corner,2000,screen,clear
+175,PLANNED,development,1,roll,low,50,complete wrap,clear
+176,PLANNED,development,1,roll,corner,20,complete wrap,body-shadowed
+177,PLANNED,development,1,roll,corner,20,screen,clear
+178,PLANNED,development,1,straight,centre,20,hand,off
+179,PLANNED,development,1,roll,centre,500,screen,off
+180,PLANNED,development,1,reversal,corner,20,complete wrap,clear
+181,PLANNED,development,1,reversal,corner,2000,hand,clear
+182,PLANNED,development,1,reversal,corner,100,hand,body-shadowed
+183,PLANNED,development,1,straight,low,250,hand,off
+184,PLANNED,development,1,roll,centre,2000,screen,clear
+185,PLANNED,development,1,roll,low,20,hand,clear
+186,PLANNED,development,1,straight,low,20,screen,clear
+187,PLANNED,development,1,roll,corner,1000,screen,clear
+188,PLANNED,development,1,reversal,low,500,screen,clear
+189,PLANNED,development,1,straight,centre,50,screen,body-shadowed
+190,PLANNED,development,1,straight,corner,20,complete wrap,clear
+191,PLANNED,development,1,reversal,centre,500,screen,body-shadowed
+192,PLANNED,development,1,straight,corner,100,hand,off
+193,PLANNED,development,1,straight,centre,2000,screen,off
+194,PLANNED,development,1,straight,centre,2000,hand,body-shadowed
+195,PLANNED,development,1,reversal,corner,50,hand,clear
+196,PLANNED,development,1,straight,corner,250,screen,off
+197,PLANNED,development,1,straight,centre,1000,screen,body-shadowed
+198,PLANNED,development,1,reversal,low,1000,complete wrap,body-shadowed
+199,PLANNED,development,1,roll,corner,50,complete wrap,clear
+200,PLANNED,development,1,straight,low,1000,screen,clear
+201,PLANNED,development,1,reversal,centre,1000,hand,clear
+202,PLANNED,development,1,straight,low,20,complete wrap,off
+203,PLANNED,development,1,straight,centre,250,complete wrap,off
+204,PLANNED,development,1,straight,centre,250,screen,off
+205,PLANNED,development,1,straight,centre,50,hand,clear
+206,PLANNED,development,1,straight,centre,250,hand,clear
+207,PLANNED,development,1,reversal,low,500,screen,body-shadowed
+208,PLANNED,development,1,straight,low,50,screen,clear
+209,PLANNED,development,1,straight,low,100,screen,off
+210,PLANNED,development,1,roll,low,2000,screen,clear
+211,PLANNED,development,1,reversal,centre,500,complete wrap,clear
+212,PLANNED,development,1,straight,low,2000,screen,body-shadowed
+213,PLANNED,development,1,roll,corner,100,screen,off
+214,PLANNED,development,1,straight,low,250,hand,body-shadowed
+215,PLANNED,development,1,reversal,corner,1000,hand,body-shadowed
+216,PLANNED,development,1,roll,low,2000,screen,off
+217,PLANNED,development,1,straight,centre,2000,hand,clear
+218,PLANNED,development,1,straight,centre,20,screen,clear
+219,PLANNED,development,1,straight,low,250,complete wrap,off
+220,PLANNED,development,1,straight,centre,1000,hand,off
+221,PLANNED,development,1,reversal,corner,100,screen,off
+222,PLANNED,development,1,reversal,low,250,complete wrap,body-shadowed
+223,PLANNED,development,1,roll,corner,1000,complete wrap,clear
+224,PLANNED,development,1,reversal,low,2000,screen,body-shadowed
+225,PLANNED,development,1,reversal,low,500,hand,off
+226,PLANNED,development,1,straight,low,1000,hand,clear
+227,PLANNED,development,1,straight,corner,250,complete wrap,off
+228,PLANNED,development,1,straight,corner,500,screen,body-shadowed
+229,PLANNED,development,1,straight,low,2000,hand,off
+230,PLANNED,development,1,straight,centre,1000,complete wrap,body-shadowed
+231,PLANNED,development,1,straight,corner,500,screen,off
+232,PLANNED,development,1,reversal,corner,100,screen,clear
+233,PLANNED,development,1,straight,centre,250,complete wrap,body-shadowed
+234,PLANNED,development,1,straight,centre,20,hand,clear
+235,PLANNED,development,1,roll,corner,2000,hand,off
+236,PLANNED,development,1,roll,centre,50,screen,clear
+237,PLANNED,development,1,straight,low,250,screen,off
+238,PLANNED,development,1,straight,corner,500,hand,off
+239,PLANNED,development,1,reversal,low,50,complete wrap,body-shadowed
+240,PLANNED,development,1,roll,corner,50,complete wrap,off
+241,PLANNED,development,1,straight,low,500,screen,body-shadowed
+242,PLANNED,development,1,roll,corner,100,screen,clear
+243,PLANNED,development,1,reversal,centre,2000,complete wrap,clear
+244,PLANNED,development,1,reversal,low,50,screen,off
+245,PLANNED,development,1,roll,centre,2000,screen,off
+246,PLANNED,development,1,straight,low,500,screen,clear
+247,PLANNED,development,1,straight,centre,100,screen,body-shadowed
+248,PLANNED,development,1,reversal,centre,250,hand,off
+249,PLANNED,development,1,roll,centre,500,complete wrap,off
+250,PLANNED,development,1,reversal,centre,20,screen,off
+251,PLANNED,development,1,straight,low,1000,hand,off
+252,PLANNED,development,1,reversal,centre,500,hand,clear
+253,PLANNED,development,1,reversal,low,2000,complete wrap,body-shadowed
+254,PLANNED,development,1,roll,low,100,screen,clear
+255,PLANNED,development,1,reversal,low,2000,complete wrap,clear
+256,PLANNED,development,1,reversal,corner,20,screen,off
+257,PLANNED,development,1,reversal,centre,500,screen,off
+258,PLANNED,development,1,straight,low,500,hand,clear
+259,PLANNED,development,1,straight,corner,1000,hand,clear
+260,PLANNED,development,1,roll,centre,1000,screen,body-shadowed
+261,PLANNED,development,1,reversal,centre,20,hand,body-shadowed
+262,PLANNED,development,1,straight,centre,500,hand,body-shadowed
+263,PLANNED,development,1,straight,low,500,screen,off
+264,PLANNED,development,1,reversal,centre,1000,hand,body-shadowed
+265,PLANNED,development,1,roll,low,2000,screen,body-shadowed
+266,PLANNED,development,1,straight,corner,2000,hand,body-shadowed
+267,PLANNED,development,1,straight,low,100,screen,body-shadowed
+268,PLANNED,development,1,roll,low,1000,hand,clear
+269,PLANNED,development,1,roll,centre,100,complete wrap,body-shadowed
+270,PLANNED,development,1,reversal,corner,250,screen,clear
+271,PLANNED,development,1,reversal,centre,50,hand,off
+272,PLANNED,development,1,reversal,low,250,hand,body-shadowed
+273,PLANNED,development,1,roll,corner,50,hand,clear
+274,PLANNED,development,1,straight,corner,50,hand,clear
+275,PLANNED,development,1,reversal,corner,20,screen,body-shadowed
+276,PLANNED,development,1,reversal,low,250,hand,off
+277,PLANNED,development,1,roll,corner,20,complete wrap,off
+278,PLANNED,development,1,straight,low,500,complete wrap,off
+279,PLANNED,development,1,straight,centre,2000,screen,body-shadowed
+280,PLANNED,development,1,roll,corner,2000,screen,body-shadowed
+281,PLANNED,development,1,roll,low,1000,hand,off
+282,PLANNED,development,1,straight,corner,1000,hand,body-shadowed
+283,PLANNED,development,1,reversal,corner,20,hand,clear
+284,PLANNED,development,1,reversal,centre,2000,screen,clear
+285,PLANNED,development,1,reversal,centre,20,complete wrap,off
+286,PLANNED,development,1,reversal,centre,1000,screen,clear
+287,PLANNED,development,1,reversal,corner,100,hand,clear
+288,PLANNED,development,1,straight,corner,250,complete wrap,body-shadowed
+289,PLANNED,development,1,straight,low,50,hand,off
+290,PLANNED,development,1,roll,low,1000,complete wrap,body-shadowed
+291,PLANNED,development,1,roll,low,2000,hand,off
+292,PLANNED,development,1,straight,centre,50,complete wrap,clear
+293,PLANNED,development,1,roll,low,1000,hand,body-shadowed
+294,PLANNED,development,1,reversal,corner,250,hand,clear
+295,PLANNED,development,1,reversal,centre,2000,screen,body-shadowed
+296,PLANNED,development,1,roll,centre,1000,complete wrap,body-shadowed
+297,PLANNED,development,1,straight,corner,20,hand,clear
+298,PLANNED,development,1,straight,low,1000,complete wrap,off
+299,PLANNED,development,1,straight,low,20,screen,off
+300,PLANNED,development,1,reversal,centre,250,hand,body-shadowed
+301,PLANNED,development,1,reversal,corner,250,screen,body-shadowed
+302,PLANNED,development,1,roll,low,2000,complete wrap,off
+303,PLANNED,development,1,reversal,corner,500,screen,body-shadowed
+304,PLANNED,development,1,reversal,centre,250,screen,off
+305,PLANNED,development,1,roll,low,2000,hand,clear
+306,PLANNED,development,1,roll,centre,2000,complete wrap,clear
+307,PLANNED,development,1,reversal,centre,100,complete wrap,body-shadowed
+308,PLANNED,development,1,roll,low,50,complete wrap,body-shadowed
+309,PLANNED,development,1,reversal,centre,1000,complete wrap,clear
+310,PLANNED,development,1,roll,centre,20,screen,body-shadowed
+311,PLANNED,development,1,roll,corner,20,screen,off
+312,PLANNED,development,1,straight,centre,500,complete wrap,off
+313,PLANNED,development,1,reversal,corner,50,complete wrap,clear
+314,PLANNED,development,1,reversal,low,2000,hand,off
+315,PLANNED,development,1,straight,low,250,complete wrap,clear
+316,PLANNED,development,1,roll,corner,50,screen,clear
+317,PLANNED,development,1,straight,low,100,hand,clear
+318,PLANNED,development,1,roll,low,250,hand,off
+319,PLANNED,development,1,roll,low,50,hand,body-shadowed
+320,PLANNED,development,1,straight,low,1000,complete wrap,clear
+321,PLANNED,development,1,reversal,corner,1000,hand,off
+322,PLANNED,development,1,straight,corner,500,hand,body-shadowed
+323,PLANNED,development,1,straight,low,20,hand,body-shadowed
+324,PLANNED,development,1,reversal,corner,500,hand,body-shadowed
+325,PLANNED,development,1,roll,centre,250,complete wrap,body-shadowed
+326,PLANNED,development,1,roll,centre,500,complete wrap,clear
+327,PLANNED,development,1,straight,centre,100,hand,clear
+328,PLANNED,development,1,reversal,corner,1000,complete wrap,clear
+329,PLANNED,development,1,roll,corner,1000,screen,body-shadowed
+330,PLANNED,development,1,reversal,corner,1000,screen,body-shadowed
+331,PLANNED,development,1,roll,corner,500,complete wrap,clear
+332,PLANNED,development,1,reversal,corner,50,complete wrap,off
+333,PLANNED,development,1,reversal,centre,250,screen,clear
+334,PLANNED,development,1,straight,low,1000,screen,body-shadowed
+335,PLANNED,development,1,reversal,corner,2000,complete wrap,off
+336,PLANNED,development,1,roll,low,1000,complete wrap,clear
+337,PLANNED,development,1,straight,centre,50,screen,off
+338,PLANNED,development,1,reversal,low,1000,hand,body-shadowed
+339,PLANNED,development,1,straight,corner,100,hand,body-shadowed
+340,PLANNED,development,1,roll,centre,250,hand,body-shadowed
+341,PLANNED,development,1,straight,low,250,complete wrap,body-shadowed
+342,PLANNED,development,1,straight,low,2000,screen,off
+343,PLANNED,development,1,reversal,centre,100,hand,clear
+344,PLANNED,development,1,reversal,low,1000,complete wrap,clear
+345,PLANNED,development,1,roll,low,500,hand,body-shadowed
+346,PLANNED,development,1,reversal,corner,50,hand,body-shadowed
+347,PLANNED,development,1,roll,low,100,hand,body-shadowed
+348,PLANNED,development,1,reversal,centre,100,complete wrap,clear
+349,PLANNED,development,1,straight,low,500,complete wrap,clear
+350,PLANNED,development,1,straight,low,100,screen,clear
+351,PLANNED,development,1,straight,centre,1000,complete wrap,clear
+352,PLANNED,development,1,straight,corner,50,complete wrap,clear
+353,PLANNED,development,1,reversal,centre,2000,complete wrap,off
+354,PLANNED,development,1,straight,corner,20,screen,body-shadowed
+355,PLANNED,development,1,straight,low,20,complete wrap,body-shadowed
+356,PLANNED,development,1,reversal,low,20,screen,clear
+357,PLANNED,development,1,straight,low,20,hand,off
+358,PLANNED,development,1,roll,centre,250,hand,clear
+359,PLANNED,development,1,roll,corner,50,hand,off
+360,PLANNED,development,1,reversal,centre,100,hand,off
+361,PLANNED,development,1,straight,corner,2000,screen,off
+362,PLANNED,development,1,straight,centre,500,screen,body-shadowed
+363,PLANNED,development,1,roll,corner,2000,hand,clear
+364,PLANNED,development,1,straight,corner,20,hand,off
+365,PLANNED,development,1,roll,corner,250,hand,off
+366,PLANNED,development,1,roll,low,500,complete wrap,body-shadowed
+367,PLANNED,development,1,straight,centre,2000,complete wrap,off
+368,PLANNED,development,1,reversal,low,1000,screen,clear
+369,PLANNED,development,1,reversal,centre,50,screen,clear
+370,PLANNED,development,1,roll,corner,100,complete wrap,off
+371,PLANNED,development,1,straight,corner,250,screen,body-shadowed
+372,PLANNED,development,1,reversal,low,20,screen,body-shadowed
+373,PLANNED,development,1,roll,corner,20,hand,body-shadowed
+374,PLANNED,development,1,reversal,low,20,screen,off
+375,PLANNED,development,1,reversal,low,250,screen,body-shadowed
+376,PLANNED,development,1,reversal,centre,2000,hand,off
+377,PLANNED,development,1,straight,centre,100,complete wrap,clear
+378,PLANNED,development,1,roll,centre,20,complete wrap,off
+379,PLANNED,development,1,roll,centre,20,hand,clear
+380,PLANNED,development,1,reversal,corner,250,complete wrap,off
+381,PLANNED,development,1,reversal,low,500,hand,clear
+382,PLANNED,development,1,straight,low,20,screen,body-shadowed
+383,PLANNED,development,1,roll,centre,20,hand,off
+384,PLANNED,development,1,roll,corner,250,complete wrap,clear
+385,PLANNED,development,1,straight,centre,100,complete wrap,body-shadowed
+386,PLANNED,development,1,roll,corner,20,hand,clear
+387,PLANNED,development,1,straight,centre,500,hand,clear
+388,PLANNED,development,1,straight,low,20,complete wrap,clear
+389,PLANNED,development,1,straight,corner,100,screen,body-shadowed
+390,PLANNED,development,1,roll,centre,500,hand,body-shadowed
+391,PLANNED,development,1,roll,centre,2000,screen,body-shadowed
+392,PLANNED,development,1,reversal,corner,250,complete wrap,body-shadowed
+393,PLANNED,development,1,straight,corner,250,hand,off
+394,PLANNED,development,1,straight,low,50,hand,body-shadowed
+395,PLANNED,development,1,reversal,centre,20,hand,off
+396,PLANNED,development,1,reversal,low,50,screen,clear
+397,PLANNED,development,1,roll,centre,20,complete wrap,body-shadowed
+398,PLANNED,development,1,straight,corner,1000,hand,off
+399,PLANNED,development,1,roll,low,1000,screen,clear
+400,PLANNED,development,1,straight,centre,100,screen,clear
+401,PLANNED,development,1,straight,centre,2000,hand,off
+402,PLANNED,development,1,roll,corner,250,hand,body-shadowed
+403,PLANNED,development,1,straight,corner,50,screen,body-shadowed
+404,PLANNED,development,1,straight,centre,20,screen,body-shadowed
+405,PLANNED,development,1,roll,corner,100,complete wrap,clear
+406,PLANNED,development,1,reversal,corner,50,screen,body-shadowed
+407,PLANNED,development,1,roll,centre,20,hand,body-shadowed
+408,PLANNED,development,1,roll,corner,500,complete wrap,body-shadowed
+409,PLANNED,development,1,reversal,low,500,complete wrap,clear
+410,PLANNED,development,1,straight,corner,2000,hand,off
+411,PLANNED,development,1,straight,corner,2000,complete wrap,off
+412,PLANNED,development,1,roll,low,50,screen,clear
+413,PLANNED,development,1,roll,low,2000,complete wrap,clear
+414,PLANNED,development,1,reversal,centre,500,complete wrap,body-shadowed
+415,PLANNED,development,1,reversal,centre,250,complete wrap,body-shadowed
+416,PLANNED,development,1,reversal,centre,250,complete wrap,off
+417,PLANNED,development,1,roll,centre,50,screen,body-shadowed
+418,PLANNED,development,1,reversal,corner,500,complete wrap,body-shadowed
+419,PLANNED,development,1,reversal,low,1000,screen,off
+420,PLANNED,development,1,reversal,low,500,screen,off
+421,PLANNED,development,1,roll,low,100,hand,off
+422,PLANNED,development,1,reversal,low,100,hand,clear
+423,PLANNED,development,1,roll,corner,1000,complete wrap,off
+424,PLANNED,development,1,roll,low,500,hand,off
+425,PLANNED,development,1,roll,low,50,complete wrap,off
+426,PLANNED,development,1,straight,corner,100,hand,clear
+427,PLANNED,development,1,roll,low,20,complete wrap,off
+428,PLANNED,development,1,roll,corner,2000,complete wrap,off
+429,PLANNED,development,1,straight,corner,1000,complete wrap,clear
+430,PLANNED,development,1,straight,corner,50,complete wrap,off
+431,PLANNED,development,1,roll,corner,250,screen,body-shadowed
+432,PLANNED,development,1,reversal,corner,500,hand,clear
+433,PLANNED,development,1,roll,centre,50,hand,body-shadowed
+434,PLANNED,development,1,reversal,centre,100,screen,clear
+435,PLANNED,development,1,roll,low,100,hand,clear
+436,PLANNED,development,1,reversal,low,20,complete wrap,off
+437,PLANNED,development,1,straight,corner,2000,hand,clear
+438,PLANNED,development,1,straight,low,50,complete wrap,off
+439,PLANNED,development,1,reversal,corner,1000,screen,clear
+440,PLANNED,development,1,roll,corner,20,hand,off
+441,PLANNED,development,1,reversal,corner,2000,screen,off
+442,PLANNED,development,1,roll,low,500,complete wrap,off
+443,PLANNED,development,1,straight,corner,250,hand,clear
+444,PLANNED,development,1,roll,corner,50,hand,body-shadowed
+445,PLANNED,development,1,straight,low,100,complete wrap,clear
+446,PLANNED,development,1,reversal,centre,50,complete wrap,clear
+447,PLANNED,development,1,straight,corner,500,complete wrap,body-shadowed
+448,PLANNED,development,1,reversal,corner,500,complete wrap,clear
+449,PLANNED,development,1,straight,centre,100,hand,body-shadowed
+450,PLANNED,development,1,reversal,centre,1000,hand,off
+451,PLANNED,development,1,roll,low,100,complete wrap,clear
+452,PLANNED,development,1,roll,corner,1000,hand,body-shadowed
+453,PLANNED,development,1,straight,corner,100,screen,off
+454,PLANNED,development,1,straight,centre,2000,complete wrap,body-shadowed
+455,PLANNED,development,1,roll,low,500,screen,clear
+456,PLANNED,development,1,straight,corner,50,complete wrap,body-shadowed
+457,PLANNED,development,1,roll,low,100,complete wrap,body-shadowed
+458,PLANNED,development,1,reversal,low,50,screen,body-shadowed
+459,PLANNED,development,1,reversal,corner,100,hand,off
+460,PLANNED,development,1,reversal,low,20,complete wrap,body-shadowed
+461,PLANNED,development,1,straight,corner,250,hand,body-shadowed
+462,PLANNED,development,1,straight,corner,50,screen,off
+463,PLANNED,development,1,roll,centre,2000,hand,clear
+464,PLANNED,development,1,roll,low,250,complete wrap,body-shadowed
+465,PLANNED,development,1,roll,corner,20,screen,body-shadowed
+466,PLANNED,development,1,straight,corner,100,complete wrap,off
+467,PLANNED,development,1,reversal,low,250,complete wrap,off
+468,PLANNED,development,1,reversal,centre,250,complete wrap,clear
+469,PLANNED,development,1,reversal,centre,50,hand,body-shadowed
+470,PLANNED,development,1,reversal,low,100,hand,body-shadowed
+471,PLANNED,development,1,straight,centre,20,screen,off
+472,PLANNED,development,1,reversal,low,250,screen,off
+473,PLANNED,development,1,straight,centre,50,screen,clear
+474,PLANNED,development,1,roll,low,20,complete wrap,clear
+475,PLANNED,development,1,straight,corner,2000,complete wrap,body-shadowed
+476,PLANNED,development,1,reversal,low,100,screen,body-shadowed
+477,PLANNED,development,1,roll,centre,250,hand,off
+478,PLANNED,development,1,roll,corner,500,screen,clear
+479,PLANNED,development,1,reversal,corner,20,complete wrap,body-shadowed
+480,PLANNED,development,1,roll,corner,1000,hand,off
+481,PLANNED,development,1,reversal,centre,50,hand,clear
+482,PLANNED,development,1,straight,centre,1000,hand,clear
+483,PLANNED,development,1,reversal,low,100,hand,off
+484,PLANNED,development,1,straight,centre,20,complete wrap,off
+485,PLANNED,development,1,reversal,centre,1000,screen,body-shadowed
+486,PLANNED,development,1,roll,low,1000,complete wrap,off
+487,PLANNED,development,1,reversal,centre,20,hand,clear
+488,PLANNED,development,1,straight,low,500,hand,off
+489,PLANNED,development,1,straight,corner,500,screen,clear
+490,PLANNED,development,1,straight,corner,500,hand,clear
+491,PLANNED,development,1,roll,corner,250,screen,clear
+492,PLANNED,development,1,straight,centre,250,screen,clear
+493,PLANNED,development,1,reversal,centre,50,screen,body-shadowed
+494,PLANNED,development,1,reversal,centre,500,hand,body-shadowed
+495,PLANNED,development,1,reversal,corner,500,screen,off
+496,PLANNED,development,1,reversal,corner,2000,complete wrap,body-shadowed
+497,PLANNED,development,1,roll,centre,20,complete wrap,clear
+498,PLANNED,development,1,straight,corner,20,hand,body-shadowed
+499,PLANNED,development,1,reversal,low,250,complete wrap,clear
+500,PLANNED,development,1,straight,centre,1000,screen,clear
+501,PLANNED,development,1,roll,centre,500,hand,clear
+502,PLANNED,development,1,straight,centre,50,complete wrap,body-shadowed
+503,PLANNED,development,1,roll,centre,1000,screen,clear
+504,PLANNED,development,1,roll,centre,100,screen,off
+505,PLANNED,development,1,straight,low,1000,hand,body-shadowed
+506,PLANNED,development,1,reversal,centre,100,screen,off
+507,PLANNED,development,1,roll,corner,100,complete wrap,body-shadowed
+508,PLANNED,development,1,roll,centre,20,screen,clear
+509,PLANNED,development,1,roll,centre,250,complete wrap,clear
+510,PLANNED,development,1,roll,centre,100,complete wrap,clear
+511,PLANNED,development,1,straight,corner,20,screen,clear
+512,PLANNED,development,1,roll,low,100,screen,off
+513,PLANNED,development,1,roll,corner,500,hand,body-shadowed
+514,PLANNED,development,1,roll,corner,100,hand,clear
+515,PLANNED,development,1,roll,centre,100,screen,clear
+516,PLANNED,development,1,reversal,low,1000,hand,clear
+517,PLANNED,development,1,reversal,low,100,complete wrap,clear
+518,PLANNED,development,1,roll,low,500,complete wrap,clear
+519,PLANNED,development,1,straight,low,50,screen,body-shadowed
+520,PLANNED,development,1,roll,corner,100,hand,off
+521,PLANNED,development,1,roll,centre,50,hand,clear
+522,PLANNED,development,1,straight,low,100,hand,off
+523,PLANNED,development,1,reversal,centre,20,screen,body-shadowed
+524,PLANNED,development,1,roll,corner,500,screen,body-shadowed
+525,PLANNED,development,1,reversal,low,1000,hand,off
+526,PLANNED,development,1,straight,centre,500,screen,off
+527,PLANNED,development,1,reversal,centre,500,hand,off
+528,PLANNED,development,1,straight,low,2000,complete wrap,off
+529,PLANNED,development,1,straight,centre,500,hand,off
+530,PLANNED,development,1,straight,corner,250,complete wrap,clear
+531,PLANNED,development,1,roll,low,2000,hand,body-shadowed
+532,PLANNED,development,1,roll,corner,2000,hand,body-shadowed
+533,PLANNED,development,1,roll,centre,250,screen,body-shadowed
+534,PLANNED,development,1,straight,centre,1000,screen,off
+535,PLANNED,development,1,roll,low,20,hand,body-shadowed
+536,PLANNED,development,1,reversal,corner,500,complete wrap,off
+537,PLANNED,development,1,roll,low,100,complete wrap,off
+538,PLANNED,development,1,straight,low,100,hand,body-shadowed
+539,PLANNED,development,1,reversal,centre,100,screen,body-shadowed
+540,PLANNED,development,1,straight,corner,1000,screen,clear
+541,PLANNED,development,1,straight,centre,50,hand,off
+542,PLANNED,development,1,reversal,low,50,hand,body-shadowed
+543,PLANNED,development,1,reversal,low,20,hand,clear
+544,PLANNED,development,1,roll,low,500,hand,clear
+545,PLANNED,development,1,roll,corner,1000,screen,off
+546,PLANNED,development,1,reversal,low,500,hand,body-shadowed
+547,PLANNED,development,1,reversal,corner,50,screen,clear
+548,PLANNED,development,1,reversal,corner,2000,screen,body-shadowed
+549,PLANNED,development,1,roll,corner,100,hand,body-shadowed
+550,PLANNED,development,1,straight,centre,1000,complete wrap,off
+551,PLANNED,development,1,roll,centre,1000,screen,off
+552,PLANNED,development,1,straight,low,100,complete wrap,off
+553,PLANNED,development,1,straight,centre,50,complete wrap,off
+554,PLANNED,development,1,roll,corner,2000,complete wrap,body-shadowed
+555,PLANNED,development,1,reversal,low,500,complete wrap,body-shadowed
+556,PLANNED,development,1,reversal,low,2000,complete wrap,off
+557,PLANNED,development,1,roll,centre,2000,hand,body-shadowed
+558,PLANNED,development,1,reversal,centre,20,complete wrap,clear
+559,PLANNED,development,1,straight,centre,100,complete wrap,off
+560,PLANNED,development,1,roll,centre,1000,complete wrap,off
+561,PLANNED,development,1,roll,centre,1000,complete wrap,clear
+562,PLANNED,development,1,roll,low,20,screen,body-shadowed
+563,PLANNED,development,1,straight,low,250,screen,clear
+564,PLANNED,development,1,reversal,low,2000,screen,clear
+565,PLANNED,development,1,straight,centre,20,hand,body-shadowed
+566,PLANNED,development,1,roll,low,250,screen,off
+567,PLANNED,development,1,straight,corner,50,hand,off
+568,PLANNED,holdout,1,crossing figure eight,centre,500,hand,body-shadowed
+569,PLANNED,holdout,1,crossing figure eight,low,100,screen,body-shadowed
+570,PLANNED,holdout,1,crossing figure eight,low,1000,hand,off
+571,PLANNED,holdout,1,crossing figure eight,centre,20,screen,clear
+572,PLANNED,holdout,1,crossing figure eight,centre,2000,hand,body-shadowed
+573,PLANNED,holdout,1,crossing figure eight,centre,100,screen,body-shadowed
+574,PLANNED,holdout,1,crossing figure eight,centre,500,hand,off
+575,PLANNED,holdout,1,crossing figure eight,centre,100,hand,off
+576,PLANNED,holdout,1,crossing figure eight,low,100,hand,body-shadowed
+577,PLANNED,holdout,1,crossing figure eight,centre,20,hand,off
+578,PLANNED,holdout,1,crossing figure eight,corner,250,hand,clear
+579,PLANNED,holdout,1,crossing figure eight,corner,2000,hand,clear
+580,PLANNED,holdout,1,crossing figure eight,low,2000,hand,body-shadowed
+581,PLANNED,holdout,1,crossing figure eight,corner,100,complete wrap,body-shadowed
+582,PLANNED,holdout,1,crossing figure eight,corner,250,complete wrap,off
+583,PLANNED,holdout,1,crossing figure eight,centre,50,hand,off
+584,PLANNED,holdout,1,crossing figure eight,centre,50,hand,body-shadowed
+585,PLANNED,holdout,1,crossing figure eight,low,20,screen,off
+586,PLANNED,holdout,1,crossing figure eight,low,250,screen,body-shadowed
+587,PLANNED,holdout,1,crossing figure eight,corner,100,screen,body-shadowed
+588,PLANNED,holdout,1,crossing figure eight,corner,20,complete wrap,clear
+589,PLANNED,holdout,1,crossing figure eight,corner,2000,complete wrap,off
+590,PLANNED,holdout,1,crossing figure eight,corner,50,hand,clear
+591,PLANNED,holdout,1,crossing figure eight,centre,20,complete wrap,off
+592,PLANNED,holdout,1,crossing figure eight,corner,50,screen,off
+593,PLANNED,holdout,1,crossing figure eight,corner,1000,hand,clear
+594,PLANNED,holdout,1,crossing figure eight,corner,1000,screen,clear
+595,PLANNED,holdout,1,crossing figure eight,low,100,screen,clear
+596,PLANNED,holdout,1,crossing figure eight,corner,20,screen,clear
+597,PLANNED,holdout,1,crossing figure eight,corner,1000,screen,body-shadowed
+598,PLANNED,holdout,1,crossing figure eight,corner,100,complete wrap,off
+599,PLANNED,holdout,1,crossing figure eight,low,50,screen,body-shadowed
+600,PLANNED,holdout,1,crossing figure eight,corner,100,complete wrap,clear
+601,PLANNED,holdout,1,crossing figure eight,low,20,screen,clear
+602,PLANNED,holdout,1,crossing figure eight,corner,250,screen,off
+603,PLANNED,holdout,1,crossing figure eight,low,1000,screen,body-shadowed
+604,PLANNED,holdout,1,crossing figure eight,corner,1000,complete wrap,clear
+605,PLANNED,holdout,1,crossing figure eight,low,50,screen,off
+606,PLANNED,holdout,1,crossing figure eight,low,500,screen,body-shadowed
+607,PLANNED,holdout,1,crossing figure eight,corner,1000,hand,off
+608,PLANNED,holdout,1,crossing figure eight,centre,100,hand,clear
+609,PLANNED,holdout,1,crossing figure eight,low,100,complete wrap,body-shadowed
+610,PLANNED,holdout,1,crossing figure eight,corner,50,screen,body-shadowed
+611,PLANNED,holdout,1,crossing figure eight,low,1000,complete wrap,clear
+612,PLANNED,holdout,1,crossing figure eight,corner,100,screen,clear
+613,PLANNED,holdout,1,crossing figure eight,corner,20,hand,off
+614,PLANNED,holdout,1,crossing figure eight,corner,500,screen,clear
+615,PLANNED,holdout,1,crossing figure eight,corner,50,hand,body-shadowed
+616,PLANNED,holdout,1,crossing figure eight,low,2000,hand,clear
+617,PLANNED,holdout,1,crossing figure eight,corner,20,hand,body-shadowed
+618,PLANNED,holdout,1,crossing figure eight,low,1000,hand,body-shadowed
+619,PLANNED,holdout,1,crossing figure eight,low,50,complete wrap,clear
+620,PLANNED,holdout,1,crossing figure eight,corner,500,hand,off
+621,PLANNED,holdout,1,crossing figure eight,corner,20,hand,clear
+622,PLANNED,holdout,1,crossing figure eight,corner,100,hand,body-shadowed
+623,PLANNED,holdout,1,crossing figure eight,low,500,screen,off
+624,PLANNED,holdout,1,crossing figure eight,centre,1000,screen,clear
+625,PLANNED,holdout,1,crossing figure eight,centre,20,screen,body-shadowed
+626,PLANNED,holdout,1,crossing figure eight,low,20,complete wrap,body-shadowed
+627,PLANNED,holdout,1,crossing figure eight,corner,20,screen,off
+628,PLANNED,holdout,1,crossing figure eight,centre,500,hand,clear
+629,PLANNED,holdout,1,crossing figure eight,low,250,hand,off
+630,PLANNED,holdout,1,crossing figure eight,low,1000,screen,clear
+631,PLANNED,holdout,1,crossing figure eight,centre,250,hand,off
+632,PLANNED,holdout,1,crossing figure eight,centre,100,complete wrap,clear
+633,PLANNED,holdout,1,crossing figure eight,centre,20,hand,body-shadowed
+634,PLANNED,holdout,1,crossing figure eight,corner,50,complete wrap,off
+635,PLANNED,holdout,1,crossing figure eight,centre,20,screen,off
+636,PLANNED,holdout,1,crossing figure eight,low,50,complete wrap,body-shadowed
+637,PLANNED,holdout,1,crossing figure eight,centre,50,screen,off
+638,PLANNED,holdout,1,crossing figure eight,corner,50,complete wrap,body-shadowed
+639,PLANNED,holdout,1,crossing figure eight,centre,1000,screen,body-shadowed
+640,PLANNED,holdout,1,crossing figure eight,corner,2000,complete wrap,body-shadowed
+641,PLANNED,holdout,1,crossing figure eight,low,2000,screen,clear
+642,PLANNED,holdout,1,crossing figure eight,corner,1000,screen,off
+643,PLANNED,holdout,1,crossing figure eight,low,250,screen,off
+644,PLANNED,holdout,1,crossing figure eight,centre,2000,hand,clear
+645,PLANNED,holdout,1,crossing figure eight,low,20,hand,clear
+646,PLANNED,holdout,1,crossing figure eight,corner,50,screen,clear
+647,PLANNED,holdout,1,crossing figure eight,low,20,hand,off
+648,PLANNED,holdout,1,crossing figure eight,corner,20,complete wrap,off
+649,PLANNED,holdout,1,crossing figure eight,corner,250,screen,body-shadowed
+650,PLANNED,holdout,1,crossing figure eight,centre,500,complete wrap,off
+651,PLANNED,holdout,1,crossing figure eight,centre,1000,hand,clear
+652,PLANNED,holdout,1,crossing figure eight,corner,500,complete wrap,clear
+653,PLANNED,holdout,1,crossing figure eight,centre,100,complete wrap,off
+654,PLANNED,holdout,1,crossing figure eight,centre,100,hand,body-shadowed
+655,PLANNED,holdout,1,crossing figure eight,corner,500,complete wrap,off
+656,PLANNED,holdout,1,crossing figure eight,low,100,complete wrap,clear
+657,PLANNED,holdout,1,crossing figure eight,centre,500,complete wrap,body-shadowed
+658,PLANNED,holdout,1,crossing figure eight,corner,1000,hand,body-shadowed
+659,PLANNED,holdout,1,crossing figure eight,low,50,screen,clear
+660,PLANNED,holdout,1,crossing figure eight,centre,250,screen,off
+661,PLANNED,holdout,1,crossing figure eight,low,100,complete wrap,off
+662,PLANNED,holdout,1,crossing figure eight,low,1000,complete wrap,off
+663,PLANNED,holdout,1,crossing figure eight,centre,250,screen,clear
+664,PLANNED,holdout,1,crossing figure eight,centre,100,screen,off
+665,PLANNED,holdout,1,crossing figure eight,centre,50,complete wrap,off
+666,PLANNED,holdout,1,crossing figure eight,corner,2000,complete wrap,clear
+667,PLANNED,holdout,1,crossing figure eight,centre,50,screen,clear
+668,PLANNED,holdout,1,crossing figure eight,corner,100,screen,off
+669,PLANNED,holdout,1,crossing figure eight,low,2000,complete wrap,body-shadowed
+670,PLANNED,holdout,1,crossing figure eight,low,250,hand,body-shadowed
+671,PLANNED,holdout,1,crossing figure eight,centre,50,complete wrap,clear
+672,PLANNED,holdout,1,crossing figure eight,centre,250,hand,clear
+673,PLANNED,holdout,1,crossing figure eight,low,500,complete wrap,off
+674,PLANNED,holdout,1,crossing figure eight,corner,100,hand,clear
+675,PLANNED,holdout,1,crossing figure eight,low,500,hand,off
+676,PLANNED,holdout,1,crossing figure eight,low,1000,complete wrap,body-shadowed
+677,PLANNED,holdout,1,crossing figure eight,corner,50,complete wrap,clear
+678,PLANNED,holdout,1,crossing figure eight,centre,100,complete wrap,body-shadowed
+679,PLANNED,holdout,1,crossing figure eight,low,250,complete wrap,off
+680,PLANNED,holdout,1,crossing figure eight,low,50,hand,body-shadowed
+681,PLANNED,holdout,1,crossing figure eight,centre,2000,screen,body-shadowed
+682,PLANNED,holdout,1,crossing figure eight,centre,50,hand,clear
+683,PLANNED,holdout,1,crossing figure eight,corner,250,hand,body-shadowed
+684,PLANNED,holdout,1,crossing figure eight,low,500,hand,body-shadowed
+685,PLANNED,holdout,1,crossing figure eight,low,20,hand,body-shadowed
+686,PLANNED,holdout,1,crossing figure eight,low,1000,screen,off
+687,PLANNED,holdout,1,crossing figure eight,corner,250,complete wrap,body-shadowed
+688,PLANNED,holdout,1,crossing figure eight,corner,2000,hand,body-shadowed
+689,PLANNED,holdout,1,crossing figure eight,centre,2000,screen,off
+690,PLANNED,holdout,1,crossing figure eight,corner,250,screen,clear
+691,PLANNED,holdout,1,crossing figure eight,centre,1000,hand,off
+692,PLANNED,holdout,1,crossing figure eight,centre,1000,complete wrap,clear
+693,PLANNED,holdout,1,crossing figure eight,low,250,screen,clear
+694,PLANNED,holdout,1,crossing figure eight,centre,250,complete wrap,body-shadowed
+695,PLANNED,holdout,1,crossing figure eight,low,250,complete wrap,body-shadowed
+696,PLANNED,holdout,1,crossing figure eight,centre,250,screen,body-shadowed
+697,PLANNED,holdout,1,crossing figure eight,corner,500,hand,clear
+698,PLANNED,holdout,1,crossing figure eight,centre,1000,hand,body-shadowed
+699,PLANNED,holdout,1,crossing figure eight,low,100,hand,off
+700,PLANNED,holdout,1,crossing figure eight,corner,100,hand,off
+701,PLANNED,holdout,1,crossing figure eight,low,20,complete wrap,clear
+702,PLANNED,holdout,1,crossing figure eight,centre,500,screen,off
+703,PLANNED,holdout,1,crossing figure eight,corner,1000,complete wrap,off
+704,PLANNED,holdout,1,crossing figure eight,centre,1000,complete wrap,body-shadowed
+705,PLANNED,holdout,1,crossing figure eight,centre,2000,complete wrap,body-shadowed
+706,PLANNED,holdout,1,crossing figure eight,corner,500,screen,off
+707,PLANNED,holdout,1,crossing figure eight,centre,500,screen,clear
+708,PLANNED,holdout,1,crossing figure eight,low,100,screen,off
+709,PLANNED,holdout,1,crossing figure eight,low,2000,screen,body-shadowed
+710,PLANNED,holdout,1,crossing figure eight,centre,500,complete wrap,clear
+711,PLANNED,holdout,1,crossing figure eight,low,2000,hand,off
+712,PLANNED,holdout,1,crossing figure eight,low,2000,complete wrap,off
+713,PLANNED,holdout,1,crossing figure eight,centre,20,complete wrap,clear
+714,PLANNED,holdout,1,crossing figure eight,corner,1000,complete wrap,body-shadowed
+715,PLANNED,holdout,1,crossing figure eight,corner,20,complete wrap,body-shadowed
+716,PLANNED,holdout,1,crossing figure eight,corner,500,screen,body-shadowed
+717,PLANNED,holdout,1,crossing figure eight,corner,500,hand,body-shadowed
+718,PLANNED,holdout,1,crossing figure eight,centre,20,hand,clear
+719,PLANNED,holdout,1,crossing figure eight,centre,2000,complete wrap,clear
+720,PLANNED,holdout,1,crossing figure eight,low,20,complete wrap,off
+721,PLANNED,holdout,1,crossing figure eight,corner,250,hand,off
+722,PLANNED,holdout,1,crossing figure eight,centre,50,complete wrap,body-shadowed
+723,PLANNED,holdout,1,crossing figure eight,centre,2000,complete wrap,off
+724,PLANNED,holdout,1,crossing figure eight,low,500,hand,clear
+725,PLANNED,holdout,1,crossing figure eight,low,20,screen,body-shadowed
+726,PLANNED,holdout,1,crossing figure eight,low,50,complete wrap,off
+727,PLANNED,holdout,1,crossing figure eight,centre,20,complete wrap,body-shadowed
+728,PLANNED,holdout,1,crossing figure eight,corner,500,complete wrap,body-shadowed
+729,PLANNED,holdout,1,crossing figure eight,low,2000,complete wrap,clear
+730,PLANNED,holdout,1,crossing figure eight,low,250,complete wrap,clear
+731,PLANNED,holdout,1,crossing figure eight,low,500,screen,clear
+732,PLANNED,holdout,1,crossing figure eight,low,100,hand,clear
+733,PLANNED,holdout,1,crossing figure eight,centre,2000,screen,clear
+734,PLANNED,holdout,1,crossing figure eight,centre,250,complete wrap,clear
+735,PLANNED,holdout,1,crossing figure eight,low,250,hand,clear
+736,PLANNED,holdout,1,crossing figure eight,centre,250,complete wrap,off
+737,PLANNED,holdout,1,crossing figure eight,centre,1000,screen,off
+738,PLANNED,holdout,1,crossing figure eight,low,500,complete wrap,clear
+739,PLANNED,holdout,1,crossing figure eight,low,50,hand,off
+740,PLANNED,holdout,1,crossing figure eight,corner,2000,screen,body-shadowed
+741,PLANNED,holdout,1,crossing figure eight,centre,1000,complete wrap,off
+742,PLANNED,holdout,1,crossing figure eight,corner,2000,hand,off
+743,PLANNED,holdout,1,crossing figure eight,low,50,hand,clear
+744,PLANNED,holdout,1,crossing figure eight,centre,100,screen,clear
+745,PLANNED,holdout,1,crossing figure eight,low,1000,hand,clear
+746,PLANNED,holdout,1,crossing figure eight,corner,50,hand,off
+747,PLANNED,holdout,1,crossing figure eight,corner,20,screen,body-shadowed
+748,PLANNED,holdout,1,crossing figure eight,centre,500,screen,body-shadowed
+749,PLANNED,holdout,1,crossing figure eight,centre,250,hand,body-shadowed
+750,PLANNED,holdout,1,crossing figure eight,low,2000,screen,off
+751,PLANNED,holdout,1,crossing figure eight,centre,50,screen,body-shadowed
+752,PLANNED,holdout,1,crossing figure eight,low,500,complete wrap,body-shadowed
+753,PLANNED,holdout,1,crossing figure eight,corner,2000,screen,clear
+754,PLANNED,holdout,1,crossing figure eight,corner,250,complete wrap,clear
+755,PLANNED,holdout,1,crossing figure eight,corner,2000,screen,off
+756,PLANNED,holdout,1,crossing figure eight,centre,2000,hand,off
+757,PLANNED,development,2,straight,corner,2000,hand,off
+758,PLANNED,development,2,straight,centre,1000,hand,clear
+759,PLANNED,development,2,straight,corner,2000,screen,off
+760,PLANNED,development,2,straight,low,20,complete wrap,body-shadowed
+761,PLANNED,development,2,roll,centre,2000,complete wrap,clear
+762,PLANNED,development,2,roll,centre,50,screen,body-shadowed
+763,PLANNED,development,2,straight,corner,250,complete wrap,body-shadowed
+764,PLANNED,development,2,reversal,corner,500,hand,body-shadowed
+765,PLANNED,development,2,roll,centre,2000,hand,off
+766,PLANNED,development,2,reversal,centre,500,screen,body-shadowed
+767,PLANNED,development,2,straight,centre,250,complete wrap,body-shadowed
+768,PLANNED,development,2,reversal,corner,100,hand,body-shadowed
+769,PLANNED,development,2,roll,corner,20,complete wrap,off
+770,PLANNED,development,2,reversal,low,250,hand,off
+771,PLANNED,development,2,straight,corner,50,complete wrap,off
+772,PLANNED,development,2,roll,corner,1000,screen,clear
+773,PLANNED,development,2,straight,corner,20,complete wrap,body-shadowed
+774,PLANNED,development,2,roll,corner,250,complete wrap,body-shadowed
+775,PLANNED,development,2,straight,corner,250,hand,body-shadowed
+776,PLANNED,development,2,roll,low,100,hand,body-shadowed
+777,PLANNED,development,2,roll,centre,500,screen,body-shadowed
+778,PLANNED,development,2,reversal,centre,500,screen,off
+779,PLANNED,development,2,straight,corner,2000,complete wrap,clear
+780,PLANNED,development,2,reversal,centre,250,complete wrap,off
+781,PLANNED,development,2,straight,corner,50,complete wrap,body-shadowed
+782,PLANNED,development,2,reversal,centre,2000,screen,off
+783,PLANNED,development,2,straight,corner,50,complete wrap,clear
+784,PLANNED,development,2,reversal,centre,500,hand,off
+785,PLANNED,development,2,straight,centre,50,screen,body-shadowed
+786,PLANNED,development,2,straight,corner,2000,hand,clear
+787,PLANNED,development,2,roll,centre,100,screen,off
+788,PLANNED,development,2,reversal,centre,2000,hand,clear
+789,PLANNED,development,2,reversal,centre,2000,hand,off
+790,PLANNED,development,2,straight,low,500,screen,body-shadowed
+791,PLANNED,development,2,straight,low,500,complete wrap,clear
+792,PLANNED,development,2,straight,low,2000,complete wrap,body-shadowed
+793,PLANNED,development,2,roll,corner,50,screen,clear
+794,PLANNED,development,2,straight,centre,2000,hand,clear
+795,PLANNED,development,2,roll,low,1000,screen,off
+796,PLANNED,development,2,roll,low,2000,complete wrap,clear
+797,PLANNED,development,2,straight,low,2000,hand,body-shadowed
+798,PLANNED,development,2,straight,centre,20,complete wrap,off
+799,PLANNED,development,2,roll,corner,2000,screen,clear
+800,PLANNED,development,2,reversal,centre,50,hand,off
+801,PLANNED,development,2,roll,centre,250,hand,off
+802,PLANNED,development,2,roll,low,50,screen,clear
+803,PLANNED,development,2,reversal,centre,50,complete wrap,body-shadowed
+804,PLANNED,development,2,straight,corner,1000,screen,off
+805,PLANNED,development,2,straight,centre,50,screen,clear
+806,PLANNED,development,2,reversal,corner,1000,hand,body-shadowed
+807,PLANNED,development,2,straight,centre,100,complete wrap,off
+808,PLANNED,development,2,reversal,corner,100,complete wrap,clear
+809,PLANNED,development,2,reversal,low,20,screen,off
+810,PLANNED,development,2,straight,low,50,screen,clear
+811,PLANNED,development,2,roll,centre,250,screen,body-shadowed
+812,PLANNED,development,2,straight,centre,100,hand,body-shadowed
+813,PLANNED,development,2,straight,low,1000,hand,body-shadowed
+814,PLANNED,development,2,roll,centre,20,complete wrap,body-shadowed
+815,PLANNED,development,2,roll,low,20,complete wrap,body-shadowed
+816,PLANNED,development,2,straight,centre,250,complete wrap,clear
+817,PLANNED,development,2,reversal,centre,50,complete wrap,off
+818,PLANNED,development,2,reversal,centre,250,hand,off
+819,PLANNED,development,2,reversal,centre,500,hand,body-shadowed
+820,PLANNED,development,2,roll,low,20,complete wrap,off
+821,PLANNED,development,2,straight,corner,250,complete wrap,off
+822,PLANNED,development,2,reversal,low,250,hand,body-shadowed
+823,PLANNED,development,2,reversal,centre,2000,screen,clear
+824,PLANNED,development,2,roll,centre,500,complete wrap,body-shadowed
+825,PLANNED,development,2,roll,centre,20,screen,clear
+826,PLANNED,development,2,roll,corner,50,hand,off
+827,PLANNED,development,2,straight,centre,50,complete wrap,off
+828,PLANNED,development,2,straight,corner,20,complete wrap,off
+829,PLANNED,development,2,reversal,corner,1000,complete wrap,off
+830,PLANNED,development,2,roll,centre,250,screen,clear
+831,PLANNED,development,2,reversal,centre,1000,complete wrap,clear
+832,PLANNED,development,2,straight,centre,250,complete wrap,off
+833,PLANNED,development,2,reversal,centre,50,screen,body-shadowed
+834,PLANNED,development,2,reversal,corner,250,hand,clear
+835,PLANNED,development,2,reversal,corner,250,screen,clear
+836,PLANNED,development,2,roll,centre,500,screen,off
+837,PLANNED,development,2,straight,centre,500,complete wrap,clear
+838,PLANNED,development,2,straight,corner,2000,screen,body-shadowed
+839,PLANNED,development,2,reversal,centre,20,complete wrap,off
+840,PLANNED,development,2,straight,centre,500,hand,body-shadowed
+841,PLANNED,development,2,roll,centre,250,hand,clear
+842,PLANNED,development,2,straight,corner,20,complete wrap,clear
+843,PLANNED,development,2,reversal,low,50,complete wrap,off
+844,PLANNED,development,2,straight,low,100,complete wrap,off
+845,PLANNED,development,2,straight,low,20,screen,body-shadowed
+846,PLANNED,development,2,straight,low,100,screen,clear
+847,PLANNED,development,2,roll,centre,500,hand,clear
+848,PLANNED,development,2,reversal,corner,50,screen,off
+849,PLANNED,development,2,reversal,corner,1000,screen,off
+850,PLANNED,development,2,reversal,corner,50,screen,clear
+851,PLANNED,development,2,reversal,low,500,screen,off
+852,PLANNED,development,2,roll,low,500,hand,body-shadowed
+853,PLANNED,development,2,straight,centre,1000,complete wrap,off
+854,PLANNED,development,2,reversal,corner,20,screen,off
+855,PLANNED,development,2,roll,centre,50,complete wrap,off
+856,PLANNED,development,2,roll,centre,20,screen,body-shadowed
+857,PLANNED,development,2,straight,low,20,complete wrap,off
+858,PLANNED,development,2,straight,corner,50,screen,clear
+859,PLANNED,development,2,straight,low,2000,hand,off
+860,PLANNED,development,2,roll,low,1000,complete wrap,off
+861,PLANNED,development,2,reversal,centre,500,screen,clear
+862,PLANNED,development,2,roll,centre,1000,complete wrap,body-shadowed
+863,PLANNED,development,2,straight,corner,20,hand,clear
+864,PLANNED,development,2,reversal,corner,2000,screen,off
+865,PLANNED,development,2,reversal,corner,20,complete wrap,body-shadowed
+866,PLANNED,development,2,reversal,low,250,screen,off
+867,PLANNED,development,2,straight,centre,100,complete wrap,clear
+868,PLANNED,development,2,reversal,low,100,complete wrap,off
+869,PLANNED,development,2,reversal,centre,50,complete wrap,clear
+870,PLANNED,development,2,reversal,low,100,screen,body-shadowed
+871,PLANNED,development,2,straight,corner,100,screen,body-shadowed
+872,PLANNED,development,2,roll,centre,100,hand,off
+873,PLANNED,development,2,roll,centre,50,hand,clear
+874,PLANNED,development,2,roll,centre,500,complete wrap,off
+875,PLANNED,development,2,reversal,corner,20,hand,off
+876,PLANNED,development,2,reversal,low,500,hand,body-shadowed
+877,PLANNED,development,2,reversal,low,500,complete wrap,off
+878,PLANNED,development,2,straight,corner,250,screen,body-shadowed
+879,PLANNED,development,2,straight,centre,1000,complete wrap,clear
+880,PLANNED,development,2,roll,corner,250,screen,clear
+881,PLANNED,development,2,reversal,corner,1000,screen,body-shadowed
+882,PLANNED,development,2,straight,low,1000,screen,body-shadowed
+883,PLANNED,development,2,straight,corner,2000,complete wrap,body-shadowed
+884,PLANNED,development,2,straight,centre,100,complete wrap,body-shadowed
+885,PLANNED,development,2,straight,centre,500,screen,body-shadowed
+886,PLANNED,development,2,straight,centre,2000,screen,off
+887,PLANNED,development,2,reversal,corner,500,hand,off
+888,PLANNED,development,2,straight,corner,500,hand,body-shadowed
+889,PLANNED,development,2,roll,centre,20,complete wrap,clear
+890,PLANNED,development,2,straight,centre,20,screen,off
+891,PLANNED,development,2,reversal,corner,20,hand,clear
+892,PLANNED,development,2,reversal,low,2000,screen,body-shadowed
+893,PLANNED,development,2,roll,corner,50,complete wrap,off
+894,PLANNED,development,2,reversal,centre,500,complete wrap,body-shadowed
+895,PLANNED,development,2,straight,low,20,complete wrap,clear
+896,PLANNED,development,2,straight,corner,100,hand,off
+897,PLANNED,development,2,roll,corner,20,hand,clear
+898,PLANNED,development,2,straight,centre,2000,hand,off
+899,PLANNED,development,2,straight,centre,1000,hand,off
+900,PLANNED,development,2,reversal,low,2000,complete wrap,body-shadowed
+901,PLANNED,development,2,straight,low,1000,complete wrap,off
+902,PLANNED,development,2,roll,corner,20,complete wrap,body-shadowed
+903,PLANNED,development,2,straight,low,250,hand,off
+904,PLANNED,development,2,roll,centre,50,hand,body-shadowed
+905,PLANNED,development,2,straight,low,500,screen,clear
+906,PLANNED,development,2,roll,low,100,hand,off
+907,PLANNED,development,2,straight,corner,500,screen,off
+908,PLANNED,development,2,reversal,corner,500,screen,off
+909,PLANNED,development,2,straight,low,100,hand,off
+910,PLANNED,development,2,straight,corner,500,complete wrap,off
+911,PLANNED,development,2,straight,low,2000,hand,clear
+912,PLANNED,development,2,reversal,low,500,hand,clear
+913,PLANNED,development,2,reversal,centre,500,complete wrap,clear
+914,PLANNED,development,2,roll,low,1000,hand,off
+915,PLANNED,development,2,reversal,low,20,hand,body-shadowed
+916,PLANNED,development,2,reversal,low,1000,screen,clear
+917,PLANNED,development,2,straight,low,20,screen,off
+918,PLANNED,development,2,reversal,low,500,complete wrap,body-shadowed
+919,PLANNED,development,2,reversal,low,100,screen,clear
+920,PLANNED,development,2,reversal,centre,50,screen,off
+921,PLANNED,development,2,reversal,corner,1000,hand,off
+922,PLANNED,development,2,reversal,low,2000,screen,clear
+923,PLANNED,development,2,roll,corner,250,screen,body-shadowed
+924,PLANNED,development,2,straight,centre,100,hand,clear
+925,PLANNED,development,2,roll,centre,20,hand,off
+926,PLANNED,development,2,roll,corner,500,hand,clear
+927,PLANNED,development,2,straight,corner,100,complete wrap,clear
+928,PLANNED,development,2,reversal,centre,20,complete wrap,clear
+929,PLANNED,development,2,straight,centre,2000,complete wrap,body-shadowed
+930,PLANNED,development,2,roll,corner,20,screen,clear
+931,PLANNED,development,2,roll,low,100,complete wrap,off
+932,PLANNED,development,2,reversal,low,2000,complete wrap,clear
+933,PLANNED,development,2,straight,centre,2000,screen,body-shadowed
+934,PLANNED,development,2,straight,centre,50,screen,off
+935,PLANNED,development,2,straight,centre,20,hand,clear
+936,PLANNED,development,2,roll,low,100,screen,clear
+937,PLANNED,development,2,roll,centre,250,complete wrap,clear
+938,PLANNED,development,2,roll,corner,500,screen,clear
+939,PLANNED,development,2,reversal,corner,100,screen,off
+940,PLANNED,development,2,reversal,centre,250,screen,off
+941,PLANNED,development,2,roll,corner,500,complete wrap,body-shadowed
+942,PLANNED,development,2,straight,low,50,complete wrap,clear
+943,PLANNED,development,2,straight,centre,500,screen,clear
+944,PLANNED,development,2,reversal,low,2000,hand,off
+945,PLANNED,development,2,roll,low,500,screen,body-shadowed
+946,PLANNED,development,2,reversal,low,1000,complete wrap,body-shadowed
+947,PLANNED,development,2,roll,low,50,complete wrap,clear
+948,PLANNED,development,2,reversal,centre,250,complete wrap,body-shadowed
+949,PLANNED,development,2,roll,low,250,complete wrap,body-shadowed
+950,PLANNED,development,2,roll,low,250,hand,off
+951,PLANNED,development,2,roll,centre,1000,screen,clear
+952,PLANNED,development,2,roll,corner,1000,complete wrap,body-shadowed
+953,PLANNED,development,2,straight,low,1000,complete wrap,clear
+954,PLANNED,development,2,roll,low,100,screen,body-shadowed
+955,PLANNED,development,2,roll,low,50,hand,off
+956,PLANNED,development,2,roll,low,250,screen,clear
+957,PLANNED,development,2,roll,low,500,hand,off
+958,PLANNED,development,2,straight,centre,500,hand,clear
+959,PLANNED,development,2,straight,low,2000,screen,off
+960,PLANNED,development,2,reversal,corner,100,screen,clear
+961,PLANNED,development,2,roll,centre,2000,screen,body-shadowed
+962,PLANNED,development,2,roll,low,500,screen,clear
+963,PLANNED,development,2,straight,low,50,screen,body-shadowed
+964,PLANNED,development,2,reversal,corner,2000,complete wrap,clear
+965,PLANNED,development,2,reversal,centre,2000,complete wrap,off
+966,PLANNED,development,2,reversal,corner,500,screen,clear
+967,PLANNED,development,2,straight,corner,50,hand,clear
+968,PLANNED,development,2,reversal,low,2000,hand,body-shadowed
+969,PLANNED,development,2,roll,corner,250,hand,off
+970,PLANNED,development,2,straight,low,500,complete wrap,body-shadowed
+971,PLANNED,development,2,reversal,low,500,complete wrap,clear
+972,PLANNED,development,2,reversal,low,2000,screen,off
+973,PLANNED,development,2,straight,corner,2000,complete wrap,off
+974,PLANNED,development,2,roll,centre,500,screen,clear
+975,PLANNED,development,2,reversal,centre,50,hand,clear
+976,PLANNED,development,2,straight,corner,1000,hand,clear
+977,PLANNED,development,2,roll,centre,500,hand,off
+978,PLANNED,development,2,straight,low,2000,screen,body-shadowed
+979,PLANNED,development,2,straight,low,50,hand,off
+980,PLANNED,development,2,straight,corner,20,screen,clear
+981,PLANNED,development,2,reversal,low,1000,screen,body-shadowed
+982,PLANNED,development,2,roll,low,50,hand,clear
+983,PLANNED,development,2,reversal,centre,100,hand,clear
+984,PLANNED,development,2,straight,corner,500,hand,clear
+985,PLANNED,development,2,roll,corner,500,complete wrap,off
+986,PLANNED,development,2,reversal,corner,20,screen,clear
+987,PLANNED,development,2,reversal,corner,250,complete wrap,body-shadowed
+988,PLANNED,development,2,reversal,centre,2000,complete wrap,body-shadowed
+989,PLANNED,development,2,straight,corner,50,hand,body-shadowed
+990,PLANNED,development,2,roll,centre,500,complete wrap,clear
+991,PLANNED,development,2,straight,corner,1000,hand,body-shadowed
+992,PLANNED,development,2,reversal,corner,100,screen,body-shadowed
+993,PLANNED,development,2,roll,low,50,hand,body-shadowed
+994,PLANNED,development,2,reversal,centre,250,screen,body-shadowed
+995,PLANNED,development,2,roll,low,50,screen,off
+996,PLANNED,development,2,reversal,corner,50,complete wrap,clear
+997,PLANNED,development,2,reversal,low,250,complete wrap,clear
+998,PLANNED,development,2,roll,centre,100,screen,body-shadowed
+999,PLANNED,development,2,straight,centre,250,screen,body-shadowed
+1000,PLANNED,development,2,straight,low,500,complete wrap,off
+1001,PLANNED,development,2,reversal,centre,20,complete wrap,body-shadowed
+1002,PLANNED,development,2,roll,centre,100,complete wrap,clear
+1003,PLANNED,development,2,reversal,corner,2000,hand,off
+1004,PLANNED,development,2,straight,centre,250,hand,clear
+1005,PLANNED,development,2,roll,low,1000,hand,clear
+1006,PLANNED,development,2,straight,corner,100,screen,off
+1007,PLANNED,development,2,straight,centre,50,complete wrap,clear
+1008,PLANNED,development,2,roll,centre,50,complete wrap,clear
+1009,PLANNED,development,2,reversal,corner,250,hand,body-shadowed
+1010,PLANNED,development,2,roll,corner,50,screen,body-shadowed
+1011,PLANNED,development,2,roll,low,1000,screen,clear
+1012,PLANNED,development,2,roll,low,50,complete wrap,off
+1013,PLANNED,development,2,straight,centre,20,complete wrap,body-shadowed
+1014,PLANNED,development,2,roll,corner,100,complete wrap,body-shadowed
+1015,PLANNED,development,2,reversal,low,1000,hand,off
+1016,PLANNED,development,2,reversal,low,20,complete wrap,off
+1017,PLANNED,development,2,straight,low,2000,complete wrap,clear
+1018,PLANNED,development,2,straight,low,250,complete wrap,off
+1019,PLANNED,development,2,roll,centre,20,complete wrap,off
+1020,PLANNED,development,2,reversal,low,50,screen,off
+1021,PLANNED,development,2,straight,low,500,screen,off
+1022,PLANNED,development,2,straight,low,1000,hand,off
+1023,PLANNED,development,2,straight,centre,250,screen,clear
+1024,PLANNED,development,2,reversal,low,100,hand,clear
+1025,PLANNED,development,2,roll,corner,100,screen,body-shadowed
+1026,PLANNED,development,2,reversal,low,2000,complete wrap,off
+1027,PLANNED,development,2,straight,low,20,hand,clear
+1028,PLANNED,development,2,reversal,low,250,screen,clear
+1029,PLANNED,development,2,straight,centre,1000,complete wrap,body-shadowed
+1030,PLANNED,development,2,reversal,centre,100,hand,body-shadowed
+1031,PLANNED,development,2,straight,centre,100,screen,body-shadowed
+1032,PLANNED,development,2,straight,low,100,complete wrap,clear
+1033,PLANNED,development,2,roll,corner,50,complete wrap,clear
+1034,PLANNED,development,2,roll,corner,500,screen,off
+1035,PLANNED,development,2,roll,low,20,complete wrap,clear
+1036,PLANNED,development,2,roll,corner,50,complete wrap,body-shadowed
+1037,PLANNED,development,2,roll,corner,1000,hand,body-shadowed
+1038,PLANNED,development,2,roll,low,20,hand,clear
+1039,PLANNED,development,2,roll,low,500,screen,off
+1040,PLANNED,development,2,roll,low,20,hand,off
+1041,PLANNED,development,2,reversal,corner,20,complete wrap,off
+1042,PLANNED,development,2,straight,centre,250,hand,body-shadowed
+1043,PLANNED,development,2,roll,centre,500,hand,body-shadowed
+1044,PLANNED,development,2,roll,centre,1000,screen,off
+1045,PLANNED,development,2,roll,corner,100,complete wrap,off
+1046,PLANNED,development,2,reversal,centre,20,hand,off
+1047,PLANNED,development,2,straight,corner,2000,screen,clear
+1048,PLANNED,development,2,reversal,low,1000,complete wrap,off
+1049,PLANNED,development,2,straight,corner,250,hand,off
+1050,PLANNED,development,2,roll,centre,50,hand,off
+1051,PLANNED,development,2,roll,corner,1000,screen,off
+1052,PLANNED,development,2,straight,corner,20,hand,body-shadowed
+1053,PLANNED,development,2,reversal,low,50,complete wrap,body-shadowed
+1054,PLANNED,development,2,reversal,corner,100,hand,off
+1055,PLANNED,development,2,straight,centre,500,hand,off
+1056,PLANNED,development,2,reversal,centre,500,complete wrap,off
+1057,PLANNED,development,2,reversal,corner,100,complete wrap,body-shadowed
+1058,PLANNED,development,2,straight,corner,250,screen,off
+1059,PLANNED,development,2,reversal,corner,20,complete wrap,clear
+1060,PLANNED,development,2,straight,low,100,hand,body-shadowed
+1061,PLANNED,development,2,straight,corner,50,screen,off
+1062,PLANNED,development,2,reversal,corner,500,complete wrap,off
+1063,PLANNED,development,2,straight,centre,1000,screen,off
+1064,PLANNED,development,2,roll,centre,100,complete wrap,body-shadowed
+1065,PLANNED,development,2,roll,low,20,screen,off
+1066,PLANNED,development,2,straight,corner,100,hand,body-shadowed
+1067,PLANNED,development,2,reversal,centre,2000,screen,body-shadowed
+1068,PLANNED,development,2,roll,centre,2000,complete wrap,body-shadowed
+1069,PLANNED,development,2,reversal,low,100,screen,off
+1070,PLANNED,development,2,roll,centre,1000,screen,body-shadowed
+1071,PLANNED,development,2,reversal,low,50,hand,clear
+1072,PLANNED,development,2,reversal,low,50,screen,body-shadowed
+1073,PLANNED,development,2,roll,low,2000,screen,off
+1074,PLANNED,development,2,roll,centre,2000,hand,clear
+1075,PLANNED,development,2,reversal,centre,100,screen,off
+1076,PLANNED,development,2,roll,corner,500,complete wrap,clear
+1077,PLANNED,development,2,reversal,centre,50,screen,clear
+1078,PLANNED,development,2,straight,centre,50,hand,off
+1079,PLANNED,development,2,straight,low,100,screen,body-shadowed
+1080,PLANNED,development,2,roll,low,50,screen,body-shadowed
+1081,PLANNED,development,2,straight,corner,250,screen,clear
+1082,PLANNED,development,2,straight,centre,1000,screen,clear
+1083,PLANNED,development,2,roll,low,50,complete wrap,body-shadowed
+1084,PLANNED,development,2,straight,corner,20,screen,body-shadowed
+1085,PLANNED,development,2,reversal,low,100,hand,body-shadowed
+1086,PLANNED,development,2,roll,centre,100,complete wrap,off
+1087,PLANNED,development,2,roll,centre,1000,hand,body-shadowed
+1088,PLANNED,development,2,reversal,low,250,screen,body-shadowed
+1089,PLANNED,development,2,reversal,centre,250,complete wrap,clear
+1090,PLANNED,development,2,reversal,centre,20,screen,off
+1091,PLANNED,development,2,roll,corner,250,hand,body-shadowed
+1092,PLANNED,development,2,roll,centre,50,complete wrap,body-shadowed
+1093,PLANNED,development,2,straight,low,250,hand,body-shadowed
+1094,PLANNED,development,2,reversal,centre,250,hand,body-shadowed
+1095,PLANNED,development,2,straight,centre,250,hand,off
+1096,PLANNED,development,2,straight,low,100,complete wrap,body-shadowed
+1097,PLANNED,development,2,straight,corner,500,complete wrap,body-shadowed
+1098,PLANNED,development,2,straight,centre,100,hand,off
+1099,PLANNED,development,2,straight,centre,20,hand,body-shadowed
+1100,PLANNED,development,2,roll,corner,1000,complete wrap,clear
+1101,PLANNED,development,2,straight,low,500,hand,off
+1102,PLANNED,development,2,reversal,centre,100,screen,body-shadowed
+1103,PLANNED,development,2,straight,centre,50,complete wrap,body-shadowed
+1104,PLANNED,development,2,straight,low,250,hand,clear
+1105,PLANNED,development,2,roll,corner,50,hand,clear
+1106,PLANNED,development,2,roll,low,2000,hand,off
+1107,PLANNED,development,2,roll,low,1000,complete wrap,body-shadowed
+1108,PLANNED,development,2,straight,low,1000,hand,clear
+1109,PLANNED,development,2,roll,corner,100,hand,clear
+1110,PLANNED,development,2,reversal,centre,20,screen,body-shadowed
+1111,PLANNED,development,2,reversal,low,250,complete wrap,off
+1112,PLANNED,development,2,reversal,corner,1000,complete wrap,clear
+1113,PLANNED,development,2,straight,low,1000,complete wrap,body-shadowed
+1114,PLANNED,development,2,reversal,low,1000,complete wrap,clear
+1115,PLANNED,development,2,roll,corner,500,screen,body-shadowed
+1116,PLANNED,development,2,roll,centre,2000,complete wrap,off
+1117,PLANNED,development,2,straight,low,100,screen,off
+1118,PLANNED,development,2,reversal,low,250,complete wrap,body-shadowed
+1119,PLANNED,development,2,roll,low,1000,complete wrap,clear
+1120,PLANNED,development,2,straight,centre,50,hand,body-shadowed
+1121,PLANNED,development,2,roll,low,2000,hand,clear
+1122,PLANNED,development,2,roll,corner,50,screen,off
+1123,PLANNED,development,2,roll,low,100,screen,off
+1124,PLANNED,development,2,roll,low,20,screen,clear
+1125,PLANNED,development,2,reversal,low,500,hand,off
+1126,PLANNED,development,2,straight,low,250,screen,off
+1127,PLANNED,development,2,straight,corner,1000,screen,body-shadowed
+1128,PLANNED,development,2,straight,low,250,complete wrap,clear
+1129,PLANNED,development,2,roll,corner,2000,hand,clear
+1130,PLANNED,development,2,roll,centre,250,hand,body-shadowed
+1131,PLANNED,development,2,roll,corner,100,hand,off
+1132,PLANNED,development,2,roll,corner,2000,complete wrap,body-shadowed
+1133,PLANNED,development,2,straight,corner,100,complete wrap,off
+1134,PLANNED,development,2,reversal,corner,500,complete wrap,body-shadowed
+1135,PLANNED,development,2,straight,low,20,hand,body-shadowed
+1136,PLANNED,development,2,reversal,low,500,screen,body-shadowed
+1137,PLANNED,development,2,reversal,low,50,complete wrap,clear
+1138,PLANNED,development,2,roll,low,500,complete wrap,off
+1139,PLANNED,development,2,straight,corner,500,complete wrap,clear
+1140,PLANNED,development,2,straight,corner,100,hand,clear
+1141,PLANNED,development,2,reversal,corner,1000,complete wrap,body-shadowed
+1142,PLANNED,development,2,straight,low,500,hand,clear
+1143,PLANNED,development,2,reversal,corner,50,hand,clear
+1144,PLANNED,development,2,reversal,corner,50,complete wrap,body-shadowed
+1145,PLANNED,development,2,roll,corner,20,screen,off
+1146,PLANNED,development,2,reversal,corner,500,complete wrap,clear
+1147,PLANNED,development,2,roll,low,100,complete wrap,body-shadowed
+1148,PLANNED,development,2,reversal,corner,2000,complete wrap,body-shadowed
+1149,PLANNED,development,2,reversal,corner,50,complete wrap,off
+1150,PLANNED,development,2,straight,centre,20,screen,body-shadowed
+1151,PLANNED,development,2,reversal,centre,2000,hand,body-shadowed
+1152,PLANNED,development,2,reversal,corner,100,complete wrap,off
+1153,PLANNED,development,2,straight,low,50,screen,off
+1154,PLANNED,development,2,straight,low,2000,screen,clear
+1155,PLANNED,development,2,roll,corner,2000,complete wrap,clear
+1156,PLANNED,development,2,reversal,corner,50,hand,off
+1157,PLANNED,development,2,reversal,centre,1000,complete wrap,body-shadowed
+1158,PLANNED,development,2,reversal,low,100,hand,off
+1159,PLANNED,development,2,roll,corner,250,complete wrap,off
+1160,PLANNED,development,2,roll,corner,500,hand,body-shadowed
+1161,PLANNED,development,2,straight,centre,50,hand,clear
+1162,PLANNED,development,2,roll,corner,250,hand,clear
+1163,PLANNED,development,2,straight,corner,2000,hand,body-shadowed
+1164,PLANNED,development,2,roll,centre,1000,hand,off
+1165,PLANNED,development,2,straight,low,1000,screen,clear
+1166,PLANNED,development,2,roll,low,1000,hand,body-shadowed
+1167,PLANNED,development,2,roll,centre,100,hand,clear
+1168,PLANNED,development,2,reversal,corner,20,screen,body-shadowed
+1169,PLANNED,development,2,reversal,low,500,screen,clear
+1170,PLANNED,development,2,reversal,low,20,hand,off
+1171,PLANNED,development,2,roll,corner,20,complete wrap,clear
+1172,PLANNED,development,2,roll,corner,100,complete wrap,clear
+1173,PLANNED,development,2,straight,corner,500,screen,clear
+1174,PLANNED,development,2,reversal,low,20,hand,clear
+1175,PLANNED,development,2,roll,centre,100,hand,body-shadowed
+1176,PLANNED,development,2,roll,corner,1000,complete wrap,off
+1177,PLANNED,development,2,reversal,corner,250,screen,body-shadowed
+1178,PLANNED,development,2,reversal,corner,2000,hand,body-shadowed
+1179,PLANNED,development,2,straight,centre,2000,complete wrap,off
+1180,PLANNED,development,2,roll,corner,1000,hand,off
+1181,PLANNED,development,2,reversal,centre,1000,hand,off
+1182,PLANNED,development,2,roll,corner,50,hand,body-shadowed
+1183,PLANNED,development,2,reversal,centre,1000,screen,body-shadowed
+1184,PLANNED,development,2,roll,centre,50,screen,clear
+1185,PLANNED,development,2,roll,corner,250,screen,off
+1186,PLANNED,development,2,straight,corner,1000,complete wrap,off
+1187,PLANNED,development,2,reversal,centre,20,hand,clear
+1188,PLANNED,development,2,straight,corner,250,hand,clear
+1189,PLANNED,development,2,roll,centre,1000,hand,clear
+1190,PLANNED,development,2,roll,low,250,hand,body-shadowed
+1191,PLANNED,development,2,straight,corner,20,screen,off
+1192,PLANNED,development,2,straight,corner,50,screen,body-shadowed
+1193,PLANNED,development,2,roll,centre,20,hand,clear
+1194,PLANNED,development,2,straight,corner,20,hand,off
+1195,PLANNED,development,2,roll,low,2000,complete wrap,body-shadowed
+1196,PLANNED,development,2,reversal,centre,1000,complete wrap,off
+1197,PLANNED,development,2,straight,corner,1000,complete wrap,body-shadowed
+1198,PLANNED,development,2,reversal,low,100,complete wrap,body-shadowed
+1199,PLANNED,development,2,roll,corner,1000,screen,body-shadowed
+1200,PLANNED,development,2,reversal,centre,250,hand,clear
+1201,PLANNED,development,2,straight,low,50,hand,body-shadowed
+1202,PLANNED,development,2,roll,corner,2000,screen,off
+1203,PLANNED,development,2,straight,low,500,hand,body-shadowed
+1204,PLANNED,development,2,roll,corner,20,screen,body-shadowed
+1205,PLANNED,development,2,straight,low,20,screen,clear
+1206,PLANNED,development,2,reversal,corner,250,complete wrap,off
+1207,PLANNED,development,2,reversal,low,50,hand,body-shadowed
+1208,PLANNED,development,2,reversal,corner,100,hand,clear
+1209,PLANNED,development,2,reversal,low,1000,screen,off
+1210,PLANNED,development,2,reversal,corner,2000,hand,clear
+1211,PLANNED,development,2,roll,corner,2000,hand,body-shadowed
+1212,PLANNED,development,2,reversal,low,1000,hand,clear
+1213,PLANNED,development,2,reversal,low,50,hand,off
+1214,PLANNED,development,2,reversal,corner,20,hand,body-shadowed
+1215,PLANNED,development,2,roll,corner,100,screen,off
+1216,PLANNED,development,2,roll,centre,100,screen,clear
+1217,PLANNED,development,2,reversal,low,20,complete wrap,body-shadowed
+1218,PLANNED,development,2,reversal,centre,50,hand,body-shadowed
+1219,PLANNED,development,2,reversal,centre,20,screen,clear
+1220,PLANNED,development,2,straight,centre,100,screen,clear
+1221,PLANNED,development,2,reversal,corner,1000,screen,clear
+1222,PLANNED,development,2,straight,centre,500,complete wrap,off
+1223,PLANNED,development,2,roll,centre,1000,complete wrap,clear
+1224,PLANNED,development,2,reversal,low,20,screen,clear
+1225,PLANNED,development,2,roll,corner,20,hand,off
+1226,PLANNED,development,2,reversal,corner,50,screen,body-shadowed
+1227,PLANNED,development,2,reversal,low,1000,hand,body-shadowed
+1228,PLANNED,development,2,straight,centre,500,screen,off
+1229,PLANNED,development,2,reversal,low,20,complete wrap,clear
+1230,PLANNED,development,2,roll,low,500,hand,clear
+1231,PLANNED,development,2,roll,low,250,complete wrap,clear
+1232,PLANNED,development,2,roll,low,2000,screen,body-shadowed
+1233,PLANNED,development,2,reversal,centre,1000,screen,off
+1234,PLANNED,development,2,reversal,centre,100,complete wrap,clear
+1235,PLANNED,development,2,reversal,centre,1000,hand,clear
+1236,PLANNED,development,2,roll,low,20,screen,body-shadowed
+1237,PLANNED,development,2,roll,low,250,complete wrap,off
+1238,PLANNED,development,2,reversal,corner,2000,complete wrap,off
+1239,PLANNED,development,2,straight,centre,2000,complete wrap,clear
+1240,PLANNED,development,2,straight,low,50,hand,clear
+1241,PLANNED,development,2,straight,centre,2000,hand,body-shadowed
+1242,PLANNED,development,2,straight,corner,100,complete wrap,body-shadowed
+1243,PLANNED,development,2,roll,corner,100,hand,body-shadowed
+1244,PLANNED,development,2,reversal,low,20,screen,body-shadowed
+1245,PLANNED,development,2,straight,low,100,hand,clear
+1246,PLANNED,development,2,reversal,centre,100,complete wrap,off
+1247,PLANNED,development,2,roll,low,1000,screen,body-shadowed
+1248,PLANNED,development,2,roll,low,250,screen,off
+1249,PLANNED,development,2,straight,low,250,screen,clear
+1250,PLANNED,development,2,roll,centre,20,screen,off
+1251,PLANNED,development,2,straight,corner,100,screen,clear
+1252,PLANNED,development,2,reversal,low,50,screen,clear
+1253,PLANNED,development,2,reversal,corner,50,hand,body-shadowed
+1254,PLANNED,development,2,roll,centre,250,complete wrap,body-shadowed
+1255,PLANNED,development,2,straight,low,250,complete wrap,body-shadowed
+1256,PLANNED,development,2,reversal,corner,1000,hand,clear
+1257,PLANNED,development,2,straight,corner,250,complete wrap,clear
+1258,PLANNED,development,2,straight,centre,20,complete wrap,clear
+1259,PLANNED,development,2,roll,low,100,hand,clear
+1260,PLANNED,development,2,roll,low,250,hand,clear
+1261,PLANNED,development,2,reversal,centre,250,screen,clear
+1262,PLANNED,development,2,roll,low,20,hand,body-shadowed
+1263,PLANNED,development,2,reversal,low,100,complete wrap,clear
+1264,PLANNED,development,2,straight,corner,50,hand,off
+1265,PLANNED,development,2,roll,corner,1000,hand,clear
+1266,PLANNED,development,2,straight,centre,1000,screen,body-shadowed
+1267,PLANNED,development,2,roll,corner,500,hand,off
+1268,PLANNED,development,2,reversal,centre,1000,hand,body-shadowed
+1269,PLANNED,development,2,straight,low,20,hand,off
+1270,PLANNED,development,2,reversal,centre,100,complete wrap,body-shadowed
+1271,PLANNED,development,2,straight,centre,2000,screen,clear
+1272,PLANNED,development,2,roll,corner,20,hand,body-shadowed
+1273,PLANNED,development,2,straight,centre,250,screen,off
+1274,PLANNED,development,2,roll,centre,1000,complete wrap,off
+1275,PLANNED,development,2,roll,low,500,complete wrap,body-shadowed
+1276,PLANNED,development,2,straight,low,50,complete wrap,off
+1277,PLANNED,development,2,straight,centre,1000,hand,body-shadowed
+1278,PLANNED,development,2,straight,corner,500,hand,off
+1279,PLANNED,development,2,straight,corner,1000,hand,off
+1280,PLANNED,development,2,reversal,centre,100,screen,clear
+1281,PLANNED,development,2,straight,centre,100,screen,off
+1282,PLANNED,development,2,roll,low,250,screen,body-shadowed
+1283,PLANNED,development,2,roll,corner,2000,hand,off
+1284,PLANNED,development,2,straight,corner,1000,screen,clear
+1285,PLANNED,development,2,reversal,corner,500,screen,body-shadowed
+1286,PLANNED,development,2,reversal,centre,2000,complete wrap,clear
+1287,PLANNED,development,2,reversal,corner,250,screen,off
+1288,PLANNED,development,2,roll,corner,2000,screen,body-shadowed
+1289,PLANNED,development,2,reversal,centre,100,hand,off
+1290,PLANNED,development,2,reversal,low,250,hand,clear
+1291,PLANNED,development,2,straight,corner,500,screen,body-shadowed
+1292,PLANNED,development,2,roll,centre,50,screen,off
+1293,PLANNED,development,2,roll,centre,2000,screen,clear
+1294,PLANNED,development,2,reversal,corner,2000,screen,clear
+1295,PLANNED,development,2,straight,low,50,complete wrap,body-shadowed
+1296,PLANNED,development,2,roll,centre,2000,hand,body-shadowed
+1297,PLANNED,development,2,straight,corner,1000,complete wrap,clear
+1298,PLANNED,development,2,roll,low,2000,screen,clear
+1299,PLANNED,development,2,straight,centre,500,complete wrap,body-shadowed
+1300,PLANNED,development,2,roll,centre,20,hand,body-shadowed
+1301,PLANNED,development,2,straight,low,1000,screen,off
+1302,PLANNED,development,2,roll,low,100,complete wrap,clear
+1303,PLANNED,development,2,roll,corner,100,screen,clear
+1304,PLANNED,development,2,reversal,low,2000,hand,clear
+1305,PLANNED,development,2,roll,corner,250,complete wrap,clear
+1306,PLANNED,development,2,reversal,corner,500,hand,clear
+1307,PLANNED,development,2,reversal,centre,500,hand,clear
+1308,PLANNED,development,2,reversal,corner,250,complete wrap,clear
+1309,PLANNED,development,2,reversal,centre,20,hand,body-shadowed
+1310,PLANNED,development,2,reversal,corner,2000,screen,body-shadowed
+1311,PLANNED,development,2,straight,low,2000,complete wrap,off
+1312,PLANNED,development,2,straight,low,250,screen,body-shadowed
+1313,PLANNED,development,2,roll,centre,2000,screen,off
+1314,PLANNED,development,2,roll,centre,250,complete wrap,off
+1315,PLANNED,development,2,roll,low,2000,complete wrap,off
+1316,PLANNED,development,2,reversal,centre,1000,screen,clear
+1317,PLANNED,development,2,roll,low,500,complete wrap,clear
+1318,PLANNED,development,2,reversal,corner,250,hand,off
+1319,PLANNED,development,2,straight,centre,20,hand,off
+1320,PLANNED,development,2,straight,centre,20,screen,clear
+1321,PLANNED,development,2,roll,low,2000,hand,body-shadowed
+1322,PLANNED,development,2,roll,centre,250,screen,off
+1323,PLANNED,development,2,roll,corner,2000,complete wrap,off
+1324,PLANNED,holdout,2,crossing figure eight,low,100,hand,clear
+1325,PLANNED,holdout,2,crossing figure eight,centre,20,screen,clear
+1326,PLANNED,holdout,2,crossing figure eight,corner,250,hand,body-shadowed
+1327,PLANNED,holdout,2,crossing figure eight,low,50,complete wrap,body-shadowed
+1328,PLANNED,holdout,2,crossing figure eight,low,2000,complete wrap,clear
+1329,PLANNED,holdout,2,crossing figure eight,corner,2000,hand,off
+1330,PLANNED,holdout,2,crossing figure eight,centre,50,complete wrap,body-shadowed
+1331,PLANNED,holdout,2,crossing figure eight,centre,250,hand,clear
+1332,PLANNED,holdout,2,crossing figure eight,centre,100,screen,clear
+1333,PLANNED,holdout,2,crossing figure eight,low,500,complete wrap,clear
+1334,PLANNED,holdout,2,crossing figure eight,corner,20,complete wrap,clear
+1335,PLANNED,holdout,2,crossing figure eight,centre,50,screen,body-shadowed
+1336,PLANNED,holdout,2,crossing figure eight,low,500,hand,clear
+1337,PLANNED,holdout,2,crossing figure eight,centre,250,complete wrap,clear
+1338,PLANNED,holdout,2,crossing figure eight,low,250,screen,off
+1339,PLANNED,holdout,2,crossing figure eight,low,250,complete wrap,off
+1340,PLANNED,holdout,2,crossing figure eight,corner,250,screen,body-shadowed
+1341,PLANNED,holdout,2,crossing figure eight,low,500,hand,body-shadowed
+1342,PLANNED,holdout,2,crossing figure eight,centre,50,complete wrap,off
+1343,PLANNED,holdout,2,crossing figure eight,centre,250,screen,body-shadowed
+1344,PLANNED,holdout,2,crossing figure eight,low,500,screen,clear
+1345,PLANNED,holdout,2,crossing figure eight,centre,100,hand,body-shadowed
+1346,PLANNED,holdout,2,crossing figure eight,centre,2000,complete wrap,clear
+1347,PLANNED,holdout,2,crossing figure eight,low,100,complete wrap,off
+1348,PLANNED,holdout,2,crossing figure eight,centre,100,hand,off
+1349,PLANNED,holdout,2,crossing figure eight,low,2000,hand,clear
+1350,PLANNED,holdout,2,crossing figure eight,centre,100,screen,body-shadowed
+1351,PLANNED,holdout,2,crossing figure eight,corner,50,screen,clear
+1352,PLANNED,holdout,2,crossing figure eight,corner,50,screen,body-shadowed
+1353,PLANNED,holdout,2,crossing figure eight,centre,500,hand,body-shadowed
+1354,PLANNED,holdout,2,crossing figure eight,low,20,hand,off
+1355,PLANNED,holdout,2,crossing figure eight,corner,2000,screen,body-shadowed
+1356,PLANNED,holdout,2,crossing figure eight,centre,100,complete wrap,clear
+1357,PLANNED,holdout,2,crossing figure eight,corner,50,hand,off
+1358,PLANNED,holdout,2,crossing figure eight,low,2000,screen,off
+1359,PLANNED,holdout,2,crossing figure eight,centre,50,screen,clear
+1360,PLANNED,holdout,2,crossing figure eight,low,100,screen,off
+1361,PLANNED,holdout,2,crossing figure eight,centre,50,hand,off
+1362,PLANNED,holdout,2,crossing figure eight,centre,100,complete wrap,off
+1363,PLANNED,holdout,2,crossing figure eight,corner,250,complete wrap,clear
+1364,PLANNED,holdout,2,crossing figure eight,centre,250,complete wrap,off
+1365,PLANNED,holdout,2,crossing figure eight,centre,50,complete wrap,clear
+1366,PLANNED,holdout,2,crossing figure eight,centre,1000,hand,body-shadowed
+1367,PLANNED,holdout,2,crossing figure eight,low,250,screen,body-shadowed
+1368,PLANNED,holdout,2,crossing figure eight,corner,2000,complete wrap,clear
+1369,PLANNED,holdout,2,crossing figure eight,corner,20,screen,off
+1370,PLANNED,holdout,2,crossing figure eight,low,500,complete wrap,off
+1371,PLANNED,holdout,2,crossing figure eight,corner,100,screen,off
+1372,PLANNED,holdout,2,crossing figure eight,centre,1000,screen,off
+1373,PLANNED,holdout,2,crossing figure eight,centre,250,hand,off
+1374,PLANNED,holdout,2,crossing figure eight,low,250,complete wrap,body-shadowed
+1375,PLANNED,holdout,2,crossing figure eight,corner,100,complete wrap,clear
+1376,PLANNED,holdout,2,crossing figure eight,centre,2000,complete wrap,off
+1377,PLANNED,holdout,2,crossing figure eight,low,1000,hand,clear
+1378,PLANNED,holdout,2,crossing figure eight,centre,500,screen,off
+1379,PLANNED,holdout,2,crossing figure eight,low,1000,complete wrap,clear
+1380,PLANNED,holdout,2,crossing figure eight,low,500,screen,off
+1381,PLANNED,holdout,2,crossing figure eight,low,500,hand,off
+1382,PLANNED,holdout,2,crossing figure eight,low,1000,complete wrap,off
+1383,PLANNED,holdout,2,crossing figure eight,low,50,screen,body-shadowed
+1384,PLANNED,holdout,2,crossing figure eight,low,100,complete wrap,clear
+1385,PLANNED,holdout,2,crossing figure eight,low,2000,hand,body-shadowed
+1386,PLANNED,holdout,2,crossing figure eight,corner,250,hand,off
+1387,PLANNED,holdout,2,crossing figure eight,corner,500,screen,clear
+1388,PLANNED,holdout,2,crossing figure eight,corner,20,hand,clear
+1389,PLANNED,holdout,2,crossing figure eight,low,50,complete wrap,clear
+1390,PLANNED,holdout,2,crossing figure eight,centre,2000,hand,body-shadowed
+1391,PLANNED,holdout,2,crossing figure eight,centre,1000,screen,clear
+1392,PLANNED,holdout,2,crossing figure eight,centre,20,hand,body-shadowed
+1393,PLANNED,holdout,2,crossing figure eight,centre,1000,complete wrap,body-shadowed
+1394,PLANNED,holdout,2,crossing figure eight,low,20,complete wrap,clear
+1395,PLANNED,holdout,2,crossing figure eight,low,20,complete wrap,off
+1396,PLANNED,holdout,2,crossing figure eight,centre,100,screen,off
+1397,PLANNED,holdout,2,crossing figure eight,low,50,screen,clear
+1398,PLANNED,holdout,2,crossing figure eight,centre,50,hand,clear
+1399,PLANNED,holdout,2,crossing figure eight,corner,20,screen,body-shadowed
+1400,PLANNED,holdout,2,crossing figure eight,corner,1000,hand,body-shadowed
+1401,PLANNED,holdout,2,crossing figure eight,centre,2000,screen,clear
+1402,PLANNED,holdout,2,crossing figure eight,low,50,hand,body-shadowed
+1403,PLANNED,holdout,2,crossing figure eight,low,20,screen,off
+1404,PLANNED,holdout,2,crossing figure eight,corner,50,screen,off
+1405,PLANNED,holdout,2,crossing figure eight,low,2000,hand,off
+1406,PLANNED,holdout,2,crossing figure eight,low,1000,screen,body-shadowed
+1407,PLANNED,holdout,2,crossing figure eight,low,20,screen,body-shadowed
+1408,PLANNED,holdout,2,crossing figure eight,centre,20,complete wrap,clear
+1409,PLANNED,holdout,2,crossing figure eight,low,2000,screen,body-shadowed
+1410,PLANNED,holdout,2,crossing figure eight,corner,250,screen,clear
+1411,PLANNED,holdout,2,crossing figure eight,corner,1000,hand,off
+1412,PLANNED,holdout,2,crossing figure eight,low,250,screen,clear
+1413,PLANNED,holdout,2,crossing figure eight,low,50,hand,off
+1414,PLANNED,holdout,2,crossing figure eight,low,20,screen,clear
+1415,PLANNED,holdout,2,crossing figure eight,corner,2000,complete wrap,body-shadowed
+1416,PLANNED,holdout,2,crossing figure eight,corner,1000,screen,body-shadowed
+1417,PLANNED,holdout,2,crossing figure eight,centre,20,hand,off
+1418,PLANNED,holdout,2,crossing figure eight,low,250,hand,off
+1419,PLANNED,holdout,2,crossing figure eight,centre,20,screen,body-shadowed
+1420,PLANNED,holdout,2,crossing figure eight,corner,1000,complete wrap,off
+1421,PLANNED,holdout,2,crossing figure eight,centre,500,hand,off
+1422,PLANNED,holdout,2,crossing figure eight,corner,20,screen,clear
+1423,PLANNED,holdout,2,crossing figure eight,corner,2000,complete wrap,off
+1424,PLANNED,holdout,2,crossing figure eight,corner,50,hand,clear
+1425,PLANNED,holdout,2,crossing figure eight,low,2000,complete wrap,body-shadowed
+1426,PLANNED,holdout,2,crossing figure eight,low,100,screen,body-shadowed
+1427,PLANNED,holdout,2,crossing figure eight,low,250,hand,clear
+1428,PLANNED,holdout,2,crossing figure eight,low,20,complete wrap,body-shadowed
+1429,PLANNED,holdout,2,crossing figure eight,low,50,hand,clear
+1430,PLANNED,holdout,2,crossing figure eight,corner,500,complete wrap,clear
+1431,PLANNED,holdout,2,crossing figure eight,centre,250,hand,body-shadowed
+1432,PLANNED,holdout,2,crossing figure eight,centre,20,screen,off
+1433,PLANNED,holdout,2,crossing figure eight,centre,2000,hand,clear
+1434,PLANNED,holdout,2,crossing figure eight,centre,250,complete wrap,body-shadowed
+1435,PLANNED,holdout,2,crossing figure eight,centre,500,screen,body-shadowed
+1436,PLANNED,holdout,2,crossing figure eight,corner,100,screen,clear
+1437,PLANNED,holdout,2,crossing figure eight,low,1000,hand,body-shadowed
+1438,PLANNED,holdout,2,crossing figure eight,corner,20,hand,off
+1439,PLANNED,holdout,2,crossing figure eight,low,250,hand,body-shadowed
+1440,PLANNED,holdout,2,crossing figure eight,centre,500,complete wrap,off
+1441,PLANNED,holdout,2,crossing figure eight,corner,250,screen,off
+1442,PLANNED,holdout,2,crossing figure eight,centre,1000,complete wrap,clear
+1443,PLANNED,holdout,2,crossing figure eight,corner,50,complete wrap,body-shadowed
+1444,PLANNED,holdout,2,crossing figure eight,corner,250,complete wrap,body-shadowed
+1445,PLANNED,holdout,2,crossing figure eight,corner,2000,screen,clear
+1446,PLANNED,holdout,2,crossing figure eight,low,500,complete wrap,body-shadowed
+1447,PLANNED,holdout,2,crossing figure eight,low,500,screen,body-shadowed
+1448,PLANNED,holdout,2,crossing figure eight,centre,500,complete wrap,body-shadowed
+1449,PLANNED,holdout,2,crossing figure eight,centre,20,complete wrap,body-shadowed
+1450,PLANNED,holdout,2,crossing figure eight,corner,1000,complete wrap,clear
+1451,PLANNED,holdout,2,crossing figure eight,corner,1000,screen,off
+1452,PLANNED,holdout,2,crossing figure eight,centre,2000,complete wrap,body-shadowed
+1453,PLANNED,holdout,2,crossing figure eight,corner,100,complete wrap,body-shadowed
+1454,PLANNED,holdout,2,crossing figure eight,centre,100,complete wrap,body-shadowed
+1455,PLANNED,holdout,2,crossing figure eight,centre,20,hand,clear
+1456,PLANNED,holdout,2,crossing figure eight,corner,20,complete wrap,body-shadowed
+1457,PLANNED,holdout,2,crossing figure eight,low,100,complete wrap,body-shadowed
+1458,PLANNED,holdout,2,crossing figure eight,corner,2000,hand,body-shadowed
+1459,PLANNED,holdout,2,crossing figure eight,centre,500,hand,clear
+1460,PLANNED,holdout,2,crossing figure eight,centre,1000,screen,body-shadowed
+1461,PLANNED,holdout,2,crossing figure eight,corner,500,hand,clear
+1462,PLANNED,holdout,2,crossing figure eight,centre,2000,screen,body-shadowed
+1463,PLANNED,holdout,2,crossing figure eight,low,100,hand,off
+1464,PLANNED,holdout,2,crossing figure eight,centre,2000,hand,off
+1465,PLANNED,holdout,2,crossing figure eight,low,2000,screen,clear
+1466,PLANNED,holdout,2,crossing figure eight,corner,250,hand,clear
+1467,PLANNED,holdout,2,crossing figure eight,corner,2000,screen,off
+1468,PLANNED,holdout,2,crossing figure eight,corner,50,hand,body-shadowed
+1469,PLANNED,holdout,2,crossing figure eight,corner,250,complete wrap,off
+1470,PLANNED,holdout,2,crossing figure eight,low,2000,complete wrap,off
+1471,PLANNED,holdout,2,crossing figure eight,corner,100,screen,body-shadowed
+1472,PLANNED,holdout,2,crossing figure eight,centre,1000,complete wrap,off
+1473,PLANNED,holdout,2,crossing figure eight,corner,500,complete wrap,body-shadowed
+1474,PLANNED,holdout,2,crossing figure eight,low,1000,complete wrap,body-shadowed
+1475,PLANNED,holdout,2,crossing figure eight,corner,100,complete wrap,off
+1476,PLANNED,holdout,2,crossing figure eight,centre,500,screen,clear
+1477,PLANNED,holdout,2,crossing figure eight,centre,2000,screen,off
+1478,PLANNED,holdout,2,crossing figure eight,low,20,hand,clear
+1479,PLANNED,holdout,2,crossing figure eight,corner,100,hand,body-shadowed
+1480,PLANNED,holdout,2,crossing figure eight,corner,50,complete wrap,clear
+1481,PLANNED,holdout,2,crossing figure eight,corner,20,complete wrap,off
+1482,PLANNED,holdout,2,crossing figure eight,low,1000,hand,off
+1483,PLANNED,holdout,2,crossing figure eight,corner,20,hand,body-shadowed
+1484,PLANNED,holdout,2,crossing figure eight,low,50,complete wrap,off
+1485,PLANNED,holdout,2,crossing figure eight,centre,250,screen,clear
+1486,PLANNED,holdout,2,crossing figure eight,centre,100,hand,clear
+1487,PLANNED,holdout,2,crossing figure eight,corner,1000,screen,clear
+1488,PLANNED,holdout,2,crossing figure eight,corner,500,screen,off
+1489,PLANNED,holdout,2,crossing figure eight,low,1000,screen,off
+1490,PLANNED,holdout,2,crossing figure eight,centre,20,complete wrap,off
+1491,PLANNED,holdout,2,crossing figure eight,centre,1000,hand,off
+1492,PLANNED,holdout,2,crossing figure eight,centre,50,hand,body-shadowed
+1493,PLANNED,holdout,2,crossing figure eight,low,100,hand,body-shadowed
+1494,PLANNED,holdout,2,crossing figure eight,corner,100,hand,clear
+1495,PLANNED,holdout,2,crossing figure eight,centre,500,complete wrap,clear
+1496,PLANNED,holdout,2,crossing figure eight,low,100,screen,clear
+1497,PLANNED,holdout,2,crossing figure eight,corner,500,hand,off
+1498,PLANNED,holdout,2,crossing figure eight,corner,500,screen,body-shadowed
+1499,PLANNED,holdout,2,crossing figure eight,low,250,complete wrap,clear
+1500,PLANNED,holdout,2,crossing figure eight,corner,2000,hand,clear
+1501,PLANNED,holdout,2,crossing figure eight,corner,100,hand,off
+1502,PLANNED,holdout,2,crossing figure eight,low,50,screen,off
+1503,PLANNED,holdout,2,crossing figure eight,centre,1000,hand,clear
+1504,PLANNED,holdout,2,crossing figure eight,corner,1000,hand,clear
+1505,PLANNED,holdout,2,crossing figure eight,corner,500,hand,body-shadowed
+1506,PLANNED,holdout,2,crossing figure eight,corner,1000,complete wrap,body-shadowed
+1507,PLANNED,holdout,2,crossing figure eight,corner,500,complete wrap,off
+1508,PLANNED,holdout,2,crossing figure eight,low,20,hand,body-shadowed
+1509,PLANNED,holdout,2,crossing figure eight,corner,50,complete wrap,off
+1510,PLANNED,holdout,2,crossing figure eight,centre,50,screen,off
+1511,PLANNED,holdout,2,crossing figure eight,centre,250,screen,off
+1512,PLANNED,holdout,2,crossing figure eight,low,1000,screen,clear
+1513,PLANNED,development,3,reversal,corner,1000,hand,clear
+1514,PLANNED,development,3,reversal,corner,2000,screen,body-shadowed
+1515,PLANNED,development,3,straight,centre,500,screen,body-shadowed
+1516,PLANNED,development,3,straight,corner,20,screen,body-shadowed
+1517,PLANNED,development,3,straight,centre,2000,screen,clear
+1518,PLANNED,development,3,reversal,centre,500,hand,body-shadowed
+1519,PLANNED,development,3,roll,centre,50,screen,body-shadowed
+1520,PLANNED,development,3,roll,low,250,screen,clear
+1521,PLANNED,development,3,reversal,centre,50,complete wrap,clear
+1522,PLANNED,development,3,reversal,centre,100,complete wrap,body-shadowed
+1523,PLANNED,development,3,reversal,corner,20,screen,body-shadowed
+1524,PLANNED,development,3,straight,corner,500,screen,clear
+1525,PLANNED,development,3,straight,low,250,complete wrap,off
+1526,PLANNED,development,3,reversal,centre,2000,screen,body-shadowed
+1527,PLANNED,development,3,straight,corner,250,screen,off
+1528,PLANNED,development,3,roll,low,20,hand,off
+1529,PLANNED,development,3,roll,corner,2000,complete wrap,clear
+1530,PLANNED,development,3,roll,low,2000,screen,off
+1531,PLANNED,development,3,reversal,corner,2000,complete wrap,body-shadowed
+1532,PLANNED,development,3,reversal,centre,500,screen,off
+1533,PLANNED,development,3,reversal,centre,50,screen,off
+1534,PLANNED,development,3,straight,corner,20,complete wrap,off
+1535,PLANNED,development,3,roll,centre,100,complete wrap,clear
+1536,PLANNED,development,3,roll,corner,50,complete wrap,off
+1537,PLANNED,development,3,straight,centre,500,complete wrap,off
+1538,PLANNED,development,3,reversal,low,1000,screen,clear
+1539,PLANNED,development,3,roll,low,100,screen,off
+1540,PLANNED,development,3,straight,centre,20,screen,off
+1541,PLANNED,development,3,reversal,centre,250,screen,clear
+1542,PLANNED,development,3,straight,corner,50,complete wrap,off
+1543,PLANNED,development,3,roll,centre,2000,screen,off
+1544,PLANNED,development,3,reversal,low,100,hand,off
+1545,PLANNED,development,3,reversal,low,1000,complete wrap,body-shadowed
+1546,PLANNED,development,3,straight,corner,2000,complete wrap,off
+1547,PLANNED,development,3,roll,low,2000,hand,off
+1548,PLANNED,development,3,reversal,low,500,complete wrap,off
+1549,PLANNED,development,3,roll,centre,50,screen,off
+1550,PLANNED,development,3,reversal,low,50,screen,body-shadowed
+1551,PLANNED,development,3,straight,corner,50,complete wrap,clear
+1552,PLANNED,development,3,roll,corner,2000,screen,body-shadowed
+1553,PLANNED,development,3,reversal,low,20,complete wrap,body-shadowed
+1554,PLANNED,development,3,straight,centre,50,hand,clear
+1555,PLANNED,development,3,roll,corner,1000,complete wrap,body-shadowed
+1556,PLANNED,development,3,reversal,centre,2000,complete wrap,clear
+1557,PLANNED,development,3,roll,corner,1000,hand,clear
+1558,PLANNED,development,3,roll,corner,20,hand,clear
+1559,PLANNED,development,3,straight,centre,2000,complete wrap,off
+1560,PLANNED,development,3,roll,low,20,complete wrap,body-shadowed
+1561,PLANNED,development,3,roll,low,500,hand,body-shadowed
+1562,PLANNED,development,3,roll,corner,1000,complete wrap,clear
+1563,PLANNED,development,3,straight,low,500,complete wrap,body-shadowed
+1564,PLANNED,development,3,straight,corner,100,screen,off
+1565,PLANNED,development,3,straight,centre,500,screen,clear
+1566,PLANNED,development,3,straight,centre,500,complete wrap,clear
+1567,PLANNED,development,3,roll,corner,20,screen,off
+1568,PLANNED,development,3,reversal,corner,1000,complete wrap,body-shadowed
+1569,PLANNED,development,3,straight,low,100,complete wrap,off
+1570,PLANNED,development,3,reversal,corner,500,complete wrap,clear
+1571,PLANNED,development,3,roll,centre,500,complete wrap,clear
+1572,PLANNED,development,3,straight,corner,1000,complete wrap,clear
+1573,PLANNED,development,3,straight,centre,500,screen,off
+1574,PLANNED,development,3,straight,corner,50,screen,body-shadowed
+1575,PLANNED,development,3,roll,corner,20,screen,clear
+1576,PLANNED,development,3,reversal,low,500,screen,off
+1577,PLANNED,development,3,straight,low,20,screen,off
+1578,PLANNED,development,3,roll,low,250,complete wrap,off
+1579,PLANNED,development,3,reversal,corner,20,complete wrap,clear
+1580,PLANNED,development,3,reversal,centre,50,screen,body-shadowed
+1581,PLANNED,development,3,straight,centre,500,hand,body-shadowed
+1582,PLANNED,development,3,reversal,corner,2000,screen,off
+1583,PLANNED,development,3,straight,centre,1000,complete wrap,off
+1584,PLANNED,development,3,reversal,low,50,complete wrap,clear
+1585,PLANNED,development,3,roll,low,100,hand,clear
+1586,PLANNED,development,3,reversal,corner,500,screen,body-shadowed
+1587,PLANNED,development,3,roll,corner,250,screen,body-shadowed
+1588,PLANNED,development,3,straight,low,2000,hand,body-shadowed
+1589,PLANNED,development,3,roll,centre,20,screen,body-shadowed
+1590,PLANNED,development,3,roll,low,250,hand,body-shadowed
+1591,PLANNED,development,3,straight,centre,20,hand,clear
+1592,PLANNED,development,3,straight,centre,50,complete wrap,off
+1593,PLANNED,development,3,straight,centre,50,hand,off
+1594,PLANNED,development,3,reversal,low,50,complete wrap,body-shadowed
+1595,PLANNED,development,3,straight,centre,1000,complete wrap,clear
+1596,PLANNED,development,3,roll,low,50,complete wrap,body-shadowed
+1597,PLANNED,development,3,roll,centre,20,complete wrap,body-shadowed
+1598,PLANNED,development,3,roll,centre,50,complete wrap,off
+1599,PLANNED,development,3,roll,centre,500,hand,off
+1600,PLANNED,development,3,straight,low,1000,hand,off
+1601,PLANNED,development,3,roll,low,2000,screen,clear
+1602,PLANNED,development,3,roll,corner,1000,complete wrap,off
+1603,PLANNED,development,3,reversal,centre,100,screen,body-shadowed
+1604,PLANNED,development,3,reversal,low,250,screen,off
+1605,PLANNED,development,3,roll,low,500,screen,off
+1606,PLANNED,development,3,straight,centre,100,screen,clear
+1607,PLANNED,development,3,reversal,centre,20,hand,off
+1608,PLANNED,development,3,roll,centre,500,hand,body-shadowed
+1609,PLANNED,development,3,roll,centre,100,hand,clear
+1610,PLANNED,development,3,roll,corner,2000,screen,off
+1611,PLANNED,development,3,straight,low,20,screen,body-shadowed
+1612,PLANNED,development,3,roll,low,20,complete wrap,off
+1613,PLANNED,development,3,straight,corner,2000,hand,body-shadowed
+1614,PLANNED,development,3,straight,corner,500,hand,off
+1615,PLANNED,development,3,straight,low,50,complete wrap,body-shadowed
+1616,PLANNED,development,3,reversal,corner,250,hand,body-shadowed
+1617,PLANNED,development,3,straight,corner,2000,hand,clear
+1618,PLANNED,development,3,straight,low,2000,hand,off
+1619,PLANNED,development,3,straight,centre,100,complete wrap,body-shadowed
+1620,PLANNED,development,3,reversal,corner,500,screen,clear
+1621,PLANNED,development,3,straight,corner,2000,screen,body-shadowed
+1622,PLANNED,development,3,reversal,corner,50,complete wrap,off
+1623,PLANNED,development,3,roll,corner,250,complete wrap,clear
+1624,PLANNED,development,3,straight,low,100,screen,clear
+1625,PLANNED,development,3,straight,corner,250,hand,clear
+1626,PLANNED,development,3,roll,low,50,screen,body-shadowed
+1627,PLANNED,development,3,roll,centre,1000,complete wrap,off
+1628,PLANNED,development,3,straight,low,2000,screen,body-shadowed
+1629,PLANNED,development,3,roll,corner,500,complete wrap,off
+1630,PLANNED,development,3,reversal,corner,1000,hand,off
+1631,PLANNED,development,3,reversal,centre,1000,hand,body-shadowed
+1632,PLANNED,development,3,roll,centre,500,screen,off
+1633,PLANNED,development,3,straight,centre,50,screen,body-shadowed
+1634,PLANNED,development,3,straight,corner,500,hand,clear
+1635,PLANNED,development,3,reversal,corner,20,complete wrap,off
+1636,PLANNED,development,3,roll,centre,20,hand,body-shadowed
+1637,PLANNED,development,3,roll,corner,1000,screen,clear
+1638,PLANNED,development,3,reversal,corner,250,screen,clear
+1639,PLANNED,development,3,straight,low,2000,complete wrap,body-shadowed
+1640,PLANNED,development,3,reversal,centre,2000,screen,clear
+1641,PLANNED,development,3,reversal,corner,1000,complete wrap,clear
+1642,PLANNED,development,3,straight,low,500,hand,off
+1643,PLANNED,development,3,roll,low,20,hand,body-shadowed
+1644,PLANNED,development,3,roll,corner,500,hand,off
+1645,PLANNED,development,3,roll,centre,2000,complete wrap,clear
+1646,PLANNED,development,3,straight,low,500,complete wrap,clear
+1647,PLANNED,development,3,roll,centre,100,hand,body-shadowed
+1648,PLANNED,development,3,roll,corner,50,screen,clear
+1649,PLANNED,development,3,straight,low,1000,screen,off
+1650,PLANNED,development,3,reversal,centre,500,screen,clear
+1651,PLANNED,development,3,roll,centre,50,hand,clear
+1652,PLANNED,development,3,reversal,corner,100,complete wrap,clear
+1653,PLANNED,development,3,reversal,low,250,complete wrap,off
+1654,PLANNED,development,3,reversal,low,50,screen,off
+1655,PLANNED,development,3,reversal,centre,1000,screen,clear
+1656,PLANNED,development,3,straight,low,1000,complete wrap,clear
+1657,PLANNED,development,3,straight,corner,1000,hand,body-shadowed
+1658,PLANNED,development,3,straight,low,50,hand,clear
+1659,PLANNED,development,3,roll,corner,250,hand,off
+1660,PLANNED,development,3,straight,corner,500,screen,body-shadowed
+1661,PLANNED,development,3,reversal,low,50,hand,clear
+1662,PLANNED,development,3,reversal,corner,100,screen,body-shadowed
+1663,PLANNED,development,3,roll,corner,500,screen,off
+1664,PLANNED,development,3,reversal,corner,250,hand,clear
+1665,PLANNED,development,3,straight,centre,1000,hand,clear
+1666,PLANNED,development,3,reversal,corner,250,complete wrap,body-shadowed
+1667,PLANNED,development,3,roll,low,500,hand,off
+1668,PLANNED,development,3,reversal,corner,250,complete wrap,clear
+1669,PLANNED,development,3,straight,centre,1000,screen,clear
+1670,PLANNED,development,3,straight,centre,50,screen,clear
+1671,PLANNED,development,3,reversal,centre,50,complete wrap,off
+1672,PLANNED,development,3,reversal,corner,20,hand,clear
+1673,PLANNED,development,3,roll,corner,20,hand,body-shadowed
+1674,PLANNED,development,3,straight,corner,100,hand,clear
+1675,PLANNED,development,3,reversal,centre,100,screen,off
+1676,PLANNED,development,3,straight,centre,2000,screen,body-shadowed
+1677,PLANNED,development,3,roll,low,250,screen,off
+1678,PLANNED,development,3,straight,low,50,screen,clear
+1679,PLANNED,development,3,straight,centre,2000,hand,body-shadowed
+1680,PLANNED,development,3,reversal,low,2000,complete wrap,body-shadowed
+1681,PLANNED,development,3,straight,low,500,screen,clear
+1682,PLANNED,development,3,straight,corner,2000,complete wrap,clear
+1683,PLANNED,development,3,roll,corner,50,complete wrap,clear
+1684,PLANNED,development,3,straight,corner,50,screen,off
+1685,PLANNED,development,3,straight,centre,100,screen,off
+1686,PLANNED,development,3,roll,centre,500,hand,clear
+1687,PLANNED,development,3,reversal,corner,50,screen,body-shadowed
+1688,PLANNED,development,3,reversal,corner,1000,screen,off
+1689,PLANNED,development,3,roll,centre,250,screen,clear
+1690,PLANNED,development,3,reversal,centre,100,complete wrap,clear
+1691,PLANNED,development,3,reversal,centre,1000,screen,off
+1692,PLANNED,development,3,roll,low,500,hand,clear
+1693,PLANNED,development,3,straight,corner,100,complete wrap,body-shadowed
+1694,PLANNED,development,3,reversal,low,20,screen,body-shadowed
+1695,PLANNED,development,3,straight,centre,2000,complete wrap,clear
+1696,PLANNED,development,3,roll,centre,500,complete wrap,off
+1697,PLANNED,development,3,roll,corner,50,screen,off
+1698,PLANNED,development,3,roll,centre,50,complete wrap,body-shadowed
+1699,PLANNED,development,3,reversal,low,20,hand,clear
+1700,PLANNED,development,3,reversal,low,20,hand,off
+1701,PLANNED,development,3,roll,corner,250,screen,off
+1702,PLANNED,development,3,roll,corner,500,hand,body-shadowed
+1703,PLANNED,development,3,roll,corner,500,screen,clear
+1704,PLANNED,development,3,roll,centre,50,hand,off
+1705,PLANNED,development,3,roll,centre,100,complete wrap,body-shadowed
+1706,PLANNED,development,3,straight,centre,20,complete wrap,body-shadowed
+1707,PLANNED,development,3,reversal,low,1000,complete wrap,clear
+1708,PLANNED,development,3,straight,low,20,screen,clear
+1709,PLANNED,development,3,straight,centre,250,complete wrap,clear
+1710,PLANNED,development,3,reversal,corner,100,screen,clear
+1711,PLANNED,development,3,reversal,low,100,screen,body-shadowed
+1712,PLANNED,development,3,straight,low,1000,complete wrap,body-shadowed
+1713,PLANNED,development,3,roll,corner,100,hand,body-shadowed
+1714,PLANNED,development,3,roll,low,2000,hand,body-shadowed
+1715,PLANNED,development,3,reversal,centre,250,screen,off
+1716,PLANNED,development,3,reversal,corner,20,screen,clear
+1717,PLANNED,development,3,reversal,low,2000,screen,clear
+1718,PLANNED,development,3,roll,centre,250,screen,body-shadowed
+1719,PLANNED,development,3,straight,centre,100,hand,body-shadowed
+1720,PLANNED,development,3,reversal,low,20,hand,body-shadowed
+1721,PLANNED,development,3,roll,corner,500,complete wrap,clear
+1722,PLANNED,development,3,straight,corner,100,complete wrap,clear
+1723,PLANNED,development,3,roll,corner,100,screen,clear
+1724,PLANNED,development,3,straight,low,250,hand,clear
+1725,PLANNED,development,3,roll,low,500,complete wrap,body-shadowed
+1726,PLANNED,development,3,straight,corner,1000,complete wrap,off
+1727,PLANNED,development,3,reversal,corner,20,hand,body-shadowed
+1728,PLANNED,development,3,straight,centre,50,hand,body-shadowed
+1729,PLANNED,development,3,reversal,centre,250,hand,off
+1730,PLANNED,development,3,reversal,low,250,hand,body-shadowed
+1731,PLANNED,development,3,roll,corner,100,hand,clear
+1732,PLANNED,development,3,reversal,corner,500,hand,clear
+1733,PLANNED,development,3,roll,centre,1000,screen,clear
+1734,PLANNED,development,3,reversal,corner,1000,hand,body-shadowed
+1735,PLANNED,development,3,straight,centre,100,complete wrap,off
+1736,PLANNED,development,3,reversal,corner,500,complete wrap,body-shadowed
+1737,PLANNED,development,3,straight,low,100,hand,off
+1738,PLANNED,development,3,reversal,low,100,screen,clear
+1739,PLANNED,development,3,straight,centre,250,complete wrap,body-shadowed
+1740,PLANNED,development,3,reversal,corner,1000,screen,body-shadowed
+1741,PLANNED,development,3,straight,low,500,screen,off
+1742,PLANNED,development,3,roll,centre,20,screen,off
+1743,PLANNED,development,3,reversal,centre,20,screen,off
+1744,PLANNED,development,3,roll,centre,20,screen,clear
+1745,PLANNED,development,3,roll,low,500,complete wrap,clear
+1746,PLANNED,development,3,straight,low,50,complete wrap,clear
+1747,PLANNED,development,3,straight,centre,20,screen,clear
+1748,PLANNED,development,3,reversal,low,2000,complete wrap,off
+1749,PLANNED,development,3,reversal,centre,500,hand,clear
+1750,PLANNED,development,3,straight,centre,50,complete wrap,clear
+1751,PLANNED,development,3,straight,low,20,hand,clear
+1752,PLANNED,development,3,reversal,low,2000,screen,body-shadowed
+1753,PLANNED,development,3,reversal,corner,2000,hand,off
+1754,PLANNED,development,3,reversal,centre,100,hand,clear
+1755,PLANNED,development,3,roll,centre,500,complete wrap,body-shadowed
+1756,PLANNED,development,3,straight,low,20,complete wrap,clear
+1757,PLANNED,development,3,roll,centre,250,screen,off
+1758,PLANNED,development,3,roll,corner,1000,hand,off
+1759,PLANNED,development,3,straight,low,1000,hand,clear
+1760,PLANNED,development,3,straight,corner,100,screen,clear
+1761,PLANNED,development,3,straight,low,250,complete wrap,body-shadowed
+1762,PLANNED,development,3,roll,centre,1000,hand,off
+1763,PLANNED,development,3,roll,low,2000,complete wrap,off
+1764,PLANNED,development,3,reversal,centre,250,complete wrap,off
+1765,PLANNED,development,3,straight,low,2000,complete wrap,off
+1766,PLANNED,development,3,reversal,centre,500,hand,off
+1767,PLANNED,development,3,straight,centre,20,complete wrap,off
+1768,PLANNED,development,3,reversal,centre,20,complete wrap,clear
+1769,PLANNED,development,3,roll,low,2000,screen,body-shadowed
+1770,PLANNED,development,3,roll,centre,250,complete wrap,off
+1771,PLANNED,development,3,straight,centre,100,hand,off
+1772,PLANNED,development,3,straight,corner,250,hand,body-shadowed
+1773,PLANNED,development,3,roll,centre,2000,hand,body-shadowed
+1774,PLANNED,development,3,straight,corner,500,complete wrap,off
+1775,PLANNED,development,3,roll,corner,100,screen,off
+1776,PLANNED,development,3,roll,low,50,complete wrap,off
+1777,PLANNED,development,3,roll,low,50,hand,body-shadowed
+1778,PLANNED,development,3,reversal,centre,500,screen,body-shadowed
+1779,PLANNED,development,3,straight,centre,250,hand,body-shadowed
+1780,PLANNED,development,3,straight,low,50,complete wrap,off
+1781,PLANNED,development,3,reversal,low,2000,hand,off
+1782,PLANNED,development,3,straight,corner,250,screen,body-shadowed
+1783,PLANNED,development,3,straight,low,1000,hand,body-shadowed
+1784,PLANNED,development,3,reversal,low,2000,screen,off
+1785,PLANNED,development,3,straight,centre,250,screen,off
+1786,PLANNED,development,3,straight,corner,1000,hand,clear
+1787,PLANNED,development,3,reversal,centre,2000,hand,off
+1788,PLANNED,development,3,straight,low,100,complete wrap,body-shadowed
+1789,PLANNED,development,3,reversal,low,250,complete wrap,body-shadowed
+1790,PLANNED,development,3,straight,corner,1000,screen,off
+1791,PLANNED,development,3,straight,low,20,complete wrap,off
+1792,PLANNED,development,3,roll,centre,100,hand,off
+1793,PLANNED,development,3,straight,low,500,hand,clear
+1794,PLANNED,development,3,roll,corner,100,complete wrap,body-shadowed
+1795,PLANNED,development,3,roll,low,20,hand,clear
+1796,PLANNED,development,3,straight,low,250,hand,off
+1797,PLANNED,development,3,roll,low,2000,complete wrap,clear
+1798,PLANNED,development,3,straight,corner,50,hand,clear
+1799,PLANNED,development,3,straight,corner,500,complete wrap,body-shadowed
+1800,PLANNED,development,3,reversal,corner,500,complete wrap,off
+1801,PLANNED,development,3,roll,corner,500,complete wrap,body-shadowed
+1802,PLANNED,development,3,reversal,corner,1000,complete wrap,off
+1803,PLANNED,development,3,roll,corner,250,hand,clear
+1804,PLANNED,development,3,straight,low,1000,complete wrap,off
+1805,PLANNED,development,3,roll,low,500,complete wrap,off
+1806,PLANNED,development,3,roll,low,20,screen,clear
+1807,PLANNED,development,3,reversal,low,100,screen,off
+1808,PLANNED,development,3,reversal,corner,250,complete wrap,off
+1809,PLANNED,development,3,reversal,centre,250,screen,body-shadowed
+1810,PLANNED,development,3,roll,low,20,complete wrap,clear
+1811,PLANNED,development,3,roll,low,50,complete wrap,clear
+1812,PLANNED,development,3,reversal,centre,100,complete wrap,off
+1813,PLANNED,development,3,reversal,low,20,screen,clear
+1814,PLANNED,development,3,roll,centre,500,screen,body-shadowed
+1815,PLANNED,development,3,reversal,centre,50,hand,clear
+1816,PLANNED,development,3,straight,corner,20,screen,clear
+1817,PLANNED,development,3,reversal,low,500,screen,clear
+1818,PLANNED,development,3,reversal,low,50,screen,clear
+1819,PLANNED,development,3,reversal,low,500,hand,body-shadowed
+1820,PLANNED,development,3,roll,corner,250,hand,body-shadowed
+1821,PLANNED,development,3,reversal,centre,100,screen,clear
+1822,PLANNED,development,3,reversal,corner,50,hand,off
+1823,PLANNED,development,3,straight,corner,20,complete wrap,body-shadowed
+1824,PLANNED,development,3,roll,low,100,complete wrap,off
+1825,PLANNED,development,3,roll,corner,50,hand,body-shadowed
+1826,PLANNED,development,3,roll,corner,1000,hand,body-shadowed
+1827,PLANNED,development,3,roll,corner,250,complete wrap,body-shadowed
+1828,PLANNED,development,3,roll,low,100,hand,off
+1829,PLANNED,development,3,roll,corner,2000,complete wrap,body-shadowed
+1830,PLANNED,development,3,roll,centre,1000,screen,off
+1831,PLANNED,development,3,straight,low,20,hand,body-shadowed
+1832,PLANNED,development,3,roll,low,1000,hand,off
+1833,PLANNED,development,3,straight,low,50,hand,body-shadowed
+1834,PLANNED,development,3,straight,low,500,screen,body-shadowed
+1835,PLANNED,development,3,roll,low,100,screen,clear
+1836,PLANNED,development,3,reversal,centre,1000,complete wrap,clear
+1837,PLANNED,development,3,straight,corner,500,screen,off
+1838,PLANNED,development,3,reversal,centre,1000,complete wrap,off
+1839,PLANNED,development,3,straight,centre,100,complete wrap,clear
+1840,PLANNED,development,3,straight,corner,250,complete wrap,off
+1841,PLANNED,development,3,roll,corner,20,complete wrap,off
+1842,PLANNED,development,3,reversal,centre,50,complete wrap,body-shadowed
+1843,PLANNED,development,3,straight,centre,20,complete wrap,clear
+1844,PLANNED,development,3,straight,low,250,complete wrap,clear
+1845,PLANNED,development,3,reversal,centre,2000,hand,clear
+1846,PLANNED,development,3,roll,low,100,screen,body-shadowed
+1847,PLANNED,development,3,reversal,corner,50,complete wrap,body-shadowed
+1848,PLANNED,development,3,roll,corner,100,complete wrap,off
+1849,PLANNED,development,3,straight,corner,50,hand,off
+1850,PLANNED,development,3,straight,low,20,hand,off
+1851,PLANNED,development,3,reversal,centre,500,complete wrap,clear
+1852,PLANNED,development,3,reversal,centre,1000,hand,clear
+1853,PLANNED,development,3,roll,corner,50,hand,clear
+1854,PLANNED,development,3,reversal,corner,50,hand,body-shadowed
+1855,PLANNED,development,3,reversal,centre,20,complete wrap,off
+1856,PLANNED,development,3,reversal,low,250,hand,off
+1857,PLANNED,development,3,reversal,corner,20,hand,off
+1858,PLANNED,development,3,roll,low,50,hand,off
+1859,PLANNED,development,3,roll,corner,2000,hand,off
+1860,PLANNED,development,3,reversal,corner,1000,screen,clear
+1861,PLANNED,development,3,straight,corner,50,hand,body-shadowed
+1862,PLANNED,development,3,roll,centre,50,hand,body-shadowed
+1863,PLANNED,development,3,roll,corner,20,hand,off
+1864,PLANNED,development,3,roll,centre,2000,screen,body-shadowed
+1865,PLANNED,development,3,reversal,corner,100,hand,body-shadowed
+1866,PLANNED,development,3,reversal,centre,250,hand,clear
+1867,PLANNED,development,3,straight,low,1000,screen,body-shadowed
+1868,PLANNED,development,3,reversal,corner,2000,complete wrap,off
+1869,PLANNED,development,3,reversal,centre,2000,complete wrap,off
+1870,PLANNED,development,3,reversal,corner,50,screen,off
+1871,PLANNED,development,3,straight,corner,100,hand,off
+1872,PLANNED,development,3,roll,low,100,complete wrap,body-shadowed
+1873,PLANNED,development,3,straight,low,250,screen,body-shadowed
+1874,PLANNED,development,3,roll,centre,20,complete wrap,clear
+1875,PLANNED,development,3,roll,low,250,complete wrap,clear
+1876,PLANNED,development,3,straight,centre,500,hand,clear
+1877,PLANNED,development,3,roll,centre,250,complete wrap,body-shadowed
+1878,PLANNED,development,3,roll,low,500,screen,clear
+1879,PLANNED,development,3,roll,corner,50,screen,body-shadowed
+1880,PLANNED,development,3,straight,corner,100,hand,body-shadowed
+1881,PLANNED,development,3,reversal,corner,2000,complete wrap,clear
+1882,PLANNED,development,3,straight,corner,2000,screen,clear
+1883,PLANNED,development,3,roll,corner,100,hand,off
+1884,PLANNED,development,3,reversal,low,2000,hand,clear
+1885,PLANNED,development,3,straight,corner,20,hand,clear
+1886,PLANNED,development,3,roll,centre,2000,hand,clear
+1887,PLANNED,development,3,reversal,low,100,hand,body-shadowed
+1888,PLANNED,development,3,reversal,centre,50,hand,off
+1889,PLANNED,development,3,straight,centre,50,screen,off
+1890,PLANNED,development,3,roll,centre,2000,complete wrap,off
+1891,PLANNED,development,3,roll,centre,1000,screen,body-shadowed
+1892,PLANNED,development,3,roll,low,1000,complete wrap,off
+1893,PLANNED,development,3,roll,low,50,screen,off
+1894,PLANNED,development,3,straight,corner,1000,screen,clear
+1895,PLANNED,development,3,straight,low,50,hand,off
+1896,PLANNED,development,3,roll,corner,250,screen,clear
+1897,PLANNED,development,3,straight,corner,250,screen,clear
+1898,PLANNED,development,3,roll,corner,50,hand,off
+1899,PLANNED,development,3,straight,corner,2000,screen,off
+1900,PLANNED,development,3,straight,low,1000,screen,clear
+1901,PLANNED,development,3,straight,corner,1000,screen,body-shadowed
+1902,PLANNED,development,3,straight,centre,250,hand,clear
+1903,PLANNED,development,3,reversal,corner,100,hand,clear
+1904,PLANNED,development,3,straight,centre,2000,hand,off
+1905,PLANNED,development,3,roll,low,250,hand,clear
+1906,PLANNED,development,3,roll,low,20,screen,off
+1907,PLANNED,development,3,straight,corner,20,screen,off
+1908,PLANNED,development,3,roll,corner,20,complete wrap,clear
+1909,PLANNED,development,3,roll,corner,500,hand,clear
+1910,PLANNED,development,3,reversal,low,500,complete wrap,clear
+1911,PLANNED,development,3,reversal,low,1000,hand,body-shadowed
+1912,PLANNED,development,3,straight,corner,250,complete wrap,clear
+1913,PLANNED,development,3,reversal,low,50,hand,body-shadowed
+1914,PLANNED,development,3,roll,low,250,hand,off
+1915,PLANNED,development,3,reversal,low,1000,complete wrap,off
+1916,PLANNED,development,3,reversal,corner,50,complete wrap,clear
+1917,PLANNED,development,3,reversal,low,100,complete wrap,off
+1918,PLANNED,development,3,reversal,low,500,screen,body-shadowed
+1919,PLANNED,development,3,straight,corner,1000,complete wrap,body-shadowed
+1920,PLANNED,development,3,reversal,low,20,complete wrap,clear
+1921,PLANNED,development,3,straight,low,50,screen,body-shadowed
+1922,PLANNED,development,3,roll,centre,250,hand,off
+1923,PLANNED,development,3,straight,corner,500,complete wrap,clear
+1924,PLANNED,development,3,straight,centre,2000,hand,clear
+1925,PLANNED,development,3,reversal,low,500,complete wrap,body-shadowed
+1926,PLANNED,development,3,roll,low,1000,screen,clear
+1927,PLANNED,development,3,reversal,low,500,hand,off
+1928,PLANNED,development,3,straight,corner,50,complete wrap,body-shadowed
+1929,PLANNED,development,3,straight,low,250,screen,clear
+1930,PLANNED,development,3,roll,corner,2000,hand,clear
+1931,PLANNED,development,3,reversal,centre,20,complete wrap,body-shadowed
+1932,PLANNED,development,3,straight,low,100,screen,off
+1933,PLANNED,development,3,roll,centre,1000,complete wrap,clear
+1934,PLANNED,development,3,straight,centre,20,hand,body-shadowed
+1935,PLANNED,development,3,reversal,centre,20,screen,body-shadowed
+1936,PLANNED,development,3,reversal,low,100,complete wrap,body-shadowed
+1937,PLANNED,development,3,straight,low,2000,hand,clear
+1938,PLANNED,development,3,straight,centre,500,hand,off
+1939,PLANNED,development,3,roll,centre,50,complete wrap,clear
+1940,PLANNED,development,3,reversal,corner,100,hand,off
+1941,PLANNED,development,3,reversal,corner,20,complete wrap,body-shadowed
+1942,PLANNED,development,3,reversal,low,2000,complete wrap,clear
+1943,PLANNED,development,3,roll,corner,1000,screen,off
+1944,PLANNED,development,3,straight,centre,1000,complete wrap,body-shadowed
+1945,PLANNED,development,3,roll,centre,1000,complete wrap,body-shadowed
+1946,PLANNED,development,3,reversal,corner,250,hand,off
+1947,PLANNED,development,3,reversal,low,20,complete wrap,off
+1948,PLANNED,development,3,reversal,centre,50,screen,clear
+1949,PLANNED,development,3,straight,corner,1000,hand,off
+1950,PLANNED,development,3,reversal,corner,100,complete wrap,off
+1951,PLANNED,development,3,straight,low,2000,complete wrap,clear
+1952,PLANNED,development,3,roll,low,1000,screen,off
+1953,PLANNED,development,3,roll,centre,2000,complete wrap,body-shadowed
+1954,PLANNED,development,3,straight,low,100,hand,clear
+1955,PLANNED,development,3,reversal,low,2000,hand,body-shadowed
+1956,PLANNED,development,3,reversal,centre,250,complete wrap,clear
+1957,PLANNED,development,3,roll,centre,50,screen,clear
+1958,PLANNED,development,3,roll,low,50,screen,clear
+1959,PLANNED,development,3,reversal,low,250,hand,clear
+1960,PLANNED,development,3,straight,centre,250,screen,clear
+1961,PLANNED,development,3,reversal,corner,100,screen,off
+1962,PLANNED,development,3,roll,centre,250,hand,body-shadowed
+1963,PLANNED,development,3,reversal,corner,500,screen,off
+1964,PLANNED,development,3,straight,centre,20,hand,off
+1965,PLANNED,development,3,reversal,centre,100,hand,off
+1966,PLANNED,development,3,reversal,low,50,complete wrap,off
+1967,PLANNED,development,3,reversal,corner,500,hand,off
+1968,PLANNED,development,3,roll,centre,20,hand,off
+1969,PLANNED,development,3,reversal,corner,20,screen,off
+1970,PLANNED,development,3,reversal,low,1000,hand,clear
+1971,PLANNED,development,3,roll,low,1000,complete wrap,clear
+1972,PLANNED,development,3,roll,corner,2000,screen,clear
+1973,PLANNED,development,3,straight,low,250,screen,off
+1974,PLANNED,development,3,reversal,low,50,hand,off
+1975,PLANNED,development,3,reversal,centre,100,hand,body-shadowed
+1976,PLANNED,development,3,straight,corner,2000,complete wrap,body-shadowed
+1977,PLANNED,development,3,reversal,centre,1000,hand,off
+1978,PLANNED,development,3,roll,centre,20,complete wrap,off
+1979,PLANNED,development,3,roll,low,500,screen,body-shadowed
+1980,PLANNED,development,3,roll,corner,500,screen,body-shadowed
+1981,PLANNED,development,3,reversal,corner,250,screen,off
+1982,PLANNED,development,3,reversal,centre,1000,complete wrap,body-shadowed
+1983,PLANNED,development,3,straight,low,100,complete wrap,clear
+1984,PLANNED,development,3,straight,corner,2000,hand,off
+1985,PLANNED,development,3,straight,centre,100,screen,body-shadowed
+1986,PLANNED,development,3,roll,low,2000,complete wrap,body-shadowed
+1987,PLANNED,development,3,reversal,low,250,screen,clear
+1988,PLANNED,development,3,reversal,corner,100,complete wrap,body-shadowed
+1989,PLANNED,development,3,reversal,centre,1000,screen,body-shadowed
+1990,PLANNED,development,3,roll,centre,100,screen,off
+1991,PLANNED,development,3,reversal,low,1000,hand,off
+1992,PLANNED,development,3,straight,corner,20,complete wrap,clear
+1993,PLANNED,development,3,roll,low,1000,hand,clear
+1994,PLANNED,development,3,straight,corner,100,screen,body-shadowed
+1995,PLANNED,development,3,straight,low,2000,screen,clear
+1996,PLANNED,development,3,straight,centre,1000,screen,body-shadowed
+1997,PLANNED,development,3,roll,centre,100,complete wrap,off
+1998,PLANNED,development,3,reversal,centre,2000,complete wrap,body-shadowed
+1999,PLANNED,development,3,reversal,corner,2000,hand,clear
+2000,PLANNED,development,3,reversal,corner,2000,hand,body-shadowed
+2001,PLANNED,development,3,roll,centre,250,hand,clear
+2002,PLANNED,development,3,reversal,centre,500,complete wrap,off
+2003,PLANNED,development,3,roll,centre,100,screen,clear
+2004,PLANNED,development,3,reversal,corner,250,screen,body-shadowed
+2005,PLANNED,development,3,straight,corner,20,hand,off
+2006,PLANNED,development,3,roll,low,50,hand,clear
+2007,PLANNED,development,3,straight,centre,50,complete wrap,body-shadowed
+2008,PLANNED,development,3,reversal,low,20,screen,off
+2009,PLANNED,development,3,straight,centre,1000,screen,off
+2010,PLANNED,development,3,roll,low,250,complete wrap,body-shadowed
+2011,PLANNED,development,3,reversal,low,100,hand,clear
+2012,PLANNED,development,3,roll,corner,2000,complete wrap,off
+2013,PLANNED,development,3,straight,corner,500,hand,body-shadowed
+2014,PLANNED,development,3,reversal,low,1000,screen,off
+2015,PLANNED,development,3,roll,corner,1000,screen,body-shadowed
+2016,PLANNED,development,3,reversal,centre,2000,hand,body-shadowed
+2017,PLANNED,development,3,roll,corner,100,screen,body-shadowed
+2018,PLANNED,development,3,reversal,low,100,complete wrap,clear
+2019,PLANNED,development,3,straight,low,500,complete wrap,off
+2020,PLANNED,development,3,roll,low,1000,hand,body-shadowed
+2021,PLANNED,development,3,roll,centre,100,screen,body-shadowed
+2022,PLANNED,development,3,roll,low,20,screen,body-shadowed
+2023,PLANNED,development,3,reversal,low,250,complete wrap,clear
+2024,PLANNED,development,3,reversal,corner,500,hand,body-shadowed
+2025,PLANNED,development,3,roll,centre,20,hand,clear
+2026,PLANNED,development,3,reversal,centre,250,complete wrap,body-shadowed
+2027,PLANNED,development,3,roll,corner,250,complete wrap,off
+2028,PLANNED,development,3,reversal,centre,50,hand,body-shadowed
+2029,PLANNED,development,3,reversal,corner,50,screen,clear
+2030,PLANNED,development,3,roll,corner,50,complete wrap,body-shadowed
+2031,PLANNED,development,3,straight,low,500,hand,body-shadowed
+2032,PLANNED,development,3,straight,centre,250,screen,body-shadowed
+2033,PLANNED,development,3,reversal,centre,20,hand,body-shadowed
+2034,PLANNED,development,3,straight,centre,1000,hand,off
+2035,PLANNED,development,3,roll,corner,20,complete wrap,body-shadowed
+2036,PLANNED,development,3,straight,centre,100,hand,clear
+2037,PLANNED,development,3,reversal,centre,20,screen,clear
+2038,PLANNED,development,3,reversal,centre,20,hand,clear
+2039,PLANNED,development,3,straight,corner,100,complete wrap,off
+2040,PLANNED,development,3,straight,corner,250,complete wrap,body-shadowed
+2041,PLANNED,development,3,straight,low,2000,screen,off
+2042,PLANNED,development,3,roll,corner,20,screen,body-shadowed
+2043,PLANNED,development,3,roll,corner,100,complete wrap,clear
+2044,PLANNED,development,3,roll,low,2000,hand,clear
+2045,PLANNED,development,3,straight,centre,250,complete wrap,off
+2046,PLANNED,development,3,roll,low,100,hand,body-shadowed
+2047,PLANNED,development,3,roll,low,100,complete wrap,clear
+2048,PLANNED,development,3,reversal,centre,250,hand,body-shadowed
+2049,PLANNED,development,3,roll,low,1000,screen,body-shadowed
+2050,PLANNED,development,3,roll,centre,500,screen,clear
+2051,PLANNED,development,3,roll,low,1000,complete wrap,body-shadowed
+2052,PLANNED,development,3,straight,centre,1000,hand,body-shadowed
+2053,PLANNED,development,3,roll,centre,1000,hand,clear
+2054,PLANNED,development,3,reversal,low,250,screen,body-shadowed
+2055,PLANNED,development,3,roll,centre,2000,screen,clear
+2056,PLANNED,development,3,straight,corner,50,screen,clear
+2057,PLANNED,development,3,roll,centre,1000,hand,body-shadowed
+2058,PLANNED,development,3,reversal,centre,500,complete wrap,body-shadowed
+2059,PLANNED,development,3,reversal,centre,2000,screen,off
+2060,PLANNED,development,3,straight,centre,250,hand,off
+2061,PLANNED,development,3,straight,corner,20,hand,body-shadowed
+2062,PLANNED,development,3,roll,centre,2000,hand,off
+2063,PLANNED,development,3,roll,centre,250,complete wrap,clear
+2064,PLANNED,development,3,straight,low,20,complete wrap,body-shadowed
+2065,PLANNED,development,3,straight,low,100,hand,body-shadowed
+2066,PLANNED,development,3,straight,centre,2000,screen,off
+2067,PLANNED,development,3,roll,corner,2000,hand,body-shadowed
+2068,PLANNED,development,3,straight,low,50,screen,off
+2069,PLANNED,development,3,straight,low,100,screen,body-shadowed
+2070,PLANNED,development,3,straight,centre,20,screen,body-shadowed
+2071,PLANNED,development,3,reversal,corner,2000,screen,clear
+2072,PLANNED,development,3,straight,corner,250,hand,off
+2073,PLANNED,development,3,straight,low,250,hand,body-shadowed
+2074,PLANNED,development,3,straight,centre,2000,complete wrap,body-shadowed
+2075,PLANNED,development,3,straight,centre,500,complete wrap,body-shadowed
+2076,PLANNED,development,3,reversal,low,1000,screen,body-shadowed
+2077,PLANNED,development,3,roll,low,250,screen,body-shadowed
+2078,PLANNED,development,3,reversal,low,500,hand,clear
+2079,PLANNED,development,3,reversal,corner,50,hand,clear
+2080,PLANNED,holdout,3,crossing figure eight,low,2000,screen,clear
+2081,PLANNED,holdout,3,crossing figure eight,low,250,hand,off
+2082,PLANNED,holdout,3,crossing figure eight,low,1000,hand,body-shadowed
+2083,PLANNED,holdout,3,crossing figure eight,corner,50,hand,clear
+2084,PLANNED,holdout,3,crossing figure eight,corner,20,hand,body-shadowed
+2085,PLANNED,holdout,3,crossing figure eight,low,250,complete wrap,off
+2086,PLANNED,holdout,3,crossing figure eight,low,100,hand,off
+2087,PLANNED,holdout,3,crossing figure eight,centre,2000,screen,off
+2088,PLANNED,holdout,3,crossing figure eight,corner,20,screen,body-shadowed
+2089,PLANNED,holdout,3,crossing figure eight,low,50,complete wrap,clear
+2090,PLANNED,holdout,3,crossing figure eight,centre,1000,screen,body-shadowed
+2091,PLANNED,holdout,3,crossing figure eight,low,1000,complete wrap,clear
+2092,PLANNED,holdout,3,crossing figure eight,low,500,screen,clear
+2093,PLANNED,holdout,3,crossing figure eight,corner,2000,screen,body-shadowed
+2094,PLANNED,holdout,3,crossing figure eight,corner,20,screen,clear
+2095,PLANNED,holdout,3,crossing figure eight,corner,50,screen,off
+2096,PLANNED,holdout,3,crossing figure eight,low,250,hand,body-shadowed
+2097,PLANNED,holdout,3,crossing figure eight,centre,250,screen,body-shadowed
+2098,PLANNED,holdout,3,crossing figure eight,centre,100,screen,clear
+2099,PLANNED,holdout,3,crossing figure eight,centre,2000,hand,clear
+2100,PLANNED,holdout,3,crossing figure eight,low,2000,screen,off
+2101,PLANNED,holdout,3,crossing figure eight,low,1000,screen,body-shadowed
+2102,PLANNED,holdout,3,crossing figure eight,corner,1000,complete wrap,body-shadowed
+2103,PLANNED,holdout,3,crossing figure eight,low,50,screen,body-shadowed
+2104,PLANNED,holdout,3,crossing figure eight,centre,500,screen,clear
+2105,PLANNED,holdout,3,crossing figure eight,centre,250,complete wrap,off
+2106,PLANNED,holdout,3,crossing figure eight,corner,500,hand,clear
+2107,PLANNED,holdout,3,crossing figure eight,centre,50,complete wrap,off
+2108,PLANNED,holdout,3,crossing figure eight,centre,50,hand,body-shadowed
+2109,PLANNED,holdout,3,crossing figure eight,low,50,complete wrap,off
+2110,PLANNED,holdout,3,crossing figure eight,corner,500,screen,off
+2111,PLANNED,holdout,3,crossing figure eight,centre,1000,screen,clear
+2112,PLANNED,holdout,3,crossing figure eight,corner,100,complete wrap,off
+2113,PLANNED,holdout,3,crossing figure eight,corner,100,hand,clear
+2114,PLANNED,holdout,3,crossing figure eight,centre,250,screen,clear
+2115,PLANNED,holdout,3,crossing figure eight,corner,1000,complete wrap,clear
+2116,PLANNED,holdout,3,crossing figure eight,centre,250,hand,clear
+2117,PLANNED,holdout,3,crossing figure eight,low,2000,complete wrap,body-shadowed
+2118,PLANNED,holdout,3,crossing figure eight,corner,250,complete wrap,off
+2119,PLANNED,holdout,3,crossing figure eight,corner,250,hand,off
+2120,PLANNED,holdout,3,crossing figure eight,low,500,hand,off
+2121,PLANNED,holdout,3,crossing figure eight,low,1000,complete wrap,off
+2122,PLANNED,holdout,3,crossing figure eight,low,20,hand,off
+2123,PLANNED,holdout,3,crossing figure eight,corner,100,complete wrap,body-shadowed
+2124,PLANNED,holdout,3,crossing figure eight,corner,250,screen,off
+2125,PLANNED,holdout,3,crossing figure eight,centre,250,hand,body-shadowed
+2126,PLANNED,holdout,3,crossing figure eight,low,50,complete wrap,body-shadowed
+2127,PLANNED,holdout,3,crossing figure eight,centre,1000,screen,off
+2128,PLANNED,holdout,3,crossing figure eight,corner,250,complete wrap,body-shadowed
+2129,PLANNED,holdout,3,crossing figure eight,corner,50,hand,off
+2130,PLANNED,holdout,3,crossing figure eight,low,500,complete wrap,clear
+2131,PLANNED,holdout,3,crossing figure eight,corner,1000,screen,body-shadowed
+2132,PLANNED,holdout,3,crossing figure eight,low,20,hand,clear
+2133,PLANNED,holdout,3,crossing figure eight,centre,20,hand,body-shadowed
+2134,PLANNED,holdout,3,crossing figure eight,centre,500,hand,off
+2135,PLANNED,holdout,3,crossing figure eight,centre,500,complete wrap,clear
+2136,PLANNED,holdout,3,crossing figure eight,corner,20,complete wrap,body-shadowed
+2137,PLANNED,holdout,3,crossing figure eight,centre,100,screen,off
+2138,PLANNED,holdout,3,crossing figure eight,centre,2000,hand,body-shadowed
+2139,PLANNED,holdout,3,crossing figure eight,corner,50,complete wrap,clear
+2140,PLANNED,holdout,3,crossing figure eight,corner,2000,complete wrap,clear
+2141,PLANNED,holdout,3,crossing figure eight,low,100,screen,body-shadowed
+2142,PLANNED,holdout,3,crossing figure eight,centre,20,complete wrap,body-shadowed
+2143,PLANNED,holdout,3,crossing figure eight,low,100,screen,clear
+2144,PLANNED,holdout,3,crossing figure eight,low,20,screen,body-shadowed
+2145,PLANNED,holdout,3,crossing figure eight,centre,50,hand,clear
+2146,PLANNED,holdout,3,crossing figure eight,corner,250,screen,body-shadowed
+2147,PLANNED,holdout,3,crossing figure eight,corner,50,complete wrap,off
+2148,PLANNED,holdout,3,crossing figure eight,centre,1000,complete wrap,body-shadowed
+2149,PLANNED,holdout,3,crossing figure eight,centre,500,hand,clear
+2150,PLANNED,holdout,3,crossing figure eight,corner,1000,hand,off
+2151,PLANNED,holdout,3,crossing figure eight,centre,2000,screen,body-shadowed
+2152,PLANNED,holdout,3,crossing figure eight,corner,50,complete wrap,body-shadowed
+2153,PLANNED,holdout,3,crossing figure eight,low,20,screen,off
+2154,PLANNED,holdout,3,crossing figure eight,centre,1000,hand,clear
+2155,PLANNED,holdout,3,crossing figure eight,low,50,hand,off
+2156,PLANNED,holdout,3,crossing figure eight,low,1000,screen,off
+2157,PLANNED,holdout,3,crossing figure eight,corner,20,complete wrap,off
+2158,PLANNED,holdout,3,crossing figure eight,centre,1000,complete wrap,clear
+2159,PLANNED,holdout,3,crossing figure eight,low,250,screen,off
+2160,PLANNED,holdout,3,crossing figure eight,corner,2000,screen,clear
+2161,PLANNED,holdout,3,crossing figure eight,low,20,hand,body-shadowed
+2162,PLANNED,holdout,3,crossing figure eight,low,2000,hand,body-shadowed
+2163,PLANNED,holdout,3,crossing figure eight,centre,100,hand,off
+2164,PLANNED,holdout,3,crossing figure eight,corner,500,screen,body-shadowed
+2165,PLANNED,holdout,3,crossing figure eight,centre,50,screen,body-shadowed
+2166,PLANNED,holdout,3,crossing figure eight,centre,250,complete wrap,clear
+2167,PLANNED,holdout,3,crossing figure eight,low,500,screen,off
+2168,PLANNED,holdout,3,crossing figure eight,low,50,hand,body-shadowed
+2169,PLANNED,holdout,3,crossing figure eight,corner,100,screen,off
+2170,PLANNED,holdout,3,crossing figure eight,low,100,complete wrap,clear
+2171,PLANNED,holdout,3,crossing figure eight,low,250,screen,clear
+2172,PLANNED,holdout,3,crossing figure eight,corner,100,hand,off
+2173,PLANNED,holdout,3,crossing figure eight,low,2000,screen,body-shadowed
+2174,PLANNED,holdout,3,crossing figure eight,centre,20,complete wrap,clear
+2175,PLANNED,holdout,3,crossing figure eight,corner,2000,hand,off
+2176,PLANNED,holdout,3,crossing figure eight,centre,2000,screen,clear
+2177,PLANNED,holdout,3,crossing figure eight,centre,2000,complete wrap,clear
+2178,PLANNED,holdout,3,crossing figure eight,low,2000,complete wrap,clear
+2179,PLANNED,holdout,3,crossing figure eight,corner,100,complete wrap,clear
+2180,PLANNED,holdout,3,crossing figure eight,low,250,hand,clear
+2181,PLANNED,holdout,3,crossing figure eight,corner,250,complete wrap,clear
+2182,PLANNED,holdout,3,crossing figure eight,low,500,hand,body-shadowed
+2183,PLANNED,holdout,3,crossing figure eight,centre,500,screen,body-shadowed
+2184,PLANNED,holdout,3,crossing figure eight,low,50,hand,clear
+2185,PLANNED,holdout,3,crossing figure eight,low,1000,screen,clear
+2186,PLANNED,holdout,3,crossing figure eight,low,100,hand,body-shadowed
+2187,PLANNED,holdout,3,crossing figure eight,low,100,hand,clear
+2188,PLANNED,holdout,3,crossing figure eight,low,100,complete wrap,off
+2189,PLANNED,holdout,3,crossing figure eight,corner,2000,hand,body-shadowed
+2190,PLANNED,holdout,3,crossing figure eight,corner,1000,hand,clear
+2191,PLANNED,holdout,3,crossing figure eight,low,500,screen,body-shadowed
+2192,PLANNED,holdout,3,crossing figure eight,centre,1000,complete wrap,off
+2193,PLANNED,holdout,3,crossing figure eight,centre,50,complete wrap,clear
+2194,PLANNED,holdout,3,crossing figure eight,centre,100,screen,body-shadowed
+2195,PLANNED,holdout,3,crossing figure eight,corner,50,screen,clear
+2196,PLANNED,holdout,3,crossing figure eight,corner,500,screen,clear
+2197,PLANNED,holdout,3,crossing figure eight,centre,20,screen,off
+2198,PLANNED,holdout,3,crossing figure eight,low,2000,hand,clear
+2199,PLANNED,holdout,3,crossing figure eight,low,2000,complete wrap,off
+2200,PLANNED,holdout,3,crossing figure eight,centre,20,complete wrap,off
+2201,PLANNED,holdout,3,crossing figure eight,centre,50,screen,clear
+2202,PLANNED,holdout,3,crossing figure eight,low,20,screen,clear
+2203,PLANNED,holdout,3,crossing figure eight,corner,2000,complete wrap,off
+2204,PLANNED,holdout,3,crossing figure eight,low,1000,complete wrap,body-shadowed
+2205,PLANNED,holdout,3,crossing figure eight,corner,50,screen,body-shadowed
+2206,PLANNED,holdout,3,crossing figure eight,low,1000,hand,off
+2207,PLANNED,holdout,3,crossing figure eight,corner,20,hand,off
+2208,PLANNED,holdout,3,crossing figure eight,centre,1000,hand,off
+2209,PLANNED,holdout,3,crossing figure eight,corner,250,screen,clear
+2210,PLANNED,holdout,3,crossing figure eight,low,250,screen,body-shadowed
+2211,PLANNED,holdout,3,crossing figure eight,centre,250,hand,off
+2212,PLANNED,holdout,3,crossing figure eight,centre,250,screen,off
+2213,PLANNED,holdout,3,crossing figure eight,corner,1000,screen,off
+2214,PLANNED,holdout,3,crossing figure eight,centre,50,complete wrap,body-shadowed
+2215,PLANNED,holdout,3,crossing figure eight,centre,100,hand,body-shadowed
+2216,PLANNED,holdout,3,crossing figure eight,centre,100,complete wrap,off
+2217,PLANNED,holdout,3,crossing figure eight,centre,500,hand,body-shadowed
+2218,PLANNED,holdout,3,crossing figure eight,low,250,complete wrap,clear
+2219,PLANNED,holdout,3,crossing figure eight,low,2000,hand,off
+2220,PLANNED,holdout,3,crossing figure eight,corner,20,hand,clear
+2221,PLANNED,holdout,3,crossing figure eight,centre,2000,hand,off
+2222,PLANNED,holdout,3,crossing figure eight,corner,1000,complete wrap,off
+2223,PLANNED,holdout,3,crossing figure eight,centre,2000,complete wrap,body-shadowed
+2224,PLANNED,holdout,3,crossing figure eight,corner,1000,screen,clear
+2225,PLANNED,holdout,3,crossing figure eight,centre,20,hand,off
+2226,PLANNED,holdout,3,crossing figure eight,low,100,screen,off
+2227,PLANNED,holdout,3,crossing figure eight,corner,250,hand,clear
+2228,PLANNED,holdout,3,crossing figure eight,corner,20,screen,off
+2229,PLANNED,holdout,3,crossing figure eight,corner,50,hand,body-shadowed
+2230,PLANNED,holdout,3,crossing figure eight,corner,2000,hand,clear
+2231,PLANNED,holdout,3,crossing figure eight,low,50,screen,off
+2232,PLANNED,holdout,3,crossing figure eight,low,100,complete wrap,body-shadowed
+2233,PLANNED,holdout,3,crossing figure eight,centre,100,complete wrap,clear
+2234,PLANNED,holdout,3,crossing figure eight,centre,100,hand,clear
+2235,PLANNED,holdout,3,crossing figure eight,corner,500,complete wrap,off
+2236,PLANNED,holdout,3,crossing figure eight,corner,500,hand,body-shadowed
+2237,PLANNED,holdout,3,crossing figure eight,centre,20,hand,clear
+2238,PLANNED,holdout,3,crossing figure eight,centre,20,screen,clear
+2239,PLANNED,holdout,3,crossing figure eight,corner,2000,complete wrap,body-shadowed
+2240,PLANNED,holdout,3,crossing figure eight,low,500,complete wrap,body-shadowed
+2241,PLANNED,holdout,3,crossing figure eight,corner,2000,screen,off
+2242,PLANNED,holdout,3,crossing figure eight,low,500,complete wrap,off
+2243,PLANNED,holdout,3,crossing figure eight,corner,1000,hand,body-shadowed
+2244,PLANNED,holdout,3,crossing figure eight,corner,100,hand,body-shadowed
+2245,PLANNED,holdout,3,crossing figure eight,low,20,complete wrap,body-shadowed
+2246,PLANNED,holdout,3,crossing figure eight,centre,500,complete wrap,body-shadowed
+2247,PLANNED,holdout,3,crossing figure eight,corner,20,complete wrap,clear
+2248,PLANNED,holdout,3,crossing figure eight,low,20,complete wrap,off
+2249,PLANNED,holdout,3,crossing figure eight,centre,1000,hand,body-shadowed
+2250,PLANNED,holdout,3,crossing figure eight,corner,500,complete wrap,clear
+2251,PLANNED,holdout,3,crossing figure eight,centre,20,screen,body-shadowed
+2252,PLANNED,holdout,3,crossing figure eight,low,500,hand,clear
+2253,PLANNED,holdout,3,crossing figure eight,low,1000,hand,clear
+2254,PLANNED,holdout,3,crossing figure eight,centre,50,hand,off
+2255,PLANNED,holdout,3,crossing figure eight,centre,500,screen,off
+2256,PLANNED,holdout,3,crossing figure eight,corner,500,complete wrap,body-shadowed
+2257,PLANNED,holdout,3,crossing figure eight,centre,500,complete wrap,off
+2258,PLANNED,holdout,3,crossing figure eight,centre,50,screen,off
+2259,PLANNED,holdout,3,crossing figure eight,low,20,complete wrap,clear
+2260,PLANNED,holdout,3,crossing figure eight,corner,250,hand,body-shadowed
+2261,PLANNED,holdout,3,crossing figure eight,corner,100,screen,body-shadowed
+2262,PLANNED,holdout,3,crossing figure eight,centre,100,complete wrap,body-shadowed
+2263,PLANNED,holdout,3,crossing figure eight,low,50,screen,clear
+2264,PLANNED,holdout,3,crossing figure eight,low,250,complete wrap,body-shadowed
+2265,PLANNED,holdout,3,crossing figure eight,centre,2000,complete wrap,off
+2266,PLANNED,holdout,3,crossing figure eight,corner,100,screen,clear
+2267,PLANNED,holdout,3,crossing figure eight,centre,250,complete wrap,body-shadowed
+2268,PLANNED,holdout,3,crossing figure eight,corner,500,hand,off

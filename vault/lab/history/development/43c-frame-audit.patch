@@ -1,0 +1,49 @@
+--- a/src/block_view.py
++++ b/src/block_view.py
+@@ -24,11 +24,12 @@
+     line(rec,'plane',[[2,10,0],[8,10,0],[8,10,3],[2,10,3],[2,10,0]],WHITE,.012)
+     for i in range(3,8):line(rec,'x'+str(i),[[i,10,0],[i,10,3]],[61,76,91],.004)
+     for i in [1,2]:line(rec,'z'+str(i),[[2,10,i],[8,10,i]],[61,76,91],.004)
+-    line(rec,'reference',surface(target),GREY,.009)
+-    line(rec,'block path',block,GOLD,.009)
+-    line(rec,'hand path',true,BLUE,.009)
++    crop=(t>=1.39)&(t<=3.80)
++    line(rec,'reference',surface(target[crop]),GREY,.009)
++    line(rec,'block path',block[crop],GOLD,.009)
++    line(rec,'hand path',true[crop],BLUE,.009)
+     for k,c,label in keys:
+-        for m,_ in charts:plot(rec,m+'/'+k,data[k+'_'+m],t,c,label)
++        for m,_ in charts:plot(rec,m+'/'+k,data[k+'_'+m][crop],t[crop],c,label)
+         np.testing.assert_allclose(norm(target-data[k+'_wall'])*1000,data[k+'_wall_mm'],atol=1e-8)
+     for kind,name in charts:
+         for tag,when in [('cover',1.50),('open',3.50)]:
+@@ -36,6 +37,7 @@
+             rec.send_columns(kind+'/'+tag,indexes=[rr.TimeColumn('motion',duration=[when])],columns=rr.Scalars.columns(scalars=[0.]))
+     direct=surface(target)
+     for j,when in enumerate(t):
++        if not crop[j]:continue
+         rec.set_time('motion',duration=float(when))
+         rec.log('world/link',rr.LineStrips3D([[block[j],true[j]]],colors=[AQUA if 1.5<=when<3.5 else GREY],radii=.014))
+         rec.log('world/arm',rr.LineStrips3D([[true[j],tip[j]]],colors=[BLUE],radii=.023))
+--- a/tools/compare_release.py
++++ b/tools/compare_release.py
+@@ -56,7 +56,18 @@
+         check('sequential pose '+key,m.posterior_mm.iloc[0],g['after_mm'],1e-7)
+     t=local('ambiguity/paths').iloc[-1]
+     check('opposite walls',[2*t.wall_xz_m_half_mm,2*t.tip_m_half_mm],[z['twin']['wall_mm'],z['twin']['tip_mm']],1e-6)
++    b=pub('bridge-trials').set_index(['case','draw'])
++    assert b.index.is_unique and len(b)==1280
++    a=local('block/trials').set_index(['case','draw'])
++    kept=b.loc[b.index.isin(a.index)]
++    assert len(kept)==17*64
++    check('moving frame 15',a.loc[kept.index,['peak_centre_mm','peak_tip_mm','peak_angle_deg','peak_direction_deg',
++        'peak_wall_mm','end_bias_dps','rate_rms_dps','end_nees']],kept,1e-6)
++    f=local('block/coast-trials').set_index(['case','draw'])
++    extra=b.loc[~b.index.isin(a.index)]
++    check('moving frame 21',f.loc[extra.index,['peak_tip_mm','peak_angle_deg','peak_direction_deg','peak_wall_mm','end_bias_dps','nees']],
++        extra[['tip_mm','angle_deg','direction_deg','wall_mm','bias_dps','nees']],1e-6)
+     print(pd.DataFrame(results).T)
+     dump(folder('comparison')/'new-chapters.json',dict(results=results,
+-        inputs={p.name:sha(p) for p in [docs/(n+'.'+ext) for ext in ['csv','json'] for n in (['sight','returns','budgets','budget-trials','dependence'] if ext=='csv' else ['returns','boundaries'])]}))
++        inputs={p.name:sha(p) for p in [docs/(n+'.'+ext) for ext in ['csv','json'] for n in (['sight','returns','budgets','budget-trials','dependence','bridge-trials','bridge'] if ext=='csv' else ['returns','boundaries','bridge'])]}))
+ if __name__=='__main__':verify()

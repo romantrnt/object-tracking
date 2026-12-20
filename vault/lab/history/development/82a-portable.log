@@ -1,0 +1,523 @@
+Run 1: final step only
+Traceback (most recent call last):
+  File "vault/lab/tools/validate.py", line 115, in <module>
+    if __name__=='__main__':validate()
+                            ~~~~~~~~^^
+  File "vault/lab/tools/validate.py", line 24, in validate
+    assert p['fresh']['wasm_sha256']==p['commit']['wasm_sha256']==sha(RUN/'reference/engine.wasm')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Re-check existing results
+Verified source, publication, field fixture, dimensions and cross-tool checks
+Layouts 56 screens 2 books 38 cells 148
+Peak median parity mm 3.518607627484016e-11 browser absolute discrepancy 8.787992555880919e-11
+
+Independent rerun
+{
+  "run": "verify-002",
+  "mode": "full",
+  "baseline": "5e98fcf37e4c6dd621b0ee91a004971c18347181",
+  "publication": "a1b4f0b02a072add1b7d21f3f60de26fedce2664",
+  "began": "2026-12-20T11:28:50+00:00",
+  "finished": "2026-12-20T11:55:38+00:00"
+}
+Verified ranges
+Verified vive
+Verified channel
+Verified indoor
+Verified stylus
+Verified presence
+Verified esp
+Verified passive
+Verified util
+1/119  reference
+2/119  browser
+3/119  tests
+4/119  timing
+5/119  restart
+6/119  return_plot
+7/119  geometry
+8/119  challenges
+9/119  refit
+10/119  navigation
+11/119  ablations
+12/119  physics
+13/119  gimbal
+14/119  camera
+15/119  pixels
+16/119  calibration
+17/119  transfer
+18/119  correlation
+19/119  capture
+20/119  field
+21/119  readiness
+22/119  wasm_audit
+23/119  grip
+24/119  grip_direct
+25/119  sweeps
+26/119  sweep_checks
+27/119  surface
+28/119  pad
+29/119  output
+30/119  stroke
+31/119  endpoint
+32/119  matched
+33/119  scalar
+34/119  solution_check
+35/119  diversity_plot
+36/119  stylus
+37/119  stylus_plot
+38/119  opaque
+39/119  dependence_plot
+40/119  twins
+41/119  sensitivity
+42/119  ambiguity_plot
+43/119  cttc
+44/119  radio_control
+45/119  radio_plot
+46/119  vive
+47/119  returns_check
+48/119  vive_plot
+49/119  clusters
+50/119  cluster_holdout
+51/119  cluster_plot
+52/119  mixture
+53/119  mixture_plot
+54/119  tdoa
+55/119  tdoa_windows
+56/119  tdoa_refine
+57/119  tdoa_guard
+58/119  tdoa_dual
+59/119  tdoa_plot
+60/119  pnp
+61/119  pnp_pair
+62/119  leverage
+63/119  pnp_plot
+64/119  block
+65/119  carried
+66/119  block_plot
+67/119  axial
+68/119  axial_plot
+69/119  channel
+70/119  shape
+71/119  path_plot
+72/119  reentry
+73/119  branches
+74/119  phase_plot
+75/119  wifi
+76/119  esp
+77/119  air
+78/119  trial_transfer
+79/119  air_plot
+80/119  cue
+81/119  return_cue
+82/119  confirmed
+83/119  cue_plot
+84/119  chip
+85/119  chip_transfer
+86/119  chip_plot
+87/119  joints
+88/119  presence
+89/119  presence_plot
+90/119  passrec
+91/119  passive
+92/119  passive_plot
+93/119  planar
+94/119  planar_eval
+95/119  planar_empty
+96/119  planar_eval_empty
+97/119  planar_plot
+98/119  passive_alarm
+99/119  passive_age
+100/119  passive_robot
+101/119  passive_speed
+102/119  passive_alarm_plot
+103/119  plates
+104/119  optical_plates
+105/119  calibration_plots
+106/119  transfer_plates
+107/119  surface_plot
+108/119  diagrams
+109/119  recordings
+110/119  rig_view
+111/119  twin_view
+112/119  flight_view
+113/119  block_view
+114/119  path_view
+115/119  passive_view
+116/119  compare_release
+117/119  compare_measurements
+118/119  books
+119/119  validate
+Complete runs/verify-002
+
+Verified source, publication, field fixture, dimensions and cross-tool checks
+Layouts 56 screens 2 books 38 cells 148
+Peak median parity mm 3.518607627484016e-11 browser absolute discrepancy 8.787992555880919e-11
+
+{
+  "id": "verify-002",
+  "provenance": "Synthetic experiments, third-party measurements, analytical checks and application sessions. No new hardware measurements.",
+  "commit": "5e98fcf37e4c6dd621b0ee91a004971c18347181",
+  "tracked_files": 166,
+  "engine": {
+    "commit": "130a436dfb3703843d8ebcb8151c493eaa3d52e9d05debb610577452edd79eb4",
+    "fresh": "866ad73ac6a66f0a6732c79919b87b6d183535497a4a947e2be878f29734460e"
+  },
+  "same_as_original_rebuild": true,
+  "max_reference_delta": 1.8530954548623413e-11,
+  "dimensions": {
+    "browser/installed-blackout": [
+      6001,
+      36
+    ],
+    "timing/blackout": [
+      6001,
+      36
+    ],
+    "timing/subsets": [
+      16,
+      7
+    ],
+    "timing/paired": [
+      165,
+      6
+    ],
+    "geometry/bounds": [
+      30,
+      8
+    ],
+    "timing/unseen_onsets": [
+      1536,
+      9
+    ],
+    "sync/against_source": [
+      12,
+      7
+    ],
+    "chain/against_source": [
+      8,
+      7
+    ],
+    "extensions/summary": [
+      52,
+      23
+    ],
+    "extensions/trials": [
+      3328,
+      10
+    ],
+    "transfer/summary": [
+      12,
+      18
+    ],
+    "field/observations-SYNTHETIC": [
+      2520,
+      28
+    ],
+    "field/source-parity": [
+      32,
+      4
+    ],
+    "field/planned-matrix": [
+      2268,
+      9
+    ],
+    "mujoco/cradle": [
+      10001,
+      30
+    ],
+    "mujoco/rail": [
+      6001,
+      32
+    ],
+    "mujoco/pivot": [
+      6001,
+      32
+    ],
+    "abi/grip-direct": [
+      130,
+      16
+    ],
+    "sweeps/frames": [
+      2700,
+      10
+    ],
+    "output/receiver": [
+      420,
+      13
+    ],
+    "surface/residuals": [
+      6001,
+      8
+    ],
+    "diversity/pose-trials": [
+      640,
+      11
+    ],
+    "diversity/scalar-trials": [
+      16,
+      12
+    ],
+    "stylus/captures": [
+      480,
+      18
+    ],
+    "stylus/recoveries": [
+      10,
+      8
+    ],
+    "radio-data/links": [
+      233,
+      7
+    ],
+    "radio-data/epochs": [
+      95915,
+      22
+    ],
+    "clusters/draws": [
+      5888,
+      7
+    ],
+    "clusters/holdout-draws": [
+      4800,
+      5
+    ],
+    "tdoa/flights": [
+      39,
+      26
+    ],
+    "tdoa/static": [
+      97,
+      18
+    ],
+    "pnp/results": [
+      72,
+      20
+    ],
+    "pnp/leverage-summary": [
+      24,
+      14
+    ],
+    "channel/erasures": [
+      27837,
+      8
+    ],
+    "channel/returns": [
+      320,
+      10
+    ],
+    "vive/pairs": [
+      995,
+      4
+    ],
+    "vive/return-trials": [
+      110,
+      12
+    ],
+    "ambiguity/paths": [
+      2001,
+      11
+    ],
+    "ambiguity/window": [
+      105,
+      15
+    ],
+    "axis/roll": [
+      32445,
+      13
+    ],
+    "block/coast-trials": [
+      576,
+      9
+    ],
+    "block/trials": [
+      1536,
+      19
+    ],
+    "mixture/draws": [
+      15360,
+      5
+    ],
+    "opaque/controls": [
+      140,
+      16
+    ],
+    "opaque/policy": [
+      18,
+      24
+    ],
+    "passive/records": [
+      7,
+      27
+    ],
+    "passive/paper-track": [
+      556,
+      37
+    ],
+    "passive/poses-empty": [
+      16497,
+      21
+    ],
+    "passive/poses-nw": [
+      20977,
+      21
+    ],
+    "wifi/transfer": [
+      12,
+      10
+    ],
+    "wifi/records": [
+      44,
+      16
+    ],
+    "wifi/trials": [
+      2240,
+      12
+    ],
+    "wifi/c3-clips": [
+      8944,
+      7
+    ],
+    "wifi/confirmed": [
+      5760,
+      11
+    ],
+    "wifi/return-cue": [
+      140,
+      18
+    ],
+    "wifi/keypoint-control": [
+      4,
+      8
+    ]
+  },
+  "browser_vs_pinned_abs_max": 8.664180484174722e-13,
+  "browser_abs_max": 8.787992555880919e-11,
+  "median_peak_abs_max_mm": 3.518607627484016e-11,
+  "mcap_messages": 1811,
+  "release": "a1b4f0b02a072add1b7d21f3f60de26fedce2664",
+  "comparisons": {
+    "new-chapters": {
+      "series": 15,
+      "values": 16840
+    },
+    "measurements": {
+      "series": 20,
+      "values": 123192
+    }
+  },
+  "native_rrds": 10,
+  "executed_cells": 148,
+  "notebooks": {
+    "00-Index": 1,
+    "01-Blackout": 4,
+    "02-Geometry": 4,
+    "03-Square-root": 4,
+    "04-Late-packets": 4,
+    "05-Bias": 4,
+    "06-Mechanics": 3,
+    "07-Centroids": 4,
+    "08-Calibration": 4,
+    "09-Transfer": 4,
+    "10-MCAP": 4,
+    "11-Field-check": 4,
+    "12-Surface": 4,
+    "13-Grip": 4,
+    "14-Sweeps": 4,
+    "15-Display": 4,
+    "16-Diversity": 4,
+    "17-Ambiguity": 4,
+    "18-Returns": 3,
+    "19-Dependence": 4,
+    "20-Radio": 4,
+    "21-Reentry": 4,
+    "22-Selection": 5,
+    "23-Flight": 5,
+    "24-Depth": 5,
+    "25-Block": 6,
+    "26-Axis": 4,
+    "27-Order": 4,
+    "28-Phase": 3,
+    "29-Channel": 4,
+    "30-Transfer": 4,
+    "31-Cue": 4,
+    "32-Presence": 3,
+    "33-Prism": 3,
+    "34-Empty": 3,
+    "35-Landmarks": 3,
+    "36-Confirmed": 5,
+    "37-Winding": 4
+  },
+  "screens": {
+    "browser/simulator-dark": [
+      1330,
+      880,
+      28.57
+    ],
+    "browser/simulator-light": [
+      1330,
+      880,
+      26.85
+    ]
+  },
+  "figures": [
+    "air-links",
+    "air-thresholds",
+    "air-trials",
+    "axial-roll",
+    "bearing-trials",
+    "block-effect",
+    "centroids",
+    "coast",
+    "cold-start",
+    "dependent-poses",
+    "device-time",
+    "difference-cycle",
+    "difference-flight",
+    "difference-sign",
+    "diversity",
+    "endpoint",
+    "first-crossing",
+    "gate-choice",
+    "gate-transfer",
+    "grip",
+    "mechanical-lever",
+    "mixture-prior",
+    "moving-reference",
+    "packet-clocks",
+    "paired-fusion",
+    "paired-returns",
+    "panel",
+    "passive-background",
+    "passive-deadlines",
+    "passive-empty",
+    "passive-peak",
+    "passive-stationary",
+    "path-holdout",
+    "path-order",
+    "phase-return",
+    "pivot-fit",
+    "pixel-depth",
+    "pixel-fit",
+    "pose-screen",
+    "presence-time",
+    "radio-layout",
+    "radio-quality",
+    "rail-study",
+    "recovery-cue",
+    "return-radius",
+    "return-spread",
+    "return-test",
+    "room-frame",
+    "room-slice",
+    "same-history",
+    "station-scale",
+    "stroke",
+    "sweeps",
+    "wand",
+    "weak-bias",
+    "window-modes"
+  ]
+}

@@ -1,0 +1,6 @@
+case,layout,previous_failures,solved,pass_20,median_mm,max_calls
+finer,hybrid,4,4,4,11.945928798306653,24
+open,six_ranges,106,106,4,75.05611461741432,72
+screen,hybrid,72,72,1,132.8341969830584,35
+shadow,hybrid,53,53,0,112.59784431729194,47
+shadow,six_ranges,110,110,1,109.90011203282958,55

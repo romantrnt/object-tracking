@@ -1,0 +1,30 @@
+Archiving code and calculating external data digests
+01/122 2026-12-20T09:48:12+00:00 python src/reference.py
+02/122 2026-12-20T09:48:45+00:00 node tools/simulator.cjs
+03/122 2026-12-20T09:48:50+00:00 python -m pytest -q -p no:cacheprovider tests
+04/122 2026-12-20T09:48:55+00:00 python src/timing.py
+05/122 2026-12-20T09:49:11+00:00 python src/restart.py
+06/122 2026-12-20T09:49:16+00:00 python src/return_plot.py
+07/122 2026-12-20T09:49:20+00:00 python src/geometry.py
+08/122 2026-12-20T09:49:28+00:00 python src/challenges.py
+09/122 2026-12-20T09:49:33+00:00 python src/refit.py
+10/122 2026-12-20T09:49:41+00:00 python src/navigation.py
+11/122 2026-12-20T09:49:57+00:00 python src/ablations.py
+12/122 2026-12-20T09:51:07+00:00 python src/physics.py
+13/122 2026-12-20T09:51:08+00:00 python src/gimbal.py
+14/122 2026-12-20T09:51:10+00:00 python src/camera.py
+15/122 2026-12-20T09:51:11+00:00 python src/pixels.py
+16/122 2026-12-20T09:51:16+00:00 python src/calibration.py
+17/122 2026-12-20T09:51:18+00:00 python src/transfer.py
+18/122 2026-12-20T09:51:40+00:00 python src/correlation.py
+19/122 2026-12-20T09:51:47+00:00 python src/capture.py
+20/122 2026-12-20T09:51:52+00:00 python src/field.py
+21/122 2026-12-20T09:51:54+00:00 python src/readiness.py
+22/122 2026-12-20T09:51:57+00:00 python src/wasm_audit.py
+23/122 2026-12-20T09:51:58+00:00 python src/grip.py
+24/122 2026-12-20T09:52:01+00:00 python src/grip_direct.py
+25/122 2026-12-20T09:52:07+00:00 python src/sweeps.py
+26/122 2026-12-20T09:52:09+00:00 python src/sweep_checks.py
+27/122 2026-12-20T09:52:13+00:00 lab-environment/.geometry/bin/python src/surface.py
+28/122 2026-12-20T09:52:15+00:00 node tools/pad.cjs
+Failed pad Evidence retained at vault/lab/runs/OT-001/logs/pad.log

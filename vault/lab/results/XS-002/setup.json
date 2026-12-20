@@ -1,0 +1,13 @@
+{
+  "input_id": "XI-002",
+  "input_sha256": "f1a9db2648777a2fc93c3056f0af8109e08d3dec0e431836201fb6f2c72b786c",
+  "methods": [
+    "native",
+    "edge",
+    "photo"
+  ],
+  "phase": 17,
+  "definition": "Left capture time. All requests in numerator counts, quantiles on emitted poses or finite rays. Right offset ignored by the solver.",
+  "service": "Stereo pair in ms. Timings exclude generation, I/O, transfer, estimator and rendering. Parallel is max of two per-view totals plus serial stereo. FIFO sampled every 40 ms.",
+  "run_utc": "2026-12-20T13:57:47.060804+00:00"
+}

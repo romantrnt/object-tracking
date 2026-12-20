@@ -1,0 +1,3 @@
+sequence,frames,full,proposed,fraction,matched,lost,added,fallback
+cam3,674,15.7876275,16.1495055,1,4264,0,0,674
+imu4,1758,22.0009285,22.6793685,1,51214,0,0,1758

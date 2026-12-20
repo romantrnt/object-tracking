@@ -1,0 +1,2806 @@
+{
+  "tree": "c8bf6aa0d680fa02695c85a82b05e79b3ebb10c4",
+  "license": "CC BY 4.0",
+  "records": [
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-1.mat",
+      "size": 395392,
+      "sha": "c5dcd48f37efe53614f6a34d8b87a9e89230a7ef"
+    },
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-10.mat",
+      "size": 395392,
+      "sha": "bd465051aa0d61abe34d7d4fd7df3cf7cf09b898"
+    },
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-2.mat",
+      "size": 395392,
+      "sha": "5a86f7a859eb90cdb818557b42cb408452fc1d7f"
+    },
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-3.mat",
+      "size": 395392,
+      "sha": "0ce294dea9e424dd371f64cb99a04781d9c79160"
+    },
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-4.mat",
+      "size": 395392,
+      "sha": "3be2244eafd1906186262643e284d6494be42970"
+    },
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-5.mat",
+      "size": 395392,
+      "sha": "3a8e54678e980a768722c2639969450950c91f84"
+    },
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-6.mat",
+      "size": 395392,
+      "sha": "63d9f41ea49a27a084f8bbc1e512c87075de4a0d"
+    },
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-7.mat",
+      "size": 395392,
+      "sha": "dafeeddbfb3c99e92e142c47516a42fcfb3fc2db"
+    },
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-8.mat",
+      "size": 395392,
+      "sha": "d23ed7896828ba6a1701724fda15e9b4962e6cd8"
+    },
+    {
+      "path": "Model Code/Data/test_amp/arm_wave/3-1-5-9.mat",
+      "size": 395392,
+      "sha": "60dabd565b3205649c2199c178ed2d04d91ad537"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-1.mat",
+      "size": 395392,
+      "sha": "74b2599867d802b5853893704ef3a4a03aa06cf6"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-10.mat",
+      "size": 395392,
+      "sha": "b475b708e1f2446bce417458d1f5e3e6c42cf1ce"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-2.mat",
+      "size": 395392,
+      "sha": "812e6337745839499905d7b3cb634534bbaece7b"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-3.mat",
+      "size": 395392,
+      "sha": "1a8209de5290fad10ae1bfa7cf7eb81df3126362"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-4.mat",
+      "size": 395392,
+      "sha": "03b951fc0ee9572d557d95557f308881bd51851d"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-5.mat",
+      "size": 395392,
+      "sha": "7aa7a81c8ccf69c37e36092a12c4485b150af633"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-6.mat",
+      "size": 395392,
+      "sha": "c0d6d51aa0286b3c6bafa2445b45fa7c545106c0"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-7.mat",
+      "size": 395392,
+      "sha": "e3b372df379b08b387ae63e73efc76d9f31fd0a5"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-8.mat",
+      "size": 395392,
+      "sha": "6ca87f115f32efb314b993a9759bb967f6f94765"
+    },
+    {
+      "path": "Model Code/Data/test_amp/fall/3-1-7-9.mat",
+      "size": 395392,
+      "sha": "d4307ed217307e79baf8884c1005b51a2919f19e"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-1.mat",
+      "size": 395392,
+      "sha": "2972a44782520cbe57b361c47b12f1431508bae1"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-10.mat",
+      "size": 395392,
+      "sha": "6188c40748e3cc54c14183e3f3c4d6efa61022d6"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-2.mat",
+      "size": 395392,
+      "sha": "3e46d30b86f77634f1e5c281e3fb9ee256f11bdc"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-3.mat",
+      "size": 395392,
+      "sha": "49c28c6b84c542a058e455b035c43fceb1fa61dd"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-4.mat",
+      "size": 395392,
+      "sha": "0cd515ced8ec72d4af566cce03be678c94ca37d0"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-5.mat",
+      "size": 395392,
+      "sha": "5cea0f8733e41af573511836604da62e1a3b8077"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-6.mat",
+      "size": 395392,
+      "sha": "882881debf75ba0214ac673cddc34fea8a137f6f"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-7.mat",
+      "size": 395392,
+      "sha": "8b8ea436865d03da1e9b970b7a9d4ba19db5fa92"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-8.mat",
+      "size": 395392,
+      "sha": "d01031c9d4f00a1db95ecf107f1bf8cb94fdd7cc"
+    },
+    {
+      "path": "Model Code/Data/test_amp/jump/3-1-3-9.mat",
+      "size": 395392,
+      "sha": "98daba6b079aa57a5feef914ea41a0589568bbd1"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-1.mat",
+      "size": 395392,
+      "sha": "b210be381e4e3829428bec4fe5ae16322fa96fe7"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-10.mat",
+      "size": 395392,
+      "sha": "8ac5dac84e02d3e6941663d8ac8d68f4b067b2cb"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-2.mat",
+      "size": 395392,
+      "sha": "467b93e466c1cc783240558e56612da70184b296"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-3.mat",
+      "size": 395392,
+      "sha": "37571716ba51e17747910c55c06475ef03e51b76"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-4.mat",
+      "size": 395392,
+      "sha": "a63004046d7b1dc7a85feef51aedb46233136e1e"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-5.mat",
+      "size": 395392,
+      "sha": "11ee17ce0a1a7bee7e27aa91f5510cda1d22b785"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-6.mat",
+      "size": 395392,
+      "sha": "2073df1c326d92cea8fc9aaa0d57c5b08957dce0"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-7.mat",
+      "size": 395392,
+      "sha": "493869b2a37b53e80e8270f66d73fdc3c4b8f630"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-8.mat",
+      "size": 395392,
+      "sha": "5f60cff99ff7db3b5d334411a8e3e4d398421dad"
+    },
+    {
+      "path": "Model Code/Data/test_amp/run/3-1-1-9.mat",
+      "size": 395392,
+      "sha": "be6bebeb6b6e3b26886947eb346ccc7f7d13c7ab"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-1.mat",
+      "size": 395392,
+      "sha": "664711ddb0ff425931f8fc49343c56116aa8dce9"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-10.mat",
+      "size": 395392,
+      "sha": "a8f2f04691fc409220b6055add0564a8a7c01af7"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-2.mat",
+      "size": 395392,
+      "sha": "9f2f2291c3e52946ad9af37776196a55e9e3be78"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-3.mat",
+      "size": 395392,
+      "sha": "5bc1d918f3814bcf6ba2a9f9879ad069cedca0b5"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-4.mat",
+      "size": 395392,
+      "sha": "d98d720a52979a34e92f77d5b59422be229bf08c"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-5.mat",
+      "size": 395392,
+      "sha": "056abac8b550c86ed680fdeed6837ff530f34156"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-6.mat",
+      "size": 395392,
+      "sha": "de6665b9a5983a27e5aca2c87f4791263211b0f8"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-7.mat",
+      "size": 395392,
+      "sha": "ee6d5d1091e8c6e4855e9d0a559718ff9c72af77"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-8.mat",
+      "size": 395392,
+      "sha": "0c4f94cdb9a39c01d7ea6661c595fba16b3044be"
+    },
+    {
+      "path": "Model Code/Data/test_amp/squat/3-1-4-9.mat",
+      "size": 395392,
+      "sha": "df4dc8b5de0e3fd42c74448886bfd9bfa63d9e3e"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-1.mat",
+      "size": 395392,
+      "sha": "27ebf03a028d10883cb3939174cdd2fe0da67860"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-10.mat",
+      "size": 395392,
+      "sha": "0a9dbe7e692aefb5a512ff77478f29ed8e53a0c2"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-2.mat",
+      "size": 395392,
+      "sha": "535e2307306d101a562380feb4ed0f3100e233f5"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-3.mat",
+      "size": 395392,
+      "sha": "5ac4d2999bbef88c2bfe3333761f5dd0a8ebec90"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-4.mat",
+      "size": 395392,
+      "sha": "c9a3ff45959e5f3a555c2e9ac6229d3e78f77a5d"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-5.mat",
+      "size": 395392,
+      "sha": "5ee797191ee00bfd6a2248da31f17aacc4167034"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-6.mat",
+      "size": 395392,
+      "sha": "8dca813d4017f38248ea4d80476d836e743d4292"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-7.mat",
+      "size": 395392,
+      "sha": "a2aeb2112cad9a4a3fa83fe68de473d1d5cfe76d"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-8.mat",
+      "size": 395392,
+      "sha": "7b1cd92b4cb24c59927e7b45039199a1f905469c"
+    },
+    {
+      "path": "Model Code/Data/test_amp/turn/3-1-6-9.mat",
+      "size": 395392,
+      "sha": "a870aa6889fc757ad7b6c20873f95102e72b08ed"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-1.mat",
+      "size": 395392,
+      "sha": "42de83652d16701c881dbdf2be7b550a5f3dae59"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-10.mat",
+      "size": 395392,
+      "sha": "15e2889e231d8d9d219cf7c682fc469ba895e39c"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-2.mat",
+      "size": 395392,
+      "sha": "15f534ae8a154492e2aba102628c574f8105997d"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-3.mat",
+      "size": 395392,
+      "sha": "e6b002e8612f95c205d0a7ce525e024d44b9ea91"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-4.mat",
+      "size": 395392,
+      "sha": "bc3022a338ae1ac5aaa1fc8b9511f10d4f42d775"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-5.mat",
+      "size": 395392,
+      "sha": "5f30b73ef6e66f933fb5fdcb315a99582ec6b679"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-6.mat",
+      "size": 395392,
+      "sha": "0bf6fe389f99da64e6fe67236addcab07ca1de43"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-7.mat",
+      "size": 395392,
+      "sha": "6bcf7be484bc03e90c1b72c51f7269adbccd1740"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-8.mat",
+      "size": 395392,
+      "sha": "9b2abcdf309d0a76156dd00dc14de892e4644482"
+    },
+    {
+      "path": "Model Code/Data/test_amp/walk/3-1-2-9.mat",
+      "size": 395392,
+      "sha": "c26ebf856de5c313bd7525009e8cc1349606b4db"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-1.mat",
+      "size": 395392,
+      "sha": "bf0588a66987f6c763419d21a50de804bf2edeb9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-10.mat",
+      "size": 395392,
+      "sha": "ff984ee3aef3964280ac75357641177bc17bcd7e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-2.mat",
+      "size": 395392,
+      "sha": "4263e3fbf8fb616792ac4c6305aee9e1d90073dd"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-3.mat",
+      "size": 395392,
+      "sha": "2608f059a8b032478d73676a46232fa13905b7b4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-4.mat",
+      "size": 395392,
+      "sha": "c7c79c0036b38983fd0ef43df62db093de5c3bc0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-5.mat",
+      "size": 395392,
+      "sha": "e2e1bf3022a47ece6e402cca7d39bfc6f6da26b4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-6.mat",
+      "size": 395392,
+      "sha": "fbb5d4372d83ef175f8b63051fa7f289d9f7b550"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-7.mat",
+      "size": 395392,
+      "sha": "bd5f7564d329317c45de060f8d3664b8d8360902"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-8.mat",
+      "size": 395392,
+      "sha": "01e9cadbeb63bc89c1e8cc43c7f6a16be49053f8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-2-5-9.mat",
+      "size": 395392,
+      "sha": "979f686ad4da0dd0eae385a6e0da271ffce1075b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-1.mat",
+      "size": 395392,
+      "sha": "59a185b0823939e706dff806a182317fbc9a292b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-10.mat",
+      "size": 395392,
+      "sha": "6bed87469fc171ed7f9b723e04a4e77aea178821"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-2.mat",
+      "size": 395392,
+      "sha": "3e3d43aafa5bda73a27707067ca5ffbd99e64fc0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-3.mat",
+      "size": 395392,
+      "sha": "c8e73b5c51b1d9137e179c18d9d3d568ad847a8c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-4.mat",
+      "size": 395392,
+      "sha": "43d329f4b6b408c140bbff171bff7c4fb9cdebf7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-5.mat",
+      "size": 395392,
+      "sha": "af4f692c81694ea1f5d78a2580030a1b5d555d89"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-6.mat",
+      "size": 395392,
+      "sha": "b37e229123bcb0026e0e04be7ecec939ba2b52a8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-7.mat",
+      "size": 395392,
+      "sha": "62e12d427061ae978dea755a66f1205f43e1ae84"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-8.mat",
+      "size": 395392,
+      "sha": "b1e3215d3e9726fbe006206b68caaa6af7180470"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-3-5-9.mat",
+      "size": 395392,
+      "sha": "6838c71f5d8564b687ae2072061b19c2be4a693a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-1.mat",
+      "size": 395392,
+      "sha": "b992ebfdec29d7ab72f28ad234f2707c61462301"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-10.mat",
+      "size": 395392,
+      "sha": "06f874e73364dc98ef69b2b079222cc405587369"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-2.mat",
+      "size": 395392,
+      "sha": "4de82d27955797b6e40ec621fba216bc2720719d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-3.mat",
+      "size": 395392,
+      "sha": "b30cf318b8bca8a2d221ce23307ad92adae8248d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-4.mat",
+      "size": 395392,
+      "sha": "46a765c0efd8908a30bb0ee9220462f2faf3c799"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-5.mat",
+      "size": 395392,
+      "sha": "8932f5aed3c80a6ac1edbbe54f8b3d19c95afac3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-6.mat",
+      "size": 395392,
+      "sha": "a07341c062449c41bd18642a93da695af5bd93ba"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-7.mat",
+      "size": 395392,
+      "sha": "263aff05bedf9bf7200ac13d09062c8c05733740"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-8.mat",
+      "size": 395392,
+      "sha": "a003d27a8b3cef83fa0c81a3ef7d3ff019a1cf27"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-4-5-9.mat",
+      "size": 395392,
+      "sha": "ff7e00f850728120e3cc2e4c1138a4c3d8db75fa"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-1.mat",
+      "size": 395392,
+      "sha": "72c76755a4bdedc4aceea8b021d64f9c869b24d6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-10.mat",
+      "size": 395392,
+      "sha": "78fef1c716e76ea765625a4a7a27355bd39837a3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-2.mat",
+      "size": 395392,
+      "sha": "415942b2c0e24887e9fda8c83db936b8219b4c19"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-3.mat",
+      "size": 395392,
+      "sha": "65b3f8f665ebd2287a7a94409f58e582d3558ef8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-4.mat",
+      "size": 395392,
+      "sha": "35485af7917c982074cc34594aacc5a7aa620024"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-5.mat",
+      "size": 395392,
+      "sha": "451c5d4a8593573cf6613dd26d4741e4926c777b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-6.mat",
+      "size": 395392,
+      "sha": "484d8d12b7b4e135758990ceff307789f024dd11"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-7.mat",
+      "size": 395392,
+      "sha": "2614ed7dea6c2f4370048100ed68fee1254cea02"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-8.mat",
+      "size": 395392,
+      "sha": "461a70afbce55297cd2d14f18b0ce30541f46cc8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-5-5-9.mat",
+      "size": 395392,
+      "sha": "80b44ab224dc6dc7579f322d31be57f1e9526900"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-1.mat",
+      "size": 395392,
+      "sha": "6409d5b08cbc013175ef86fb7c97a4ed164c92a3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-10.mat",
+      "size": 395392,
+      "sha": "5fecbfb7ae07c865007c0e9064c9d2d9ccc2041b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-2.mat",
+      "size": 395392,
+      "sha": "e36c023caf043d27139c483ff80c2ee31d89ab8e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-3.mat",
+      "size": 395392,
+      "sha": "f741c18f7bc1d9e0d74478be655461d0103b71a1"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-4.mat",
+      "size": 395392,
+      "sha": "dbefc81d56157fccba469fe9a8080f51f03ad6c8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-5.mat",
+      "size": 395392,
+      "sha": "c0478dbcc28b1dea40e3e93133703945c87462c0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-6.mat",
+      "size": 395392,
+      "sha": "810587c321035dd082ee1aac6e88777aa2775e6d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-7.mat",
+      "size": 395392,
+      "sha": "a4ec1177ac3045d78f563ec9eeb0d65c0c1c8fdb"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-8.mat",
+      "size": 395392,
+      "sha": "7354de8eb54945f4ba9565a221e81965addff98d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-6-5-9.mat",
+      "size": 395392,
+      "sha": "d42502626eb00d569c94163f01911494bde8cb2d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-1.mat",
+      "size": 395392,
+      "sha": "b3b03403a0964244df3b668d97b772b8e1af6c07"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-10.mat",
+      "size": 395392,
+      "sha": "568bfa298128a096c12061fa68cea6eb375f85f5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-2.mat",
+      "size": 395392,
+      "sha": "24801c97144bc204b7a671bc631244c9f45a9af9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-3.mat",
+      "size": 395392,
+      "sha": "766fd65f50a474974f57033a2dd0eca7afd894d4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-4.mat",
+      "size": 395392,
+      "sha": "ab5e0b48cd011ec9faabb4f1fe6544f82e1a5c2e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-5.mat",
+      "size": 395392,
+      "sha": "83d25b0f5fc89a149e8f37a9ee3de95df075bee7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-6.mat",
+      "size": 395392,
+      "sha": "fc02cd1b5b24b98240b59912e53222d67077e644"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-7.mat",
+      "size": 395392,
+      "sha": "333d1deff7acf9e3469de9b20c852ecb8650d5a0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-8.mat",
+      "size": 395392,
+      "sha": "479d16694ace1059b24516efce3b1beb6d3975e2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-7-5-9.mat",
+      "size": 395392,
+      "sha": "596198ebea7faef594ae1e72b4a03c909629895f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-1.mat",
+      "size": 395392,
+      "sha": "3c4726d5cdadee9dcffdb968191a21bbded335ad"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-10.mat",
+      "size": 395392,
+      "sha": "cb866addf9a3f2e19e44140206f9585c2653d737"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-2.mat",
+      "size": 395392,
+      "sha": "84fd8f99402e5aea69c8be42dcc58ca9ad1d9fa8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-3.mat",
+      "size": 395392,
+      "sha": "c9211561212fc3928ded05a04012ca9a98054f6c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-4.mat",
+      "size": 395392,
+      "sha": "996049a484c4e4039e7d2b4d3b94d73aaeeeea47"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-5.mat",
+      "size": 395392,
+      "sha": "e53e7b262372144ae7790b77559e52641f96f02f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-6.mat",
+      "size": 395392,
+      "sha": "9f5f85f3af93edfcb238553e489d2c70411a9025"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-7.mat",
+      "size": 395392,
+      "sha": "0428b8288bebed769cfd8c7dd32b1a81ed0caa13"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-8.mat",
+      "size": 395392,
+      "sha": "31ca78389b7b52a3c9590287172b6fe034118aea"
+    },
+    {
+      "path": "Model Code/Data/train_amp/arm_wave/3-8-5-9.mat",
+      "size": 395392,
+      "sha": "2e5a795f5f24e998798610a7524c77dae2d45983"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-1.mat",
+      "size": 395392,
+      "sha": "0d5bea9d828ac34e22e4b5837d83807b3ada9851"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-10.mat",
+      "size": 395392,
+      "sha": "a7df2d354bfd1f0c30cc300b14c814876e5f287f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-2.mat",
+      "size": 395392,
+      "sha": "4a42f3881e8cbacb418d0486b82cdd34b191641b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-3.mat",
+      "size": 395392,
+      "sha": "8ac476cde5e615085f0d3a86f6da0845f9795f38"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-4.mat",
+      "size": 395392,
+      "sha": "68fc61795d2be57d99ccededc67916540eb8fa15"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-5.mat",
+      "size": 395392,
+      "sha": "adb4fd5fe70170b54989ed4183a74697c61819fc"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-6.mat",
+      "size": 395392,
+      "sha": "a50501e4d2cadb5a441a376552d4c01d0708eae9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-7.mat",
+      "size": 395392,
+      "sha": "67b2209ce15e2c96d729152709d5066f460ff41f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-8.mat",
+      "size": 395392,
+      "sha": "01c56396b131176b99569c44fd43d299bc73f474"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-2-7-9.mat",
+      "size": 395392,
+      "sha": "8d911fe21b6278c3085501a653e331560dac8447"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-1.mat",
+      "size": 395392,
+      "sha": "df7004d044482dd1517dda4297384eb320fb3c72"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-10.mat",
+      "size": 395392,
+      "sha": "039697be619c27197140bdc4e6bf21d83b0ccef5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-2.mat",
+      "size": 395392,
+      "sha": "405d505be0fdb73b53abed85161e77f1724d953d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-3.mat",
+      "size": 395392,
+      "sha": "dcc4f1dd4bad255108cc515702c0d1d2b7454a0b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-4.mat",
+      "size": 395392,
+      "sha": "6f1cacdfa33a770e607e17ed7354117ff3b54565"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-5.mat",
+      "size": 395392,
+      "sha": "d985049eb724d8c66e242b0d426046ca0a6edaee"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-6.mat",
+      "size": 395392,
+      "sha": "29e6d0c6d695969c652361526c07fb93bb01f146"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-7.mat",
+      "size": 395392,
+      "sha": "33b87e8a9a7798043d7a582e44c7685bd72daead"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-8.mat",
+      "size": 395392,
+      "sha": "11db3f3c7dc8ad116ee1bc55766b57e3211684a3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-3-7-9.mat",
+      "size": 395392,
+      "sha": "2a7584724f7e3669d33ed23f2ea5680250c07e64"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-1.mat",
+      "size": 395392,
+      "sha": "60fbcc2e7d387cb4afb6531e8beecfddeebed4f3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-10.mat",
+      "size": 395392,
+      "sha": "36479b2496f7b662f60e70c5f980574afa976591"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-2.mat",
+      "size": 395392,
+      "sha": "0a05d114d2b3a9d1a180ea4a6bc0aa3f8a0d9575"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-3.mat",
+      "size": 395392,
+      "sha": "905a03a2bd1ab894e2abd0c46610f1e8da5b2162"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-4.mat",
+      "size": 395392,
+      "sha": "240e849629e8db874aff58f3faa302f427016299"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-5.mat",
+      "size": 395392,
+      "sha": "810210b79f330c9fdbfea4a10c5690d1b0214819"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-6.mat",
+      "size": 395392,
+      "sha": "3c12b081ca5c0e7807f4e5a9ea48b3ef4cbbe090"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-7.mat",
+      "size": 395392,
+      "sha": "695526e8f0672b5d935b4ce91f20594bd298cea7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-8.mat",
+      "size": 395392,
+      "sha": "33ad8a9a94ef596aea91d70e667e1a9e99b2ab85"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-4-7-9.mat",
+      "size": 395392,
+      "sha": "35b08725085415e9b41f9034a973bb599100be43"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-1.mat",
+      "size": 395392,
+      "sha": "ca19b0213c95e04c7fe0f5cb67753a880e4e3439"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-10.mat",
+      "size": 395392,
+      "sha": "d24b5ead4db72a9c57f7ca5aae3de11b47df7ef4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-2.mat",
+      "size": 395392,
+      "sha": "c491feb113e58c278fe528b3af1b8a5e6f1b8bf5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-3.mat",
+      "size": 395392,
+      "sha": "7657a385b30fb445145217d030f7f386d13ac3c3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-4.mat",
+      "size": 395392,
+      "sha": "fb1df4d5f437dbac31064c9df67a4b0c46a61a5e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-5.mat",
+      "size": 395392,
+      "sha": "57f923280200381d1c2d936a006f7ecb660347c4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-6.mat",
+      "size": 395392,
+      "sha": "0c6497a7eeb861b940fd5a5e21dd4528008d519d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-7.mat",
+      "size": 395392,
+      "sha": "fcbb47d182fbc947792e46b3fb094e301c5a9bc7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-8.mat",
+      "size": 395392,
+      "sha": "57239225b7dac37db2c9db2ad717b7c308c95f2a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-5-7-9.mat",
+      "size": 395392,
+      "sha": "9b781fdd2f42453ac01a4a33260c326baeaa41e6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-1.mat",
+      "size": 395392,
+      "sha": "34727b2ca1fd7dd588281da10dad03e88ffe94b9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-10.mat",
+      "size": 395392,
+      "sha": "1895670f968f3ae5cb7cd120fcb735b92b587681"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-2.mat",
+      "size": 395392,
+      "sha": "4b811cde59380183723bdc4d205d550e5f80be3e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-3.mat",
+      "size": 395392,
+      "sha": "c7979ce50d72ed76793a6c68dd96f54bdb87813d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-4.mat",
+      "size": 395392,
+      "sha": "b2c984cae9683db9b82ec5f96bb362a097c91906"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-5.mat",
+      "size": 395392,
+      "sha": "ddfcd5b18463347c924817c014191a1bd2ff7c6a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-6.mat",
+      "size": 395392,
+      "sha": "b0ca916abfbee708d4839a0c98ac78a87ff8fa70"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-7.mat",
+      "size": 395392,
+      "sha": "c0368b6b6de086ba3ec77eee36f71ef7cb3b98b4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-8.mat",
+      "size": 395392,
+      "sha": "80115272cca6d20a24b63e5217cee1c84ba2f46b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-6-7-9.mat",
+      "size": 395392,
+      "sha": "5f9a3001fb0d852ad825acc1b730becb21396454"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-1.mat",
+      "size": 395392,
+      "sha": "7ec04c81d420d7c9cff74d8f7623e96c39d2e0ce"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-10.mat",
+      "size": 395392,
+      "sha": "ffc7514628da0608a4c1bfdaaf72a859be86ca53"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-2.mat",
+      "size": 395392,
+      "sha": "bb3c8fbd65c047b601090541f44fb9efc4a7d310"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-3.mat",
+      "size": 395392,
+      "sha": "de87a23b9d2e119947f3cc7e8452b3748b9b6aad"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-4.mat",
+      "size": 395392,
+      "sha": "cf9fe20f16c042893c0e4e4f79ad095589c16678"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-5.mat",
+      "size": 395392,
+      "sha": "ed8a723c6667d98ed9bc14bda4ec64e7f635f88a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-6.mat",
+      "size": 395392,
+      "sha": "20ed087b28a7d03e14ffa73346a2b15b3703563c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-7.mat",
+      "size": 395392,
+      "sha": "cbced872ed9dac62136bb1dcf829cac9eac18e22"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-8.mat",
+      "size": 395392,
+      "sha": "353757399f03d98e19e5868caba66d80a2fb56c6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-7-7-9.mat",
+      "size": 395392,
+      "sha": "9690e99bdb23a4e637550146aa363c42779cebfa"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-1.mat",
+      "size": 395392,
+      "sha": "5c19b054ef5c7dbc5d7fa6e5d7dfe4b651a66b19"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-10.mat",
+      "size": 395392,
+      "sha": "fba1fdc55c0c98a3946193750cc11366de2a5850"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-2.mat",
+      "size": 395392,
+      "sha": "57f8c5112ff2fd6afe2f2ae7c492b7b6d1f203c9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-3.mat",
+      "size": 395392,
+      "sha": "276081aefabab33a5617beed014168d036247973"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-4.mat",
+      "size": 395392,
+      "sha": "cb2fbde36cbe68cc715133cd1f774ff31d9c2e4a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-5.mat",
+      "size": 395392,
+      "sha": "547cd8cb847d8500a60c4fa32fd88c43a0b79709"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-6.mat",
+      "size": 395392,
+      "sha": "1134bd1ae1ed6825bf00c643b46e33be1eeac318"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-7.mat",
+      "size": 395392,
+      "sha": "fad66e5bc8a29fc7f2ae371d6b28d731d7c180d4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-8.mat",
+      "size": 395392,
+      "sha": "d21ccb040ede265e14e2cb499c0e8e36b3e11c3e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/fall/3-8-7-9.mat",
+      "size": 395392,
+      "sha": "167ad77758be4702a599dd53ed1f3ed43985ef26"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-1.mat",
+      "size": 395392,
+      "sha": "460cef07b5988aa937f9e50b61278a3843f0e8d1"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-10.mat",
+      "size": 395392,
+      "sha": "1bd889779444581efe630836928d72db72fc3d52"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-2.mat",
+      "size": 395392,
+      "sha": "f26c7fde2d98e3a4211a1ba7bf4b3036616e1ad9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-3.mat",
+      "size": 395392,
+      "sha": "1dd96c62ed3d122e9ab52e2a782f34664fff56cc"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-4.mat",
+      "size": 395392,
+      "sha": "2ee8659163533e498dfaba6c1e55d01b90ad8e56"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-5.mat",
+      "size": 395392,
+      "sha": "88f9b5ea5fcacd5a4a0e7509d5ad8b5aa7d8ca27"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-6.mat",
+      "size": 395392,
+      "sha": "2cd8b874e8835955056c02e2c973b8979ec89c79"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-7.mat",
+      "size": 395392,
+      "sha": "4e49510f11194b1686e3d5ec58c06bbe1fd05ce0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-8.mat",
+      "size": 395392,
+      "sha": "b4c826b535a9ba5d4db1a7c5b3d9ce6e4c2893d8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-2-3-9.mat",
+      "size": 395392,
+      "sha": "10370097935af0b33265796a738d59004d0e69a4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-1.mat",
+      "size": 395392,
+      "sha": "0e2f8e26b5244e617ae7e895fbc0ca209894603b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-10.mat",
+      "size": 395392,
+      "sha": "1ec51d4f63407673708f9e7c0710499c4200f4ae"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-2.mat",
+      "size": 395392,
+      "sha": "1db349463a60d3e5d31946868426661df74e3f69"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-3.mat",
+      "size": 395392,
+      "sha": "7db95111d730328e366ac907b64d6485b63e8a5b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-4.mat",
+      "size": 395392,
+      "sha": "fd4fc717bbff2634c877015d3bf93cc05ce420c7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-5.mat",
+      "size": 395392,
+      "sha": "307549551f06b075f26da382cd62beddcfcea2da"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-6.mat",
+      "size": 395392,
+      "sha": "9c272bc31fbb126fda7e44d0316d6165491f3d7b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-7.mat",
+      "size": 395392,
+      "sha": "43b6b169955d70deaf41ee0e01539e2b4123d43c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-8.mat",
+      "size": 395392,
+      "sha": "7a89847b9aa0ef05651bd6486ec1614e7dd7bbf6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-3-3-9.mat",
+      "size": 395392,
+      "sha": "42ed7264d62082fd8a5d662fdb46e68d38562fa5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-1.mat",
+      "size": 395392,
+      "sha": "62b3d93ad48acd648be374555d6ece4da551c34e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-10.mat",
+      "size": 395392,
+      "sha": "8aaae0866adf1103d00abb93ed8813977c01da8e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-2.mat",
+      "size": 395392,
+      "sha": "7500fbeebb1245b0c4ff477038af8a1760b4f1b1"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-3.mat",
+      "size": 395392,
+      "sha": "1e22a91018adf515ed7f5d9962b68a2ef3aa0906"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-4.mat",
+      "size": 395392,
+      "sha": "45b0dc739fc6982298535d2898633ffc9b44130b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-5.mat",
+      "size": 395392,
+      "sha": "9f045c7b2d1fe1ceeec90b7182ae0c52baa8ab80"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-6.mat",
+      "size": 395392,
+      "sha": "622edc77b67ab29e4cc1c2d755c189b9802d8d31"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-7.mat",
+      "size": 395392,
+      "sha": "6c7e8fa4191aad1538968a05f1f599fbc9b44f60"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-8.mat",
+      "size": 395392,
+      "sha": "759b1dfb492a7b672456f06424467acdf2c54c46"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-4-3-9.mat",
+      "size": 395392,
+      "sha": "e2657cf7fa1b9928a41e1ea0e1b77cb232a85f2d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-1.mat",
+      "size": 395392,
+      "sha": "dc137fd2a3dcdf86a20f98241667e675f3acd885"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-10.mat",
+      "size": 395392,
+      "sha": "08d489540f7047cb882213520569e8aa8a28eac8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-2.mat",
+      "size": 395392,
+      "sha": "e08c6f5286993bdb61637bd15d72e8b6e322ce71"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-3.mat",
+      "size": 395392,
+      "sha": "87f8d59f5ed2b356c8efb99c43662ee69afa86b0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-4.mat",
+      "size": 395392,
+      "sha": "f3843e1e99db2733a4f6b2ba6adcb71cc7e54b65"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-5.mat",
+      "size": 395392,
+      "sha": "62078475961ccd357ba5ac736467919e986bbb74"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-6.mat",
+      "size": 395392,
+      "sha": "8a68d9fca9ed96dd5a9c91b603ffe719439e7964"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-7.mat",
+      "size": 395392,
+      "sha": "271169b7091be838cd20af155110da17a49998e2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-8.mat",
+      "size": 395392,
+      "sha": "4e14eedcb8e71722783751f9a747cb913d769838"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-5-3-9.mat",
+      "size": 395392,
+      "sha": "ba52fd78732cf6d822c413b5b34e702e0ec21c82"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-1.mat",
+      "size": 395392,
+      "sha": "ff4c7a177a460f2572eb0d7112c2bb4785e04f73"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-10.mat",
+      "size": 395392,
+      "sha": "7e18cd17a073f1022c93c84878ee1a7c85a8b222"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-2.mat",
+      "size": 395392,
+      "sha": "26c0ab43372d3119fac0ba56f54dfb16cca4f56d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-3.mat",
+      "size": 395392,
+      "sha": "e3b95003b272796bfad7ad03bb014e17b34aa42f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-4.mat",
+      "size": 395392,
+      "sha": "27db37b48630a36e646b51e71cde4bb027d6c811"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-5.mat",
+      "size": 395392,
+      "sha": "c762bb4bd1740418bbdf5c2a0aeef94d631f9620"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-6.mat",
+      "size": 395392,
+      "sha": "51836334b1f3c69e8569479850be38ba6d3a9572"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-7.mat",
+      "size": 395392,
+      "sha": "6bd80b2a9685053161609810cfe25903bde1fd37"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-8.mat",
+      "size": 395392,
+      "sha": "4d0b6acc7293562d1fffc809067ec9392bd3b72a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-6-3-9.mat",
+      "size": 395392,
+      "sha": "1b77ff23040a4f337f73fa623db10b5f1b7a11af"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-1.mat",
+      "size": 395392,
+      "sha": "7f0c25446f5a31fa57a794c9de0516ca506200d0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-10.mat",
+      "size": 395392,
+      "sha": "d1a3ba5eb0128b0c2cfeb4bf64ab77a7352cc623"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-2.mat",
+      "size": 395392,
+      "sha": "c1a9eb902ab2a07a996f34d0fb68e8bd3fa7e7fd"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-3.mat",
+      "size": 395392,
+      "sha": "1e8df251db9d648fd1858cd35fdb368a9e9ec73f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-4.mat",
+      "size": 395392,
+      "sha": "8f2aa731661892e29622c4b636d7d68825cec4c0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-5.mat",
+      "size": 395392,
+      "sha": "a8859bff7f739a08d599a8c5438a2a3e841a38b8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-6.mat",
+      "size": 395392,
+      "sha": "5da4761834429e8785ae642d0f88be6f68190d1d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-7.mat",
+      "size": 395392,
+      "sha": "7bf3177ac74f754b64e9561450caad39fb8c43c8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-8.mat",
+      "size": 395392,
+      "sha": "7e2404ba38f7b014309df26243b0bb010e6b2429"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-7-3-9.mat",
+      "size": 395392,
+      "sha": "6662c2ecfe721670f698b2080ac2cc559788a177"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-1.mat",
+      "size": 395392,
+      "sha": "c7afdb2227c439eeba6112c4db9257065dc5ae2f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-10.mat",
+      "size": 395392,
+      "sha": "479e65bf6fd6de209cfbe747234ada6ad8a86b8e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-2.mat",
+      "size": 395392,
+      "sha": "84db8e22b74bd8adb88858149fa060fea09345dc"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-3.mat",
+      "size": 395392,
+      "sha": "c17834381e7b21fdbfaf74ac418a0af1f1c2d9a0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-4.mat",
+      "size": 395392,
+      "sha": "883fefc88401bebb114440ea61fc9e253e7d722c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-5.mat",
+      "size": 395392,
+      "sha": "327d788d40bde0f6b21a15bc76b623844a978dc2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-6.mat",
+      "size": 395392,
+      "sha": "634fe2e6648acc19d764ff185a4fe418c67cc7a2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-7.mat",
+      "size": 395392,
+      "sha": "f91a3809641a879643ee1be8f6c792c34ebb1c9a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-8.mat",
+      "size": 395392,
+      "sha": "e70bf0b607a4c6a7f12c76120f32bdcc6267732e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/jump/3-8-3-9.mat",
+      "size": 395392,
+      "sha": "81cfc08031636889afaf725bdd7460e18bbf4ac5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-1.mat",
+      "size": 395392,
+      "sha": "c9f310229433009e14ea1aea150b4484cb30e1e3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-10.mat",
+      "size": 395392,
+      "sha": "b3dfa82cfa87a9cd96267dcc9f57814c7a777f8c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-2.mat",
+      "size": 395392,
+      "sha": "d0fd8663da80e552eed9a27b514003beec603d53"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-3.mat",
+      "size": 395392,
+      "sha": "e94783129986c33f84ceb903165ecc5867351808"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-4.mat",
+      "size": 395392,
+      "sha": "a906f7d1ad56cb70ec48dc909a9766e805d4845c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-5.mat",
+      "size": 395392,
+      "sha": "411048ea430ede2b6fe26c3e631ae86538111d5b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-6.mat",
+      "size": 395392,
+      "sha": "a13d51caa930ff0417a88ecebc0080062be30252"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-7.mat",
+      "size": 395392,
+      "sha": "9d858d9617bc28a1618c02a3280286eca041bce7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-8.mat",
+      "size": 395392,
+      "sha": "0682c6d2636bfcaddb1ccf60d2d1ef573f0fc74d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-2-1-9.mat",
+      "size": 395392,
+      "sha": "f507026875fa80d820ef484ef6817bf2b8fc0dff"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-1.mat",
+      "size": 395392,
+      "sha": "a17f80aba785d344383de5c16057e1867d61b7f8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-10.mat",
+      "size": 395392,
+      "sha": "03554ea1367c4ff4ddaf9e33796138ae4c8db960"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-2.mat",
+      "size": 395392,
+      "sha": "451a0acc004fed754e832ee085e3474471d26317"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-3.mat",
+      "size": 395392,
+      "sha": "5c72622c414c5e1ac92b91b54faeca406ba5fad4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-4.mat",
+      "size": 395392,
+      "sha": "00920694e86d889e21a3a9d690fe4b223f93c3e3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-5.mat",
+      "size": 395392,
+      "sha": "f016a5a306be4d12345d52dcace7d81323389f2b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-6.mat",
+      "size": 395392,
+      "sha": "9652cd89df53fa38288b25423438eecc5c3796a7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-7.mat",
+      "size": 395392,
+      "sha": "87f560c4be24afb6746e0658b5b5d9c5084bd40e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-8.mat",
+      "size": 395392,
+      "sha": "8d4c912e96f04b504855750c780d7eb743fc2371"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-3-1-9.mat",
+      "size": 395392,
+      "sha": "d9482c4ea715e214599e5c6847440a003f5969a2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-1.mat",
+      "size": 395392,
+      "sha": "4564d14d5b73f3be6b5766c73dfeb140e853571b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-10.mat",
+      "size": 395392,
+      "sha": "dc80dffc5bc74a63564acfdb98312bab7920d20a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-2.mat",
+      "size": 395392,
+      "sha": "7fe755763a379b2ddf08f29e446d55b377967282"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-3.mat",
+      "size": 395392,
+      "sha": "86f1a50af077a9ed1ddf08ececc01316f50b9cd5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-4.mat",
+      "size": 395392,
+      "sha": "0903d1fa6768ea72536a283ac95feaa4b82d8347"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-5.mat",
+      "size": 395392,
+      "sha": "e64cb6c68bbc1b5652809196062dcfefdc07ed2f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-6.mat",
+      "size": 395392,
+      "sha": "41c31d63f86fc95e09d21f2f605e884d033ec6a9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-7.mat",
+      "size": 395392,
+      "sha": "5581f1c322249114f890917918e36140fba454d0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-8.mat",
+      "size": 395392,
+      "sha": "f94256b9355a36d59b3b7f8f740b3180eceb7307"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-4-1-9.mat",
+      "size": 395392,
+      "sha": "af5c0033bb6412e0d7aeeee6a070735f11ba821c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-1.mat",
+      "size": 395392,
+      "sha": "042d22d6da4999e403088ef62683d253813aeb45"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-10.mat",
+      "size": 395392,
+      "sha": "ef0b253db6b40e53d217f268aaa59d76ae3b977c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-2.mat",
+      "size": 395392,
+      "sha": "5dacede80c40a776bf0b32f009c9cbb5208c1627"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-3.mat",
+      "size": 395392,
+      "sha": "4c8487215c36c9b9bbcb4bb99d02ac041f6ccd08"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-4.mat",
+      "size": 395392,
+      "sha": "e897a273542bbb4698c1d1371eb52e8b453e8000"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-5.mat",
+      "size": 395392,
+      "sha": "0a323196d7d68ee49af4197d315c8ab85efe0fce"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-6.mat",
+      "size": 395392,
+      "sha": "b4cb380918a2fe0c0a5ccf63820a6347b7803267"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-7.mat",
+      "size": 395392,
+      "sha": "dcc4bbef6fc386a39b511bda34365645c6c0cd28"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-8.mat",
+      "size": 395392,
+      "sha": "8595c8a874e5db16fb7e8ce01ef63e2269994938"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-5-1-9.mat",
+      "size": 395392,
+      "sha": "6baec336f5358f99a3b9ce829c25a27230a19e82"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-1.mat",
+      "size": 395392,
+      "sha": "afed50d177c1188dd40080382772531baba0006c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-10.mat",
+      "size": 395392,
+      "sha": "3278676402fc2a9725e5f5a0580ff85c95ecb249"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-2.mat",
+      "size": 395392,
+      "sha": "e00e98108a1906b4be65dba6b655c4b619811ef9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-3.mat",
+      "size": 395392,
+      "sha": "088c4ae4d0dd03996515f0921ffb28337dd21d05"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-4.mat",
+      "size": 395392,
+      "sha": "b4524c1e4f80ae263a3ffb816d90c88326314065"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-5.mat",
+      "size": 395392,
+      "sha": "78ced77d9de610421257d566a1e81032b7604f58"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-6.mat",
+      "size": 395392,
+      "sha": "abd38b9f484ee69a6a8e0c2b7834f6c47e614f81"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-7.mat",
+      "size": 395392,
+      "sha": "79d0ff1f5d3985f7fc41a55c51072c8d51f8daa5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-8.mat",
+      "size": 395392,
+      "sha": "6ed8c313c6ffd76fb8548564d7af3742ad5fddc2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-6-1-9.mat",
+      "size": 395392,
+      "sha": "019b20cfdb3240927fc5f5cbef076547d3bdd0a3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-1.mat",
+      "size": 395392,
+      "sha": "2324a042acd9027d23483e4e49c888d7508b165e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-10.mat",
+      "size": 395392,
+      "sha": "90d280a83968aa21b628d110eb2034454a3341a8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-2.mat",
+      "size": 395392,
+      "sha": "38b0e600016a1fa806b517c862066c48060d55a9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-3.mat",
+      "size": 395392,
+      "sha": "72c1b94b3826d871c5896ff0cad44d873104e28a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-4.mat",
+      "size": 395392,
+      "sha": "504fa12bfcdec5038702acd27e0ca03764250b60"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-5.mat",
+      "size": 395392,
+      "sha": "e95c131fae952b7c879ca19b9f760ad4ada69589"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-6.mat",
+      "size": 395392,
+      "sha": "f85d73d34e1c309814d10c9f890f453a6c9b9a87"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-7.mat",
+      "size": 395392,
+      "sha": "b64251c3bc07aa7a70b9e0586d3acb6a9d74748e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-8.mat",
+      "size": 395392,
+      "sha": "cd19d8395d40709df0df29ba28cd2950d5d38092"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-7-1-9.mat",
+      "size": 395392,
+      "sha": "5a957aec687b0c3bbf7d05f7d5cc636513239c14"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-1.mat",
+      "size": 395392,
+      "sha": "7af5c7fe56a5356ec34f8a9d8dc8f38b351c2665"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-10.mat",
+      "size": 395392,
+      "sha": "e2882a560204c077b09cb11c0b25108ce343e5ed"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-2.mat",
+      "size": 395392,
+      "sha": "ea0a26b347d37a22bcb3bea179a4435460b4740d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-3.mat",
+      "size": 395392,
+      "sha": "31c71db6e94521d07ee45ddf7b6789143c4fdc57"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-4.mat",
+      "size": 395392,
+      "sha": "17a2e74fb40b08e1f8011e9c927d435c8273c041"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-5.mat",
+      "size": 395392,
+      "sha": "3ad5a67998abf3412b79d870e4ed522092fdf297"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-6.mat",
+      "size": 395392,
+      "sha": "cab28aca6c86768402d098c5d6e40da97f32bbd0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-7.mat",
+      "size": 395392,
+      "sha": "4dfb132c75f54eb7c13eeda71473e892050383e1"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-8.mat",
+      "size": 395392,
+      "sha": "e3a4c361d082a5710a20711d8ea015f62cc5c5ad"
+    },
+    {
+      "path": "Model Code/Data/train_amp/run/3-8-1-9.mat",
+      "size": 395392,
+      "sha": "88216a36b29c92889da906939f11164650a94aca"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-1.mat",
+      "size": 395392,
+      "sha": "cee6c1e1c96b3f25a52e0cf3b42dd5aca521d640"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-10.mat",
+      "size": 395392,
+      "sha": "7fe0094c1513453c595a8e219024cfadb9fd8a0a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-2.mat",
+      "size": 395392,
+      "sha": "8811692bcd41541c9034e3be56ac48ee2eaae3ef"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-3.mat",
+      "size": 395392,
+      "sha": "4121ad64bc8d6a35cb74c185adf8cc2cbd1829ce"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-4.mat",
+      "size": 395392,
+      "sha": "0485dc613caedc3bffceff8339de6298ab4f7527"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-5.mat",
+      "size": 395392,
+      "sha": "ee674826e33aaece00bf5a881795ce8449b73464"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-6.mat",
+      "size": 395392,
+      "sha": "c42ad4f37ad55a97e3ea9021d9bde02df2901845"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-7.mat",
+      "size": 395392,
+      "sha": "db04070bfb974ff6610964b05bf53233ad26feb7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-8.mat",
+      "size": 395392,
+      "sha": "b5920723da3d8fd210b330e945315a21f6023aa2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-2-4-9.mat",
+      "size": 395392,
+      "sha": "827ac175ba184251796a0c7d1ca456c7ece53137"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-1.mat",
+      "size": 395392,
+      "sha": "b8236d40f3458b54d5cab48f7898b47688d2a5d5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-10.mat",
+      "size": 395392,
+      "sha": "2d10cca4ab276330ccc23bd0d8d53a2e4fb8e151"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-2.mat",
+      "size": 395392,
+      "sha": "2049790d843fa87e2fd83cfdeaaa773b072d51b4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-3.mat",
+      "size": 395392,
+      "sha": "a886e3e575b65fc70c33a1ebfe0195a591fac7b8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-4.mat",
+      "size": 395392,
+      "sha": "cc01cda04e87c0837c409287eb3fc359c93a93cb"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-5.mat",
+      "size": 395392,
+      "sha": "bba706aad8689ecd103716683e184ad102a8b16d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-6.mat",
+      "size": 395392,
+      "sha": "e03b0cc31cbec0c2390d8bba449249f82d6c4710"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-7.mat",
+      "size": 395392,
+      "sha": "3c2d5786e92b2df6c30bde102ff29ef5e555eccf"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-8.mat",
+      "size": 395392,
+      "sha": "b568b2a5dcc85419ba6c420a2b671a14a546633e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-3-4-9.mat",
+      "size": 395392,
+      "sha": "198b038e958b6d5dda4d2aa5e6338d4bd16f884e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-1.mat",
+      "size": 395392,
+      "sha": "e5cfffc47bda1a4411221ede56131b904aa50ea9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-10.mat",
+      "size": 395392,
+      "sha": "2750c90502e7e31416fdb22e9489870587b971b6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-2.mat",
+      "size": 395392,
+      "sha": "dfd6a3f290c20acfed0210a5aa69688506ab5cb6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-3.mat",
+      "size": 395392,
+      "sha": "a61b562d6ec6b14d189787a104911e0364334940"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-4.mat",
+      "size": 395392,
+      "sha": "e077d889d5ef11b7dad89f1e4e77aceafcd26361"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-5.mat",
+      "size": 395392,
+      "sha": "dd9541de72df48bdd30cb50795032e25077adc27"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-6.mat",
+      "size": 395392,
+      "sha": "6f1278476da93d389748dc956c5f3970a73bc500"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-7.mat",
+      "size": 395392,
+      "sha": "4a6126c310d53e02842b0c04b2d965cfbb544502"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-8.mat",
+      "size": 395392,
+      "sha": "99a8012d7209e38c4580daa7509124464072d1a6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-4-4-9.mat",
+      "size": 395392,
+      "sha": "5d03177af461422209b36244b32616ee3fdc956f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-1.mat",
+      "size": 395392,
+      "sha": "3226399730fc784879880c511abf974a73e11594"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-10.mat",
+      "size": 395392,
+      "sha": "a620fe39a8fddd5246cf23d3b77ce558e2b884cd"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-2.mat",
+      "size": 395392,
+      "sha": "cae4caef72bccc0a3f5b6f3f5f439466bf6c9343"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-3.mat",
+      "size": 395392,
+      "sha": "a0a35593a0f3222f46e05f18d824a8f5d6f7ccb9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-4.mat",
+      "size": 395392,
+      "sha": "79266bee1e9ac336114195ef6d425ec33bf527f9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-5.mat",
+      "size": 395392,
+      "sha": "8fc60ee233aeb77841d18dfec0b83d3834790823"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-6.mat",
+      "size": 395392,
+      "sha": "86ed52290078dcae18dec3b37812e87d7dcf7964"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-7.mat",
+      "size": 395392,
+      "sha": "4e6fead926b874841a14ea7b7aef85bb0812a23d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-8.mat",
+      "size": 395392,
+      "sha": "57226703b9777978246ba8fc9b829d18e9f6eacb"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-5-4-9.mat",
+      "size": 395392,
+      "sha": "b406a1de3b6642455ad0581cbcafea3ddf294e83"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-1.mat",
+      "size": 395392,
+      "sha": "8b07b5c4e0b77d1d6dd76ab0f7a76b95a9082648"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-10.mat",
+      "size": 395392,
+      "sha": "9d661651867067abf3a7ba411ba766086e20b825"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-2.mat",
+      "size": 395392,
+      "sha": "70c6d07dbb61689197a674643d88d24ce5d47963"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-3.mat",
+      "size": 395392,
+      "sha": "d45a0c9a3f3aac9e634956e829a1b06f58b2adb8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-4.mat",
+      "size": 395392,
+      "sha": "dea7ce7327d44ef1aae1e0230b93277f0686bf33"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-5.mat",
+      "size": 395392,
+      "sha": "58d6a123911ebe12f27cad6f0b2bff8ff3be2a9f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-6.mat",
+      "size": 395392,
+      "sha": "2c9034621223540e77368a4d52b587e313e53525"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-7.mat",
+      "size": 395392,
+      "sha": "a8c6c3046865ced93b4f732eaa185b4e68298dca"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-8.mat",
+      "size": 395392,
+      "sha": "f7ac3faca0eb07b7ed69356a2a62c420d6507349"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-6-4-9.mat",
+      "size": 395392,
+      "sha": "cbc9f24dbdf783f075278f629baa333877c1de10"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-1.mat",
+      "size": 395392,
+      "sha": "362b5e23d220af1ed3d9d4ac9ff8d1dc7a04c69e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-10.mat",
+      "size": 395392,
+      "sha": "8162af8433d21af68f2071b453d373bbeaafd266"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-2.mat",
+      "size": 395392,
+      "sha": "1bb2d072007fa6d4ab65acd2235cdcdaad7819a8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-3.mat",
+      "size": 395392,
+      "sha": "ade9a7cbbc0a2cd828c7b7b1ae4e2bdedde08413"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-4.mat",
+      "size": 395392,
+      "sha": "d99a159abfb9263f93e31dde3cf5e7f828bd4e9e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-5.mat",
+      "size": 395392,
+      "sha": "c369ebe47d4df6a2658a04ac106cd7a2905f6cbf"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-6.mat",
+      "size": 395392,
+      "sha": "cb26111a853aab822bcc939a48f96e866384c7c9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-7.mat",
+      "size": 395392,
+      "sha": "d9d97f18e00deff6a535857b68e5e15c9dca92d7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-8.mat",
+      "size": 395392,
+      "sha": "a7cd3b86057654c2db9f4aad28e091878f0119e8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-7-4-9.mat",
+      "size": 395392,
+      "sha": "151f39aa18bbfa61b4e9919bac20b701832d0db8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-1.mat",
+      "size": 395392,
+      "sha": "61a4ec4e4b5969818f6f4b646b57b40acb540cad"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-10.mat",
+      "size": 395392,
+      "sha": "8ed33868e179e348a74c4511e3892338454c560f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-2.mat",
+      "size": 395392,
+      "sha": "c97b5c62cb703198538cfb016bea8d67227f9861"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-3.mat",
+      "size": 395392,
+      "sha": "e54f67260ad6731385bc882c03f7c3c71e656f09"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-4.mat",
+      "size": 395392,
+      "sha": "345c2a6fa23744bdd8be9fb815bc3401430cb74f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-5.mat",
+      "size": 395392,
+      "sha": "e6ae3105d8f0c7a7304aa717742a044482f4f162"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-6.mat",
+      "size": 395392,
+      "sha": "f8a6d8e3695777afd589ff45aef0325f0cbac94b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-7.mat",
+      "size": 395392,
+      "sha": "e6c748df85e802eac4b139723a54063496c76677"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-8.mat",
+      "size": 395392,
+      "sha": "357e2db1a0416a68ac6def6b341e793c9049e808"
+    },
+    {
+      "path": "Model Code/Data/train_amp/squat/3-8-4-9.mat",
+      "size": 395392,
+      "sha": "fd8c3a66ed065c8b64f7da4274f53ff13952c939"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-1.mat",
+      "size": 395392,
+      "sha": "af2a7a200a1aada469a224c409ddd57bbf6a4899"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-10.mat",
+      "size": 395392,
+      "sha": "df7d6cf7fce8f876693cd97baf97080a297c1a7d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-2.mat",
+      "size": 395392,
+      "sha": "bbc29e149d187504c0786a4b54b994a35f49275a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-3.mat",
+      "size": 395392,
+      "sha": "3b3b3c48511572383a86e5ead257d74ca1c82bff"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-4.mat",
+      "size": 395392,
+      "sha": "4c89f3783244a02c36a94e0699fb61860c193d5c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-5.mat",
+      "size": 395392,
+      "sha": "cac10c8ee46dec450ff3a474723dc42898b4d505"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-6.mat",
+      "size": 395392,
+      "sha": "cbe70db0968d5a50d3ee387aa25ea2507b8ebb96"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-7.mat",
+      "size": 395392,
+      "sha": "e0f180871da91f604d9b90ba9d86d492ef7be074"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-8.mat",
+      "size": 395392,
+      "sha": "b63a8db8397b0423e5f3b1a6d6767efb5cb178e7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-2-6-9.mat",
+      "size": 395392,
+      "sha": "8b30aea5aeda3bed27c8ceb6d293541ab81965f2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-1.mat",
+      "size": 395392,
+      "sha": "e91435d8ef4ffd71bac73c23927a15673c2c4ed5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-10.mat",
+      "size": 395392,
+      "sha": "1333853da6baa29fc266527b4b6c52aca348f6fd"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-2.mat",
+      "size": 395392,
+      "sha": "4f932ecc0875e11663ce03d507edfba46c5f3860"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-3.mat",
+      "size": 395392,
+      "sha": "9e26c327d9202222677cbde74a2aa19fbe46e821"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-4.mat",
+      "size": 395392,
+      "sha": "205dd3796c9ddc2613d25fca1f8866b4cc6dc021"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-5.mat",
+      "size": 395392,
+      "sha": "09be122253c6b3271951f15e31692e6a05d53714"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-6.mat",
+      "size": 395392,
+      "sha": "4d658be2a9d0c36f03e6e955cf1b0cc7cc685d1d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-7.mat",
+      "size": 395392,
+      "sha": "dedd7abe452fb309c0962f0202c4431be89db988"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-8.mat",
+      "size": 395392,
+      "sha": "c914cfd513a029789fd44e320530db12f7a71e81"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-3-6-9.mat",
+      "size": 395392,
+      "sha": "c4b112edd1341b721ca7e2e1e8a7871f8ceda23e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-1.mat",
+      "size": 395392,
+      "sha": "a77cd7fed5a64bcf7ba7a6ccb7c607c35b3224aa"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-10.mat",
+      "size": 395392,
+      "sha": "d1d688dab3083ab416c3e1ea702c0107696231ab"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-2.mat",
+      "size": 395392,
+      "sha": "bc1a053db3ff6aef1c545e9467a34b1647e15e59"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-3.mat",
+      "size": 395392,
+      "sha": "3c535a4440d831816a108c811fccdf77d4b69088"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-4.mat",
+      "size": 395392,
+      "sha": "6f9652c53ec743185c0b00247ddbbf60c62e7c12"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-5.mat",
+      "size": 395392,
+      "sha": "dbabe5724101aad9272d25b547dcc497965d08d5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-6.mat",
+      "size": 395392,
+      "sha": "84d0704c7157a678a38fe640174ee6752be23751"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-7.mat",
+      "size": 395392,
+      "sha": "70b6cebb9cf1f4725c89513455dcebb8aaa8de6d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-8.mat",
+      "size": 395392,
+      "sha": "5671eb785fee5252a934ab2eea44b502a5c213c2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-4-6-9.mat",
+      "size": 395392,
+      "sha": "4dc7fffb55e81ab0d1c4c34cce3c82aff45df823"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-1.mat",
+      "size": 395392,
+      "sha": "dcfa982c9bacbbd6182d2fb2d5697e6c50f4d734"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-10.mat",
+      "size": 395392,
+      "sha": "96dd280cb8564db5156dbf1801be2fb831d3210c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-2.mat",
+      "size": 395392,
+      "sha": "e32d9aaccf05113dc61f8e34cce30b6704173c7d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-3.mat",
+      "size": 395392,
+      "sha": "ead51d6e55c6cd66c3a8f13ca7f096c329362aa0"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-4.mat",
+      "size": 395392,
+      "sha": "370b46fc7ea2dc7ce51027676e17ee22e937816d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-5.mat",
+      "size": 395392,
+      "sha": "e3f200d0bb3ee58ea78d15f9e5ec1bdc2ed5053b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-6.mat",
+      "size": 395392,
+      "sha": "33112ce31c11192d687873e80056fa9bc265aa3f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-7.mat",
+      "size": 395392,
+      "sha": "8ae3ea87de6deea587f04c04ac9b7cc66f62abe1"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-8.mat",
+      "size": 395392,
+      "sha": "d45827a86029eaa81275ea19c389858398996e9e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-5-6-9.mat",
+      "size": 395392,
+      "sha": "9411ab5cb8e0a7340d1d73145fa3442d336be175"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-1.mat",
+      "size": 395392,
+      "sha": "9b33ca86b4cbe52af9de163c31a57d5cf8b12b4f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-10.mat",
+      "size": 395392,
+      "sha": "d4d56fc777cb0899f3cc5a0d067e1d461fb31190"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-2.mat",
+      "size": 395392,
+      "sha": "600e385ab03c1261bb15c404b54ff573385e1c36"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-3.mat",
+      "size": 395392,
+      "sha": "d6b23bdf40883c17df93d172044b441615129921"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-4.mat",
+      "size": 395392,
+      "sha": "15f392a981731f573a2bed077a388cf5c28a54f4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-5.mat",
+      "size": 395392,
+      "sha": "b6ba665be7d7006f28ff53973e4fbfa4341a013b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-6.mat",
+      "size": 395392,
+      "sha": "0437d7567cecab189a6f8dba0927089e0187159d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-7.mat",
+      "size": 395392,
+      "sha": "d1de7c814ac8203a0a808d8bda3675f0ec36459c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-8.mat",
+      "size": 395392,
+      "sha": "4be4f756f590bace685ec1527e6172f8b234f26d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-6-6-9.mat",
+      "size": 395392,
+      "sha": "2d96aca7cd1e3f0f14c9d280331a3995cf3923a9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-1.mat",
+      "size": 395392,
+      "sha": "2b3d268ff57f98e80e247eeb0323e62ec85db69a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-10.mat",
+      "size": 395392,
+      "sha": "b92bb9fae6fad6ce6acdf53da4b20def65b9c1db"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-2.mat",
+      "size": 395392,
+      "sha": "c2f2b2bd2b9ed95f75ee7d61e0a6dd1ed1f36e6e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-3.mat",
+      "size": 395392,
+      "sha": "fab5901a84b968cba0adf6cb3e8288f8310bdd89"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-4.mat",
+      "size": 395392,
+      "sha": "3c33bca12ba9e5791c84a99958e7949752235bfc"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-5.mat",
+      "size": 395392,
+      "sha": "c4669c87d96ef0eec6bc17c3627351522cf601b9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-6.mat",
+      "size": 395392,
+      "sha": "376aa2b64c210752d9905a2c1e75a5fa50040e93"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-7.mat",
+      "size": 395392,
+      "sha": "0cd6a1936ff35882be66958514fc497243117280"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-8.mat",
+      "size": 395392,
+      "sha": "459d573197a178d316aadf7553883dda7e7ad789"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-7-6-9.mat",
+      "size": 395392,
+      "sha": "d71c4dbdd6f5f0109c9bf3c3f2a4e637f404daca"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-1.mat",
+      "size": 395392,
+      "sha": "117261ff1acbc11ecf487e71e6f69131caecec38"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-10.mat",
+      "size": 395392,
+      "sha": "96c682fbda40a27da45bde9c6be7c7343ce4598f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-2.mat",
+      "size": 395392,
+      "sha": "1693a18f54ed8c90bdadad40d31c0088039d95b4"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-3.mat",
+      "size": 395392,
+      "sha": "66810d6e39fa4e415c68b1be7a10f907b4b0936f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-4.mat",
+      "size": 395392,
+      "sha": "6f9162594fdcb26e1c853bfb68a5308aa535e067"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-5.mat",
+      "size": 395392,
+      "sha": "b1e6f9dda5f61b0208d9a6d6f540bd1259c9fcfc"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-6.mat",
+      "size": 395392,
+      "sha": "20577c9486b21d6a58a8d8aedde0244c4d47c68c"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-7.mat",
+      "size": 395392,
+      "sha": "db6e2a0ae6bde3ff4d62803ccc7aa73047abda41"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-8.mat",
+      "size": 395392,
+      "sha": "2684237b312b8b51a4f1cab367101c835eeef3d2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/turn/3-8-6-9.mat",
+      "size": 395392,
+      "sha": "757f76a74146e07f585162d1e072608127906773"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-1.mat",
+      "size": 395392,
+      "sha": "acd42726ba21f51829a9065007af94fd6e85b37d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-10.mat",
+      "size": 395392,
+      "sha": "9d8e5cd9c45258165096e652a9b8390169af56e6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-2.mat",
+      "size": 395392,
+      "sha": "cb709e19d8b4bf6bf54c6fd6dea5f0c0d3f14bcc"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-3.mat",
+      "size": 395392,
+      "sha": "71810c462843697f9d70a2679d37eef9f7a9d0a9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-4.mat",
+      "size": 395392,
+      "sha": "dd525c2546670697a217f4c926dadd9e2f77d25a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-5.mat",
+      "size": 395392,
+      "sha": "00ffe55a54ebfd77e0cf4f66403dae1705f7c455"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-6.mat",
+      "size": 395392,
+      "sha": "5a73d9fcca5094c9ac6023766bcfa828e5d6a103"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-7.mat",
+      "size": 395392,
+      "sha": "4d51f25a1c6206f37c0cb1a8128c28b487ab55e9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-8.mat",
+      "size": 395392,
+      "sha": "577755e9a15d060b4dfce38d981538fb5a00f319"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-2-2-9.mat",
+      "size": 395392,
+      "sha": "d28604fe7e1ae855bfe018b0804c3abe9782a008"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-1.mat",
+      "size": 395392,
+      "sha": "59b736bd6f1432dfeb0c59e17c61ea8931baa645"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-10.mat",
+      "size": 395392,
+      "sha": "d6a62b80cc4abf245565880ef4b9b46742c784e6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-2.mat",
+      "size": 395392,
+      "sha": "c10fcbcee3bbe2c832a714d67619e4a0472eb746"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-3.mat",
+      "size": 395392,
+      "sha": "fddec0a40ae5fc6f5bbc1d4cb3a2b056965e0d76"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-4.mat",
+      "size": 395392,
+      "sha": "5330b32efffa2e261b5ae84900cd78a036c1cc92"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-5.mat",
+      "size": 395392,
+      "sha": "36387366a8d1f31cfab0dd62a2ba86777a03dba5"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-6.mat",
+      "size": 395392,
+      "sha": "99aea50cc2146663cbad9b45849745600f53a531"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-7.mat",
+      "size": 395392,
+      "sha": "77f0c67c84c21ffd7fd0fbbeaee0412763cebec9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-8.mat",
+      "size": 395392,
+      "sha": "9844cc4a5cc1f54ba50d7e0015b1f5be4bfc5e37"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-3-2-9.mat",
+      "size": 395392,
+      "sha": "95080bcca27eec31055ae8307ef83b46d19d57d8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-1.mat",
+      "size": 395392,
+      "sha": "926d53fb76dd21c5e9178c9b5e6cb0fba5934251"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-10.mat",
+      "size": 395392,
+      "sha": "7c8d01b451025f9cb43dad758e1bab8c99b13b6b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-2.mat",
+      "size": 395392,
+      "sha": "755b4b0df69d12bdad7db939466d3699ab6a2930"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-3.mat",
+      "size": 395392,
+      "sha": "52031b969b3724a8896c9b946bbfab023775ce5e"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-4.mat",
+      "size": 395392,
+      "sha": "84135c2b8e6a0eccbc8aa648b2eb7c9b266e0707"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-5.mat",
+      "size": 395392,
+      "sha": "85bd025041e72c5b76ed570fe10e6d815e5e9887"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-6.mat",
+      "size": 395392,
+      "sha": "5ac8ce38ecebb61bef8a92e8bafb329e9505b73f"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-7.mat",
+      "size": 395392,
+      "sha": "e87f0319296220980d6ed333bd2d4b33e5850b21"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-8.mat",
+      "size": 395392,
+      "sha": "ec147ba82514ef8765dadb8c9424f8d3eaea0925"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-4-2-9.mat",
+      "size": 395392,
+      "sha": "857dabca0366f72e255e73c9ae95733b5d1a1ad6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-1.mat",
+      "size": 395392,
+      "sha": "7eec65a49482f282e5809454d0b44702cc1029ee"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-10.mat",
+      "size": 395392,
+      "sha": "1499471344f33d01c0f255cf8ee575690ec5dbb2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-2.mat",
+      "size": 395392,
+      "sha": "4b9019234284d866bf0c1ae54e1325c5aaee6a1d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-3.mat",
+      "size": 395392,
+      "sha": "87f4d270e91eb7a54d532fe1585dc16e37a890f2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-4.mat",
+      "size": 395392,
+      "sha": "50f3c72ee0898b3281a3eaaee72b910b5ccd8406"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-5.mat",
+      "size": 395392,
+      "sha": "0d91714723c0a37b15798c70971b9a10d21aabf3"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-6.mat",
+      "size": 395392,
+      "sha": "56f26142d3c04a109a2023d3dbfa933ca4f54278"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-7.mat",
+      "size": 395392,
+      "sha": "d81dce9988db8bc8601fa0735d0de11f2790a6c8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-8.mat",
+      "size": 395392,
+      "sha": "048a8d250024837446b39258dcbe3f07e4c08889"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-5-2-9.mat",
+      "size": 395392,
+      "sha": "e064fdbc1ebc59b7eadc434f229a5ad9d7edb94a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-1.mat",
+      "size": 395392,
+      "sha": "24e39aed98a106973668497bb756812a384e4e20"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-10.mat",
+      "size": 395392,
+      "sha": "cd88a5f754e05f6db561cae2c1d29d3b20b520f2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-2.mat",
+      "size": 395392,
+      "sha": "d7f8e17af448c7b37f15744d61bfd896cf465175"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-3.mat",
+      "size": 395392,
+      "sha": "c95bb89c90179cb87bcbd15f9aa0c4afc6229d82"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-4.mat",
+      "size": 395392,
+      "sha": "0b586115d6b89268ded2fa4038d8389a0afef6e1"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-5.mat",
+      "size": 395392,
+      "sha": "293a69e0a1696b32c7c142b70d9189aafebb8218"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-6.mat",
+      "size": 395392,
+      "sha": "5c63f1b5f8e206520802f30f10d0bc9d33de10e9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-7.mat",
+      "size": 395392,
+      "sha": "2f9dd2420abedc774380a4bbd6f52108fb6093f9"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-8.mat",
+      "size": 395392,
+      "sha": "3c0d600bd460d3a784b16ae5f1a13daf57930a64"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-6-2-9.mat",
+      "size": 395392,
+      "sha": "40697239dabbe9cc7dbcda967ae95d69ab62a4db"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-1.mat",
+      "size": 395392,
+      "sha": "450c5d755519ac80170d46554081230c484f2797"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-10.mat",
+      "size": 395392,
+      "sha": "6f15d8a7731879e6fcadffb75d2f2a13c7d07550"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-2.mat",
+      "size": 395392,
+      "sha": "43ea228921ad9bf1c7f80d7f5fc4bd9c7b8c5b8a"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-3.mat",
+      "size": 395392,
+      "sha": "126dff1b9acef16c7f836b55a2b36dfdc644499d"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-4.mat",
+      "size": 395392,
+      "sha": "78cd8e62a97e05ba749eb03505c121dcbaa094c8"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-5.mat",
+      "size": 395392,
+      "sha": "f2e7917779744f7ec24caa478283f90a382e9baa"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-6.mat",
+      "size": 395392,
+      "sha": "cee8b3101b3ac7670049fa3c0186f454384e43f6"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-7.mat",
+      "size": 395392,
+      "sha": "93eaeec7b54fa8f1ad8058f9caeeb3ff3767165b"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-8.mat",
+      "size": 395392,
+      "sha": "a69073e829ab1fb8bef0c7b05e4e91f935f912df"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-7-2-9.mat",
+      "size": 395392,
+      "sha": "39e00e440c0feebc2b5ac53f119e912c5c67ee53"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-1.mat",
+      "size": 395392,
+      "sha": "0513ff04cce1d9e9e76860e4880df51072abdd69"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-10.mat",
+      "size": 395392,
+      "sha": "f2fdce247c57e2bf32620b3d63ee4d228add6768"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-2.mat",
+      "size": 395392,
+      "sha": "0585fd6237a2b2f05a21061d805e9c53bef1cc76"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-3.mat",
+      "size": 395392,
+      "sha": "c25d716dc9b4a7b84d3ad3ef449e26800735cd83"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-4.mat",
+      "size": 395392,
+      "sha": "c6dadfacf28faea1255c944dbdd98b8b871ef4a7"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-5.mat",
+      "size": 395392,
+      "sha": "ad4dcba0b8e34134be1a0d4e65f9b65eaeea7714"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-6.mat",
+      "size": 395392,
+      "sha": "7790e3ce6805ca1168a5d323b9c46777821837d2"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-7.mat",
+      "size": 395392,
+      "sha": "55e87b0af2835680faae2a55e8f226785462b222"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-8.mat",
+      "size": 395392,
+      "sha": "43827859c8ee2368260f8f22a114eaae4f499974"
+    },
+    {
+      "path": "Model Code/Data/train_amp/walk/3-8-2-9.mat",
+      "size": 395392,
+      "sha": "38f27468edd54e2d40af02e5aa443261cae194b2"
+    }
+  ]
+}

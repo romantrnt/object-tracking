@@ -1,0 +1,11 @@
+Executing 00-Index
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+00-Index [1] 11910
+Executing 36-Confirmed
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+36-Confirmed [1, 2, 3, 4, 5] 58704
+Executing 37-Winding
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+37-Winding [1, 2, 3, 4] 11172
+36-Confirmed visible cells 10 outputs 5 []
+37-Winding visible cells 9 outputs 6 []

@@ -1,0 +1,6 @@
+3 files reformatted
+Twelve directed changes. Mean FPR and recall [[0.28958213 0.01755065]
+ [0.92660783 0.92434948]]
+Elapsed-time control correct 826 of 826
+Planar human triangulation. MAE, RMS, median and P95 in m [0.32213 0.49886 0.22715 0.77479]
+Empty one-second positions 2605 two-slot trigger [[2605, 2596, 0, 0], [82, 81, 0, 0], [560, 559, 424, 43], [1290, 1285, 3, 3]]

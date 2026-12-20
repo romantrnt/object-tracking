@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+umask 077
+folder=library/datasets/Passive/schemas
+target=.runtime/ot-record
+mkdir -p "$folder" "$target"
+for location in LICENSE tensorflow/core/example/example.proto tensorflow/core/example/feature.proto tensorflow/core/framework/tensor.proto tensorflow/core/framework/tensor_shape.proto tensorflow/core/framework/types.proto tensorflow/core/framework/resource_handle.proto; do
+    mkdir -p "$folder/$(dirname "$location")"
+    if ! test -f "$folder/$location"; then curl --proto '=https' --proto-redir '=https' -fsSL --max-filesize 130000 --max-time 40 "https://raw.githubusercontent.com/tensorflow/tensorflow/v2.20.0/$location" -o "$folder/$location"; fi
+done
+protoc -I "$folder" --python_out="$target" "$folder"/tensorflow/core/{example,framework}/*.proto
+uv pip install --no-cache --only-binary :all: --python ../../.research/bin/python --target "$target" 'protobuf==7.36.2' 'google-crc32c==1.9.1'
+PYTHONPATH="$target" ../../.research/bin/python -c 'import google_crc32c,google.protobuf,tensorflow.core.example.example_pb2,tensorflow.core.framework.tensor_pb2;print(google.protobuf.__version__)'
+du -sh "$target" "$folder"

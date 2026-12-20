@@ -1,0 +1,171 @@
+{
+  "checks": [
+    {
+      "case": "no_link",
+      "metric": "direction_deg",
+      "delta": 7.105427357601002e-15
+    },
+    {
+      "case": "no_link",
+      "metric": "wall_mm",
+      "delta": 2.511768570911954e-12
+    },
+    {
+      "case": "no_link",
+      "metric": "tip_mm",
+      "delta": 2.48334686148155e-12
+    },
+    {
+      "case": "no_link",
+      "metric": "bias_dps",
+      "delta": 4.107825191113079e-15
+    },
+    {
+      "case": "no_link",
+      "metric": "angle_deg",
+      "delta": 9.18709552877317e-15
+    },
+    {
+      "case": "known_pose",
+      "metric": "direction_deg",
+      "delta": 1.0658141036401503e-14
+    },
+    {
+      "case": "known_pose",
+      "metric": "wall_mm",
+      "delta": 2.644995333866973e-12
+    },
+    {
+      "case": "known_pose",
+      "metric": "tip_mm",
+      "delta": 1.7550405573274475e-12
+    },
+    {
+      "case": "known_pose",
+      "metric": "bias_dps",
+      "delta": 1.8318679906315083e-15
+    },
+    {
+      "case": "known_pose",
+      "metric": "angle_deg",
+      "delta": 7.147060721024445e-15
+    }
+  ],
+  "prior_slot_ms": 1490,
+  "gyro_seed": 192747,
+  "bootstrap_seed": 192748,
+  "models": [
+    {
+      "label": "no_link",
+      "choice": "off",
+      "angle": 0.1,
+      "bias": 0.05,
+      "slip": 0.0
+    },
+    {
+      "label": "known_pose",
+      "choice": "reacquired",
+      "angle": 0.1,
+      "bias": 0.05,
+      "slip": 0.0
+    },
+    {
+      "label": "coast",
+      "choice": "local",
+      "angle": 0.1,
+      "bias": 0.05,
+      "slip": 0.0
+    },
+    {
+      "label": "loose",
+      "choice": "local",
+      "angle": 0.5,
+      "bias": 0.25,
+      "slip": 0.0
+    },
+    {
+      "label": "poor",
+      "choice": "local",
+      "angle": 1.0,
+      "bias": 0.5,
+      "slip": 0.0
+    },
+    {
+      "label": "optimistic",
+      "choice": "over",
+      "angle": 0.5,
+      "bias": 0.25,
+      "slip": 0.0
+    },
+    {
+      "label": "remount",
+      "choice": "local",
+      "angle": 0.1,
+      "bias": 0.05,
+      "slip": 0.5
+    },
+    {
+      "label": "coast_no_rf",
+      "choice": "local_norf",
+      "angle": 0.1,
+      "bias": 0.05,
+      "slip": 0.0
+    },
+    {
+      "label": "alone_no_rf",
+      "choice": "off_norf",
+      "angle": 0.1,
+      "bias": 0.05,
+      "slip": 0.0
+    }
+  ],
+  "relative_kinematics": [
+    {
+      "motion": "still",
+      "rank": 3,
+      "sigma": [
+        10.000000000000002,
+        10.000000000000002,
+        10.000000000000002,
+        2.0150754794903848e-16,
+        2.0150754794903848e-16,
+        0.0
+      ]
+    },
+    {
+      "motion": "single",
+      "rank": 5,
+      "sigma": [
+        10.0,
+        9.819121763439636,
+        9.819121763439636,
+        1.8933694290196246,
+        1.8933694290196244,
+        8.176424606255756e-16
+      ]
+    },
+    {
+      "motion": "trajectory",
+      "rank": 6,
+      "sigma": [
+        9.9272188695136,
+        9.877857300231192,
+        9.81129456375243,
+        1.9335198430018787,
+        1.5581832871229664,
+        1.2042946137773445
+      ]
+    }
+  ],
+  "metrics": [
+    "direction_deg",
+    "wall_mm",
+    "tip_mm",
+    "bias_dps",
+    "angle_deg",
+    "block_angle_deg"
+  ],
+  "definition": "21-state causal replay at 100 Hz. The last pre-gap hand update is available at the first deadline. Independent block rotation and bias priors at 1490 ms. Relative 25 Hz orientation with 20 ms receipt lag, 0.5 deg per axis. No local position update. Overconfident assumes 0.01 deg and 0.005 deg/s instead of 0.5 and 0.25. 15-state marginal NEES at 3490 ms.",
+  "scope": "Even without radio a hand and a block both have inherited room priors here. Without those priors a pure relative link has no room gauge. The six-column rank concerns ideal relative-rate residuals and constant biases only.",
+  "archive": "Per scenario arrays contain 200 x 64 x 6 in the named order. First state stores 9+9 entries of the hand and block rotations then angular biases. Stability columns are time tick, min eigenvalue, max eigenvalue and max skew."
+}

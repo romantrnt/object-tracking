@@ -1,0 +1,15 @@
+{
+  "provenance": "Synthetic rehearsal. No optical, IMU or radio equipment was sampled.",
+  "source": "chain draw 0, times fixed by fixture",
+  "sample_start_ns": 10000000,
+  "step_ns": 10000000,
+  "count": 420,
+  "output_latency_ms": 2,
+  "light_latency_ms": 30,
+  "surface": "Prediction scored at light time against true hit at t+30 ms. Position and quaternion scored at sample time.",
+  "allowance_mm": 2.0,
+  "note": "2 mm is strictly an example allowance for exercising the scorer. Supply an independently justified bound in a real test.",
+  "held": "Explicit display suppression over [1570,3510) ms. Terminal suppression from 4100 ms.",
+  "matrix_seed": 33082,
+  "matrix": "PLANNED only. Random within each stage of each repeat. Keep holdout data sealed until settings are frozen."
+}

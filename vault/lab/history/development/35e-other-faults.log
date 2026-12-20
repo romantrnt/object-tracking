@@ -1,0 +1,115 @@
+south hard 62.11
+south soft 58.73
+south side 42.67
+south burst 53.13
+south oracle 36.78
+diagonal hard 39.23
+diagonal soft 35.42
+diagonal side 41.77
+diagonal burst 38.1
+diagonal oracle 36.22
+moving hard 49.27
+moving soft 46.49
+moving side 39.4
+moving burst 47.93
+moving oracle 36.41
+pair hard 43.45
+pair soft 41.14
+pair side 41.98
+pair burst 46.09
+pair oracle 35.15
+all hard 61.48
+all soft 47.29
+all side 74.04
+all burst 39.89
+all oracle 39.78
+Traceback (most recent call last):
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/scope.py", line 231, in resolve
+    return self.scope[key]
+           ~~~~~~~~~~^^^^^
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/collections/__init__.py", line 1022, in __getitem__
+    return self.__missing__(key)            # support subclasses that define __missing__
+           ~~~~~~~~~~~~~~~~^^^^^
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/collections/__init__.py", line 1014, in __missing__
+    raise KeyError(key)
+KeyError: 'case'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/scope.py", line 246, in resolve
+    return self.temps[key]
+           ~~~~~~~~~~^^^^^
+KeyError: 'case'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "vault/lab/src/cluster_holdout.py", line 58, in <module>
+    if __name__=='__main__':run()
+                            ~~~^^
+  File "vault/lab/src/cluster_holdout.py", line 52, in run
+    peak=sample(name);base=sample(ref)
+  File "vault/lab/src/cluster_holdout.py", line 50, in sample
+    def sample(name):return c.query('case==@case and method==@name').sort_values('draw').peak_mm.to_numpy()
+                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/frame.py", line 5227, in query
+    res = self.eval(
+        expr,
+    ...<6 lines>...
+        resolvers=query_resolvers,
+    )
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/frame.py", line 5437, in eval
+    return _eval(expr, inplace=inplace, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/eval.py", line 416, in eval
+    parsed_expr = Expr(expr, engine=engine, parser=parser, env=env)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 848, in __init__
+    self.terms = self.parse()
+                 ~~~~~~~~~~^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 867, in parse
+    return self._visitor.visit(self.expr)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 426, in visit_Module
+    return self.visit(expr, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 429, in visit_Expr
+    return self.visit(node.value, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 785, in visit_BoolOp
+    return reduce(visitor, operands)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 778, in visitor
+    lhs = self._try_visit_binop(x)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 774, in _try_visit_binop
+    return self.visit(bop)
+           ~~~~~~~~~~^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 758, in visit_Compare
+    return self.visit(binop)
+           ~~~~~~~~~~^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 541, in visit_BinOp
+    op, op_class, left, right = self._maybe_transform_eq_ne(node)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 462, in _maybe_transform_eq_ne
+    right = self.visit(node.right, side="right")
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 551, in visit_Name
+    return self.term_type(node.id, self.env, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/ops.py", line 95, in __init__
+    self._value = self._resolve_name()
+                  ~~~~~~~~~~~~~~~~~~^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/ops.py", line 121, in _resolve_name
+    res = self.env.resolve(local_name, is_local=is_local)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/scope.py", line 248, in resolve
+    raise UndefinedVariableError(key, is_local) from err
+pandas.errors.UndefinedVariableError: local variable 'case' is not defined

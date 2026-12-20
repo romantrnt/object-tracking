@@ -1,0 +1,5 @@
+tree leave one site out of aggregation 0.0377 0.0776
+tree leave one person out of aggregation 0.0297 0.0788
+scrambled leave one site out of aggregation 0.3163 0.3464
+scrambled leave one person out of aggregation 0.3193 0.3369
+OK 20124 decisions, 9 policies, 180 train/test counts, 2236 matched baseline, checksum ff9a7db7fbe66a40d22a9c3a8fbe1e2ca7d2780c5305a6bda14eee4f70ae0691

@@ -1,0 +1,11 @@
+{'assumptions': 'Rotating about one tag on a constant-speed horizontal carriage. Two opposite constant gyro biases. No raw optical updates.', 'rate_deg_s': 0.5, 'duration_s': 2, 'tag_m': array([ 0.  , -0.08,  0.  ]), 'tip_m': array([0.  , 0.18, 0.  ]), 'interval_s': 0.001, 'world_g': array([ 0.     ,  0.     , -9.80665]), 'anchors': array([[0.6 , 0.6 , 2.75],
+       [9.4 , 0.6 , 2.75],
+       [9.4 , 9.4 , 2.75],
+       [0.6 , 9.4 , 2.75],
+       [0.6 , 0.6 , 0.65],
+       [9.4 , 0.6 , 0.65],
+       [9.4 , 9.4 , 0.65],
+       [0.6 , 9.4 , 0.65],
+       [5.  , 5.  , 2.9 ]]), 'biases_rad_s': array([[ 0.        ,  0.        ,  0.00872665],
+       [-0.        , -0.        , -0.00872665]]), 'initial_v_mps': array([[0.50069813, 0.        , 0.        ],
+       [0.49930187, 0.        , 0.        ]]), 'measured_specific_force': array([ 0.0000000e+00, -6.0923484e-06,  9.8066500e+00]), 'same_data_max_abs_si': {'specific_force': 2.6469779601696886e-23, 'reported_gyro': 0.0, 'ranges_m': 0.0}, 'mechanics_max_abs_si': {'specific_force': np.float64(3.552713678800501e-15), 'true_gyro': np.float64(1.734723475976807e-18), 'tag_m': np.float64(5.5067062021407764e-14), 'center_m': np.float64(5.5067062021407764e-14), 'tip_m': np.float64(5.595524044110789e-14), 'ray': np.float64(3.3306690738754696e-16), 'wall_xz_m': np.float64(5.684341886080802e-14), 'ranges_m': np.float64(4.085620730620576e-14), 'reported_gyro': np.float64(1.734723475976807e-18)}, 'endpoint': {'t_s': 2.0, 'tag_x_m': 5.5, 'center_m_left': 5.498603807485018, 'center_m_right': 5.501396192514982, 'center_m_half_mm': 1.3961925149823529, 'tip_m_left': 5.495462374326307, 'tip_m_right': 5.504537625673693, 'tip_m_half_mm': 4.537625673693313, 'wall_xz_m_left': 5.412724675358913, 'wall_xz_m_right': 5.587275324641087, 'wall_xz_m_half_mm': 87.27532464108734}}

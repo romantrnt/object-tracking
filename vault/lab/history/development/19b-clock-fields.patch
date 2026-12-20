@@ -1,0 +1,11 @@
+--- a/src/calibration.py
++++ b/src/calibration.py
+@@ -31,7 +31,7 @@
+         assert np.isfinite(e).all()
+         rows.append([name,np.mean(e),np.percentile(abs(e),95),np.max(abs(e)),np.percentile(abs(e),95)*1.2,np.percentile(abs(e),95)*4.5])
+     frame=pd.DataFrame(dict(truth_s=t,device_s=td,changed_device_s=change,arrival_s=delayed,train=train,
+-        pulse_s=np.where(sync,real_pulse,np.nan),**{k+'_s':v for k,v in pred.items()}))
++        reference_pulse_s=np.where(sync,real_pulse,np.nan),**{k+'_s':v for k,v in pred.items()}))
+     frame.to_csv(out/'clock.csv',index=False,float_format='%.10f')
+     report=pd.DataFrame(rows,columns='model mean_ms abs_p95_ms abs_peak_ms at_1p2_mps_mm at_4p5_mps_mm'.split())
+     report.to_csv(out/'clock-summary.csv',index=False)

@@ -1,0 +1,23 @@
+                         first_ms  confirmed  ...  bad  withheld
+case     mode   rule                          ...               
+fast     biased fresh80      50.0         32  ...    1         0
+                hold90      140.0         32  ...    1         0
+late     biased fresh80      50.0         32  ...    0         0
+                hold90      140.0         32  ...    0         0
+original biased fresh80      10.0         32  ...    0         0
+                hold90      100.0         32  ...    0         0
+short    biased fresh80      10.0         32  ...    0         0
+                hold90      100.0         32  ...    0         0
+slow     biased fresh80      30.0         32  ...   43         0
+                hold90      120.0         32  ...   43         0
+
+[10 rows x 8 columns]
+Failures following confirmation                         first_ms  confirmed  ...  bad  withheld
+case mode   rule                             ...               
+slow biased confidence      30.0         32  ...   43         0
+            fresh80         30.0         32  ...   43         0
+            hold90         120.0         32  ...   43         0
+            hold70         100.0         32  ...   43         0
+            hold20          50.0         32  ...   43         0
+
+[5 rows x 8 columns]

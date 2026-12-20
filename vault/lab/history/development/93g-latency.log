@@ -1,0 +1,10 @@
+OT-17 maximum speed m/s 1.6544053767238869 peak deg/s 50.724996379092495
+OT-42 maximum speed m/s 1.6557523367554465 peak deg/s 49.95965170696065
+Minimum centre separation 0.5000000000859088 surface lower bound 0.10400000008590887
+Overlapping projections, 10 ms indices [ 19  20  21 259 260 261 499 500 501 739 740 741]
+reserved [('OT-17', 200, 200, 400), ('OT-42', 200, 200, 400)]
+elastic [('OT-17', 200, 200, 400), ('OT-42', 200, 200, 400)]
+priority [('OT-17', 400, 200, 800), ('OT-42', 0, 200, 0)]
+enough [('OT-17', 400, 200, 800), ('OT-42', 400, 200, 800)]
+DX-001 unchanged 1600 5fcdc8f0b26c816a6082dcb189c3bb2fdb2f0b5871df66697c95c3998ded8c08
+Delayed camera epoch checked.

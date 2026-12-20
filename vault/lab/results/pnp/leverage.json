@@ -1,0 +1,12 @@
+{
+  "cameras": "0-indexed",
+  "iteration_limit": 45,
+  "step_tolerance": 1e-07,
+  "initial": "Room centre, identity, no tracking prior",
+  "noise_px": 0.18,
+  "seed": 706352,
+  "input": "camera/centroids.npz",
+  "control": "Paired visible LEDs with fitted Brown-Conrady model, eight image points. Repeats draw independent noise at the same instant. Grip2 has only five.",
+  "confound": "Visible label sets can differ. Use paired-summary for the common-four test.",
+  "gate": "Local three times the largest directional tip standard deviation under independent pixels and fixed camera parameters. Diagnostic only."
+}

@@ -1,0 +1,53 @@
+.                                                                        [100%]
+1 passed in 1.23s
+original biased 7 7
+original gate 7 7
+original ranges 7 7
+original inertial 7 7
+short biased 8 8
+short gate 8 8
+short ranges 8 8
+short inertial 8 8
+late biased 8 8
+late gate 8 8
+late ranges 8 8
+late inertial 8 8
+fast biased 8 8
+fast gate 8 8
+fast ranges 8 8
+fast inertial 8 8
+slow biased 7 7
+slow gate 7 7
+slow ranges 7 7
+slow inertial 7 7
+    case  method  sent  valid_bad  valid_good  lag_max_ms  bad_during  bad_after
+original fresh80  7072         88        6984          10           0         88
+original   exact  6848         88        6760          10           0         88
+original   equal  6848          1        6847          80           0          1
+original  hold20  7008         28        6980          30           0         28
+original  hold70  6848          1        6847          80           0          1
+original  hold90  6784          0        6784         100           0          0
+   short fresh80 11104          2       11102          10           0          2
+   short   exact 10848          2       10846          10           0          2
+   short   equal 10848          0       10848          90           0          0
+   short  hold20 11040          0       11040          30           0          0
+   short  hold70 10880          0       10880          80           0          0
+   short  hold90 10816          0       10816         100           0          0
+    late fresh80  6976         94        6882          50           0         94
+    late   exact  6720         94        6626          50           0         94
+    late   equal  6720          0        6720         130           0          0
+    late  hold20  6912         42        6870          70           0         42
+    late  hold70  6752          0        6752         120           0          0
+    late  hold90  6688          0        6688         140           0          0
+    fast fresh80  5344        349        4995          50           0        349
+    fast   exact  5088        349        4739          50           0        349
+    fast   equal  5088         96        4992         130           0         96
+    fast  hold20  5280        285        4995          70           0        285
+    fast  hold70  5120        125        4995         120           0        125
+    fast  hold90  5056         76        4980         140           0         76
+    slow fresh80  3808        227        3581          30           0        227
+    slow   exact  3584        227        3357          30           0        227
+    slow   equal  3584         50        3534         100           0         50
+    slow  hold20  3744        163        3581          50           0        163
+    slow  hold70  3584         50        3534         100           0         50
+    slow  hold90  3520         43        3477         120           0         43

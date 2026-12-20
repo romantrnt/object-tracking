@@ -1,0 +1,12 @@
+18,000 positions, worst across 10 columns [2.61986166e-09 2.04153672e-09 2.35971953e-09 2.32020803e-09
+ 3.29710481e-09 3.26423688e-09 3.82896381e-09 2.85769985e-09
+ 1.69077224e-10 1.34827260e-10]
+1 0.5 0.5 [0.50853051 0.50853051] 0.001222 3
+Traceback (most recent call last):
+  File "vault/lab/development/markers/focus.py", line 55, in <module>
+    if __name__=='__main__':test()
+                            ~~~~^^
+  File "vault/lab/development/markers/focus.py", line 54, in test
+    assert diff<.01 and max(abs(fitted-[x,y]))<.006
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

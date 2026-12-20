@@ -1,0 +1,345 @@
+{
+  "notice": "Required external inputs. See DATA.md.",
+  "files": {
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v7.rar": {
+      "bytes": 25881,
+      "sha256": "81b06983194fce9834e74908923a63f9b9f7b6d13225a336e2118e9ecb9244b5"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA4_02112021_v1.rar": {
+      "bytes": 14634,
+      "sha256": "0bc0f6d7becd0e8ea89ce959cf8f04ab028dd6b946c630d443013e1ab2397bd5"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA3_02112021_v7.rar": {
+      "bytes": 18608,
+      "sha256": "7bab90f867bfe10e3a65b4e52bdabfb6de75239793c5f188933d8751d1f9a00b"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA3_02112021_v6.rar": {
+      "bytes": 18077,
+      "sha256": "834f121ae8c785b2d0cc0c250a35c36e7477fc9aa84916b44510f96724d3efab"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA3_02112021_v4.rar": {
+      "bytes": 18744,
+      "sha256": "e73260dbf5ab85f1de465c1d59902007bdc0a725e8a24240812eab11f8a3a694"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA3_02112021_v2.rar": {
+      "bytes": 17107,
+      "sha256": "7262ed571ed30c1cd0166be816f53a8c532e4eed57d4d0afa87d668187fcf02e"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA4_02112021_v2.rar": {
+      "bytes": 24862,
+      "sha256": "96ab5fd43df77bdaee09c5ebc19f202b7e21735cb5654857f1f03905552dc7d4"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA3_02112021_v1.rar": {
+      "bytes": 16590,
+      "sha256": "b0243d8c152e569dc38c76b9712a2839eab3d30bf98f7dd7a024a58c4e38aed7"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA2_25062021_v6.rar": {
+      "bytes": 21013,
+      "sha256": "875754c0a5298640cb09975c75ab5dc21c67618d25ccf33fcd9d0848cae45e0b"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA2_25062021_v4.rar": {
+      "bytes": 32616,
+      "sha256": "f186a3451e876c8731b5e69dd354b3cb77c79971288e7d4d10d5a0bab90fcf47"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA2_25062021_v3.rar": {
+      "bytes": 30716,
+      "sha256": "7d936f40ad8404cfa850b464f28cc36a0c8101e4230a5cd5aec7099dcd353e16"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA2_25062021_v2.rar": {
+      "bytes": 27974,
+      "sha256": "ffd4fa2c53cb0a99cd03efc3f1745003ee125b991debc45f3c29edb5ec7b3faf"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA2_25062021_v12.rar": {
+      "bytes": 33985,
+      "sha256": "8ce82531f65315263233720f9fff29941e587bbaf729ab2c019af02cdfaa16f8"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA2_25062021_v10.rar": {
+      "bytes": 19535,
+      "sha256": "bd56449b2bd031b8af299d3649a990656c7ee8ed3ce944564009a61e42008ec5"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA2_25062021_v11.rar": {
+      "bytes": 32489,
+      "sha256": "c4b81876619f50aeb00ba03c1de5a144aa076036e7daf3ef81da253a4f9e54f7"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v9.rar": {
+      "bytes": 23266,
+      "sha256": "cbc3ca57ffbf4b633f08b9a4f52a32fd6f9823261185207f26f768954a187255"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v8.rar": {
+      "bytes": 29212,
+      "sha256": "6224aec154fc3d7e5d3c303d7b7ec95512071bc8080ca6e36b4c190808cb9b2d"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v6.rar": {
+      "bytes": 24523,
+      "sha256": "e0fb887092b4240671815e8199aeef485101dfe8f12d91a409d3e6a17cad700e"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v5.rar": {
+      "bytes": 24247,
+      "sha256": "9bc4e630a5c3de31abcbe484ba22f1d5f44bac492456314e26cbaad6c622a2d1"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_02112021_v2.rar": {
+      "bytes": 21346,
+      "sha256": "c165d0d842080a7955d25dec7eb5800071a881a8faf203e2051ff5c5afeb71ee"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_08062021_v1.rar": {
+      "bytes": 29743,
+      "sha256": "30ba25b2ee2c43120eed2e5ab2e1dca27f047c2df760c160df812988def9dd18"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v4.rar": {
+      "bytes": 24505,
+      "sha256": "7921487f7d4efd290e5f40d8180c86e64390f043da0db75cdce994a5f468e2a1"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA4_02112021_v3.rar": {
+      "bytes": 26638,
+      "sha256": "5464010ce8ac36ac1750646453347c7bd56187e72aa853b5320ea234ddc8c0e3"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA4_02112021_v4.rar": {
+      "bytes": 28324,
+      "sha256": "4d519ed56c1c883700add1d4d573740943e5e868abb5dae41fae4a040f4caaa9"
+    },
+    "library/original/Moragrega-README.pdf": {
+      "bytes": 424138,
+      "sha256": "b48eb6fb80dcda5710677d53cea0b099ddbd88a1451268d9c174781eefbc8ed4"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v3.rar": {
+      "bytes": 26243,
+      "sha256": "63c5ba42b641a1df9963a5b1627264ce8f9d7d6117dee660e218c35e9ef40eae"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v2.rar": {
+      "bytes": 24698,
+      "sha256": "bd2c69045e20078aeadb5e78b538082fd84dbec4da993596bae78dbfdf07a3d8"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioD_10062021_v9.rar": {
+      "bytes": 26004,
+      "sha256": "8e7d279a2a324308f93a5e1da82e62b0b3c33661e39033943e21670fe18c66b4"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioD_10062021_v8.rar": {
+      "bytes": 26034,
+      "sha256": "68651df0d8374d914f88f3cb3364b840aa90e2e13766131d37499eb2e07c4d17"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v1.rar": {
+      "bytes": 24541,
+      "sha256": "fef602d29d7d14da6fec152b9fdce53da40df629f74730e6f066aa2676896375"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioA1_22062021_v10.rar": {
+      "bytes": 26595,
+      "sha256": "ef3badd7ce5230e9dd06bf8330a2236adeb8c7f7c64e9201c9da0bc330335eae"
+    },
+    "library/datasets/UWB-5996710/Anchor and tag nodes coordinates.xlsx": {
+      "bytes": 9639,
+      "sha256": "819e7653814e83ddd065d2ea0c195645908ad459e3c3ed1174df979f68688696"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioD_10062021_v7.rar": {
+      "bytes": 28183,
+      "sha256": "1c31c0210678c9eba5a0943a0588d9b7408a615e2dbc32445fd636e894f3bee0"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioD_10062021_v6.rar": {
+      "bytes": 29371,
+      "sha256": "e1dd7d0c2511b4e0a38afa4f5adb2226e4233e8acfec9ff3049e0371743be587"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioD_10062021_v5.rar": {
+      "bytes": 27804,
+      "sha256": "e4545b24c7ee63713f516206aa1a4946144509edd798cffecfce36a212c8ef67"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_02112021_v1.rar": {
+      "bytes": 24835,
+      "sha256": "e457d26158ea28c1ec5806d70fd23a5957c4a7e0dbd56edb8dcbb270cb25b90a"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_08062021_v2.rar": {
+      "bytes": 30128,
+      "sha256": "dceace86cebb186213d749403415974afe02b4c7ea1f40ad29d24bc7efc72760"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_08062021_v3.rar": {
+      "bytes": 42283,
+      "sha256": "72973eb26fef8ae0cabe15847c3e34dbb5662e50ca9a48bdf0a6f2d45d240ded"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioD_10062021_v3.rar": {
+      "bytes": 27287,
+      "sha256": "67f47906046223a72ec7d0794ff8bd09115541bdef8ff724d7d49f8e3e86d277"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioD_10062021_v2.rar": {
+      "bytes": 27312,
+      "sha256": "4b620e8d6170487656f784385703a9e0518a8136e0c729650d8a4d850955ccf8"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioD_10062021_v1.rar": {
+      "bytes": 27590,
+      "sha256": "b99f9d48ca29825b4d0c7b781687b2e60408a040605cb8532f83c2f67e074d78"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioD_10062021_v10.rar": {
+      "bytes": 24936,
+      "sha256": "adc0e55bc264942999b8eee129691d5a35ec6c71b43cc17ddb38e421a1fb9c1b"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC2_15062021_v8.rar": {
+      "bytes": 24918,
+      "sha256": "cd18e89486869db056c8276719150030275d7853a914a342333e8e58aac8b790"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC2_15062021_v7.rar": {
+      "bytes": 28972,
+      "sha256": "eacba2b56d4bbeb2ef41c53fc2cfa82b3a86ed727f7a4e3e6c8031f340cfef87"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_22062021_v1.rar": {
+      "bytes": 30003,
+      "sha256": "0c7c62e4156ea0bff8d11aa990581f0ec2196fc0d85448320b95baf39b49b2dc"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC2_15062021_v6.rar": {
+      "bytes": 26495,
+      "sha256": "7ce03086d55cb4f20078100d2b9648dec8f3eff03e1e48f9d1de48332fcfa8ea"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC2_15062021_v5.rar": {
+      "bytes": 25852,
+      "sha256": "73b5bb8628209b1523fb7680c979efdf8b4868fb1a81d85569392658b55a17df"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC2_15062021_v4.rar": {
+      "bytes": 24320,
+      "sha256": "7af558e5f04dfb6a9caf6c111ead7a54b20ec26dbe27d94b940934587251dd2c"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC2_15062021_v2.rar": {
+      "bytes": 27998,
+      "sha256": "78b01e3be851bddfafefcfcd5158dcde0273e3331aa683803af0879acf7c7d36"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC2_15062021_v10.rar": {
+      "bytes": 25849,
+      "sha256": "eef9eb87e834fd7bc2db9a49fc00c171e5c83f52021d5c309f3203d16434c372"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC1_14062021_v9.rar": {
+      "bytes": 27182,
+      "sha256": "6908edb4596f431fc3f1d11fea80ef8566926d2c5be2e4e859fc83b10a5da26d"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC1_14062021_v8.rar": {
+      "bytes": 26905,
+      "sha256": "0518b67d58a704fc80111bb0cfbca4bd4821979d1e8c57813a3717332ea655d4"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC1_14062021_v7.rar": {
+      "bytes": 26665,
+      "sha256": "ad131332d4203a3d52892c827538f671c605254cbcd4374e849db72866563cbe"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC1_14062021_v6.rar": {
+      "bytes": 26292,
+      "sha256": "f89859759bc0fc231c1e39d1b0ce7d30339bf7ceab8f24588d7e1e774cc9c5bc"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_22062021_v2.rar": {
+      "bytes": 27931,
+      "sha256": "79a1bcd80d013d51f8dcc81a547fdbba01f3ae84cb363b07b82a442c1701454c"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC1_14062021_v5.rar": {
+      "bytes": 30636,
+      "sha256": "4375e14cbb01b24cd58d904feca1c24bd8c90ca392b27dd4b4591b0d230aecaf"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC1_14062021_v4.rar": {
+      "bytes": 30451,
+      "sha256": "e7a6f17bf81e4a0473fb568dd944ada3643d6b64bd1a4db734b8d3a95311ba76"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC1_14062021_v3.rar": {
+      "bytes": 30281,
+      "sha256": "25b2eac1cf1ce9f41ea856ea0b125e8f897410f4a8657a4e6d8471c8d0f49ba9"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioC1_14062021_v10.rar": {
+      "bytes": 29279,
+      "sha256": "9716261815d8ca861189da6716613b4172d56c756e62b8999210fca16b10ecd5"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_25062021_v5.rar": {
+      "bytes": 28026,
+      "sha256": "c03abd29aa00fc7875e68506319d2f24f102794b741c4c547e398178f6beb7b9"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_25062021_v4.rar": {
+      "bytes": 28040,
+      "sha256": "ad23b63f26e84905a4b24495aef35e97eb3b26b9dfb4bf5cdb949e56f0fabc1d"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_25062021_v3.rar": {
+      "bytes": 27881,
+      "sha256": "f7d787d9dcf68c03db5eed5d8d642c16ee73c4b71e66507a53e5934c36215cea"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_25062021_v1.rar": {
+      "bytes": 29107,
+      "sha256": "759499bbd47fb0f7e3508bb81e0e69abadbc4b3090455415188a3a85e4a492ea"
+    },
+    "library/datasets/UWB-5996710/data_ScenarioB_22062021_v3.rar": {
+      "bytes": 29530,
+      "sha256": "ea5d47f74d3dab3d77f485cfd19c39a2e1b88366063ab0afa2135b5534f578e2"
+    },
+    "library/datasets/ViveTestCodeData-v1.0.0.zip": {
+      "bytes": 5690510,
+      "sha256": "32fd29e8e53821da64fd5f4c00d15802d3edd3e1d5a5bddcbc7d432d85cc5949"
+    },
+    "library/datasets/UTrack3D/UTrack3D-main.zip": {
+      "bytes": 9194830,
+      "sha256": "f4733fe402ebfeb97bd27ac7a4cab622f3feb9430dc11e1b26141bf1f27eaf7a"
+    },
+    "library/datasets/CSI/wallhack1.8k.zip": {
+      "bytes": 135133863,
+      "sha256": "68ab4888ae9b5eb2752e88a43aa1394349800a66e33c8aa1a469737bb2d5f9ca"
+    },
+    "library/datasets/stylus-162d9f7506554e409e2cabe0b2321be80f4fa084.tar.gz": {
+      "bytes": 2126068,
+      "sha256": "e3e50240332aa9b282797453e2a0f69e7b9b462486fa18c20211c81cbe670b9d"
+    },
+    "library/datasets/CSI/zycty7ksky-1.zip": {
+      "bytes": 12048241,
+      "sha256": "0065711b4729c107cf6a33a7766df2b8d6069f61bd8154bb8822cc839e74bd0d"
+    },
+    "library/datasets/CSI/ESP-Fi_dataset.rar": {
+      "bytes": 644939981,
+      "sha256": "85f3df633c5b1a48ca4b1423467fce22821b21eeb3eed085a8d9f983dc156660"
+    },
+    "library/datasets/Passive/espargos-0007-circle-1.tfrecords": {
+      "bytes": 1070739792,
+      "sha256": "6bd74b020b426464b030279439127f8fd70a5f50acd530292c409badc6f6c50d"
+    },
+    "library/datasets/Passive/espargos-0007-empty-room.tfrecords": {
+      "bytes": 2689903515,
+      "sha256": "162991b034de9d038f7f7f5d974b2863f9f1aab7421a42afb205c7f6b7137b3d"
+    },
+    "library/datasets/Passive/espargos-0007-human-helmet-circle-1.tfrecords": {
+      "bytes": 83685408,
+      "sha256": "d052562a2fc39d0b1be7a64100b4f7f5abc76f4eb21afd9b6f1840b6edb7c946"
+    },
+    "library/datasets/Passive/espargos-0007-human-helmet-meanders-nw-se-1.tfrecords": {
+      "bytes": 128598244,
+      "sha256": "7f4edf0a2e766d401716ba5e9669bce68e5d7fd14da7916e1cae68f37597569b"
+    },
+    "library/datasets/Passive/espargos-0007-human-helmet-meanders-sw-ne-1.tfrecords": {
+      "bytes": 238164448,
+      "sha256": "715c774f9b896452f49a7790beb97b945469c16d3b18eac545a998ea59b4bee9"
+    },
+    "library/datasets/Passive/espargos-0007-human-helmet-randomwalk-1.tfrecords": {
+      "bytes": 458588812,
+      "sha256": "301c1e251fb0ce5525a9bdad5174b4cb558220b023d0bdc3a0db08dbb71e36b4"
+    },
+    "library/datasets/Passive/espargos-0007-human-helmet-standing-center-1.tfrecords": {
+      "bytes": 70029572,
+      "sha256": "b7143ddf7c32a0865ea1d8f84a1ba15171baa457c66133835261130bfa82acfc"
+    },
+    "library/datasets/Passive/spec.json": {
+      "bytes": 9785,
+      "sha256": "afbf1fd15045188d9c71f8c7f01332f216171d36713d51ee135e5f47e4cc14e0"
+    },
+    "library/datasets/Passive/schemas/LICENSE": {
+      "bytes": 13575,
+      "sha256": "71c6915d04265772a0339bed47276942c678b45cc01534210ebe6984fd1aec65"
+    },
+    "library/datasets/Passive/schemas/tensorflow/core/example/example.proto": {
+      "bytes": 10622,
+      "sha256": "24e188200634bd8ac122f3abbb1f17e17dddf995179c066b20c5dbf4d0631ac8"
+    },
+    "library/datasets/Passive/schemas/tensorflow/core/example/feature.proto": {
+      "bytes": 2648,
+      "sha256": "17faedb8aabddc32936c003ba58b4e16ffbcd102f22a5cf6bbdfe3365a800a99"
+    },
+    "library/datasets/Passive/schemas/tensorflow/core/framework/resource_handle.proto": {
+      "bytes": 1429,
+      "sha256": "ba2812d96b9d470d7d510379e1b274c78e862906eb473a9519d83de45d646aa0"
+    },
+    "library/datasets/Passive/schemas/tensorflow/core/framework/tensor.proto": {
+      "bytes": 3563,
+      "sha256": "6809afda3da8f5181f83581ce8a1ce4afe0c9fe33b484867df7d709144d2d0c0"
+    },
+    "library/datasets/Passive/schemas/tensorflow/core/framework/tensor_shape.proto": {
+      "bytes": 1663,
+      "sha256": "5237c6d13c8c15ec1ed44729d436be3af735af734f0abfe5833ccfc72ede4c2d"
+    },
+    "library/datasets/Passive/schemas/tensorflow/core/framework/types.proto": {
+      "bytes": 3446,
+      "sha256": "d0056c59666fca43e8d8997b3b2a56cadfcae6ed641574aec07d8e118e416a05"
+    }
+  }
+}

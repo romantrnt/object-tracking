@@ -1,0 +1,180 @@
+{
+  "checked": "2026-12-20T08:07:45.066662+00:00",
+  "entries": [
+    {
+      "project": "espressif/esp-csi",
+      "stars": 1810,
+      "archived": false,
+      "branch": "master",
+      "code_licence": "Apache-2.0",
+      "sha": "8633d67152db2808f141cc1595970aa9cf406045",
+      "committed": "2026-04-22T07:33:54Z",
+      "index_complete": true,
+      "entry_points": [
+        "examples/esp-crab/master_recv/components/bsp_C5_dual_antenna/LICENSE",
+        "examples/get-started/csi_recv/CMakeLists.txt",
+        "examples/get-started/csi_recv/README.md",
+        "examples/get-started/csi_recv/main/CMakeLists.txt",
+        "examples/get-started/csi_recv/main/app_main.c",
+        "examples/get-started/csi_recv/main/idf_component.yml",
+        "examples/get-started/csi_recv/sdkconfig.defaults",
+        "examples/get-started/csi_recv_router/CMakeLists.txt",
+        "examples/get-started/csi_recv_router/README.md",
+        "examples/get-started/csi_recv_router/main/CMakeLists.txt",
+        "examples/get-started/csi_recv_router/main/app_main.c",
+        "examples/get-started/csi_recv_router/main/idf_component.yml",
+        "examples/get-started/csi_recv_router/sdkconfig.defaults",
+        "examples/get-started/tools/csi_data_read_parse.py"
+      ]
+    },
+    {
+      "project": "espressif/esp-idf",
+      "stars": 19790,
+      "archived": false,
+      "branch": "master",
+      "code_licence": "Apache-2.0",
+      "sha": "d56cde364e78001559e8c413416f38018627432e",
+      "committed": "2026-12-18T22:03:16Z"
+    },
+    {
+      "project": "francescopace/espectre",
+      "stars": 10021,
+      "archived": false,
+      "branch": "main",
+      "code_licence": "GPL-3.0",
+      "sha": "9da5532bdbd8885b368ab5c7f4316e9329417207",
+      "committed": "2026-12-20T00:14:45Z",
+      "index_complete": true,
+      "entry_points": [
+        "docs/ALGORITHMS.md",
+        "docs/adr/2026-11-21-defer-c6-block-ack-sensing.md",
+        "src/cpp/runtime/esp_idf/wifi_csi_interface.h",
+        "test/cpp/support/LICENSE.cnpy",
+        "tools/lib/dataset_quality/metrics.py"
+      ]
+    },
+    {
+      "project": "seemoo-lab/nexmon_csi",
+      "stars": 491,
+      "archived": false,
+      "branch": "master",
+      "code_licence": null,
+      "sha": "1232edf2cf1e7ae0561676c49e4dd4eb22c8a27e",
+      "committed": "2026-09-30T14:27:58Z"
+    },
+    {
+      "project": "citysu/csiread",
+      "stars": 143,
+      "archived": false,
+      "branch": "master",
+      "code_licence": "MIT",
+      "sha": "943ec8466827eff34f8386c963ae8c3e8017ec91",
+      "committed": "2024-10-12T07:29:05Z"
+    },
+    {
+      "project": "dhalperi/linux-80211n-csitool",
+      "stars": 323,
+      "archived": false,
+      "branch": "csitool-stable",
+      "code_licence": "NOASSERTION",
+      "sha": "ae0db3aadf1b007e4de91c1528a5595bfb46fb5c",
+      "committed": "2014-12-21T03:56:03Z"
+    },
+    {
+      "project": "ruvnet/RuView",
+      "stars": 107820,
+      "archived": false,
+      "branch": "main",
+      "code_licence": "MIT",
+      "sha": "ac573401e290f894bae13bf01d4b7cbda71b5995",
+      "committed": "2026-12-03T03:19:49Z",
+      "index_complete": true,
+      "entry_points": [
+        "archive/v1/src/services/metrics.py",
+        "archive/v1/tests/fixtures/csi_data.py",
+        "docs/adr/ADR-007-post-quantum-cryptography-secure-sensing.md",
+        "docs/adr/ADR-025-macos-corewlan-wifi-sensing.md",
+        "docs/adr/ADR-040-wasm-programmable-sensing.md",
+        "docs/adr/ADR-074-spiking-neural-csi-sensing.md",
+        "docs/adr/ADR-309-active-sensing.md",
+        "docs/adr/ADR-347-rate-aware-esp32-temporal-sensing.md",
+        "docs/integrations/benchmarks.md",
+        "docs/research/arena-physica/maxwells-equations-wifi-sensing.md",
+        "docs/research/quantum-sensing/12-quantum-biomedical-sensing.md",
+        "docs/research/rf-topological-sensing/03-attention-mechanisms-rf-sensing.md",
+        "docs/research/rf-topological-sensing/04-transformer-architectures-graph-sensing.md",
+        "docs/research/sota-2026-05-22/R11-maritime-sensing.md",
+        "docs/validation/2026-08-31-esp32-c6-node7-rate-aware-sensing.md",
+        "docs/validation/2026-08-31-esp32-c6-rate-aware-sensing.md",
+        "harness/homecore/LICENSE",
+        "harness/ruview-kernel/LICENSE",
+        "harness/ruview-umbrella/LICENSE",
+        "harness/ruview/LICENSE",
+        "harness/wifi-densepose-privshield/LICENSE",
+        "harness/wifi-densepose-sar/LICENSE",
+        "references/LICENSE",
+        "tools/bfi/VALIDATION.md",
+        "tools/bfi/driver/LICENSE",
+        "tools/w1700k/vendor/LICENSE.MIT",
+        "ui/pose-fusion/pkg/ruvector-attention/LICENSE",
+        "v2/crates/cog-person-count/src/inference.rs",
+        "v2/crates/cog-pose-estimation/src/inference.rs",
+        "v2/crates/wifi-densepose-nn/src/inference.rs",
+        "v2/crates/wifi-densepose-occworld-candle/src/inference.rs",
+        "v2/crates/wifi-densepose-sensing-server/src/inference.rs",
+        "v2/vendor/security/sqlx-sqlite-0.8.6/LICENSE-APACHE",
+        "v2/vendor/security/sqlx-sqlite-0.8.6/LICENSE-MIT",
+        "v2/vendor/security/wasmtime-internal-cache-36.0.21/LICENSE",
+        "v2/vendor/security/zip-0.6.6/LICENSE",
+        "wifi-veil/LICENSE-APACHE",
+        "wifi-veil/LICENSE-MIT",
+        "wifi-veil/harness/LICENSE"
+      ]
+    },
+    {
+      "project": "guozhen-jenn-zhu/CSI-Bench-Real-WiFi-Sensing-Benchmark",
+      "stars": 85,
+      "archived": false,
+      "branch": "main",
+      "code_licence": "MIT",
+      "sha": "b1beac7b0fa46e01748901195ecfbe309dfc0180",
+      "committed": "2026-06-21T22:45:59Z"
+    },
+    {
+      "project": "AutoSmartGroup/ESP-Fi-HAR",
+      "stars": 42,
+      "archived": false,
+      "branch": "main",
+      "code_licence": null,
+      "sha": "c8bf6aa0d680fa02695c85a82b05e79b3ebb10c4",
+      "committed": "2026-03-04T04:49:57Z"
+    },
+    {
+      "project": "StrohmayerJ/wallhack1.8k",
+      "stars": 6,
+      "archived": false,
+      "branch": "main",
+      "code_licence": null,
+      "sha": "83aa9f3895d4f6c43ad55e5765bd6e12b286644e",
+      "committed": "2025-07-08T12:11:36Z"
+    },
+    {
+      "project": "ybhbingo/MMFi_dataset",
+      "stars": 216,
+      "archived": false,
+      "branch": "main",
+      "code_licence": null,
+      "sha": "c9c1e3a8d5099779a618eae1bb351e253daa52d0",
+      "committed": "2024-09-20T09:21:52Z"
+    },
+    {
+      "project": "phucngvinuni/SemPose-Fi",
+      "stars": 0,
+      "archived": false,
+      "branch": "main",
+      "code_licence": "MIT",
+      "sha": "eaddc6e0dd187c3c08174ffe6fa95e423eaeaa19",
+      "committed": "2026-12-15T10:48:31Z"
+    }
+  ]
+}

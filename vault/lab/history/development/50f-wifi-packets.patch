@@ -1,0 +1,11 @@
+--- a/src/wifi.py
++++ b/src/wifi.py
+@@ -36,7 +36,7 @@
+     assert t[0]==0 and (np.diff(t)>0).all(),f
+     valid=(x.rx_state.eq(0)&x['len'].eq(256)).to_numpy()
+     declared=np.array([s.startswith('[') and s.endswith(']') and s.count(',')==255 for s in x.data])
+-    valid &= declared
++    valid = valid & declared
+     packets=x.data[valid]
+     h=np.fromstring(','.join(u[1:-1] for u in packets),sep=',',dtype=np.int16)
+     assert h.size==len(packets)*256

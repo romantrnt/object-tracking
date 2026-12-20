@@ -1,0 +1,57 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1274,5 +1274,54 @@
+         "People can also shield the RF path. Separate a two-person demonstration from controlled two-device identity tests."
+       ]
+     ]
++  },
++  "MiniRocket": {
++    "source": "A. Dempster, D. F. Schmidt and G. I. Webb. MiniRocket: A Very Fast (Almost) Deterministic Transform for Time Series Classification. KDD 2021. doi:10.1145/3447548.3467231.",
++    "access": "Author version, arXiv:2012.08791v2. The first page permits personal reading and rules out redistribution. Retain only the reference and annotation coordinates in the portable lab.",
++    "use": "Test whether the dependence on a familiar room survives a stronger temporal classifier. Use the multivariate implementation in aeon, with independent fits, instead of interpreting published UCR scores as Wi-Fi accuracy.",
++    "marks": [
++      [
++        3,
++        "subset of 84",
++        "§3.1.1, kernels",
++        "The basis uses fixed short filters with different dilations. These series are amplitudes indexed by packet."
++      ],
++      [
++        4,
++        "quantiles of the convolution output",
++        "§3.1.3, bias",
++        "Fit the transform separately in each training fold. Reusing the entire archive to choose thresholds could leak information from the held room."
++      ],
++      [
++        4,
++        "Padding is alternated",
++        "§3.1.5, boundaries",
++        "Separate real repeated receiver rows from numerical padding internal to the transform. Constant offsets can affect zero-padded boundary locations."
++      ],
++      [
++        4,
++        "9,996",
++        "§3.1.6, number of features",
++        "A request for 10,000 produces 9,996. The code checks the exact width."
++      ],
++      [
++        6,
++        "a ridge regression classifier or",
++        "§3.3, readout",
++        "Use a linear readout. Each training set is smaller than the number of transformed features."
++      ],
++      [
++        6,
++        "30 resamples of 109 datasets",
++        "§4.1, Fig. 4",
++        "The reported archive is a different task. Re-evaluate with disjoint person and site groups on recorded data."
++      ],
++      [
++        8,
++        "multivariate time series",
++        "Conclusion",
++        "Channel subsets introduce additional variation in the multivariate implementation. Pin the package, thread count and transform seed."
++      ]
++    ]
+   }
+ }

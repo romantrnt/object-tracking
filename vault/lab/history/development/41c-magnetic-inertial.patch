@@ -1,0 +1,69 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -438,5 +438,66 @@
+         "A new metal environment or a moving obstacle can invalidate a learned local field map."
+       ]
+     ]
++  },
++  "Roetenberg-2007": {
++    "source": "Roetenberg, Slycke & Veltink, Ambulatory position and orientation tracking fusing magnetic and inertial sensing. IEEE TBME 54(5), 883–890. DOI 10.1109/TBME.2006.889184",
++    "access": "Public research copy on author affiliation Xsens server. Copyright IEEE. Private study, no redistribution.",
++    "use": "An earlier wearable precedent with a moving magnetic source and inertial units. Verify relative axes, shared state and speed effects.",
++    "marks": [
++      [
++        2,
++        "magnetic tracker provides updates at a rate of 1.67",
++        "§II.C, p. 884",
++        "The 120 Hz inertial sampling and the low-rate magnetic updates have separate clocks and roles."
++      ],
++      [
++        4,
++        "source can move, no absolute position and orientation is given",
++        "Fig. 4 and Eq. 7, p. 886",
++        "Even if magnetic displacements are expressed along world axes, their origin moves with the source."
++      ],
++      [
++        5,
++        "correlated with the signals of the inertial navigation system",
++        "§II.E, p. 887",
++        "A second estimate that reuses the same inertial signal cannot be entered as independent evidence."
++      ],
++      [
++        5,
++        "duration of the magnetic pulses was set at 60 ms",
++        "§III, p. 887",
++        "The pulse sequence spans a nonzero motion interval. A wearable needs timing and compensation within a burst."
++      ],
++      [
++        6,
++        "Experiments were performed with only one subject",
++        "§V and Table I, p. 888",
++        "Ten repetitions per movement are not independent people. Inspect movement-specific RMS and SD."
++      ],
++      [
++        7,
++        "working range of about 70 cm",
++        "§V, p. 889",
++        "This particular source covers a short reach. Retest the actual distance distribution."
++      ],
++      [
++        7,
++        "within one cycle of bursts",
++        "§V, p. 889",
++        "Faster movement during a pulse train violates a fixed relative pose assumption."
++      ],
++      [
++        7,
++        "The tracker was tested without metals",
++        "§V, p. 889",
++        "The test does not resolve interference from a changing metal environment."
++      ],
++      [
++        7,
++        "This system does not provide the position of a person",
++        "§V, p. 889",
++        "A room measurement must locate the moving origin to determine an absolute point on a wall."
++      ]
++    ]
+   }
+ }

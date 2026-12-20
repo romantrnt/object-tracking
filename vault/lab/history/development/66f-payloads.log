@@ -1,0 +1,2 @@
+Files 270 PNGs 130 PDF rasters 4 HTML payloads {'svg': 1, 'woff': 2, 'png': 5, 'wasm': 1} Findings 2
+Flagged categories [('FONT-LICENSE.txt', 'secret'), ('dist/index.html', 'secret')]

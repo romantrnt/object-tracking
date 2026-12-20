@@ -1,0 +1,35 @@
+        found  match  winding  mean_corner_px
+reader                                       
+cv        144    144      144        0.707107
+full      144    144      144        0.000001
+gain      144    144      144        0.000001
+grid      144    144      144       12.020815
+thin        0      0        0             NaN
+cam3 0 / 337 0.2
+cam3 100 / 337 16.5
+cam3 200 / 337 31.9
+cam3 300 / 337 48.1
+cam3         unique  found
+reader               
+cv        9940   9940
+full       866    866
+gain      4264   4264
+grid     10973  10973
+thin         0      0
+imu4 0 / 879 54.4
+imu4 100 / 879 69.8
+imu4 200 / 879 85.6
+imu4 300 / 879 102.6
+imu4 400 / 879 118.7
+imu4 500 / 879 134.3
+imu4 600 / 879 149.4
+imu4 700 / 879 164.1
+imu4 800 / 879 178.7
+imu4         unique  found
+reader               
+cv       22232  22232
+full      3989   3989
+gain     51214  51214
+grid     21443  21443
+thin         0      0
+Sealed TV-001 904f3a4828fbb44828354e1878f343072292fa3695c412730ea9061673022df5

@@ -1,0 +1,60 @@
+--- a/src/recordings.py
++++ b/src/recordings.py
+@@ -26,7 +26,7 @@
+ 
+ def begin(name,blueprint):
+     path=folder('rerun')/(name+'.rrd')
+-    rec=rr.RecordingStream('Object Tracking / '+name,recording_id=uuid.uuid5(uuid.NAMESPACE_URL,'ot-rd/'+name+'/'+RUN.name))
++    rec=rr.RecordingStream('Object Tracking - '+name,recording_id=uuid.uuid5(uuid.NAMESPACE_URL,'ot-rd/'+name+'/'+RUN.name))
+     rec.save(path,default_blueprint=blueprint)
+     rec.log('world',rr.ViewCoordinates.RFU,static=True)
+     return rec,path
+@@ -47,7 +47,7 @@
+     rec.send_columns(key,indexes=[rr.TimeColumn('motion',duration=np.asarray(t,dtype=float))],columns=rr.Scalars.columns(scalars=np.array(values,dtype=float)))
+ 
+ def line(rec,key,points,c,width=.012):
+-    rec.log('world/'+key,rr.LineStrips3D([points],colors=[c],radii=[width]),static=True)
++    rec.log('world/'+key.replace(' ','_'),rr.LineStrips3D([points],colors=[c],radii=[width]),static=True)
+ 
+ def room(rec):
+     frame=[[0,0,0],[10,0,0],[10,10,0],[0,10,0],[0,0,0]]
+@@ -62,7 +62,7 @@
+     for j in sorted(set(range(0,len(t),step))|{len(t)-1}):
+         rec.set_time('motion',duration=float(t[j]))
+         for name,p,c in traces:
+-            rec.log('world/'+name,rr.Points3D([p[j]],colors=[c],radii=width))
++            rec.log('world/'+name.replace(' ','_'),rr.Points3D([p[j]],colors=[c],radii=width))
+         if rod is not None:
+             a,b=rod
+             rec.log('world/ray',rr.LineStrips3D([[a[j],b[j]]],colors=[rod_c],radii=[.009]))
+@@ -125,7 +125,7 @@
+     line(rec,'hinge',[[5,5.18,1.17],[5,5.18,1.5]],GREY,.009)
+     line(rec,'centre path',p[::25],BLUE,.002)
+     line(rec,'tail path',tail[::25],GREY,.002)
+-    rec.log('world/working tip',rr.Points3D([tip[0]],radii=.024,colors=[GOLD],labels=['Fixed tip'],show_labels=True),static=True)
++    rec.log('world/working_tip',rr.Points3D([tip[0]],radii=.024,colors=[GOLD],labels=['Fixed tip'],show_labels=True),static=True)
+     led=np.load(RUN/'mujoco/pivot-optics.npz')['leds_m']
+     for k in range(0,len(t),10):
+         rec.set_time('motion',duration=float(t[k]))
+--- a/tools/rerun-view.sh
++++ b/tools/rerun-view.sh
+@@ -7,6 +7,7 @@
+ export XDG_DATA_HOME="$PROJECT/.runtime/rerun-viewer"
+ export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json
+ export WGPU_BACKEND=vulkan
++export RUST_LOG=error
+ export LP_NUM_THREADS=2
+ name="$1"
+ [[ "$name" =~ ^(four-streams|fixed-gain|pivot)$ ]]
+--- /dev/null
++++ b/tools/view-rerun.sh
+@@ -0,0 +1,9 @@
++#!/bin/bash
++# Render the local RRD through the installed native Viewer on a private compositor.
++set -euo pipefail
++cd "$(dirname "$0")/.."
++. tools/env.sh
++for name in four-streams fixed-gain pivot; do
++  weston --backend=headless --renderer=pixman --width=1700 --height=1100 --fake-seat --no-config --socket="ot-rd-$$" --log="$PWD/.runtime/weston.log" -- /usr/bin/bash "$PWD/tools/rerun-view.sh" "$name"
++  test -s "runs/$OT_RUN/views/rerun-$name.png"
++done

@@ -1,0 +1,4079 @@
+{
+  "CI-2024": {
+    "url": "https://arxiv.org/pdf/2403.03543",
+    "source_sha256": "c458dd8c059df531ac167586ae4bf09924bb535c374c98133e955de295f7b133",
+    "source": "Cros, Amblard, Prieur & Da Rocha. Split Covariance Intersection with Correlated Components for Distributed Estimation, 2024. arXiv:2403.03543v1.",
+    "access": "Open preprint at arXiv. Private annotated reading copy only. No redistribution assumed.",
+    "use": "Unbiased estimates with known marginal covariance. The conservative control uses ordinary CI, not the full ESCI distributed algorithm.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "Section II, before (1)",
+        "interpretation": "The unbiased input assumption fails in the 30 mm translation control.",
+        "rectangles": [
+          [
+            114.95,
+            254.54,
+            192.93,
+            264.5
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Section II, (4)",
+        "interpretation": "For equal isotropic marginals and equal weights, CI keeps a single marginal covariance.",
+        "rectangles": [
+          [
+            48.96,
+            545.06,
+            172.21,
+            555.02
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "Section III C, (10)–(12)",
+        "interpretation": "Known common components can be exploited. A black-box runtime would have to supply or validate that split.",
+        "rectangles": [
+          [
+            91.74,
+            494.48,
+            213.94,
+            504.44
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Section V, Fig. 3",
+        "interpretation": "The numerical example concerns satellite pseudoranges. Its performance figures cannot be transferred to a handheld room tracker.",
+        "rectangles": [
+          [
+            48.96,
+            684.98,
+            157.9,
+            694.94
+          ]
+        ]
+      }
+    ],
+    "pages": 6,
+    "working_sha256": "113e2399084a902d6ad4eaeee3a5c551779bda526b68fc602ef179fe97f05559"
+  },
+  "ObjectTrack-IPIN25": {
+    "url": "https://faculty.cc.gatech.edu/~dhekne/ObjectTrack_IPIN2025.pdf",
+    "source_sha256": "f024adf804510177efdc4e37a853d5b9b5f21fd89551bd1a581a77e28f788fa4",
+    "source": "Jiang, Dellaert & Dhekne, ObjectTrack: 6DoF Object Tracking Through UWB-IMU Fusion, IPIN 2025. IEEE 11213306.",
+    "access": "Public author-hosted manuscript. No redistribution licence assumed. Keep the working copy private.",
+    "use": "Contrast the online and post-processed distributions. The reference region and tracking conditions set different bounds from the room dimensions.",
+    "marks": [
+      {
+        "page": 1,
+        "location": "Abstract, cf. p. 5",
+        "interpretation": "The prominent orientation statement belongs to this prototype. The text does not establish the same percentile for every real-time run.",
+        "rectangles": [
+          [
+            83.37,
+            255.14,
+            114.93,
+            264.23
+          ]
+        ]
+      },
+      {
+        "page": 1,
+        "location": "Section I",
+        "interpretation": "A room with eight anchors surrounds a smaller volume in which OptiTrack provides a reference.",
+        "rectangles": [
+          [
+            466.94,
+            561.56,
+            554.67,
+            571.52
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "Section III B, Eq. 4",
+        "interpretation": "The reported roughly 10 ms concerns optimization. Retain measurement scheduling, packet transport and display separately.",
+        "rectangles": [
+          [
+            396.71,
+            435.71,
+            445.02,
+            445.67
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Section III C, Eq. 6",
+        "interpretation": "This robustification is described for calibration. It does not validate a particular online NLOS gate.",
+        "rectangles": [
+          [
+            201.76,
+            209.37,
+            268.32,
+            219.33
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Section V, Fig. 6",
+        "interpretation": "An approximately 4 by 4 m reference volume inside the larger room.",
+        "rectangles": [
+          [
+            385.28,
+            565.42,
+            526.69,
+            575.38
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Section V A1, Fig. 7a",
+        "interpretation": "The below-10 cm position P90 is a best estimate with post-processing for most activities.",
+        "rectangles": [
+          [
+            40.6,
+            348.79,
+            118.28,
+            358.76
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Section V A2, Fig. 7b",
+        "interpretation": "Without future samples the authors report 12 to 17 cm P90 absolute position error.",
+        "rectangles": [
+          [
+            40.6,
+            456.48,
+            153.82,
+            466.68
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "Fig. 9",
+        "interpretation": "The reference itself can lose confidence. Exclude or separately report those intervals.",
+        "rectangles": [
+          [
+            285.09,
+            358.59,
+            370.05,
+            368.55
+          ],
+          [
+            367.28,
+            358.59,
+            390.51,
+            368.55
+          ]
+        ]
+      }
+    ],
+    "pages": 6,
+    "working_sha256": "d47416adbf32830bf1e6c6d743fe9ec7010ce6467db49c922b7d5cbbe74aa055"
+  },
+  "Latus-brochure": {
+    "url": "https://files.polhemus.com/production/downloads/LIBERTY_LATUS_brochure_1.pdf",
+    "source_sha256": "96a1c3b9076c812808c18c6d4dbb363ed6c042e7196ff7c8634c613a1da85299",
+    "source": "Polhemus, LIBERTY LATUS product brochure, revision November 2017.",
+    "access": "Public vendor document, copyright retained. No republication.",
+    "use": "Compare the conditional magnetic specifications for a wireless marker with installation-dependent limitations.",
+    "marks": [
+      {
+        "page": 1,
+        "location": "Scalable coverage",
+        "interpretation": "Approximate per-receptor diameter. This is not a surveyed coverage guarantee.",
+        "rectangles": [
+          [
+            51.42,
+            570.84,
+            161.47,
+            584.15
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Update rate",
+        "interpretation": "Larger counts of nine to twelve use the separate 94 Hz specification.",
+        "rectangles": [
+          [
+            133.6,
+            290.41,
+            279.72,
+            301.23
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Latency",
+        "interpretation": "Product latency alone cannot specify display lag.",
+        "rectangles": [
+          [
+            133.6,
+            343.91,
+            244.66,
+            354.73
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Static accuracy",
+        "interpretation": "The favourable 0.1 inch and 0.5 degree figures require this short geometry.",
+        "rectangles": [
+          [
+            133.6,
+            369.41,
+            274.22,
+            380.23
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Static accuracy",
+        "interpretation": "The listed typical spread is much larger. Keep this separate from resolution.",
+        "rectangles": [
+          [
+            133.6,
+            379.41,
+            263.0,
+            390.23
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Footnote",
+        "interpretation": "Check distortion from the actual structure and furniture before treating magnetic tracking as a backup.",
+        "rectangles": [
+          [
+            225.8,
+            645.66,
+            298.97,
+            655.28
+          ]
+        ]
+      }
+    ],
+    "pages": 2,
+    "working_sha256": "84612ce13ed3d25db7ea892599d0410961d01c34a052060807b83e148bdab9af"
+  },
+  "Moragrega-README": {
+    "url": "https://zenodo.org/api/records/5996710/files/README.pdf/content",
+    "source_sha256": "b48eb6fb80dcda5710677d53cea0b099ddbd88a1451268d9c174781eefbc8ed4",
+    "source": "Ana Moragrega, Datasets of Indoor UWB Measurements for Ranging and Positioning in Good and Challenging Scenarios, v2.0, 2022. DOI 10.5281/zenodo.5996710.",
+    "access": "Zenodo public record and files CC BY 4.0. Working copy adds highlights and comments.",
+    "use": "Check units, physical conditions and unavailable positions before using any reported coordinate.",
+    "marks": [
+      {
+        "page": 1,
+        "location": "Overview",
+        "interpretation": "A fixed DWM1001 target on a tripod. No dynamic pose, fabric or stylus claim.",
+        "rectangles": [
+          [
+            199.73,
+            531.55,
+            387.36,
+            543.77
+          ]
+        ]
+      },
+      {
+        "page": 1,
+        "location": "Overview",
+        "interpretation": "Use the published reference instead of aligning outputs to their own average.",
+        "rectangles": [
+          [
+            90.02,
+            663.94,
+            294.26,
+            676.16
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Scenario design",
+        "interpretation": "Labels describe intended variance versus bias interventions. Do not infer a specific material from them.",
+        "rectangles": [
+          [
+            143.54,
+            211.34,
+            193.35,
+            223.56
+          ],
+          [
+            196.37,
+            211.34,
+            214.85,
+            223.56
+          ],
+          [
+            217.84,
+            211.34,
+            268.97,
+            223.56
+          ],
+          [
+            271.97,
+            211.34,
+            317.77,
+            223.56
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "Table 1 and Figs. 2 to 5",
+        "interpretation": "Propagation conditions, anchor count and geometry change together across some groups.",
+        "rectangles": [
+          [
+            274.25,
+            494.59,
+            359.31,
+            506.81
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Collection procedure",
+        "interpretation": "Keep dates and repeats separate. Sensor configuration and setup can both affect offsets.",
+        "rectangles": [
+          [
+            155.13,
+            356.09,
+            288.33,
+            368.31
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "File structure",
+        "interpretation": "Convert range centimetres to metres. The position columns are already in metres.",
+        "rectangles": [
+          [
+            108.02,
+            239.78,
+            199.2,
+            252.0
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "File structure",
+        "interpretation": "Ignore invalid coordinates and quality values when the positioning flag is zero. Keep the request in the denominator.",
+        "rectangles": [
+          [
+            108.02,
+            266.69,
+            267.87,
+            278.91
+          ]
+        ]
+      }
+    ],
+    "pages": 5,
+    "working_sha256": "d0f96ba74c16f57b109f806e113cfea86121795adfbc7349c5a58d4f7984b505"
+  },
+  "Vive-2017": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5439658.1/PMC5439658.1.pdf",
+    "source_sha256": "24fc8af34b92b3491e078cdbac22566964203b27610be761fdaa8bdefe7522c5",
+    "source": "D. C. Niehorster, L. Li & M. Lappe. The Accuracy and Precision of Position and Orientation Tracking in the HTC Vive Virtual Reality System for Scientific Research. i-Perception 8(3), 2017. DOI 10.1177/2041669517708205.",
+    "access": "Public PMC open access, CC BY 4.0. Working highlights and comments added in a separate file.",
+    "use": "Re-read raw trials corresponding to Figs. 8–13. Preserve distinctions between held, moved and moving return, paired instruments and latency protocol. No extrapolation to Lighthouse 2.0.",
+    "marks": [
+      {
+        "page": 13,
+        "location": "Test 3a, Fig. 8",
+        "interpretation": "Stationary cover and recovery. The cloth blocked IR in this apparatus.",
+        "rectangles": [
+          [
+            156.24,
+            170.52,
+            272.11,
+            180.48
+          ]
+        ]
+      },
+      {
+        "page": 13,
+        "location": "Test 3a, Fig. 8",
+        "interpretation": "A 2 s mean was recorded after settling. These are not first-frame errors.",
+        "rectangles": [
+          [
+            58.11,
+            206.35,
+            202.53,
+            216.31
+          ]
+        ]
+      },
+      {
+        "page": 14,
+        "location": "Test 3b, Fig. 9",
+        "interpretation": "Select only returns to the same location. The other site changes the reference.",
+        "rectangles": [
+          [
+            226.6,
+            146.59,
+            397.26,
+            156.55
+          ]
+        ]
+      },
+      {
+        "page": 14,
+        "location": "Test 3c, Fig. 10",
+        "interpretation": "Tracking resumed in motion, then the headset was placed back on the stand.",
+        "rectangles": [
+          [
+            95.87,
+            385.72,
+            291.39,
+            395.68
+          ]
+        ]
+      },
+      {
+        "page": 15,
+        "location": "Fig. 10, trial 8",
+        "interpretation": "Verify the vertical offset from the trial ensemble mean. Preserve the large observation.",
+        "rectangles": [
+          [
+            140.77,
+            247.33,
+            226.37,
+            256.29
+          ]
+        ]
+      },
+      {
+        "page": 16,
+        "location": "Fig. 11c, trial 16",
+        "interpretation": "The closer 5 m station pair still had a large return deviation.",
+        "rectangles": [
+          [
+            330.85,
+            396.49,
+            398.91,
+            405.45
+          ]
+        ]
+      },
+      {
+        "page": 16,
+        "location": "Fig. 11c, trial index check",
+        "interpretation": "In Zenodo v1.0.0 all five printed offsets for trial 18 round from trial 19. Row 18 gives −9.14 cm in Y. Both Python and Octave agree with the plotted position of the excursion.",
+        "rectangles": [
+          [
+            254.44,
+            407.43,
+            382.89,
+            416.4
+          ]
+        ]
+      },
+      {
+        "page": 17,
+        "location": "Fig. 12c, trial 5",
+        "interpretation": "Second Vive and a simultaneous independent system. Use this day for the paired comparison.",
+        "rectangles": [
+          [
+            179.15,
+            404.94,
+            260.28,
+            413.9
+          ]
+        ]
+      },
+      {
+        "page": 18,
+        "location": "Test 6, Fig. 13c",
+        "interpretation": "WorldViz markers were on the shared stand. Co-mounting does not specify identical lever arms or a calibrated absolute frame.",
+        "rectangles": [
+          [
+            228.07,
+            158.55,
+            354.9,
+            168.52
+          ]
+        ]
+      },
+      {
+        "page": 19,
+        "location": "Discussion, latency",
+        "interpretation": "The roughly 22 ms latency comes from a specific motion-to-display test, not a raw optical sample age.",
+        "rectangles": [
+          [
+            341.12,
+            529.16,
+            452.09,
+            539.12
+          ]
+        ]
+      }
+    ],
+    "pages": 23,
+    "working_sha256": "3b7b7635ed3655d94cac221393fb68b671b61c44c28da75ee357931624f0f2f5"
+  },
+  "UTIL": {
+    "url": "https://arxiv.org/pdf/2203.14471",
+    "source_sha256": "6525c359d7bb71dadffe1d56d634814e5e2d1bcf2c81883cf5bc2567048b5674",
+    "source": "W. Zhao, A. Goudar, X. Qiao and A. P. Schoellig. UTIL: An Ultra-Wideband Time-Difference-of-Arrival Indoor Localization Dataset. IJRR 43(10), 1443–1456. Preprint arXiv:2203.14471v6, 2024.",
+    "access": "Open author preprint on arXiv, private annotated reading copy. Separate public dataset release, no redistribution licence assumed.",
+    "use": "Identify signed range differences, tag lever, survey, clocks, simultaneous obstruction and coverage. Treat different flight conditions separately.",
+    "marks": [
+      {
+        "page": 3,
+        "location": "Section 3.1",
+        "interpretation": "Centralized and decentralized schedules have different clock dependencies. Do not treat these as independent absolute ranges.",
+        "rectangles": [
+          [
+            427.78,
+            700.87,
+            528.85,
+            710.83
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Section 3.2, Fig. 3 and Eqs. 1–2",
+        "interpretation": "For anchors i then j use distance to j minus distance to i. Positive transit delay can produce either sign after differencing.",
+        "rectangles": [
+          [
+            51.02,
+            653.05,
+            229.89,
+            663.01
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Section 4.2, Eq. 3",
+        "interpretation": "Signal metrics reflect received conditions. They are not a calibrated position confidence radius.",
+        "rectangles": [
+          [
+            100.8,
+            506.72,
+            185.88,
+            516.68
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "Section 4.3.1",
+        "interpretation": "Six marker registration RMSE concerns the frames, distinct from flight position error or each antenna phase centre.",
+        "rectangles": [
+          [
+            303.61,
+            733.61,
+            342.38,
+            743.8
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "Section 4.3.3, Eq. 4",
+        "interpretation": "Apply the measured vehicle-to-tag lever (−12,1,91) mm. The public visualizer uses (−12.45,1.27,90.8) mm. Test both in the same frames.",
+        "rectangles": [
+          [
+            303.61,
+            81.59,
+            451.19,
+            91.56
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "Table 3 and Section 4.3.4",
+        "interpretation": "The onboard sample clock can include transport time on the Vicon path. Test time alignment and CSV units.",
+        "rectangles": [
+          [
+            171.87,
+            292.1,
+            291.66,
+            302.07
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "Table 3, timestamp units",
+        "interpretation": "The printed label is ms. The public release CSV converter divides milliseconds by 1000 and labels s. Its Vicon intervals are about 0.005 in the file, consistent with 200 Hz when read in seconds.",
+        "rectangles": [
+          [
+            315.37,
+            85.13,
+            419.88,
+            95.32
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "Section 4.3.4",
+        "interpretation": "The moving metal cabinet can block two anchors. The human moving it also participates. No fabric result.",
+        "rectangles": [
+          [
+            51.02,
+            449.8,
+            157.14,
+            459.76
+          ],
+          [
+            154.37,
+            449.8,
+            173.74,
+            459.76
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "Section 6",
+        "interpretation": "Batch and ESKF comparisons use RMSE. A smaller average with future data cannot certify a real-time maximum.",
+        "rectangles": [
+          [
+            303.61,
+            56.04,
+            434.72,
+            64.57
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "Fig. 13 and Section 7.2",
+        "interpretation": "Report missing opportunities as well as the residuals of received differences.",
+        "rectangles": [
+          [
+            51.02,
+            386.05,
+            147.09,
+            396.01
+          ]
+        ]
+      }
+    ],
+    "pages": 12,
+    "working_sha256": "ee904f143fc5d3a592953ffa6a82e0589be1396c0296339a04804dce12bd1e37"
+  },
+  "SQPnP-2020": {
+    "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123460460.pdf",
+    "source_sha256": "34d36687e6744d7223a4da9802681b95cde946ee2b6b6b53162948531e70f20a",
+    "source": "G. Terzakis and M. Lourakis. A Consistently Fast and Globally Optimal Solution to the Perspective-n-Point Problem. ECCV 2020, ECVA open proceedings.",
+    "access": "Public conference copy. Private marked reading copy only. Cite the proceedings.",
+    "use": "Monocular cold start and fallback on four synthetic LED centroids. Evaluate the metric tip and the wall separately from reprojection.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "Fig. 1 and §1",
+        "interpretation": "A bearing is connected to a known 3D landmark. Swapped labels violate this assumption.",
+        "rectangles": [
+          [
+            391.35,
+            431.48,
+            480.6,
+            441.44
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Eq. 2",
+        "interpretation": "The squared cost is depth weighted in the calibrated coordinates. Benchmark pixel RMS and physical tip error separately.",
+        "rectangles": [
+          [
+            238.78,
+            239.72,
+            480.63,
+            249.69
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§2.2 and Eq. 13",
+        "interpretation": "Two nearby starts are an empirical algorithmic choice. The library variant is used as implemented.",
+        "rectangles": [
+          [
+            363.8,
+            286.87,
+            480.6,
+            296.83
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§2.3",
+        "interpretation": "Check every observed marker for positive depth. Small patterns have additional ambiguities.",
+        "rectangles": [
+          [
+            134.77,
+            655.14,
+            249.24,
+            665.1
+          ]
+        ]
+      },
+      {
+        "page": 12,
+        "location": "§4.1",
+        "interpretation": "Point SD 3 m, focal length 1400 px, noise variance 2–17 px² and 4–10 points. A slender handheld pattern has different conditioning.",
+        "rectangles": [
+          [
+            279.85,
+            441.1,
+            480.63,
+            451.07
+          ]
+        ]
+      },
+      {
+        "page": 13,
+        "location": "Fig. 3",
+        "interpretation": "The comparison concerns image error. Measure tip and wall directly rather than infer either from this curve.",
+        "rectangles": [
+          [
+            166.12,
+            353.36,
+            427.48,
+            362.32
+          ]
+        ]
+      },
+      {
+        "page": 14,
+        "location": "§4.1 Results and Table 1",
+        "interpretation": "The preceding reference is a maximum-likelihood reprojection fit initialized at truth. The metric does not imply submillimetre coordinates.",
+        "rectangles": [
+          [
+            302.73,
+            325.82,
+            421.73,
+            335.78
+          ]
+        ]
+      }
+    ],
+    "pages": 17,
+    "working_sha256": "e61954bb5abca557f26490be431049ca2da65d29c1e13d9df9d8affe410084bd"
+  },
+  "Aura-2019": {
+    "url": "https://ubicomplab.cs.washington.edu/pdfs/aura.pdf",
+    "source_sha256": "38279da03eadf7127a17eff8628288d55a2e1beb30454e302e8a7b6e43897635",
+    "source": "Whitmire, Salemi Parizi & Patel. Aura. MobiSys 2019, pp. 300–312. DOI 10.1145/3307334.3326090",
+    "access": "University of Washington authors’ copy. Personal study only, full citation and copyright notice preserved. No republication.",
+    "use": "Separate relative pose from room pose. Compare offline reference dependence, time alignment and magnetic interference.",
+    "marks": [
+      {
+        "page": 1,
+        "location": "Fig. 1, p. 300",
+        "interpretation": "The coordinate frame moves with the wearer. A separate world reference is needed for absolute rendering.",
+        "rectangles": [
+          [
+            317.96,
+            466.44,
+            529.58,
+            478.52
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Fig. 4, p. 303",
+        "interpretation": "Three sequential 3 ms intervals and 2 ms off. A 91 Hz frame rate does not measure end-to-end latency.",
+        "rectangles": [
+          [
+            75.18,
+            450.4,
+            215.63,
+            462.48
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§5.1, p. 306",
+        "interpretation": "Reference position selects the regression region in evaluation. A deployed region selector must be tested independently.",
+        "rectangles": [
+          [
+            53.8,
+            500.76,
+            218.62,
+            512.84
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§6.2 and Fig. 14, p. 307",
+        "interpretation": "Two asynchronously recorded clocks show drift up to 1 part in 1,000. Dynamic alignment uses the reference trajectory.",
+        "rectangles": [
+          [
+            327.92,
+            427.81,
+            450.57,
+            439.89
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§7.1.2, p. 308",
+        "interpretation": "One operator. Two additional minutes of test motion in front of the body at arm’s reach, with a common rig.",
+        "rectangles": [
+          [
+            53.53,
+            599.39,
+            192.28,
+            611.47
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "Fig. 18, p. 308",
+        "interpretation": "3D median after filtering. The raw median is 7.0 mm. Neither describes whole-room tails.",
+        "rectangles": [
+          [
+            106.03,
+            665.15,
+            229.97,
+            677.22
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§7.2 and Fig. 19, pp. 308–309",
+        "interpretation": "Electromagnetic orientation. Angular metric and error distribution cannot be substituted for wall-hit error.",
+        "rectangles": [
+          [
+            317.95,
+            654.19,
+            402.39,
+            666.26
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§7.2, p. 308",
+        "interpretation": "The 0.5 degree gravity-assisted result supplies gravity from motion capture. It is a simulated extension.",
+        "rectangles": [
+          [
+            393.74,
+            698.02,
+            557.65,
+            710.1
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§7.4, p. 309",
+        "interpretation": "Offline analysis. The 200 microsecond settling measurement concerns the analogue chain. Include filtering and the entire path to display.",
+        "rectangles": [
+          [
+            53.48,
+            676.1,
+            228.29,
+            688.18
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§7.5, p. 309",
+        "interpretation": "The quoted handheld power excludes a wireless data link. It is not a complete battery budget.",
+        "rectangles": [
+          [
+            339.19,
+            451.45,
+            495.86,
+            463.52
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "Table 1, p. 310",
+        "interpretation": "This is a 1% change in signal, not a bound in millimetres. Repeat with nearby electronics and moving metal.",
+        "rectangles": [
+          [
+            53.8,
+            103.95,
+            263.53,
+            116.02
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "§8, p. 310",
+        "interpretation": "A new metal environment or a moving obstacle can invalidate a learned local field map.",
+        "rectangles": [
+          [
+            420.14,
+            259.67,
+            558.2,
+            271.74
+          ]
+        ]
+      }
+    ],
+    "pages": 13,
+    "working_sha256": "c946965de31f3b243466fa04899e8beac0a7e5d9e9a6a87ac94db786e8e723e3"
+  },
+  "Roetenberg-2007": {
+    "url": "https://content.xsens.com/hubfs/Downloads/Research%20papers/Ambulatory-Position-and-Orientation-Tracking-Fusing.pdf",
+    "source_sha256": "db885899631bd5e22f1975d0963333c1ffeacda2a8b4d82189bb44d967775970",
+    "source": "Roetenberg, Slycke & Veltink, Ambulatory position and orientation tracking fusing magnetic and inertial sensing. IEEE TBME 54(5), 883–890. DOI 10.1109/TBME.2006.889184",
+    "access": "Public research copy on author affiliation Xsens server. Copyright IEEE. Private study, no redistribution.",
+    "use": "An earlier wearable precedent with a moving magnetic source and inertial units. Verify relative axes, shared state and speed effects.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "§II.C, p. 884",
+        "interpretation": "The 120 Hz inertial sampling and the low-rate magnetic updates have separate clocks and roles.",
+        "rectangles": [
+          [
+            302.64,
+            715.16,
+            509.37,
+            725.12
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Fig. 4 and Eq. 7, p. 886",
+        "interpretation": "Even if magnetic displacements are expressed along world axes, their origin moves with the source.",
+        "rectangles": [
+          [
+            39.6,
+            398.84,
+            290.7,
+            408.8
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "§II.E, p. 887",
+        "interpretation": "A second estimate that reuses the same inertial signal cannot be entered as independent evidence.",
+        "rectangles": [
+          [
+            38.1,
+            481.34,
+            269.23,
+            491.3
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "§III, p. 887",
+        "interpretation": "The pulse sequence spans a nonzero motion interval. A wearable needs timing and compensation within a burst.",
+        "rectangles": [
+          [
+            301.14,
+            156.5,
+            492.05,
+            166.46
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§V and Table I, p. 888",
+        "interpretation": "Ten repetitions per movement are not independent people. Inspect movement-specific RMS and SD.",
+        "rectangles": [
+          [
+            87.84,
+            739.04,
+            288.2,
+            749.0
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§V, p. 889",
+        "interpretation": "This particular source covers a short reach. Retest the actual distance distribution.",
+        "rectangles": [
+          [
+            120.36,
+            547.76,
+            236.87,
+            557.72
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§V, p. 889",
+        "interpretation": "Faster movement during a pulse train violates a fixed relative pose assumption.",
+        "rectangles": [
+          [
+            301.14,
+            139.28,
+            406.54,
+            149.25
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§V, p. 889",
+        "interpretation": "The test does not resolve interference from a changing metal environment.",
+        "rectangles": [
+          [
+            368.94,
+            330.56,
+            525.09,
+            340.52
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§V, p. 889",
+        "interpretation": "A room measurement must locate the moving origin to determine an absolute point on a wall.",
+        "rectangles": [
+          [
+            311.1,
+            497.96,
+            525.04,
+            507.92
+          ]
+        ]
+      }
+    ],
+    "pages": 8,
+    "working_sha256": "f6c3fa2af7a8517147a51bfa8ce56e0a6cc3f7f2b75349b07818d9baa7b7bf8d"
+  },
+  "AuraRing-2019": {
+    "url": "https://ubicomplab.cs.washington.edu/pdfs/auraring.pdf",
+    "source_sha256": "01c0c4150810d1061f430e3fc945a1d511f79067566fbc9dbaca8c000b387139",
+    "source": "Salemi Parizi, Whitmire & Patel. AuraRing. Proc. ACM IMWUT 3(4), article 150, 2019. DOI 10.1145/3369831",
+    "access": "University of Washington authors’ PDF for individual study under the p. 1 notice. Keep copyright and citation intact. No public copy.",
+    "use": "Distinguish a single magnetic axis from a 6D pose. Test reach, direction sign and dependence on an external wrist reference.",
+    "marks": [
+      {
+        "page": 5,
+        "location": "§3, magnetic axis",
+        "interpretation": "The transmitter supplies one axis. A rotation around it leaves the centred dipole field unchanged. Test the actual tool alignment.",
+        "rectangles": [
+          [
+            110.8,
+            605.13,
+            239.5,
+            615.09
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§4.2, Fig. 6",
+        "interpretation": "Rectification loses the channel sign. Finger constraints limit possible directions. A free handheld tool can reverse.",
+        "rectangles": [
+          [
+            144.67,
+            536.18,
+            304.32,
+            546.15
+          ]
+        ]
+      },
+      {
+        "page": 12,
+        "location": "§5.1, Eqs. 4–5",
+        "interpretation": "A 472 Hz sensor stream and optical data were aligned offline. Dropped optical frames cannot measure performance during reference loss.",
+        "rectangles": [
+          [
+            242.06,
+            547.8,
+            336.77,
+            557.77
+          ]
+        ]
+      },
+      {
+        "page": 16,
+        "location": "§7.1.1, Fig. 10",
+        "interpretation": "The observed distances are much shorter than the 46–61 cm in the optional block experiment. Avoid transferring noise parameters.",
+        "rectangles": [
+          [
+            351.96,
+            409.81,
+            530.69,
+            419.77
+          ]
+        ]
+      },
+      {
+        "page": 16,
+        "location": "§7.1.1, Table 1",
+        "interpretation": "Twelve of fourteen participants remained after reference occlusions. Table 1 reports means over retained data.",
+        "rectangles": [
+          [
+            198.32,
+            493.5,
+            357.78,
+            503.46
+          ]
+        ]
+      },
+      {
+        "page": 17,
+        "location": "§7.1.2, Figs. 11–12",
+        "interpretation": "The iterative means of 4.41 mm and 4.65 degrees refer to position and direction in the wrist frame. Axial roll is absent.",
+        "rectangles": [
+          [
+            279.73,
+            536.45,
+            404.76,
+            546.42
+          ]
+        ]
+      },
+      {
+        "page": 20,
+        "location": "§7.2, Fig. 17",
+        "interpretation": "One voltage channel responded to a staged displacement. The resolution experiment does not determine 3D accuracy.",
+        "rectangles": [
+          [
+            80.33,
+            347.33,
+            180.26,
+            357.29
+          ]
+        ]
+      },
+      {
+        "page": 22,
+        "location": "§8.2, Fig. 19",
+        "interpretation": "The plotted global handwriting examples use an optical wrist reference. Relative handwriting can also be recorded locally.",
+        "rectangles": [
+          [
+            376.58,
+            361.56,
+            531.32,
+            371.53
+          ]
+        ]
+      },
+      {
+        "page": 24,
+        "location": "§9, session calibration",
+        "interpretation": "A per-session calibration change accompanies the 1.5 mm result. Keep this separate from the cross-user error.",
+        "rectangles": [
+          [
+            404.44,
+            238.11,
+            531.32,
+            248.07
+          ]
+        ]
+      },
+      {
+        "page": 24,
+        "location": "§9, range",
+        "interpretation": "This is detection of field changes. No pose accuracy at this range is reported.",
+        "rectangles": [
+          [
+            80.7,
+            572.85,
+            171.24,
+            582.81
+          ]
+        ]
+      }
+    ],
+    "pages": 28,
+    "working_sha256": "7cc620d9f9241af18a02ea162b977ce847b6fcbd093385c28fd0b1d7bef2c215"
+  },
+  "UTrack3D-MobiSys24": {
+    "url": "https://faculty.cc.gatech.edu/~dhekne/UTrack3D_MobiSys2024.pdf",
+    "source_sha256": "b46c94168d8ebe881c9c973de7723f60894c4f6c7e3dce2bae3b7755d41ebf3d",
+    "source": "Cao, Dhekne & Ammar. UTrack3D. MobiSys 2024, pp. 345–358. DOI 10.1145/3643832.3661881",
+    "access": "Georgia Tech author PDF. CC BY-NC 4.0 notice on p. 1. Personal annotated copy only. Separate Zenodo data licence.",
+    "use": "Compare relative path accuracy with absolute coordinates, test phase cycle continuity and audit the three released data examples.",
+    "marks": [
+      {
+        "page": 1,
+        "location": "Abstract, Fig. 1",
+        "interpretation": "The tested volume is 1.5 × 0.8 × 0.8 m. The paper evaluates a single phase centre.",
+        "rectangles": [
+          [
+            53.8,
+            278.21,
+            148.28,
+            287.18
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§3, Eqs. 3–4",
+        "interpretation": "The phase on one receiver is differenced across antennas, then across time. Short sampling intervals keep increments on one branch.",
+        "rectangles": [
+          [
+            327.92,
+            86.94,
+            456.24,
+            95.82
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Fig. 5, §4.2",
+        "interpretation": "After peak candidates are exhausted, a motion prediction can replace a direct observation. A returned point need not be a fresh measurement.",
+        "rectangles": [
+          [
+            317.95,
+            130.31,
+            445.07,
+            139.28
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§4.3.2, location solver",
+        "interpretation": "The sufficient speed ceiling λR/4 presumes two consecutive useful packets. Divide by the actual number of intervals across a gap.",
+        "rectangles": [
+          [
+            53.8,
+            416.43,
+            195.54,
+            425.39
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§6.1, Figs. 12–13",
+        "interpretation": "The comparison permits spatial alignment. The ~9 mm P90 is given for two examples. Check alignment, timing and sample selection against the code.",
+        "rectangles": [
+          [
+            332.48,
+            108.39,
+            517.09,
+            117.36
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§6.1, Fig. 13",
+        "interpretation": "Uncorrected intermediate outliers can propagate into later estimates. Test return jumps across a lost phase cycle.",
+        "rectangles": [
+          [
+            317.95,
+            338.53,
+            441.95,
+            347.5
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§6.2.2, Fig. 15",
+        "interpretation": "The heat maps use simulated 4 degree phase errors and clip errors at 50 mm. They do not establish an observed room maximum.",
+        "rectangles": [
+          [
+            402.12,
+            470.04,
+            518.72,
+            479.0
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§6.2.4, Figs. 18–19",
+        "interpretation": "A selected spot and the same recording with receiver subsets. The reported worst error with five receivers was still 28 mm.",
+        "rectangles": [
+          [
+            317.95,
+            566.26,
+            425.5,
+            575.23
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "§6.2.6, Fig. 21",
+        "interpretation": "The listed PRE/JIT medians and the stated ordering conflict. Do not rank them from that sentence. The TWR median here is about 96 mm.",
+        "rectangles": [
+          [
+            317.95,
+            95.86,
+            421.18,
+            106.4
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "§6.2.6, Fig. 22",
+        "interpretation": "Re-alignment removes a component of the initial error. A causal absolute tracker must retain it or estimate it from an independent reference.",
+        "rectangles": [
+          [
+            317.95,
+            371.41,
+            464.93,
+            380.37
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "§6.2.7, Table 3",
+        "interpretation": "Body blocking can leave a CIR but lose the track. Metal can remove the CIR. Acrylic and wood measurements are separate from a moving fabric test.",
+        "rectangles": [
+          [
+            317.95,
+            583.89,
+            469.49,
+            592.86
+          ]
+        ]
+      },
+      {
+        "page": 12,
+        "location": "§7, Absolute localization",
+        "interpretation": "The reported trajectory precision applies to relative motion. Budget room registration and the tag-to-tip lever separately.",
+        "rectangles": [
+          [
+            420.97,
+            426.2,
+            558.2,
+            435.17
+          ]
+        ]
+      }
+    ],
+    "pages": 14,
+    "working_sha256": "fba89e557c42d06308d6788f1e3f5a391f5ef67bf7d13e678784e9ead9ef4d7e"
+  },
+  "Directional-2024": {
+    "url": "https://arxiv.org/pdf/2401.01388",
+    "source_sha256": "acead90a5b6237598fc06f367ec0e0d8897682a9880e8e5f485f7122a00354d8",
+    "source": "Strohmayer & Kampel. Directional Antenna Systems for Long-Range Through-Wall Human Activity Recognition. arXiv:2401.01388v1, 2024. ICIP 2024, DOI 10.1109/ICIP51287.2024.10647666.",
+    "access": "Public author preprint on arXiv. Personal reading and annotations, no public PDF copy. Data record 10.5281/zenodo.13950918 has its own CC BY 4.0 terms.",
+    "use": "Separate device-free motion from instrumented position. Hold out antenna, path and activity zones. Count false alarms on recorded empty intervals.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "§III.A, hardware",
+        "interpretation": "Nominal transmission interval is 10 ms. Use receiver timestamps to check jitter and gaps. Both ends are ESP32-S3.",
+        "rectangles": [
+          [
+            311.98,
+            363.52,
+            371.37,
+            373.48
+          ],
+          [
+            368.61,
+            363.52,
+            467.08,
+            373.48
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "§III.B, Fig. 3",
+        "interpretation": "A single office with two placement scenarios. The five zones represent places within this setting. There is no independent building trial.",
+        "rectangles": [
+          [
+            311.98,
+            497.34,
+            454.24,
+            507.3
+          ],
+          [
+            451.23,
+            497.34,
+            526.45,
+            507.3
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§III.D, Table I",
+        "interpretation": "PIFA in these files includes a reflector. A change of antenna is a hardware change within one chip family.",
+        "rectangles": [
+          [
+            311.98,
+            373.59,
+            353.09,
+            383.55
+          ],
+          [
+            350.32,
+            373.59,
+            495.32,
+            383.55
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§III.D",
+        "interpretation": "The stated duration must be checked against the packet files. Empty is a separate recording. A stationary person was not labelled.",
+        "rectangles": [
+          [
+            324.82,
+            565.44,
+            333.13,
+            575.41
+          ],
+          [
+            330.11,
+            565.27,
+            442.38,
+            575.41
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§III.D, Fig. 5",
+        "interpretation": "The original transform groups packets after trimming and filtering. Re-index our non-overlapping windows by seconds to account for packet loss.",
+        "rectangles": [
+          [
+            311.98,
+            673.02,
+            501.69,
+            682.99
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "§III.D",
+        "interpretation": "The third class includes walking. Do not interpret it as an isolated brush stroke or an optical obstruction.",
+        "rectangles": [
+          [
+            104.43,
+            313.37,
+            300.02,
+            323.51
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "§IV.A, Table II",
+        "interpretation": "The baseline splits each condition. Across-antenna and across-path predictions are different tests. Do not compare their headline scores as the same metric.",
+        "rectangles": [
+          [
+            503.63,
+            443.57,
+            563.04,
+            453.53
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§IV.B",
+        "interpretation": "Within-condition NLOS performance favours the biquad. The evidence does not establish which source transfers better.",
+        "rectangles": [
+          [
+            48.96,
+            576.03,
+            180.51,
+            586.0
+          ]
+        ]
+      }
+    ],
+    "pages": 6,
+    "working_sha256": "c81fe89077132932e6b39f7c7e33021e62a372dd3e152fcf66a26a01e568f371"
+  },
+  "SemPose-2026": {
+    "url": "https://arxiv.org/pdf/2612.22460v1",
+    "source_sha256": "80a8cdcbdc9f44fb938c944748cb962a4afdc7ba9b6a0756bff70e7d74e1e3ca",
+    "source": "Nguyen, Gian and Nguyen. SemPose-Fi. arXiv:2612.22460v1, 14 Dec 2026.",
+    "access": "Public author preprint. Local reading and annotations only. The accompanying implementation uses MIT terms. No MM-Fi participant data or weights used.",
+    "use": "Distinguish test-site adaptation, alignment and human keypoints from rigid point and wall accuracy. Compare inference costs with capture-to-display requirements.",
+    "marks": [
+      {
+        "page": 3,
+        "location": "Fig. 2 and III.A",
+        "interpretation": "The deployment message contains semantic codes derived from calibrated phase and amplitude. No independent line-of-sight flag is described.",
+        "rectangles": [
+          [
+            48.96,
+            378.04,
+            256.33,
+            388.01
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "IV.B, Eq. 13",
+        "interpretation": "This bounds codebook lag under assumed drift. It does not bound a room-frame tool error.",
+        "rectangles": [
+          [
+            58.93,
+            182.38,
+            229.96,
+            192.34
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "VI.A, metrics",
+        "interpretation": "PCK@50 uses half a torso distance. It must never be relabelled 50 mm.",
+        "rectangles": [
+          [
+            48.96,
+            684.91,
+            212.71,
+            694.87
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "VI.A, protocol",
+        "interpretation": "The target site contributes signals for adaptation. Compare source-only, target adaptation and the disjoint-subject check separately.",
+        "rectangles": [
+          [
+            407.51,
+            385.08,
+            563.04,
+            395.04
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "VI.A, fairness",
+        "interpretation": "The paper also gives a separate unseen-subject comparison, 335.3 to 285.7 mm.",
+        "rectangles": [
+          [
+            427.53,
+            408.99,
+            523.07,
+            418.95
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "VI.B, Table I",
+        "interpretation": "Similarity alignment changes the question. Three-seed adapted P1 MPJPE is 266.4 mm, a skeletal average.",
+        "rectangles": [
+          [
+            145.66,
+            432.8,
+            300.02,
+            443.0
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "VI.B, Table II",
+        "interpretation": "Mean across the four target scenes is 225.0 mm. E04 has the largest adaptation gain.",
+        "rectangles": [
+          [
+            48.96,
+            529.12,
+            186.56,
+            539.08
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "VI.B, communication",
+        "interpretation": "An informative prior can still produce plausible poses when the message carries no useful information. Verify with an ablation.",
+        "rectangles": [
+          [
+            153.44,
+            285.52,
+            289.41,
+            295.48
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "VI.E, Table V",
+        "interpretation": "Offline adaptation consumes target recordings in addition to the reported local inference runtime.",
+        "rectangles": [
+          [
+            48.96,
+            540.66,
+            177.1,
+            550.62
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "Fig. 6 and Table VI",
+        "interpretation": "A 24.6 km network path tests message transfer. It is not a sensing distance. End-to-end here refers to edge compute and RTT.",
+        "rectangles": [
+          [
+            78.72,
+            624.77,
+            234.42,
+            634.74
+          ]
+        ]
+      }
+    ],
+    "pages": 10,
+    "working_sha256": "d5109efb50e928e49a389abc21283aecd8ea5732c40bba522c1a05947db2f665"
+  },
+  "CSI-Bench-2025": {
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/f7c68372b3d39e8d7a093eb2edaaad87-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "source_sha256": "0fb4e2d9629657b14964bbf09a7b1378d8869aa20d73cf932dbedb29490b5fe2",
+    "source": "Zhu, Hu, Gao, Wang, Wang and Liu. CSI-Bench. NeurIPS 2025 Datasets and Benchmarks.",
+    "access": "Public conference PDF, local study and highlights only. The separately hosted data release v12 is listed CC BY-NC-ND 4.0. No participant files downloaded.",
+    "use": "Define allowable comparisons for motion sources, precision, room labels, device shift and hardware availability. Keep the conference and updated source results distinct.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "Section 1, Fig. 1",
+        "interpretation": "Overall corpus counts span multiple tasks. They are not the denominator for a specific hardware transfer.",
+        "rectangles": [
+          [
+            300.08,
+            348.75,
+            489.08,
+            358.7
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Section 3.3",
+        "interpretation": "Commercial deployments used vendor-assisted firmware and drivers. An off-the-shelf router need not expose comparable host data.",
+        "rectangles": [
+          [
+            299.57,
+            554.18,
+            427.9,
+            564.22
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "Fig. 3, Section 4.1",
+        "interpretation": "Retain missing windows and report clock checks when building a coverage estimate.",
+        "rectangles": [
+          [
+            165.54,
+            497.11,
+            173.98,
+            507.17
+          ],
+          [
+            171.19,
+            497.11,
+            356.15,
+            507.17
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "Section 4.2",
+        "interpretation": "This preprocessing waits on a multi-second input. It does not establish a point-by-point display rate.",
+        "rectangles": [
+          [
+            305.11,
+            701.48,
+            484.66,
+            711.51
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "Section 5.1",
+        "interpretation": "No empty-room negative class for this task. A motion-source score is not a false-positive rate.",
+        "rectangles": [
+          [
+            261.91,
+            381.01,
+            332.53,
+            390.87
+          ],
+          [
+            329.78,
+            381.01,
+            499.55,
+            390.87
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "Section 5.1",
+        "interpretation": "The room-level task is categorical. Even a perfect class prediction supplies no metric XYZ.",
+        "rectangles": [
+          [
+            236.4,
+            391.76,
+            303.03,
+            401.83
+          ],
+          [
+            300.23,
+            391.76,
+            409.71,
+            401.83
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "Section 6, Table 5",
+        "interpretation": "Published out-of-domain metrics are specific to the 2025 edition. Check the separate corrected data and code release before transferring results.",
+        "rectangles": [
+          [
+            164.55,
+            585.03,
+            325.73,
+            595.09
+          ],
+          [
+            322.93,
+            585.03,
+            371.56,
+            595.09
+          ]
+        ]
+      },
+      {
+        "page": 19,
+        "location": "Appendix A.7",
+        "interpretation": "Room labels are not motion-capture positions.",
+        "rectangles": [
+          [
+            215.86,
+            602.1,
+            465.5,
+            611.96
+          ]
+        ]
+      },
+      {
+        "page": 20,
+        "location": "Appendix A.8",
+        "interpretation": "The motion-source task uses one reported NXP setup. It does not sample every chip in Table 7.",
+        "rectangles": [
+          [
+            375.96,
+            517.24,
+            493.24,
+            527.2
+          ]
+        ]
+      },
+      {
+        "page": 21,
+        "location": "Appendix A.9",
+        "interpretation": "Four distance bins for proximity. The protocol does not provide centimetre-scale continuous regression.",
+        "rectangles": [
+          [
+            108.0,
+            139.91,
+            225.38,
+            149.87
+          ]
+        ]
+      },
+      {
+        "page": 21,
+        "location": "Appendix A.9",
+        "interpretation": "Original multi-task exclusion. Keep the later v12 scores under separate provenance.",
+        "rectangles": [
+          [
+            143.87,
+            206.0,
+            306.55,
+            216.05
+          ]
+        ]
+      }
+    ],
+    "pages": 26,
+    "working_sha256": "0c75ab0f6bcdbdc12902ab7a4549ae59034e630e8ea49f5921caa8607a4bb98b"
+  },
+  "Passive-2025": {
+    "url": "https://arxiv.org/pdf/2504.09924",
+    "source_sha256": "21732234dbc1a35e757f349458c466764410f60029191d1c2f9cd76ec2fa6bf7",
+    "source": "Euchner, Kellner, Stephan & ten Brink. Passive Channel Charting: Locating Passive Targets using Wi-Fi Channel State Information. arXiv:2504.09924v2 (2025).",
+    "access": "Open author preprint. Local reading copies only. Data published separately at 10.18419/DARUS-4973 under CC BY 4.0.",
+    "use": "Benchmark a physical planar estimator against independent target coordinates under source, time-window and receiver ablations. Keep held-out scoring separate from training.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "§I.B",
+        "interpretation": "Single moving target. Extra moving cloth, people or reflectors change the scattering field. They are outside this validation.",
+        "rectangles": [
+          [
+            48.96,
+            414.25,
+            164.07,
+            424.22
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "§II, Fig. 2",
+        "interpretation": "The second target has an engineered scattering surface. Test it separately from a person.",
+        "rectangles": [
+          [
+            82.79,
+            553.86,
+            233.44,
+            563.82
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "§II",
+        "interpretation": "Receiver coherence requires a reference. Four ceiling transmitters do not share that requirement.",
+        "rectangles": [
+          [
+            48.96,
+            625.59,
+            229.83,
+            635.56
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "§II",
+        "interpretation": "The localization problem is planar. No estimate of height, body attitude, object orientation or wall hit follows.",
+        "rectangles": [
+          [
+            122.6,
+            708.89,
+            294.21,
+            718.85
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Fig. 2",
+        "interpretation": "Approximately 4.5 × 4.5 m in the figure. Use the released coordinates when measuring the extent of each actual route.",
+        "rectangles": [
+          [
+            311.98,
+            176.49,
+            431.59,
+            184.46
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "§II",
+        "interpretation": "33,011 packets in the human test. Check file count and source IDs. A packet is not an independent location.",
+        "rectangles": [
+          [
+            311.98,
+            458.68,
+            431.84,
+            468.64
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "§III",
+        "interpretation": "The published clutter basis may contain moving targets. Fit separate bases on reserved data and compare against a quiet interval.",
+        "rectangles": [
+          [
+            151.46,
+            87.22,
+            231.38,
+            97.18
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "§III",
+        "interpretation": "One-second intervals. A mean reference is different from the location when the estimate becomes available.",
+        "rectangles": [
+          [
+            190.28,
+            309.47,
+            271.45,
+            319.43
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "§IV, Eq. 1",
+        "interpretation": "Covariance over columns. The front end reports one dominant direction per receiver. Compare an independently implemented spatial scan.",
+        "rectangles": [
+          [
+            123.34,
+            484.05,
+            218.29,
+            494.02
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§VI",
+        "interpretation": "Fitting the map to reference locations makes the final score frame-dependent. Require a fixed physical frame for wall use.",
+        "rectangles": [
+          [
+            387.21,
+            310.41,
+            447.71,
+            320.37
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Table I",
+        "interpretation": "Human test, triangulation R95. The adjacent robot-trained network has 1.423 m. Neither quantity is a three-dimensional maximum.",
+        "rectangles": [
+          [
+            364.33,
+            118.4,
+            392.09,
+            126.37
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Table I",
+        "interpretation": "Robot test, supervised R95. The ranking reverses on a human. Report models and target separately.",
+        "rectangles": [
+          [
+            364.33,
+            92.37,
+            392.09,
+            100.34
+          ]
+        ]
+      }
+    ],
+    "pages": 5,
+    "working_sha256": "94b14a42f8af2236ca0935a67c49ee48b6aacac13908cc4494f2ebd14bec1c7b"
+  },
+  "ESPARGOS-2024": {
+    "url": "https://arxiv.org/pdf/2408.16377",
+    "source_sha256": "216a07a4c8f5d07fd17e1f9c8ce0c4d07ca8e553070c247dccaac299ad22e6d6",
+    "source": "Euchner & ten Brink. ESPARGOS: Phase-Coherent WiFi CSI Datasets for Wireless Sensing Research. arXiv:2408.16377v1 (2024).",
+    "access": "Open author preprint, private study and local annotations. Dataset licensing is separate.",
+    "use": "Check the hardware and coordinate assumptions underlying the 0007 passive measurement.",
+    "marks": [
+      {
+        "page": 1,
+        "location": "§I",
+        "interpretation": "A low-cost chip is one element of the array. A standalone device does not have this aperture.",
+        "rectangles": [
+          [
+            461.52,
+            664.78,
+            542.68,
+            674.74
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "§II, Fig. 2",
+        "interpretation": "Shared clock plus distributed phase reference permit array processing.",
+        "rectangles": [
+          [
+            48.97,
+            272.35,
+            141.25,
+            282.31
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Fig. 2",
+        "interpretation": "Separate reference distribution is a hardware cost. A synchronized timestamp alone does not align carrier phase.",
+        "rectangles": [
+          [
+            48.97,
+            427.77,
+            202.4,
+            437.73
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "§III",
+        "interpretation": "Weight each complex coefficient with the amplitude factor from its own channel RSSI.",
+        "rectangles": [
+          [
+            327.57,
+            463.52,
+            456.48,
+            473.48
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "§III",
+        "interpretation": "Independent external tracking of a prism. Nominal instrument precision does not bound end-to-end timestamp error.",
+        "rectangles": [
+          [
+            437.95,
+            547.2,
+            533.88,
+            557.16
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "§III",
+        "interpretation": "Preserve the supplied array positions, axes and length units. There is no implicit transformation to the wall room.",
+        "rectangles": [
+          [
+            74.48,
+            408.9,
+            245.66,
+            418.86
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "Fig. 4",
+        "interpretation": "Example is a different dataset with a transmitting target. Do not copy its interpretation of pos into 0007.",
+        "rectangles": [
+          [
+            74.59,
+            190.62,
+            196.61,
+            198.73
+          ]
+        ]
+      }
+    ],
+    "pages": 4,
+    "working_sha256": "90607f62ec463441cc545d6447520b8bdf1323c1ac4ac92af0862a91141d8c87"
+  },
+  "MILUV": {
+    "url": "https://arxiv.org/pdf/2504.14376",
+    "source_sha256": "308533b41034bc57688844813a2da1ca3f76b313f817c850cc5455231ca79e06",
+    "source": "M. A. Shalaby et al. MILUV: A Multi-UAV Indoor Localization dataset with UWB and Vision. arXiv:2504.14376v1, April 2025.",
+    "access": "Author preprint via arXiv. Reading copy only. Figshare+ data released separately under CC BY 4.0.",
+    "use": "Inspect simultaneous tag identity, transaction duplication, interval distributions and calibration on three multi-vehicle records. No handheld or cloth benchmark.",
+    "marks": [
+      {
+        "page": 4,
+        "location": "§4.1, flight arena",
+        "interpretation": "The observed volume is about 4 × 4 × 3 m. No room-scale performance transfer.",
+        "rectangles": [
+          [
+            131.53,
+            767.1,
+            178.13,
+            777.07
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§5.2.3, access control and Fig. 7",
+        "interpretation": "The schedule selects a pair. Both endpoints and passive listeners can log the same transaction.",
+        "rectangles": [
+          [
+            378.31,
+            671.13,
+            412.07,
+            681.09
+          ],
+          [
+            409.3,
+            671.13,
+            511.72,
+            681.09
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§5.2.4, recording overhead",
+        "interpretation": "CIR collection and obstruction change together in one comparison. Do not attribute the change in gaps to an occluder alone.",
+        "rectangles": [
+          [
+            121.24,
+            719.28,
+            291.66,
+            729.25
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§6.1, reference-derived bias",
+        "interpretation": "Exclude generated bias curves from the online input. Keep reference-based correction out of a deployed estimator.",
+        "rectangles": [
+          [
+            51.02,
+            535.38,
+            180.48,
+            545.34
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§6.4, two clock domains",
+        "interpretation": "The network synchronizes host clocks. No ground truth for all device clocks is supplied.",
+        "rectangles": [
+          [
+            51.02,
+            669.25,
+            143.67,
+            679.21
+          ]
+        ]
+      },
+      {
+        "page": 12,
+        "location": "Table 6, three-vehicle configuration",
+        "interpretation": "Check the actual initiating identifiers and the development kit. The column is inconsistent with the one-tag record.",
+        "rectangles": [
+          [
+            78.96,
+            271.84,
+            142.26,
+            279.41
+          ]
+        ]
+      },
+      {
+        "page": 13,
+        "location": "Table 8, UWB range fields",
+        "interpretation": "Use directed endpoints and raw timestamps to identify exchanges. A logging folder alone does not identify the initiator.",
+        "rectangles": [
+          [
+            189.09,
+            262.25,
+            268.35,
+            269.82
+          ]
+        ]
+      },
+      {
+        "page": 16,
+        "location": "§10, limitations",
+        "interpretation": "Static obstacle results cannot validate dynamic soft occlusion.",
+        "rectangles": [
+          [
+            382.66,
+            278.76,
+            530.86,
+            288.72
+          ]
+        ]
+      }
+    ],
+    "pages": 18,
+    "working_sha256": "69718fc20c282ac0dc25a1e8dd10ebfc605c01f692b89c30e96865a1dce9e0d3"
+  },
+  "AprilTag-2": {
+    "url": "https://april.eecs.umich.edu/pdfs/wang2016iros.pdf",
+    "source_sha256": "67b9c4b288f497e77f0cf096de9ee2676b14de7872f72d6405b87d0fe3941080",
+    "source": "J. Wang and E. Olson. AprilTag 2: Efficient and robust fiducial detection. IROS 2016, doi:10.1109/IROS.2016.7759617.",
+    "access": "Author-hosted paper, retained as a private reading copy. The AprilTag 3.4.5 detector used here has a separate BSD-2-Clause license.",
+    "use": "Distinguish payload, quad generation, decimation, edge localization and measured marker size. Test both a full frame and decimation on identical images.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "§III-A, tradeoff",
+        "interpretation": "A detector that prizes speed and specificity can lose a partly hidden border. Suppression and label substitution must be scored separately.",
+        "rectangles": [
+          [
+            376.88,
+            423.47,
+            484.74,
+            435.47
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "§III-C, nearby borders",
+        "interpretation": "Codes must first yield separable quadrilaterals. Count independent body tracks during image overlap.",
+        "rectangles": [
+          [
+            227.53,
+            486.56,
+            296.31,
+            498.56
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Table I, negatives",
+        "interpretation": "The false positive denominator is a large set of natural images. The small noise-only control in this lab has a different scene distribution.",
+        "rectangles": [
+          [
+            316.52,
+            94.48,
+            380.42,
+            106.48
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "§IV-B, figures 5–7",
+        "interpretation": "The synthetic pose study varies distance and off-axis angle separately. Inspect identity, translation and wall error on the same moving frames.",
+        "rectangles": [
+          [
+            110.35,
+            566.36,
+            267.03,
+            578.36
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Figure 8, physical target",
+        "interpretation": "The rectified 1296 × 964 camera observed a mosaic of 167 mm markers. A 60 mm moving patch cannot inherit the 7 m result.",
+        "rectangles": [
+          [
+            406.43,
+            395.34,
+            459.09,
+            407.35
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§IV-C, computation",
+        "interpretation": "Use local service measurements on the actual images. The paper's absolute timings depend on both the processor and quad count.",
+        "rectangles": [
+          [
+            113.71,
+            625.57,
+            258.59,
+            637.57
+          ]
+        ]
+      }
+    ],
+    "pages": 6,
+    "working_sha256": "19d857dc5b3a27b3adfbe09b5146132d4d4c434012e82da8cf25a48fa5904be5"
+  },
+  "Person-in-WiFi": {
+    "url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Wang_Person-in-WiFi_Fine-Grained_Person_Perception_Using_WiFi_ICCV_2019_paper.pdf",
+    "source_sha256": "4bba5fe5e4b97618b3a37d1cb2dfa372d65d21618906f2290820691ec19764d8",
+    "source": "F. Wang, S. Zhou, S. Panev, J. Han and D. Huang. Person-in-WiFi: Fine-grained Person Perception using WiFi. ICCV 2019, pp. 5452–5461.",
+    "access": "CVF Open Access proceedings. Link to the paper and preserve the original in the local library. No source frames are redistributed.",
+    "use": "The physical array and the label generator determine what can be scored. Use the held-scene comparison to motivate a complete change of site and subject in the independent CSI test.",
+    "marks": [
+      {
+        "page": 4,
+        "location": "§3.2, receiver",
+        "interpretation": "This test used a specific CSI extraction interface. Three antennas on a retail router do not establish access to equivalent channel samples.",
+        "rectangles": [
+          [
+            191.87,
+            472.71,
+            278.41,
+            482.4
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§4.1, Fig. 5",
+        "interpretation": "OpenPose provides joint and affinity fields. Mask R-CNN supplies person masks. Both label the camera plane.",
+        "rectangles": [
+          [
+            469.12,
+            574.47,
+            529.97,
+            584.16
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§5, Eq. 5",
+        "interpretation": "PCK uses a normalized pixel distance. The threshold cannot be interpreted in millimetres in a room.",
+        "rectangles": [
+          [
+            384.01,
+            344.9,
+            499.48,
+            354.58
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§5, first split",
+        "interpretation": "Early samples train the model. Later samples of the same people and settings score it. Compare the explicitly disjoint scenes separately.",
+        "rectangles": [
+          [
+            427.97,
+            507.62,
+            529.97,
+            517.3
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§5.4, Table 3",
+        "interpretation": "The independent image annotation check uses 160 frames from the test set. It has a different reference from the primary automatic labels.",
+        "rectangles": [
+          [
+            376.58,
+            696.65,
+            454.1,
+            706.33
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§5.5, Fig. 13",
+        "interpretation": "With 14 training and two test scenes, the adversarial alignment changes the held-scene mask score. The 16 configurations come from two kinds of space.",
+        "rectangles": [
+          [
+            134.98,
+            620.41,
+            234.67,
+            630.19
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§5.5, new scenes",
+        "interpretation": "The smaller joint score concerns mPCK at 0.20 on unseen scenes. It gives no per-tool ownership, motion deadline or absolute tip.",
+        "rectangles": [
+          [
+            188.74,
+            632.12,
+            245.82,
+            641.81
+          ]
+        ]
+      }
+    ],
+    "pages": 10,
+    "working_sha256": "2c250c16461d089ea1e10d5c6b4c0100d6a123f43f7b48498847fccf3a02a5ee"
+  },
+  "DensePose-WiFi": {
+    "url": "https://arxiv.org/pdf/2301.00250",
+    "source_sha256": "79e410d611cf1fce59906fb6029e819c60c9ad628363ca5b29efc9728ff69195",
+    "source": "J. Geng, D. Huang and F. De la Torre. DensePose From WiFi. arXiv:2301.00250v1.",
+    "access": "Author preprint via arXiv. Local annotations refer to v1. The illustrations and source recordings stay with the authors.",
+    "use": "Keep dense human surface correspondence separate from metric pose. Compare the protocol text with the earlier collection and use only values that can be reconciled across tables.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "§2, representation",
+        "interpretation": "The surface coordinates parameterize a human body. They do not specify a tip in a room frame.",
+        "rectangles": [
+          [
+            165.57,
+            563.02,
+            240.34,
+            572.05
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "§3, Fig. 2",
+        "interpretation": "Nine antenna links at 30 frequencies and five times are supplied as magnitude and phase. This requires CSI access and synchronization.",
+        "rectangles": [
+          [
+            53.8,
+            585.54,
+            188.36,
+            594.52
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§4.1, data lineage",
+        "interpretation": "The authors reuse the data described in reference 31. Counting the two publications as independent sensor collections would overstate replication.",
+        "rectangles": [
+          [
+            317.62,
+            480.44,
+            408.88,
+            489.5
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§4.1, Fig. 7",
+        "interpretation": "Image models generate the reference. Dense correspondence scores measure agreement conditioned on those labels.",
+        "rectangles": [
+          [
+            366.4,
+            557.15,
+            453.05,
+            566.21
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§4.2, same layout",
+        "interpretation": "This split is described as random. The cited predecessor uses the first 80% per group. These are different held-time assumptions.",
+        "rectangles": [
+          [
+            154.03,
+            536.21,
+            229.14,
+            545.21
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§4.2, different layout",
+        "interpretation": "The held configuration is a classroom layout, one of sixteen. Generalization to a new building or hardware is unmeasured here.",
+        "rectangles": [
+          [
+            123.9,
+            602.05,
+            206.2,
+            610.93
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§4.7, Tables 2, 6 and 8",
+        "interpretation": "Use ordinary dpAP with GPS, which agrees in the same-layout summaries. Masked GPS and some threshold-specific entries disagree across tables.",
+        "rectangles": [
+          [
+            344.05,
+            689.71,
+            352.25,
+            698.61
+          ],
+          [
+            352.4,
+            687.64,
+            354.37,
+            696.61
+          ],
+          [
+            354.52,
+            689.71,
+            358.62,
+            698.61
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§4.7, different layout",
+        "interpretation": "The final WiFi model scores 25.4, the baseline 22.3 and the image model 60.2 on the same ordinary dpAP metric.",
+        "rectangles": [
+          [
+            53.5,
+            510.63,
+            130.11,
+            519.6
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "Fig. 8",
+        "interpretation": "Crowding is a documented failure case. A person mask alone cannot authenticate either device during a crossing.",
+        "rectangles": [
+          [
+            290.96,
+            251.3,
+            433.58,
+            260.26
+          ]
+        ]
+      }
+    ],
+    "pages": 13,
+    "working_sha256": "ab944a6bab6499d2bb11e904115882521b269a41b50152ef3664bc464bc274a4"
+  },
+  "Wi-Vi": {
+    "url": "https://people.csail.mit.edu/fadel/papers/wivi-paper.pdf",
+    "source_sha256": "8d099738c6d6d28f436949737631f785ba8a2a98fbfb45e2381a9a6f736cfbdd",
+    "source": "F. Adib and D. Katabi. See Through Walls with Wi-Fi! ACM SIGCOMM 2013.",
+    "access": "Author-hosted paper. Personal reading copy with publication notice preserved. The public record links to the original.",
+    "use": "Separate a purpose-built OFDM sensor from the CSI available through a network interface. Distinguish counting movement over a long trial from assigning current handheld poses.",
+    "marks": [
+      {
+        "page": 4,
+        "location": "§4.1, static background",
+        "interpretation": "Static reflectors are suppressed. A stationary person and an empty room require different tests from a movement counter.",
+        "rectangles": [
+          [
+            225.47,
+            328.19,
+            295.13,
+            338.99
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "§5.1, Fig. 3",
+        "interpretation": "The emulated spatial sampling depends on motion. A sign of approach or recession is a weaker output than room coordinates.",
+        "rectangles": [
+          [
+            393.49,
+            501.77,
+            493.05,
+            512.58
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§7.1, instruments",
+        "interpretation": "Three software radios with directional antennas and a common clock. This is a custom OFDM platform.",
+        "rectangles": [
+          [
+            144.99,
+            520.22,
+            246.79,
+            531.02
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§7.1, implemented bandwidth",
+        "interpretation": "Although the introduction discusses a 20 MHz channel, the real-time prototype reduced the transmitted bandwidth to 5 MHz. Post-processing was offline.",
+        "rectangles": [
+          [
+            57.6,
+            718.98,
+            117.86,
+            729.79
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§7.4, moving subjects",
+        "interpretation": "Eighty balanced trials cover zero to three movers. Excluding the initial calibration, each count uses a whole trial.",
+        "rectangles": [
+          [
+            317.52,
+            560.86,
+            453.77,
+            571.66
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§7.4, Table 2",
+        "interpretation": "The two-person count is correct on 17 of 20 trials across the two room directions. Counting two movers supplies no stable object labels.",
+        "rectangles": [
+          [
+            171.65,
+            602.35,
+            245.61,
+            613.16
+          ]
+        ]
+      }
+    ],
+    "pages": 12,
+    "working_sha256": "2647c360a240ee88781b739541663061a64c7032e07698ff684a056b43e0af7e"
+  },
+  "RF-Pose": {
+    "url": "https://openaccess.thecvf.com/content_cvpr_2018/papers/Zhao_Through-Wall_Human_Pose_CVPR_2018_paper.pdf",
+    "source_sha256": "f139841c5665a810da311b892e677499d4a86ab826d517bcacdffb939b7cc208",
+    "source": "M. Zhao et al. Through-Wall Human Pose Estimation Using Radio Signals. CVPR 2018. doi:10.1109/CVPR.2018.00768.",
+    "access": "CVF Open Access proceedings. Link at source. Original imagery stays outside the research copy.",
+    "use": "Examine what the receiver and deadline see. RF-Pose estimates image-plane skeletons with custom hardware, and its temporal context can include future observations.",
+    "marks": [
+      {
+        "page": 3,
+        "location": "§3, Fig. 2",
+        "interpretation": "Horizontal and vertical arrays provide complex projections. The hardware is a frequency-swept instrument operating in a similar band to Wi-Fi.",
+        "rectangles": [
+          [
+            106.53,
+            430.5,
+            217.79,
+            440.47
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "§3, resolution",
+        "interpretation": "Resolution is a property of the radio. Do not substitute it for inferred joint accuracy or a wall error bound.",
+        "rectangles": [
+          [
+            83.77,
+            679.53,
+            204.0,
+            689.49
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "§4.3, input sequence",
+        "interpretation": "One hundred RF frames enter the encoder. Output frequency alone does not determine the age of information.",
+        "rectangles": [
+          [
+            83.62,
+            107.27,
+            130.7,
+            117.23
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "§6.1, through-wall reference",
+        "interpretation": "The separate test rig reconstructs the human, then projects to the reference image. The score is in that view.",
+        "rectangles": [
+          [
+            356.11,
+            679.52,
+            439.19,
+            689.49
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "Table 1, through-wall set",
+        "interpretation": "Average precision over OKS thresholds on 1,000 test examples through walls. OpenPose supervises training in visible settings.",
+        "rectangles": [
+          [
+            200.73,
+            100.27,
+            216.43,
+            109.24
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "Fig. 7b",
+        "interpretation": "A metal obstacle or overlapping reflections can defeat this method. RF and optical failures need not be independent.",
+        "rectangles": [
+          [
+            473.72,
+            412.05,
+            526.64,
+            420.02
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§6.3, Fig. 10",
+        "interpretation": "Sensitivity extends to neighbouring frames in both directions. Recompute a causal system at its deadline before comparing to live output.",
+        "rectangles": [
+          [
+            125.46,
+            470.99,
+            212.43,
+            480.95
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§7, scope",
+        "interpretation": "People can also shield the RF path. Separate a two-person demonstration from controlled two-device identity tests.",
+        "rectangles": [
+          [
+            456.22,
+            393.27,
+            545.12,
+            403.23
+          ]
+        ]
+      }
+    ],
+    "pages": 10,
+    "working_sha256": "e313371c984b0ea308e763ecd7e7cedaf022cc4ab02fab80007bcc9b9039c189"
+  },
+  "MiniRocket": {
+    "url": "https://arxiv.org/pdf/2012.08791",
+    "source_sha256": "9eedb99f33acdf5c0ffd400004f029e158101ef0115cc4dec7cd5e975db9bad8",
+    "source": "A. Dempster, D. F. Schmidt and G. I. Webb. MiniRocket: A Very Fast (Almost) Deterministic Transform for Time Series Classification. KDD 2021. doi:10.1145/3447548.3467231.",
+    "access": "Author version, arXiv:2012.08791v2. The first page permits personal reading and rules out redistribution. Retain only the reference and annotation coordinates in the portable lab.",
+    "use": "Test whether the dependence on a familiar room survives a stronger temporal classifier. Use the multivariate implementation in aeon, with independent fits, instead of interpreting published UCR scores as Wi-Fi accuracy.",
+    "marks": [
+      {
+        "page": 3,
+        "location": "§3.1.1, kernels",
+        "interpretation": "The basis uses fixed short filters with different dilations. These series are amplitudes indexed by packet.",
+        "rectangles": [
+          [
+            393.32,
+            391.98,
+            437.37,
+            400.95
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§3.1.3, bias",
+        "interpretation": "Fit the transform separately in each training fold. Reusing the entire archive to choose thresholds could leak information from the held room.",
+        "rectangles": [
+          [
+            68.88,
+            393.32,
+            204.59,
+            402.29
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§3.1.5, boundaries",
+        "interpretation": "Separate real repeated receiver rows from numerical padding internal to the transform. Constant offsets can affect zero-padded boundary locations.",
+        "rectangles": [
+          [
+            376.34,
+            322.7,
+            452.39,
+            331.66
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§3.1.6, number of features",
+        "interpretation": "A request for 10,000 produces 9,996. The code checks the exact width.",
+        "rectangles": [
+          [
+            396.21,
+            547.55,
+            400.47,
+            556.52
+          ],
+          [
+            400.2,
+            545.98,
+            402.17,
+            554.95
+          ],
+          [
+            402.26,
+            547.55,
+            415.02,
+            556.52
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§3.3, readout",
+        "interpretation": "Use a linear readout. Each training set is smaller than the number of transformed features.",
+        "rectangles": [
+          [
+            53.8,
+            188.66,
+            159.07,
+            197.63
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§4.1, Fig. 4",
+        "interpretation": "The reported archive is a different task. Re-evaluate with disjoint person and site groups on recorded data.",
+        "rectangles": [
+          [
+            415.36,
+            382.74,
+            522.63,
+            391.71
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "Conclusion",
+        "interpretation": "Channel subsets introduce additional variation in the multivariate implementation. Pin the package, thread count and transform seed.",
+        "rectangles": [
+          [
+            389.7,
+            645.38,
+            511.26,
+            654.35
+          ]
+        ]
+      }
+    ],
+    "pages": 10,
+    "working_sha256": "e88b085b707aeb5b5654d3d810b20b578374c19f8e0d598a20db33a78665dd57"
+  },
+  "SenseFi": {
+    "url": "https://arxiv.org/pdf/2207.07859",
+    "source_sha256": "631a6a8401b090e1e18738b24bdfbd15726aad3d022326da781dc3febf8b5377",
+    "source": "J. Yang et al. SenseFi: A Library and Benchmark on Deep-Learning-Empowered WiFi Human Sensing. arXiv:2207.07859v3. Published in Patterns, 2023.",
+    "access": "Author preprint via arXiv. The article and code release have separate terms. The reading notes refer to v3, the benchmark repository identifies MIT-licensed code.",
+    "use": "A benchmark of recognition models, split choices and input representations. Use its classifications as a design reference. Evaluate generalization on the same clips and held groups instead of importing a leaderboard value.",
+    "marks": [
+      {
+        "page": 3,
+        "location": "§II-C, representation",
+        "interpretation": "Widar uses processed motion profiles. A direct comparison with raw ESP amplitudes would conflate platform, preprocessing and task.",
+        "rectangles": [
+          [
+            352.1,
+            446.06,
+            453.04,
+            456.02
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§V-A, segmentation",
+        "interpretation": "UT-HAR comes from one environment and overlapped windows. Nearby test data can share content with training data.",
+        "rectangles": [
+          [
+            209.71,
+            642.67,
+            300.02,
+            652.63
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§V-B, partition",
+        "interpretation": "The text specifies stratified sampling. The counts in Table II do not all follow that ratio. Holding out an entire site and person is a different experiment.",
+        "rectangles": [
+          [
+            381.43,
+            375.75,
+            520.4,
+            385.71
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "Table II, platforms",
+        "interpretation": "Intel and Atheros, raw amplitudes and a motion representation. Input durations and output classes differ.",
+        "rectangles": [
+          [
+            208.33,
+            53.3,
+            330.2,
+            63.26
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "Table III, Widar",
+        "interpretation": "The table and p. 11 text differ on the ResNet-18 result. Preserve this as an unresolved discrepancy rather than transferring the number.",
+        "rectangles": [
+          [
+            225.04,
+            268.66,
+            240.1,
+            275.36
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§V-E, transfer",
+        "interpretation": "Features are reused across tasks on one platform. This is distinct from transferring one action taxonomy to an unseen room.",
+        "rectangles": [
+          [
+            48.96,
+            402.93,
+            172.78,
+            412.89
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "§V-F, Fig. 9",
+        "interpretation": "This value conflicts with Table III of the same preprint. The discussion alone cannot support a model ranking.",
+        "rectangles": [
+          [
+            266.82,
+            547.04,
+            297.53,
+            557.01
+          ]
+        ]
+      }
+    ],
+    "pages": 15,
+    "working_sha256": "8a9e98b0f406ce967f5e1f0cb8ae1113a29e302046db30ec0741531e6270e5a0"
+  },
+  "Fitzpatrick-1998": {
+    "url": "https://rire.insight-journal.org/pubs/ieee_tmi_special.pdf",
+    "source_sha256": "bdeb3958f06a7c433c9aabeda822e8b590ded169ccd1845c14d9141819858738",
+    "source": "J. M. Fitzpatrick, J. B. West and C. R. Maurer Jr. Predicting Error in Rigid-body, Point-based Registration. Revised manuscript for IEEE TMI, 1998. DOI 10.1109/42.736021.",
+    "access": "Public RIRE project manuscript. Page references include its title page. No redistribution assumed. The original Type 3 glyphs have no usable text mapping. Read pages visually and register highlights in PDF points.",
+    "use": "Identify the difference between residuals on controls and errors at independent targets. Test the small isotropic prediction in a 3D room and separate a wrong reference frame from random localization noise. No patient records or medical accuracy values enter the study.",
+    "marks": [
+      {
+        "page": 4,
+        "location": "§II, Eq. 1",
+        "interpretation": "Fit residual is an RMS distance over the matched controls. A target elsewhere has no role in that minimization.",
+        "rectangles": [
+          [
+            220.0,
+            466.0,
+            378.0,
+            501.0
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "§II, Eq. 2",
+        "interpretation": "Use the centroids after the rotation is estimated. The tool transform must also rotate its direction.",
+        "rectangles": [
+          [
+            258.0,
+            548.0,
+            343.0,
+            566.0
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "Eq. 10, 3D fit",
+        "interpretation": "With four controls and 2 mm independent noise per axis in one frame, the leading-order expected mean square residual is 6 mm² in either layout.",
+        "rectangles": [
+          [
+            225.0,
+            181.0,
+            379.0,
+            202.0
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§IV-E, Eq. 31",
+        "interpretation": "Principal axes and their spreads govern the additional rotation error at a remote query. The linearized Jacobian test gives a second calculation.",
+        "rectangles": [
+          [
+            171.0,
+            540.0,
+            420.0,
+            586.0
+          ]
+        ]
+      },
+      {
+        "page": 12,
+        "location": "§VI, simulations and Table I",
+        "interpretation": "This paper uses random controls inside a 200 mm cube, with targets drawn over a wider region. Our 10 m room and chosen tetrahedra are separate synthetic conditions.",
+        "rectangles": [
+          [
+            62.0,
+            117.0,
+            536.0,
+            143.0
+          ]
+        ]
+      },
+      {
+        "page": 13,
+        "location": "§VII, Eq. 46",
+        "interpretation": "Each squared distance from a principal axis is divided by the controls' mean squared radius about that axis. Check all 54 predictions. The formula is a small-noise expectation.",
+        "rectangles": [
+          [
+            198.0,
+            469.0,
+            398.0,
+            511.0
+          ]
+        ]
+      },
+      {
+        "page": 14,
+        "location": "§VIII, use of residuals",
+        "interpretation": "Validate away from the fit. Independent survey data is needed to detect a common offset in the reference coordinates.",
+        "rectangles": [
+          [
+            64.0,
+            413.0,
+            535.0,
+            429.0
+          ]
+        ]
+      }
+    ],
+    "pages": 16,
+    "working_sha256": "d8f4bcf3d41077cf1185533c327341a63211fd164786a0c4476cc2545667cae9"
+  },
+  "Tooltip-2026": {
+    "url": "https://iris.polito.it/retrieve/7ccc62b0-eb65-43a4-87b4-3834eb1cd15b/Salerno_ametrological_2026.pdf",
+    "source_sha256": "c5ac2a6371ca1fe41f1d4bedb2750fd48d47b12b3ee2e070d98410fe10259f00",
+    "source": "F. Salerno, L. Ulrich, G. Maculotti, S. Moos, G. Genta, E. Vezzetti and M. Galetto. A metrological approach for Augmented Reality tooltip tracking assessment. Computers in Industry 175 (2026) 104430. DOI 10.1016/j.compind.2025.104430.",
+    "access": "CC BY 4.0. IRIS author institution copy with a dated cover. In this file printed page n is PDF page n+1. Added private study annotations on a separate working copy.",
+    "use": "Check the frame convention and the difference between expanded uncertainty, RMS distance and the tails of a distribution. This is a repeated placement experiment on a small artifact. The two conditions change the optics, software, markers and operator interaction together.",
+    "marks": [
+      {
+        "page": 7,
+        "location": "§3.1 and Figs. 4–5",
+        "interpretation": "Matched spherical tip and seats. The nominal 200 mm square and STL geometry do not independently locate each manufactured seat.",
+        "rectangles": [
+          [
+            37.59,
+            438.95,
+            46.56,
+            446.92
+          ],
+          [
+            46.56,
+            433.75,
+            49.88,
+            447.87
+          ],
+          [
+            49.89,
+            438.95,
+            71.23,
+            446.92
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§3.2, Fig. 6",
+        "interpretation": "The authors qualified the divots with optical metrology. A tip lever and measured fixture deserve different uncertainty terms.",
+        "rectangles": [
+          [
+            54.0,
+            330.7,
+            192.0,
+            338.9
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§3.3 and Fig. 8",
+        "interpretation": "Three frame controls precede 36 test positions in each run. Preserve their common error by resampling whole runs.",
+        "rectangles": [
+          [
+            393.66,
+            702.16,
+            402.63,
+            710.13
+          ],
+          [
+            402.63,
+            696.96,
+            405.95,
+            711.08
+          ],
+          [
+            405.34,
+            702.16,
+            426.95,
+            710.13
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§3.3, Fig. 8b and Eq. 2",
+        "interpretation": "The printed y = x cross z has the opposite sign from the figure and Algorithm 2. Use y = z cross x. Check determinant, target sign and distance separately.",
+        "rectangles": [
+          [
+            38.0,
+            533.3,
+            243.0,
+            541.5
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§3.4, Eqs. 9–15",
+        "interpretation": "Distance is a norm. Use the sample SD with the mean contribution divided by sqrt(3), calibration and resolution. Static placement does not establish dynamic performance.",
+        "rectangles": [
+          [
+            50.0,
+            139.3,
+            288.0,
+            147.8
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "§3.5 and Algorithm 1",
+        "interpretation": "The stereo system pairs fluorescent blobs and tests tool permutations. This is a different acquisition and association pipeline from the planar marker on the other system.",
+        "rectangles": [
+          [
+            120.0,
+            676.8,
+            228.0,
+            684.8
+          ]
+        ]
+      },
+      {
+        "page": 15,
+        "location": "§5, Table 4",
+        "interpretation": "Combine the means and sample variances two ways to recover the root mean square distance. Compare with the independently reported total sums of squares.",
+        "rectangles": [
+          [
+            37.59,
+            353.09,
+            56.39,
+            360.27
+          ],
+          [
+            56.4,
+            347.28,
+            59.71,
+            361.39
+          ],
+          [
+            59.05,
+            353.09,
+            63.26,
+            360.27
+          ]
+        ]
+      },
+      {
+        "page": 16,
+        "location": "§5, Tables 5–6",
+        "interpretation": "Expanded uncertainty uses a coverage factor of two. This value for one system is neither its 95th empirical percentile nor a bound on the largest displacement.",
+        "rectangles": [
+          [
+            281.46,
+            125.75,
+            297.61,
+            132.12
+          ]
+        ]
+      },
+      {
+        "page": 17,
+        "location": "Appendix A, lines 2–10",
+        "interpretation": "Check the inverse transformation at the measured origin explicitly. Preserve the distinction between the pseudocode and the implementation.",
+        "rectangles": [
+          [
+            306.6,
+            137.81,
+            345.1,
+            145.78
+          ],
+          [
+            345.1,
+            132.59,
+            348.42,
+            146.71
+          ],
+          [
+            347.76,
+            137.81,
+            354.97,
+            145.78
+          ]
+        ]
+      },
+      {
+        "page": 22,
+        "location": "Appendix A, Tables A.13–14 and data availability",
+        "interpretation": "There are 2,159 total degrees of freedom per setup. The separate dataset DOI identifies version 2 of the raw inputs and code.",
+        "rectangles": [
+          [
+            196.63,
+            553.95,
+            206.63,
+            561.92
+          ],
+          [
+            206.62,
+            548.75,
+            209.94,
+            562.87
+          ],
+          [
+            209.28,
+            553.95,
+            219.09,
+            561.92
+          ],
+          [
+            219.09,
+            548.75,
+            222.41,
+            562.87
+          ],
+          [
+            221.75,
+            553.95,
+            232.95,
+            561.92
+          ]
+        ]
+      }
+    ],
+    "pages": 25,
+    "working_sha256": "cda0dc5e918369a6529b0208ebf45ee3b003b233c2e0a1bd4ad62e971fb0741e",
+    "article_digest": "7ec1ed347bf831339e89be3ada132f04434b572e103c686266e776ad62883933"
+  },
+  "TUM-VI-2018": {
+    "url": "https://arxiv.org/pdf/1804.06120",
+    "source_sha256": "aba8e5054e8caeac0505372e832df35851f4ef0790d97bca270204c93ba0c6b6",
+    "source": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stückler and D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS 2018, arXiv:1804.06120v3.",
+    "access": "Public author preprint. Local reading copy with annotations. The separate TUM VI dataset is CC BY 4.0.",
+    "use": "Independent stereo consistency checks, hand-eye and timestamp conventions, interpretation of calibrated rather than raw inertial data.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "Table I · reference quality",
+        "interpretation": "The static marker figure does not bound the dynamic pose of an object, the tip lever arm or a wall hit.",
+        "rectangles": [
+          [
+            461.94,
+            385.17,
+            495.27,
+            393.14
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "III · external reference",
+        "interpretation": "This is a moving stereo rig looking at a fixed target. Its relative transform can challenge the image model.",
+        "rectangles": [
+          [
+            143.84,
+            428.19,
+            224.18,
+            438.15
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "III B · stereo exposure",
+        "interpretation": "Use equal capture timestamps for both lenses. The centre of an exposure is distinct from the time of delivery.",
+        "rectangles": [
+          [
+            361.53,
+            54.48,
+            409.47,
+            64.44
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "III C · inertial time",
+        "interpretation": "The published offset was already applied. A second correction would introduce a new error.",
+        "rectangles": [
+          [
+            325.63,
+            422.09,
+            352.25,
+            432.06
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "IV B and Fig. 4 · time registration",
+        "interpretation": "A gyroscope and rotational reference qualify a time offset independently of acceleration magnitude.",
+        "rectangles": [
+          [
+            321.45,
+            440.19,
+            388.3,
+            450.15
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "IV D · Eq. 5",
+        "interpretation": "The linear data still carry exposure and vignette effects. Converting to eight bits for tag detection changes the image.",
+        "rectangles": [
+          [
+            392.94,
+            428.0,
+            460.93,
+            437.96
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "Fig. 5 · Allan fits",
+        "interpretation": "Read the stated fitting windows and excluded gyro axis before transporting this noise model.",
+        "rectangles": [
+          [
+            105.54,
+            256.87,
+            184.31,
+            264.84
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "V B · format",
+        "interpretation": "We process the 512 × 512 export. Greater pixel density would be a separate experiment.",
+        "rectangles": [
+          [
+            425.36,
+            546.51,
+            514.49,
+            556.48
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "Fig. 6 · estimator timing",
+        "interpretation": "Synchronous evaluation of a trajectory does not establish that its computation met each deadline.",
+        "rectangles": [
+          [
+            395.34,
+            212.37,
+            453.13,
+            220.34
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "VI A · Eq. 6",
+        "interpretation": "An aligned trajectory score can hide absolute registration error. Preserve raw room coordinates for the wall task.",
+        "rectangles": [
+          [
+            240.94,
+            286.71,
+            298.81,
+            296.75
+          ]
+        ]
+      }
+    ],
+    "pages": 9,
+    "working_sha256": "40780c5b32a6fc360dcdb96f708cbd63c085162e42d3ca7ea589323f216125a9"
+  },
+  "Widar2-2018": {
+    "url": "https://tns.thss.tsinghua.edu.cn/~qiankun/files/MobiSys18_Widar2.0_paper.pdf",
+    "source_sha256": "1305d0fb54ba791a449a1fdfc65df4b241abab5ba623cfe86bbb2764e1a15425",
+    "source": "K. Qian, C. Wu, Y. Zhang, G. Zhang, Z. Yang and Y. Liu. Widar2.0: Passive Human Tracking with a Single Wi-Fi Link. MobiSys 2018. DOI 10.1145/3210240.3210314.",
+    "access": "Public author-hosted paper. Copyright ACM. Retain original and marked copy privately. Link the paper and use original claim notes in the public archive.",
+    "use": "Passive human localization with an existing direct path, 2D external reference, latency and multiple-target limitations.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "§1 · headline statistic",
+        "interpretation": "The introduction calls the 0.75 m figure a median. Section 5.2 calls it an average. Do not choose a percentile for a new claim.",
+        "rectangles": [
+          [
+            463.05,
+            558.77,
+            525.4,
+            567.78
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Eq. 9 · phase",
+        "interpretation": "Equation 9 uses collocated receivers on one NIC. It does not cancel independent clocks at different receivers.",
+        "rectangles": [
+          [
+            146.71,
+            527.21,
+            250.33,
+            536.14
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§4 · segment length",
+        "interpretation": "Parameters are estimated over a segment. Input packet rate and end-to-end latency are different quantities.",
+        "rectangles": [
+          [
+            276.86,
+            451.05,
+            294.05,
+            460.11
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§4.2 · initialization",
+        "interpretation": "Section 4.2 initializes smoothing with data. A whole-sequence comparison cannot establish an online delivery deadline.",
+        "rectangles": [
+          [
+            504.27,
+            533.41,
+            511.85,
+            542.47
+          ],
+          [
+            509.4,
+            533.41,
+            558.2,
+            542.47
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "Eq. 20 · side constraint",
+        "interpretation": "Equation 20 uses a side constraint for horizontal localization. The target is a moving reflector.",
+        "rectangles": [
+          [
+            205.4,
+            427.68,
+            277.64,
+            436.74
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§5.1 · acquisition",
+        "interpretation": "Section 5.1. Three-element receive array, one transmit element, one thousand packets per second. Six volunteers.",
+        "rectangles": [
+          [
+            418.25,
+            470.38,
+            469.2,
+            479.25
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§5.1 · ground truth",
+        "interpretation": "Video reference is horizontal with assumed target height. No full pose, physical tip or individual binding.",
+        "rectangles": [
+          [
+            131.69,
+            297.01,
+            188.67,
+            305.98
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§5.2 · statistic",
+        "interpretation": "Figure 13 and §5.2. Two orthogonal links yield 0.63 m by this wording. See §8 for a conflicting statistical label.",
+        "rectangles": [
+          [
+            137.04,
+            358.48,
+            172.14,
+            367.54
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "Fig. 19 · site comparison",
+        "interpretation": "Figure 19 changes infrastructure with environment. Avoid isolating room generalization from that figure.",
+        "rectangles": [
+          [
+            53.8,
+            633.45,
+            134.54,
+            642.35
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "§6 · multiple targets",
+        "interpretation": "Section 6 describes a two-person failure despite detecting both. Presence does not guarantee two tracks.",
+        "rectangles": [
+          [
+            94.87,
+            358.51,
+            174.62,
+            367.57
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "§6 · line of sight",
+        "interpretation": "Both the direct path between radios and usable reflected paths are needed by this particular reconstruction.",
+        "rectangles": [
+          [
+            184.28,
+            446.18,
+            251.73,
+            455.24
+          ]
+        ]
+      },
+      {
+        "page": 12,
+        "location": "§8 · conclusion",
+        "interpretation": "Conclusion repeats the median wording. A room-scale error claim should name the precise population and statistic.",
+        "rectangles": [
+          [
+            236.5,
+            264.36,
+            294.05,
+            273.23
+          ]
+        ]
+      }
+    ],
+    "pages": 12,
+    "working_sha256": "a999ec8bed5504b5dbbaf9864d8ec1ddccc004d2c9717d4ad18acfd9e80b8820"
+  },
+  "Widar3-2019": {
+    "url": "https://tns.thss.tsinghua.edu.cn/widar3.0/data/MobiSys19_Widar3.0_paper.pdf",
+    "source_sha256": "1d4ca4757eef6d08eb05043b845a4a56ffe8438ccfdd489a4fa5b0e20b2e53b2",
+    "source": "Y. Zheng, Y. Zhang, K. Qian, G. Zhang, Y. Liu, C. Wu and Z. Yang. Zero-Effort Cross-Domain Gesture Recognition With Wi-Fi. MobiSys 2019. DOI 10.1145/3307334.3326081.",
+    "access": "Public author-hosted paper. Copyright ACM. Retain original and marked copy privately. Link the paper and use original claim notes in the public archive.",
+    "use": "Contrast gesture classification with pose and test whether more anonymous Doppler peaks can establish a device ID.",
+    "marks": [
+      {
+        "page": 5,
+        "location": "Eq. 4 · projection",
+        "interpretation": "The range rate projects a motion vector onto link geometry. Its sign depends on convention.",
+        "rectangles": [
+          [
+            169.13,
+            497.88,
+            217.13,
+            506.94
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "§4.3 · ambiguity",
+        "interpretation": "Two links can recover a single 2D velocity given rank and location. Pairing unknown peaks introduces ambiguity.",
+        "rectangles": [
+          [
+            366.11,
+            575.9,
+            458.1,
+            584.78
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§4.4 · required inputs",
+        "interpretation": "Section 4.4 requires geometry to express velocity in the body frame.",
+        "rectangles": [
+          [
+            78.58,
+            532.08,
+            270.89,
+            542.99
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "§5.1 · normalization",
+        "interpretation": "Normalizing a gesture in time can require a complete segment. A classifier is not a per-tick pose stream.",
+        "rectangles": [
+          [
+            368.24,
+            422.64,
+            428.42,
+            431.7
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§6.1 · acquisition",
+        "interpretation": "One transmitter at 1 kHz, six receiving PCs in experiments, Linux CSI Tool. Section 6.1.",
+        "rectangles": [
+          [
+            502.68,
+            287.84,
+            538.16,
+            296.79
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§6.1 · population",
+        "interpretation": "2 m square, one person. Additional moving bodies are excluded.",
+        "rectangles": [
+          [
+            378.27,
+            517.92,
+            478.18,
+            526.94
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§6.1 · supplied pose",
+        "interpretation": "Most experiments supply true location and orientation. Errors are introduced separately.",
+        "rectangles": [
+          [
+            208.13,
+            461.38,
+            294.05,
+            470.29
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§6.3 · cross validation",
+        "interpretation": "Section 6.3 varies one domain at a time. Do not read this as joint transfer to a new site and a new user.",
+        "rectangles": [
+          [
+            420.12,
+            470.48,
+            540.33,
+            479.5
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "Fig. 13 · task metrics",
+        "interpretation": "Figure 13. Six gestures, 92.4% across environments. Compare 82.6% across orientation, 88.9% across users.",
+        "rectangles": [
+          [
+            85.4,
+            331.68,
+            146.86,
+            338.65
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "location": "§6.5 · training set",
+        "interpretation": "Figure 24. The decrease with fewer training volunteers is relevant for small sample evaluations.",
+        "rectangles": [
+          [
+            412.62,
+            609.86,
+            466.62,
+            618.88
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "Fig. 25 · decimation",
+        "interpretation": "The 250 Hz result uses decimation of a 1 kHz stream. Native packet loss can differ.",
+        "rectangles": [
+          [
+            89.06,
+            391.86,
+            139.34,
+            400.92
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "§7 · vertical motion",
+        "interpretation": "Section 7 describes extending velocity profiles to three dimensions as future work.",
+        "rectangles": [
+          [
+            140.19,
+            601.96,
+            212.05,
+            611.01
+          ]
+        ]
+      }
+    ],
+    "pages": 13,
+    "working_sha256": "01d82756f2078d5c81e547ebda78140e0b9a843133dd54703136b7dcc7f8fe5f"
+  },
+  "Wi-Drone-2022": {
+    "url": "https://tns.thss.tsinghua.edu.cn/widar3.0/data/Wi-Drone_paper.pdf",
+    "source_sha256": "1fa908900c65bab958406de73617df42dbb98cad584ce71785e66105d357fe76",
+    "source": "G. Chi, Z. Yang, J. Xu, C. Wu, J. Zhang, J. Liang and Y. Liu. Wi-Drone: Wi-Fi-based 6-DoF Tracking for Indoor Drone Flight Control. MobiSys 2022. DOI 10.1145/3498361.3538936.",
+    "access": "Public author-hosted paper. Copyright ACM. Retain original and marked copy privately. Link the paper and use original claim notes in the public archive.",
+    "use": "Instrumented active receiver. Separate a rank-deficient direction constraint at one instant from multi-antenna phase increments and a trajectory prior.",
+    "marks": [
+      {
+        "page": 2,
+        "location": "§2.2 · common CSI",
+        "interpretation": "Section 2.2. Both terms originate from CSI packets. Two feature families do not establish independent errors.",
+        "rectangles": [
+          [
+            383.75,
+            656.34,
+            456.34,
+            665.31
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Eq. 5 · directions",
+        "interpretation": "Equation 5 uses a direction pair and range. A rotation about that line leaves the direction equation unchanged.",
+        "rectangles": [
+          [
+            247.24,
+            435.06,
+            294.04,
+            444.02
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Eq. 7 · rank",
+        "interpretation": "Equation 7. The cross-product matrix from a single vector pair has rank one. A chosen SVD completion cannot measure twist.",
+        "rectangles": [
+          [
+            405.17,
+            86.48,
+            513.02,
+            95.44
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Fig. 3 · motion",
+        "interpretation": "Figure 3. Relative motion comes from additional path directions and spatially separated phase centres.",
+        "rectangles": [
+          [
+            383.11,
+            297.51,
+            459.88,
+            306.48
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "location": "Eq. 16 · lever arms",
+        "interpretation": "Equations 15 to 17. Direction differences and known baselines determine local rank. Phase is cyclic.",
+        "rectangles": [
+          [
+            73.45,
+            319.59,
+            140.95,
+            328.55
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "Eq. 20 · pose likelihood",
+        "interpretation": "Equation 20 gives a convenient direct-path forward model. Equation 24 also uses the prior and phase term.",
+        "rectangles": [
+          [
+            230.02,
+            420.8,
+            284.96,
+            429.77
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "location": "§5.3 · global optimization",
+        "interpretation": "Retrospective global adjustment is distinct from an instant control output.",
+        "rectangles": [
+          [
+            460.99,
+            667.3,
+            502.18,
+            676.26
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "Fig. 7 · receiver",
+        "interpretation": "Figure 7. Four AR9580 cards. The radio electronics are on the tracked object.",
+        "rectangles": [
+          [
+            230.04,
+            634.42,
+            275.02,
+            643.39
+          ]
+        ]
+      },
+      {
+        "page": 8,
+        "location": "§6.2 · calibration",
+        "interpretation": "Calibration of RF-chain phase and nonlinearity precedes angle estimation.",
+        "rectangles": [
+          [
+            216.32,
+            478.26,
+            293.01,
+            487.22
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§7.1 · reference",
+        "interpretation": "OptiTrack reference, controlled flights over 5 to 30 m. The paper calls the error an average.",
+        "rectangles": [
+          [
+            93.93,
+            497.94,
+            121.18,
+            506.9
+          ]
+        ]
+      },
+      {
+        "page": 9,
+        "location": "§7.2 · error",
+        "interpretation": "Section 7.2.1 reports mean location error and 3.8 degrees rotation. The 2.1 degree number on the next page is azimuth only.",
+        "rectangles": [
+          [
+            435.16,
+            546.75,
+            523.65,
+            555.72
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "Fig. 13c · one AP",
+        "interpretation": "Section 7.3.3. Their one AP result includes their entire method. It does not isolate the direct ray.",
+        "rectangles": [
+          [
+            126.95,
+            375.52,
+            199.2,
+            384.45
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "Fig. 16 · latency",
+        "interpretation": "Figure 16. End-to-end mean. Distinguish packet cadence, control output and tail latency.",
+        "rectangles": [
+          [
+            384.64,
+            540.68,
+            470.7,
+            549.65
+          ]
+        ]
+      },
+      {
+        "page": 12,
+        "location": "§8 · NLOS",
+        "interpretation": "Section 8 identifies a remaining limitation under prolonged blockage.",
+        "rectangles": [
+          [
+            133.36,
+            286.48,
+            190.86,
+            295.44
+          ]
+        ]
+      }
+    ],
+    "pages": 13,
+    "working_sha256": "496c49cfa5f3d624843f5a65f8c22da1a362af53e302bee9e725be75e6892cd0"
+  },
+  "Markley-1999": {
+    "url": "https://ntrs.nasa.gov/api/citations/19990052720/downloads/19990052720.pdf",
+    "source_sha256": "b1bd4b6367c0bca8915c8032216054cd36f9d732c6d95d9bd50803408ef73d29",
+    "source": "F. Landis Markley. Attitude Determination Using Two Vector Measurements. NASA Goddard, NTRS 19990052720 (1999).",
+    "access": "NASA NTRS marks this as a US Government work, public use permitted. This copy is an OCR scan. Inspect the page images for mathematical symbols.",
+    "use": "Analytic ambiguity of a single direction, sensitivity of a second direction and correct weighting under unequal precision.",
+    "marks": [
+      {
+        "page": 1,
+        "location": "Introduction · unmeasured twist",
+        "interpretation": "A unit vector has two degrees of freedom. Twisting around the matched axis does not change its image.",
+        "rectangles": [
+          [
+            49.0,
+            620.0,
+            259.0,
+            631.0
+          ]
+        ]
+      },
+      {
+        "page": 2,
+        "location": "Eq. 5 · degeneracy",
+        "interpretation": "Equations 5a and 5b. The normal fails to exist for a parallel or antiparallel pair.",
+        "rectangles": [
+          [
+            274.0,
+            345.0,
+            420.0,
+            356.0
+          ]
+        ]
+      },
+      {
+        "page": 3,
+        "location": "Eq. 15 · least squares",
+        "interpretation": "Equation 15. Proper-rotation least squares. The paper transforms reference to body. Our R is its transpose.",
+        "rectangles": [
+          [
+            136.0,
+            319.0,
+            256.0,
+            330.0
+          ]
+        ]
+      },
+      {
+        "page": 4,
+        "location": "Eq. 26 · uniqueness",
+        "interpretation": "When the second singular value vanishes, the optimizing rotation is not unique.",
+        "rectangles": [
+          [
+            103.0,
+            201.0,
+            341.0,
+            213.0
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "location": "Eq. 43 · rotation convention",
+        "interpretation": "The sign convention for quaternion multiplication matters when porting formulas.",
+        "rectangles": [
+          [
+            114.0,
+            625.0,
+            295.0,
+            637.0
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "location": "Table 2 · reference frame",
+        "interpretation": "The timing comparison reports an oracle choice of reference frame. Reuse the mathematics without transplanting the benchmark.",
+        "rectangles": [
+          [
+            185.0,
+            222.0,
+            419.0,
+            234.0
+          ]
+        ]
+      },
+      {
+        "page": 12,
+        "location": "Table 3 · unequal weights",
+        "interpretation": "Table 3. Highly unequal directional accuracy changes the preferred estimator. Use inverse per-axis variance with known independent errors.",
+        "rectangles": [
+          [
+            50.0,
+            238.0,
+            303.0,
+            250.0
+          ]
+        ]
+      }
+    ],
+    "pages": 14,
+    "working_sha256": "abca53bd793f5a031c55c472996e0e3a0f66f3ff6f9d4499be353ba2498bcdd6"
+  }
+}

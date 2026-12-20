@@ -1,0 +1,2 @@
+Matched emitted batches 10080 draws per batch 3 packet inclusions 5996 largest difference 0.0
+Exact boundary works at ages 0, 10 and 20 ms. Malformed, duplicate, future and over-age packets leave state intact.

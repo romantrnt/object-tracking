@@ -1,0 +1,20 @@
+--- a/src/tdoa.py
++++ b/src/tdoa.py
+@@ -40,7 +40,7 @@
+             obs='an'+form.split('-')[0]
+         else:
+             material='clear'
+-            obs='angle' if stem.startswith('angle') else 'distance'
++            obs='baseline' if stem=='los-data' else 'angle' if stem.startswith('angle') else 'distance'
+         def residual(name,sign):
+             y=df[name].dropna().values
+             assert np.isfinite(y).all()
+@@ -54,7 +54,7 @@
+                     median_mm=np.median(err)*1e3,abs95_mm=np.percentile(abs(err),95)*1e3,
+                     within20=(abs(err)<=.02).mean(),q10=np.quantile(err,.1),q90=np.quantile(err,.9)))
+         rows.append(dict(recording=stem,material=material,path=obs,
+-            orientation=int(re.search(r'(\d+)$',stem)[1]),truth_m=d,between_m=gap,
++            record_number=0 if stem=='los-data' else int(re.search(r'(\d+)$',stem)[1]),truth_m=d,between_m=gap,
+             d12=len(e),d21=len(u),median12_mm=np.median(e)*1000 if len(e) else np.nan,
+             median21_mm=np.median(u)*1000 if len(u) else np.nan,
+             abs95_mm=np.percentile(abs(e),95)*1e3 if len(e) else np.nan,

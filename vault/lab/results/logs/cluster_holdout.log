@@ -1,0 +1,36 @@
+south hard 62.11
+south soft 58.73
+south side 42.67
+south burst 53.13
+south oracle 36.78
+diagonal hard 39.23
+diagonal soft 35.42
+diagonal side 41.77
+diagonal burst 38.1
+diagonal oracle 36.22
+moving hard 49.27
+moving soft 46.49
+moving side 39.4
+moving burst 47.93
+moving oracle 36.41
+pair hard 43.45
+pair soft 41.14
+pair side 41.98
+pair burst 46.09
+pair oracle 35.15
+all hard 61.48
+all soft 47.29
+all side 74.04
+all burst 39.89
+all oracle 39.78
+    case method    p50     p95   worst  passes   n  mean_nees  cover  rejected_good  used_bad  median_delta_mm  ci_low_mm  ci_high_mm  wins
+   south   hard 62.108 121.763 157.326       3 192     31.368  0.469          0.368    69.547            0.000      0.000       0.000     0
+   south   side 42.669  74.997 107.233       6 192     18.197  0.865          1.086    23.801          -17.734    -24.612     -12.647   159
+diagonal   hard 39.227  69.074  89.205       2 192     17.179  0.865          0.271    63.757            0.000      0.000       0.000     0
+diagonal   side 41.771  76.475 107.608       5 192     17.906  0.839          7.518    56.418            0.331      0.008       1.006    80
+  moving   hard 49.272  91.687 105.903       1 192     21.777  0.667          0.289    66.228            0.000      0.000       0.000     0
+  moving   side 39.396  65.765  91.811       7 192     16.695  0.911          0.887    21.901           -8.366    -10.950      -5.120   141
+    pair   hard 43.449  69.955 101.117       6 192     18.466  0.807          0.283    66.053            0.000      0.000       0.000     0
+    pair   side 41.981  74.371 105.452       2 192     18.229  0.812          3.899    61.023            0.016     -0.020       0.176    89
+     all   hard 61.481 132.957 216.563       3 192     28.833  0.552          0.318    64.535            0.000      0.000       0.000     0
+     all   side 74.042 199.456 254.400       2 192     40.653  0.474          0.715    43.606            9.304      4.470      12.609    52

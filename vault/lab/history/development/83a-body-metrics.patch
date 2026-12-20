@@ -1,0 +1,118 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1066,5 +1066,115 @@
+         "Use local service measurements on the actual images. The paper's absolute timings depend on both the processor and quad count."
+       ]
+     ]
++  },
++  "Person-in-WiFi": {
++    "source": "F. Wang, S. Zhou, S. Panev, J. Han and D. Huang. Person-in-WiFi: Fine-grained Person Perception using WiFi. ICCV 2019, pp. 5452–5461.",
++    "access": "CVF Open Access proceedings. Link to the paper and preserve the original in the local library. No source frames are redistributed.",
++    "use": "The physical array and the label generator determine what can be scored. Use the held-scene comparison to motivate a complete change of site and subject in the independent CSI test.",
++    "marks": [
++      [
++        4,
++        "Intel 5300 WiFi NICs",
++        "§3.2, receiver",
++        "This test used a specific CSI extraction interface. Three antennas on a retail router do not establish access to equivalent channel samples."
++      ],
++      [
++        4,
++        "Body-25 model",
++        "§4.1, Fig. 5",
++        "OpenPose provides joint and affinity fields. Mask R-CNN supplies person masks. Both label the camera plane."
++      ],
++      [
++        6,
++        "diagonal length of the person",
++        "§5, Eq. 5",
++        "PCK uses a normalized pixel distance. The threshold cannot be interpreted in millimetres in a room."
++      ],
++      [
++        6,
++        "share the person identities",
++        "§5, first split",
++        "Early samples train the model. Later samples of the same people and settings score it. Compare the explicitly disjoint scenes separately."
++      ],
++      [
++        7,
++        "manually annotated",
++        "§5.4, Table 3",
++        "The independent image annotation check uses 160 frames from the test set. It has a different reference from the primary automatic labels."
++      ],
++      [
++        8,
++        "mIoU from 0.12 to 0.24",
++        "§5.5, Fig. 13",
++        "With 14 training and two test scenes, the adversarial alignment changes the held-scene mask score. The 16 configurations come from two kinds of space."
++      ],
++      [
++        8,
++        "19.34 to 31.06",
++        "§5.5, new scenes",
++        "The smaller joint score concerns mPCK at 0.20 on unseen scenes. It gives no per-tool ownership, motion deadline or absolute tip."
++      ]
++    ]
++  },
++  "DensePose-WiFi": {
++    "source": "J. Geng, D. Huang and F. De la Torre. DensePose From WiFi. arXiv:2301.00250v1.",
++    "access": "Author preprint via arXiv. Local annotations refer to v1. The illustrations and source recordings stay with the authors.",
++    "use": "Keep dense human surface correspondence separate from metric pose. Compare the protocol text with the earlier collection and use only values that can be reconciled across tables.",
++    "marks": [
++      [
++        2,
++        "body-wise UV maps",
++        "§2, representation",
++        "The surface coordinates parameterize a human body. They do not specify a tip in a room frame."
++      ],
++      [
++        3,
++        "contained 5 consecutive CSI samples",
++        "§3, Fig. 2",
++        "Nine antenna links at 30 frequencies and five times are supplied as magnitude and phase. This requires CSI access and synchronization."
++      ],
++      [
++        6,
++        "was gathered in sixteen",
++        "§4.1, data lineage",
++        "The authors reuse the data described in reference 31. Counting the two publications as independent sensor collections would overstate replication."
++      ],
++      [
++        6,
++        "no manual annotations",
++        "§4.1, Fig. 7",
++        "Image models generate the reference. Dense correspondence scores measure agreement conditioned on those labels."
++      ],
++      [
++        7,
++        "randomly select 80%",
++        "§4.2, same layout",
++        "This split is described as random. The cited predecessor uses the first 80% per group. These are different held-time assumptions."
++      ],
++      [
++        7,
++        "1 unseen spatial layout",
++        "§4.2, different layout",
++        "The held configuration is a classroom layout, one of sixteen. Generalization to a new building or hardware is unmeasured here."
++      ],
++      [
++        8,
++        "25.4",
++        "§4.7, Tables 2, 6 and 8",
++        "Use ordinary dpAP with GPS, which agrees in the same-layout summaries. Masked GPS and some threshold-specific entries disagree across tables."
++      ],
++      [
++        9,
++        "Table 8: DensePose",
++        "§4.7, different layout",
++        "The final WiFi model scores 25.4, the baseline 22.3 and the image model 60.2 on the same ordinary dpAP metric."
++      ],
++      [
++        10,
++        "Three or more concurrent subjects",
++        "Fig. 8",
++        "Crowding is a documented failure case. A person mask alone cannot authenticate either device during a crossing."
++      ]
++    ]
+   }
+ }

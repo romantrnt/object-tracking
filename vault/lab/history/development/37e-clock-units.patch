@@ -1,0 +1,24 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -277,7 +277,7 @@
+         7,
+         "vehicle center. The translation vector",
+         "Section 4.3.3, Eq. 4",
+-        "Apply the measured vehicle-to-tag lever (−12,1,91) mm. Use the flight frames."
++        "Apply the measured vehicle-to-tag lever (−12,1,91) mm. The public visualizer uses (−12.45,1.27,90.8) mm. Test both in the same frames."
+       ],
+       [
+         8,
+@@ -287,6 +287,12 @@
+       ],
+       [
+         8,
++        "Anchor-ID i, Anchor-ID j",
++        "Table 3, timestamp units",
++        "The printed label is ms. The public release CSV converter divides milliseconds by 1000 and labels s. Its Vicon intervals are about 0.005 in the file, consistent with 200 Hz when read in seconds."
++      ],
++      [
++        8,
+         "temporarily during the flights",
+         "Section 4.3.4",
+         "The moving metal cabinet can block two anchors. The human moving it also participates. No fabric result."

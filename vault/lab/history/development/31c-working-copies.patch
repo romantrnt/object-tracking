@@ -1,0 +1,84 @@
+--- /dev/null
++++ b/tools/annotate.py
+@@ -0,0 +1,45 @@
++"""Private reading library. Highlight original lines in a separate copy. No external calls."""
++import csv,sys,re,json,hashlib
++from pathlib import Path
++import fitz
++BASE=Path(__file__).resolve().parents[1]/'library'
++INDEX=BASE/'catalog'/'reading-index.json'
++def checksum(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def mark(label,recipe):
++    src=BASE/'original'/(label+'.pdf')
++    out=BASE/'annotated'/src.name
++    urls=dict(csv.reader((BASE/'catalog/urls.tsv').read_text().splitlines(),delimiter='\t'))
++    before=checksum(src)
++    frozen=dict(url=urls[label],source_sha256=before,**{k:v for k,v in recipe.items() if k!='marks'},marks=[])
++    with fitz.open(src) as d:
++        frozen['pages']=len(d)
++        old=sum(1 for p in d for a in p.annots() if a.type[0]==8)
++        for page,anchor,place,note in recipe['marks']:
++            p=d[page-1]
++            matches=p.search_for(anchor,quads=True)
++            assert matches,(label,page,anchor)
++            if len(matches)>2:raise ValueError((label,page,anchor,len(matches)))
++            for q in matches:assert q.rect.intersects(p.rect)
++            a=p.add_highlight_annot(matches)
++            a.set_info(title='Object Tracking',subject=place,content=note)
++            a.set_colors(stroke=(1,.82,.19));a.set_opacity(.46);a.update()
++            frozen['marks'].append(dict(page=page,location=place,interpretation=note,rectangles=[[round(x,2) for x in q.rect] for q in matches]))
++        tmp=out.with_suffix('.working.pdf')
++        d.save(tmp,deflate=True,garbage=3)
++    with fitz.open(tmp) as d:
++        found=[(p.number+1,a.info['content']) for p in d for a in p.annots() if a.type[0]==8]
++        assert len(found)==old+len(recipe['marks'])
++        assert all((p,t) in found for p,k,l,t in recipe['marks'])
++        assert len(d)==frozen['pages']
++    assert before==checksum(src)
++    tmp.replace(out)
++    frozen['working_sha256']=checksum(out)
++    print(label,frozen['pages'],'pages /',len(found)-old,'new highlights')
++    return frozen
++def main():
++    recipe=json.loads((Path(__file__).parent/'reading.json').read_text())
++    index=json.loads(INDEX.read_text()) if INDEX.exists() else {}
++    for label in sys.argv[1:] or recipe:
++        index[label]=mark(label,recipe[label])
++    INDEX.write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/reading.json
+@@ -0,0 +1,33 @@
++{
++  "CI-2024": {
++    "source": "Cros, Amblard, Prieur & Da Rocha. Split Covariance Intersection with Correlated Components for Distributed Estimation, 2024. arXiv:2403.03543v1.",
++    "access": "Open preprint at arXiv. Private annotated reading copy only. No redistribution assumed.",
++    "use": "Unbiased estimates with known marginal covariance. The conservative control uses ordinary CI, not the full ESCI distributed algorithm.",
++    "marks": [
++      [
++        2,
++        "unbiased estimates",
++        "Section II, before (1)",
++        "The unbiased input assumption fails in the 30 mm translation control."
++      ],
++      [
++        2,
++        "CI provides a conservative fusion",
++        "Section II, (4)",
++        "For equal isotropic marginals and equal weights, CI keeps a single marginal covariance."
++      ],
++      [
++        3,
++        "a common independent noise",
++        "Section III C, (10)–(12)",
++        "Known common components can be exploited. A black-box runtime would have to supply or validate that split."
++      ],
++      [
++        5,
++        "by a network of satellites",
++        "Section V, Fig. 3",
++        "The numerical example concerns satellite pseudoranges. Its performance figures cannot be transferred to a handheld room tracker."
++      ]
++    ]
++  }
++}

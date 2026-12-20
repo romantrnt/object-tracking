@@ -1,0 +1,67 @@
+Executing 00-Index
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+00-Index [1] 7060
+Executing 20-Radio
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Traceback (most recent call last):
+  File "vault/lab/tools/workbooks.py", line 91, in <module>
+    if __name__=='__main__':make()
+                            ~~~~^^
+  File "vault/lab/tools/workbooks.py", line 87, in make
+    try:NotebookClient(book,timeout=120,kernel_name='python3',record_timing=False,resources={'metadata':{'path':str(out)}}).execute()
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "lab-environment/.research/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "lab-environment/.research/lib/python3.13/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+        cell, index, execution_count=self.code_cells_executed + 1
+    )
+  File "lab-environment/.research/lib/python3.13/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "lab-environment/.research/lib/python3.13/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import csv, subprocess
+tag = np.array([3.277, 4.2934, 1.673])
+folder = project/'library/datasets/UWB-5996710'
+events = {}
+rows = 0
+for f in sorted(folder.glob('*.rar')):
+    data = subprocess.check_output(['unrar','p','-inul',str(f)],timeout=10)
+    for r in csv.reader(data.decode().splitlines()):
+        if not r: continue
+        rows += 1
+        k = (f.name, r[0], r[1])
+        value = (int(r[3]), r[7], r[8], r[9], r[10])
+        assert events.setdefault(k,value) == value
+s = pd.DataFrame([(*key,*v) for key,v in events.items()],
+                 columns=['file','date','time','valid','x','y','z','q'])
+s['setup'] = s.file.str.extract('scenario([A-D][1-4]?)',expand=False)
+assert s.setup.notna().all() and (rows,len(s),s.valid.sum()) == (361248,95915,89823)
+s.loc[s.valid==0,['x','y','z','q']] = np.nan
+dx = 1000*(s[['x','y','z']].astype(float).to_numpy()-tag)
+s['q'] = pd.to_numeric(s.q,errors='coerce')
+s['xy'] = np.hypot(dx[:,0],dx[:,1])
+s['xyz'] = np.hypot(s.xy,dx[:,2])
+print(f'{rows:,} rows → {len(s):,} events, {s.valid.sum():,} estimates')
+------------------
+
+
+---------------------------------------------------------------------------
+AssertionError                            Traceback (most recent call last)
+Cell In[2], line 17
+     13         assert events.setdefault(k,value) == value
+     14 s = pd.DataFrame([(*key,*v) for key,v in events.items()],
+     15                  columns=['file','date','time','valid','x','y','z','q'])
+     16 s['setup'] = s.file.str.extract('scenario([A-D][1-4]?)',expand=False)
+---> 17 assert s.setup.notna().all() and (rows,len(s),s.valid.sum()) == (361248,95915,89823)
+     18 s.loc[s.valid==0,['x','y','z','q']] = np.nan
+     19 dx = 1000*(s[['x','y','z']].astype(float).to_numpy()-tag)
+     20 s['q'] = pd.to_numeric(s.q,errors='coerce')
+
+AssertionError:

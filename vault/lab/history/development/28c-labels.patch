@@ -1,0 +1,86 @@
+--- a/src/diagrams.py
++++ b/src/diagrams.py
+@@ -10,7 +10,7 @@
+     return fig,ax
+ def room():
+     fig,ax=sheet(4.26)
+-    ax.set(xlim=(-.8,22.6),ylim=(-1.0,8.4))
++    ax.set(xlim=(-1.4,22.6),ylim=(-1.05,8.65))
+     def proj(a):
+         p=np.array(a)
+         x,y,z=np.moveaxis(p,-1,0)
+@@ -34,7 +34,7 @@
+     P=raw['truth'][:,:3];T=raw['true_wall']
+     W=np.c_[T[:,0],np.full(len(T),10),T[:,1]]
+     idx=1350
+-    ax.plot(*proj(W).T,color=IMU,lw=1.42,zorder=3)
++    ax.plot(*proj(W).T,color=INK,lw=1.42,zorder=3)
+     ax.plot(*proj(P).T,color=MUTED,lw=1.05,ls=(0,(1.7,2)),zorder=2)
+     screen=[[2,3.4,0],[8,3.4,0],[8,3.4,2.4],[2,3.4,2.4]]
+     poly(screen,TINT,MUTED,z=3,alpha=.9)
+@@ -44,28 +44,28 @@
+     ray(ax,tip,proj(NODES[8]),IR)
+     ray(ax,proj(NODES[3]),tip,LH,'--')
+     ray(ax,tip,proj(NODES[5]),UWB,':',1.8)
+-    ray(ax,tip,wall,IMU,'-',1.55,10)
+-    ax.scatter(*wall,s=35,facecolors='#ffffff',edgecolors=IMU,zorder=8,lw=1.7)
++    ray(ax,tip,wall,INK,'-',1.15,10)
++    ax.scatter(*wall,s=35,facecolors='#ffffff',edgecolors=INK,zorder=8,lw=1.7)
+     line(NODES[0],screenhit,BAD,1.2,'--',5)
+     ax.scatter(*proj(screenhit),marker='x',color=BAD,zorder=6,s=40,lw=1.4)
+     for j,pos in enumerate(NODES):
+         x,y=proj(pos)
+         ax.scatter(x,y,s=25,color=INK,zorder=6,edgecolor='#ffffff',lw=.8)
+         dx=.17 if j in (1,2,5,6,8) else -.17
+-        ax.text(x+dx,y+.04,f'N{j+1}',ha='left' if dx>0 else 'right',va='center',color=INK,fontsize=10.6,zorder=7)
++        dx,dy=[(-.13,-.22),(.18,-.36),(-.15,.12),(.18,0.),(.25,.08),(-.12,-.28),(.15,.08),(.18,.22),(.17,.07)][j]
++        ax.text(x+dx,y+dy,f'N{j+1}',ha='left' if dx>0 else 'right',va='center',color=INK,fontsize=10.6,zorder=7,bbox=dict(facecolor=TINT if j in [2,3,6] else '#ffffff',edgecolor='none',pad=.15,alpha=.94))
+     ax.scatter(*tip,s=66,facecolor=IMU,edgecolor='#ffffff',lw=1.5,zorder=10)
+     ax.text(*proj([5,.02,-.35]),'10 m',rotation=-10,color=MUTED,ha='center',va='center',fontsize=11)
+     ax.text(*proj([10.56,5,0]),'10 m',rotation=34,color=MUTED,ha='center',va='center',fontsize=11)
+-    ax.text(*proj([-.50,3.5,0]),'Z',va='bottom',ha='center',color=MUTED,fontsize=11)
+     # Project orthogonal direction arrows from the same basis as the room.
+-    ref=np.array([-.36,1.45,0.])
++    ref=np.array([-.94,-.43,0.])
+     for j,axis in enumerate('XYZ'):
+         d=proj(np.eye(3)[j])-proj(np.zeros(3))
+         q=proj(ref)+unit(d)*.76
+         ray(ax,proj(ref),q,MUTED,width=.95,scale=7,z=5)
+-        if axis!='Z':ax.text(*(q+unit(d)*.13),axis,color=MUTED,va='center',ha='center',fontsize=10.2)
++        ax.text(*(q+unit(d)*.20),axis,color=MUTED,va='center',ha='center',fontsize=10.2)
+     ax.plot([15.86,15.86],[-.12,7.54],lw=.8,color=RULE)
+-    ax.text(16.46,7.01,'Optical paths',color=INK,fontsize=17.5)
++    ax.text(16.46,7.01,'Measurements',color=INK,fontsize=17.5)
+     for i,(c,lab,desc,ls) in enumerate([(IR,'IR camera','Light from the body','-'),(LH,'Lighthouse','Sweep to the body','--'),(UWB,'UWB','Range to an anchor',':'),(IMU,'IMU','Force and angular rate','-')]):
+         yy=5.92-i*1.37
+         ax.plot([16.50,17.22],[yy,yy],color=c,ls=ls,lw=1.8)
+@@ -77,7 +77,7 @@
+     save(fig,'room-frame')
+ def wand():
+     fig,ax=sheet(4.03)
+-    ax.set(xlim=(-222,238),ylim=(-88,87))
++    ax.set(xlim=(-240,238),ylim=(-88,87))
+     def line(x,y,u,v,c=MUTED,w=.85,ls='-'):
+         ax.plot([x,u],[y,v],color=c,lw=w,ls=ls,zorder=2)
+     def dimension(x,u,v,name):
+@@ -105,7 +105,7 @@
+     ax.scatter(tip,0,s=54,color=INK,zorder=5)
+     ray(ax,[184,0],[228,0],IMU,scale=10)
+     for x,label,col in [(tag,'Tag',UWB),(0,'IMU',IMU),(tip,'Tip',INK)]:
+-        ax.text(x,5,label,color=col,fontsize=13,va='bottom',ha='center')
++        ax.text(x-(11 if x==tip else 0),5,label,color=col,fontsize=13,va='bottom',ha='center')
+     ax.text(207,6,'+Y',color=IMU,fontsize=12,ha='center')
+     for x in [tag,0,tip]:line(x,-6,x,-50,MUTED,.7,':')
+     dimension(tag,0,-50,'80 mm');dimension(0,tip,-50,'180 mm')
+@@ -115,9 +115,9 @@
+     ax.text((lo+hi)/2,65,'Grip centre  69%',color=BAD,ha='center',fontsize=13)
+     ax.text(-180,63,'IR emitters',color=IR,fontsize=15)
+     ax.text(-180,47,'Labels 1, 2, 5 and 6 remain clear',color=MUTED,fontsize=11.7)
+-    ax.add_patch(Circle((-206,0),20,edgecolor=INK,fc=TINT,lw=1))
++    ax.add_patch(Circle((-211,0),20,edgecolor=INK,fc=TINT,lw=1))
+     for i,(x,u,z) in enumerate(sites):
+         masked=lo-1e-8<=u<=hi+1e-8
+-        ax.scatter(-206+x,z,facecolor=BAD if masked else IR,edgecolor='#ffffff',lw=.5,s=27,zorder=5)
++        ax.scatter(-211+x,z,facecolor=BAD if masked else IR,edgecolor='#ffffff',lw=.5,s=27,zorder=5)
+     save(fig,'wand')
+ if __name__=='__main__':room();wand()

@@ -1,0 +1,432 @@
+{
+  "started": "2026-12-20T10:58:25.851088+00:00",
+  "python": "3.13.16",
+  "draw": 0,
+  "noise": {
+    "OT-17": 308221,
+    "OT-42": 935371
+  },
+  "order_seed": 520723,
+  "orders": [
+    [
+      11,
+      8,
+      13,
+      15,
+      7,
+      0,
+      12,
+      1,
+      2,
+      14,
+      9,
+      5,
+      4,
+      17,
+      3,
+      10,
+      6,
+      16
+    ],
+    [
+      16,
+      6,
+      10,
+      3,
+      17,
+      4,
+      5,
+      9,
+      14,
+      2,
+      1,
+      12,
+      0,
+      7,
+      15,
+      13,
+      8,
+      11
+    ],
+    [
+      10,
+      1,
+      11,
+      17,
+      4,
+      14,
+      8,
+      7,
+      16,
+      9,
+      2,
+      3,
+      13,
+      0,
+      15,
+      5,
+      12,
+      6
+    ],
+    [
+      6,
+      12,
+      5,
+      15,
+      0,
+      13,
+      3,
+      2,
+      9,
+      16,
+      7,
+      8,
+      14,
+      4,
+      17,
+      11,
+      1,
+      10
+    ]
+  ],
+  "scenarios": [
+    {
+      "key": "clear-tandem",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": false,
+      "on_demand": false,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-tandem-OT-17",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": false,
+      "on_demand": false,
+      "enabled": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "clear-tandem-OT-42",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": false,
+      "on_demand": false,
+      "enabled": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-fast",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": false,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-select",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": true,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-select-OT-17",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": true,
+      "enabled": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "clear-select-OT-42",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": true,
+      "enabled": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-tandem",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": false,
+      "on_demand": false,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-tandem-OT-17",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": false,
+      "on_demand": false,
+      "enabled": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "mixed-tandem-OT-42",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": false,
+      "on_demand": false,
+      "enabled": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-fast",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": false,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-select",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": true,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-select-OT-17",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": true,
+      "enabled": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "mixed-select-OT-42",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": true,
+      "enabled": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "first-tandem",
+      "profile": "first",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": false,
+      "on_demand": false,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "second-tandem",
+      "profile": "second",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": false,
+      "on_demand": false,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "first-select",
+      "profile": "first",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": true,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "second-select",
+      "profile": "second",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "fast_optics": true,
+      "on_demand": true,
+      "enabled": [
+        "OT-17",
+        "OT-42"
+      ]
+    }
+  ],
+  "service": "dispatcher, two histories if present, serialization, nominal validation of two messages. Exclude sensor, transport, scoring, guard and display. One serial worker.",
+  "delivery": "simulated guard at t+10ms. Current if still fresh, else unavailable. No interpolation to a display.",
+  "fast_optics": "Both optical services delivered after 10 ms. Nominal is 10/20 ms for the camera and 20 ms per sweep.",
+  "selective": "Ignore arriving ranges under optical age <=40 ms evaluated before ingestion. Same air traffic."
+}

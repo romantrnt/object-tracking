@@ -1,0 +1,30 @@
+--- a/src/camera.py
++++ b/src/camera.py
+@@ -60,6 +60,9 @@
+     d=d.ravel()
+     # A disjoint 3D survey. All stations calibrated before inserting the screen.
+     known=rng.uniform([.5,.5,.35],[9.5,9.5,2.65],size=(340,3))
++    # N9 looks nearly vertically down. Reserve an independent central survey volume.
++    center=rng.uniform([4.2,4.35,.50],[5.8,5.65,1.75],size=(160,3))
++    known=np.vstack([known,center])
+     control=known+rng.normal(0,.0002,known.shape)
+     truth=[];fit=[];stats=[];raw=[];safe=[]
+     for i,a in enumerate(NODES):
+@@ -71,7 +74,7 @@
+         ok=mask&(norm(known-a)>1.)
+         train=ok&(np.arange(len(known))%4!=0)
+         test=ok&~train
+-        assert train.sum()>24 and test.sum()>8
++        assert train.sum()>24 and test.sum()>8,(i+1,train.sum(),test.sum())
+         ret,w,t=cv.solvePnP(control[train],uv[train],k,d,flags=cv.SOLVEPNP_ITERATIVE)
+         assert ret
+         C=cv.Rodrigues(w)[0]
+@@ -90,7 +93,7 @@
+         a_gold_m=NODES,a_m=[s.a for s in fit],C_gold=[s.C for s in truth],C=[s.C for s in fit])
+     print('Board RMS (px)',rms,'held-out range',stats.test_rms_px.min(),stats.test_rms_px.max())
+     return truth,fit,dict(board_rms_px=rms,K_estimate=k,D_estimate=d,K_true=K,D_true=D,
+-        model='Shared Brown-Conrady lens with k3 fixed to zero. Separate 3D control points before screen, every fourth point withheld.',
++        model='Shared Brown-Conrady lens with k3 fixed to zero. Separate 3D control points before screen, 340 room-wide and 160 near the centre, every fourth point withheld.',
+         image_wh=[WIDTH,HEIGHT],board_frames=len(images),grid_step_m=.04,board_corner_sd_px=.12,survey_sd_m=.0002,control_sd_px=.16)
+ 
+ def fixtures(which='rail'):

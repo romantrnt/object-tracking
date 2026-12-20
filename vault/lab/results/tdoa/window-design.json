@@ -1,0 +1,18 @@
+{
+  "seconds": 0.1,
+  "start": [
+    0.0,
+    0.0,
+    1.5
+  ],
+  "minimum_packets": 6,
+  "iterations": 12,
+  "cauchy_m": 0.2,
+  "velocity_prior_mps": 1.2,
+  "output_guard": "minimum eigenvalue Hpos^T Hpos >1e-4, finite, distance to origin <20 m",
+  "closure_calibration": "90th percentile of complete cycle magnitudes in const4-trial1-tdoa2-traj1 only",
+  "training_limit_mm": 107.91057869791985,
+  "endpoint": "End of each full, non-overlapping 100 ms window. No use of future observations. Fit time not included.",
+  "method": "Every window starts at the same array centre approximation. constant: static. linear: constant velocity. cauchy: constant velocity with loss on individual residuals after three plain iterations.",
+  "reference": "Position of tag at the end of the window, interpolated from onboard recorded Vicon if within reference and gap at most 20 ms."
+}

@@ -1,0 +1,37 @@
+--- a/tools/obsidian.cjs
++++ b/tools/obsidian.cjs
+@@ -9,6 +9,16 @@
+ fs.mkdirSync(obs,{recursive:true});fs.mkdirSync(out,{recursive:true});
+ fs.cpSync(src,v,{recursive:true,filter:(s)=>!s.includes('/.trash')&&!fs.lstatSync(s).isSymbolicLink()});
+ const [palette='dark',first='graph',...next]=process.argv.slice(2);
++const label=process.env.OT_TEST ? '-'+process.env.OT_TEST : '';
++if(label){
++ const f=path.join(v,'.obsidian/graph.json');
++ const g=get(f);
++ for(const key of ['scale','textFadeMultiplier','repelStrength','centerStrength','nodeSizeMultiplier','linkDistance','lineSizeMultiplier']){
++  const x=process.env['OT_GRAPH_'+key];
++  if(x!==undefined)g[key]=Number(x);
++ }
++ put(f,g)
++}
+ const appear=path.join(v,'.obsidian/appearance.json');
+ put(appear,{...get(appear),theme:palette==='dark'?'obsidian':'moonstone'});
+ const workspace=path.join(v,'.obsidian/workspace.json'),ws=get(workspace);
+@@ -43,7 +53,7 @@
+     family:getComputedStyle(document.querySelector('.markdown-preview-view h1')??document.body).fontFamily
+    }));
+    console.log('Check',name,JSON.stringify(state));
+-   await page.screenshot({path:path.join(out,'obsidian-'+palette+'-'+slug(name)+'.png')});
++   await page.screenshot({path:path.join(out,'obsidian-'+palette+'-'+slug(name)+label+'.png')});
+    if(name==='graph'?!state.canvas.length:!state.headings.length)throw Error('Selected page has no rendered content');
+    if(state.mathErrors||state.unresolved.length)throw Error('Inspect staged links or formula');
+   };
+@@ -56,7 +66,7 @@
+   }
+  }finally{
+   if(app)await app.close();
+-  if(fs.existsSync(path.join(v,'.obsidian/graph.json')))put(path.join(out,'observed-graph-'+palette+'.json'),get(path.join(v,'.obsidian/graph.json')));
++  if(fs.existsSync(path.join(v,'.obsidian/graph.json')))put(path.join(out,'observed-graph-'+palette+label+'.json'),get(path.join(v,'.obsidian/graph.json')));
+   fs.rmSync(test,{recursive:true,force:true});
+  }
+ }

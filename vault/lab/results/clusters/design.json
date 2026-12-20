@@ -1,0 +1,103 @@
+{
+  "source": "Synthetic delayed rigid-body motion",
+  "sensor_seed": 121903,
+  "fault_seed": 498248,
+  "shuffle_seed": 323099,
+  "draws": 256,
+  "imu_hz": 100,
+  "radio_hz": 10,
+  "radio_lag_ms": 50,
+  "sd_m": 0.06,
+  "first_gap_ms": 1500,
+  "last_gap_sample_ms": 3490,
+  "station_faces": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "policies": [
+    "plain",
+    "hard",
+    "reverse",
+    "soft",
+    "burst",
+    "side",
+    "oracle"
+  ],
+  "active_probability": 0.45,
+  "inactive_to_active": 0.18,
+  "active_to_active": 0.78,
+  "affected_1based": [
+    1,
+    4,
+    5,
+    8
+  ],
+  "active_extra_m": "0.070 + common exponential mean 0.075 + individual exponential mean 0.015",
+  "comparison": "Identical set of excess histories for each node, assigned to draws jointly or permuted separately at each affected node.",
+  "diagnostics": "NEES at 3.49 s. Prior NIS per nine-dimensional vector before selection, scalar NIS sequential for hard/soft/reverse. Acceptance-conditioned values are descriptive.",
+  "timing": "perf_counter seconds per 256-draw batch for measurement correction, prior diagnostics and five replayed increments, host load uncontrolled."
+}

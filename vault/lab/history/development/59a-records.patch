@@ -1,0 +1,164 @@
+--- /dev/null
++++ b/src/passrec.py
+@@ -0,0 +1,112 @@
++"""Stream ESPARGOS-0007 V1 (Euchner et al., DOI 10.18419/DARUS-4973, CC BY 4.0).
++The code checks both masked CRC32C checksums, tensor types and file digests.
++Uses the official compiled TensorFlow schema. No inference package, no device access.
++"""
++from common import *
++import sys,struct
++import pandas as pd
++sys.path.insert(0,str(ROOT/'.runtime/ot-record'))
++from tensorflow.core.example.example_pb2 import Example
++from tensorflow.core.framework.tensor_pb2 import TensorProto
++from google_crc32c import value
++
++LIB=ROOT/'library/datasets/Passive'
++SPEC=get(LIB/'spec.json')
++META=get(LIB/'record.json')['data']['latestVersion']
++DOI='10.18419/DARUS-4973'
++assert META['versionNumber']==1 and META['license']['name']=='CC BY 4.0'
++FILES={d['dataFile']['id']:d['dataFile'] for d in META['files']}
++TX={bytes.fromhex(s['mac'].replace(':','')):i for i,s in enumerate(SPEC['transmitters'])}
++IDS={'nw':378521,'sw':378522,'still':378524,'circle':378525,'walk':378523,'empty':378511,'robot':378526}
++HUMAN=list(IDS)[:5]
++def path_for(key):
++    rec=FILES[IDS[key]]
++    name=rec['filename']
++    assert name==Path(name).name
++    return LIB/name
++def verify(path,rec):
++    assert rec['checksum']['type']=='MD5'
++    assert path.stat().st_size==rec['filesize']
++    a=hashlib.md5(usedforsecurity=False)
++    b=hashlib.sha256()
++    with path.open('rb') as f:
++        for block in iter(lambda:f.read(1<<20),b''):
++            a.update(block); b.update(block)
++    assert a.hexdigest()==rec['checksum']['value']
++    return b.hexdigest()
++def crc(data):
++    r=value(data)
++    return (((r>>15)|(r<<17))+0xa282ead8)&0xffffffff
++def frames(path):
++    with path.open('rb') as stream:
++        while b:=stream.read(12):
++            n,c=struct.unpack('<QI',b)
++            if n>65536 or c!=crc(b[:8]):raise ValueError('Length or header CRC')
++            raw=stream.read(n)
++            if len(raw)!=n or crc(raw)!=struct.unpack('<I',stream.read(4))[0]:
++                raise ValueError('Truncated or corrupt payload')
++            yield raw
++def packets(key):
++    for raw in frames(path_for(key)):
++        d=Example.FromString(raw).features.feature
++        def obj(k):
++            if k not in d:raise KeyError(k)
++            return TensorProto.FromString(d[k].bytes_list.value[0])
++        def unpack(k,ty,dtype,shape):
++            tt=obj(k)
++            if tt.dtype!=ty or tuple(q.size for q in tt.tensor_shape.dim)!=shape:raise ValueError(k)
++            return np.frombuffer(tt.tensor_content,dtype=dtype).reshape(shape)
++        mac=obj('mac')
++        assert mac.dtype==7 and len(mac.string_val)==1
++        tx=TX.get(mac.string_val[0],-1)
++        assert ('pos' in d)==(key!='empty')
++        p=np.full(3,np.nan) if key=='empty' else unpack('pos',2,'<f8',(3,))
++        yield float(unpack('time',2,'<f8',())),tx,p,unpack('rssi',1,'<f4',(4,2,4)),unpack('csi',8,'<c8',(4,2,4,53))
++def blocks(key,n=512):
++    buf=[]
++    for row in packets(key):
++        buf.append(row)
++        if len(buf)==n:
++            yield tuple(map(np.asarray,zip(*buf)))
++            buf=[]
++    if buf:yield tuple(map(np.asarray,zip(*buf)))
++def table(key):
++    path=path_for(key); rec=FILES[IDS[key]]
++    sha256=verify(path,rec)
++    rows=[]
++    for t,tx,p,r,h in blocks(key):
++        valid=np.isfinite(r).all((1,2,3))&np.isfinite(h).all((1,2,3,4))
++        rms=np.sqrt(np.mean(np.abs(h)**2,axis=(1,2,3,4)))
++        zero=(np.abs(h).max(axis=-1)==0).sum((1,2,3))
++        assert np.isfinite(t).all() and (np.isnan(p).all() if key=='empty' else np.isfinite(p).all())
++        rows.append(pd.DataFrame(dict(t=t,tx=tx,x=p[:,0],y=p[:,1],z=p[:,2],valid=valid,
++          zero=zero,rssi_db=r.mean((1,2,3)),rms=rms)))
++    f=pd.concat(rows,ignore_index=True)
++    dt=np.diff(f.t)
++    f.t-=f.t.min()
++    f['used']=f.valid&(f.zero==0)&(f.tx>=0)
++    data=dict(key=key,file=path.name,id=IDS[key],sha256=sha256,bytes=path.stat().st_size,records=len(f),
++      unknown=int((f.tx<0).sum()),zero_rows=int((f.zero>0).sum()),usable=int(f.used.sum()),
++      out_of_order=int((dt<0).sum()),duplicates=f.t.duplicated().sum(),
++      span_s=f.t.max(),hz=len(f)/f.t.max(),gap_max_ms=1e3*np.diff(np.sort(f.t)).max(),
++      min_db=f.rssi_db.min(),max_db=f.rssi_db.max(),rms=f.rms.median(),**{f'tx{i}':(f.tx==i).sum() for i in range(4)})
++    if key!='empty':
++        for col in 'xyz':data[col+'_min']=f[col].min();data[col+'_max']=f[col].max()
++    return f,data
++def main(args):
++    rows=[]
++    out=folder('passive')
++    spec_hash=verify(LIB/'spec.json',FILES[378510])
++    for key in (args or IDS):
++        f,data=table(key)
++        f.to_csv(out/f'{key}-packets.csv',float_format='%.13g',index=False)
++        rows.append(data)
++        print(key,data['records'],data['usable'],round(data['span_s'],4),data['out_of_order'],data['duplicates'],flush=True)
++    a=pd.DataFrame(rows)
++    a.to_csv(out/'records.csv',float_format='%.12g',index=False)
++    print(a.drop(columns=['file','sha256','bytes','id']).round(3).to_string(index=False))
++    dump(out/'record.json',dict(doi=DOI,credit='F. Euchner, D. Kellner, P. Stephan, S. ten Brink (2025). ESPARGOS-0007 V1, CC BY 4.0. Parsed and aggregated independently.',
++        spec_sha256=spec_hash,channels=SPEC['frequency'],bandwidth=SPEC['bandwidth'],shape=[4,2,4,53],
++        variants={k:q['description'] for k,q in SPEC['configuration']['variants'].items()},
++        axes='seconds from earliest packet, array, row, column, LLTF index. Original xyz in metres from the passive prism. No position in empty.'))
++if __name__=='__main__':main(sys.argv[1:])
+--- /dev/null
++++ b/tools/passive_files.sh
+@@ -0,0 +1,28 @@
++#!/usr/bin/env bash
++cd "$(dirname "$0")/.."
++if [ "$#" = "0" ]; then set -- 378510 378521 378522 378523 378524 378525 378511 378526; fi
++set -euo pipefail
++umask 077
++cd library/datasets/Passive
++python -u - "$@" <<'PY'
++import json,hashlib,subprocess as sp
++from pathlib import Path
++import sys,shutil
++d=json.load(open('record.json'))['data']['latestVersion']
++assert d['versionNumber']==1 and d['license']['name']=='CC BY 4.0'
++db={str(f['dataFile']['id']):f['dataFile'] for f in d['files']}
++for k in sys.argv[1:]:
++ r=db[k];name=Path(r['filename'])
++ assert name.name==str(name)
++ b=name.with_suffix(name.suffix+'.part')
++ if name.is_file(): print('preserve',k);continue
++ assert shutil.disk_usage('.').free-r['filesize']>26000000000
++ print('opening',name,flush=True)
++ args=['curl','-fLsS','--proto','=https','--proto-redir','=https','--connect-timeout','18','--speed-limit','1500','--speed-time','60','--max-time','5400','--limit-rate','6M','--retry','2','--max-filesize',str(r['filesize']),'https://darus.uni-stuttgart.de/api/access/datafile/'+k,'-o',str(b)]
++ if b.exists():args+=['-C','-']
++ sp.run(args,check=True)
++ assert b.stat().st_size==r['filesize']
++ with b.open('rb') as f:assert hashlib.file_digest(f,'md5').hexdigest()==r['checksum']['value']
++ b.rename(name)
++ print('checked',k,name,name.stat().st_size,flush=True)
++PY
+--- /dev/null
++++ b/tools/setup_records.sh
+@@ -0,0 +1,15 @@
++#!/usr/bin/env bash
++cd "$(dirname "$0")/.."
++set -eu
++umask 077
++folder=library/datasets/Passive/schemas
++target=.runtime/ot-record
++mkdir -p "$folder" "$target"
++for location in LICENSE tensorflow/core/example/example.proto tensorflow/core/example/feature.proto tensorflow/core/framework/tensor.proto tensorflow/core/framework/tensor_shape.proto tensorflow/core/framework/types.proto tensorflow/core/framework/resource_handle.proto; do
++    mkdir -p "$folder/$(dirname "$location")"
++    if ! test -f "$folder/$location"; then curl --proto '=https' --proto-redir '=https' -fsSL --max-filesize 130000 --max-time 40 "https://raw.githubusercontent.com/tensorflow/tensorflow/v2.20.0/$location" -o "$folder/$location"; fi
++done
++protoc -I "$folder" --python_out="$target" "$folder"/tensorflow/core/{example,framework}/*.proto
++uv pip install --no-cache --only-binary :all: --python ../../.research/bin/python --target "$target" 'protobuf==7.36.2' 'google-crc32c==1.9.1'
++PYTHONPATH="$target" ../../.research/bin/python -c 'import google_crc32c,google.protobuf,tensorflow.core.example.example_pb2,tensorflow.core.framework.tensor_pb2;print(google.protobuf.__version__)'
++du -sh "$target" "$folder"

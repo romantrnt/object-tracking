@@ -1,0 +1,2 @@
+First {'OT-17': {'present': 800, 'camera': 108, 'sweep': 108, 'radio': 400, 'expired': 0, 'wrong_input': 0, 'received': 611, 'ambiguous': 0, 'transitions': 2848, 'draw0_segments': 106, 'draw0_append': 212}, 'OT-42': {'present': 635, 'camera': 96, 'sweep': 93, 'radio': 317, 'expired': 7, 'wrong_input': 0, 'received': 493, 'ambiguous': 0, 'transitions': 2222, 'draw0_segments': 90, 'draw0_append': 260}}
+Order invariance, both devices, 800 ticks

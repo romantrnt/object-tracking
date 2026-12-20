@@ -1,0 +1,168 @@
+{
+  "results": {
+    "elapsed s": {
+      "max_delta": 4.000000330961484e-11,
+      "limit": 1e-07,
+      "n": 1664
+    },
+    "nearest reference s": {
+      "max_delta": 0.0,
+      "limit": 1e-07,
+      "n": 1664
+    },
+    "registered path mm": {
+      "max_delta": 5.000231340090977e-10,
+      "limit": 1e-06,
+      "n": 4992
+    },
+    "nearest mm": {
+      "max_delta": 1.396927018504357e-10,
+      "limit": 1e-06,
+      "n": 1664
+    },
+    "paired mm": {
+      "max_delta": 1.3791101594051725e-10,
+      "limit": 1e-06,
+      "n": 1664
+    },
+    "reversed mm": {
+      "max_delta": 5.905462785449345e-10,
+      "limit": 1e-06,
+      "n": 1664
+    },
+    "archive phases": {
+      "max_delta": 4.973799150320701e-14,
+      "limit": 1e-12,
+      "n": 8175
+    },
+    "phase alternatives": {
+      "max_delta": 0.0,
+      "limit": 0.0,
+      "n": 420
+    },
+    "return": {
+      "max_delta": 0.0,
+      "limit": 0.0,
+      "n": 1680
+    },
+    "return-trials": {
+      "max_delta": 0.0,
+      "limit": 0.0,
+      "n": 13440
+    },
+    "time to five": {
+      "max_delta": 0.0,
+      "limit": 0.0,
+      "n": 28800
+    },
+    "transfer counts": {
+      "max_delta": 0.0,
+      "limit": 0.0,
+      "n": 384
+    },
+    "transfer cut": {
+      "max_delta": 0.0,
+      "limit": 1e-09,
+      "n": 48
+    },
+    "session dynamics": {
+      "max_delta": 0.0,
+      "limit": 0.0,
+      "n": 1700
+    },
+    "session schedule": {
+      "max_delta": 0.0,
+      "limit": 0.0,
+      "n": 1700
+    },
+    "paper trajectory": {
+      "max_delta": 1.0000462680181954e-09,
+      "limit": 2e-09,
+      "n": 5004
+    },
+    "bearing and concentration": {
+      "max_delta": 0.0,
+      "limit": 1e-10,
+      "n": 4448
+    },
+    "planar solver m": {
+      "max_delta": 4.88206419000034e-05,
+      "limit": 0.0001,
+      "n": 4448
+    },
+    "passive slots": {
+      "max_delta": 1.971999996630558e-08,
+      "limit": 1e-07,
+      "n": 39489
+    },
+    "trigger counts": {
+      "max_delta": 0.0,
+      "limit": 0.0,
+      "n": 144
+    }
+  },
+  "phase_input_change": {
+    "entries": 162,
+    "altered": [
+      {
+        "last_packet": 1110,
+        "return_packet": 1114,
+        "speed_m_s": 0.65,
+        "allowance_mm": 4,
+        "archive_unique": true,
+        "replay_unique": false,
+        "bound_mm": 70.9967999999983,
+        "archive_step_mm": [
+          -4.071613059137287,
+          -2.6347393574002997,
+          0.3327463556066822
+        ],
+        "replay_step_mm": [
+          -4.097457830419725,
+          -2.634740781864779,
+          0.33274350667772334
+        ]
+      },
+      {
+        "last_packet": 2061,
+        "return_packet": 2066,
+        "speed_m_s": 0.35,
+        "allowance_mm": 4,
+        "archive_unique": false,
+        "replay_unique": true,
+        "bound_mm": 49.077899999999715,
+        "archive_step_mm": [
+          26.002497960851304,
+          8.073730769716892,
+          -6.456560462122429
+        ],
+        "replay_step_mm": [
+          25.95848058397261,
+          8.073725831510403,
+          -6.4565618865869085
+        ]
+      }
+    ],
+    "unique_count_deltas": {
+      "(3, 0.65, 4)": 1,
+      "(4, 0.35, 4)": -1
+    }
+  },
+  "inputs": {
+    "phase.csv": "c1f721a881e08bfab6bf32b5970cb15c7802aa225a57edfd27b2bc57a404000c",
+    "order.csv": "ac06e04fcc3fdf0b5db84ec9ebb48e04f934f6fe287df790710384b8bb0d4847",
+    "order.json": "725253cd2883360939d377f7b754101f0ec4dd11877efcf77666ee841a5c8e95",
+    "winding.csv": "ffa480cf82837ab10d7c323643803b5a2b527a141dc21a1bf0fc0dbad604fd90",
+    "reentry.csv": "f323cf16c8f7df592cdc3cf139bd3113c02f7b93d554f93e77afcd824f0053ea",
+    "reentry-trials.csv": "aba0eb7e674dc65abbc24a816d9d89eff068b7e0f77b14896033a52e3c98008f",
+    "reentry.json": "94a882757b1f53fa0d56e6c62c1bcf5658d13b486c922b45c479d17b0f75d7ba",
+    "links-csi.csv": "ea59b3aaf3b9fb5cae34f04091e0cdd9484635a9667536e9be9ca444c829a16f",
+    "schedule.csv": "024376b466d125aec79d0bed451a1664d85d987294113935d507ce566ec63e4a",
+    "bearings.csv": "33ca2cb832299200a646a2f40343bcc2f9d5574090aefab165994ccce67b30f2",
+    "receivers.csv": "dcbb3e1cfb7e58ae8b5f6c4d00b0c0c5d35572901b13e08288c81cddab135efa",
+    "quiet.csv": "4931c92c096be70e5df0868e4507ba85f59898c01a6f13e566523190acbb4352",
+    "trigger.csv": "b4d7854f3e2cbbbd5584505ca5fcb85aa8ca4aa9a74f2860e3e246f50e2e83de",
+    "prism.csv": "3d3988f6f43ca6199c0aa53c3a9d4f48bf84220c9584847503b7f91c02c87ff0",
+    "radio_checks.json": "c132ac7d166296aa37774b33292b21028b13401095d1304573aabb34dd0f3c46"
+  }
+}

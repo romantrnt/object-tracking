@@ -1,0 +1,48 @@
+Frame selection 002 / 2 / 1 / aruco
+s2-60-1-4X4_50 X 4 Verified 200 whole frames. Total windows 396 5.5
+s2-60-1-4X4_50 X 5 Verified 200 whole frames. Total windows 792 11.3
+s2-60-1-4X4_50 X 6 Verified 200 whole frames. Total windows 1188 18.2
+Sealed MW-002 05ae47d3433f7842c57114b0dec142ec176912d7b48b99bd65097eaa1d117c51
+Gradient max error 6.29883700753453e-10 blank rejected
+300 windows 2.4 s
+600 windows 5.0 s
+900 windows 7.2 s
+Sealed MP-002 c8ba0e2dadfc57ddfe79dd152f387b9e8a58030318d1c21ba39f981b2079b30d complete 1188 of 1188 time ms [7.717499, 9.712879049999996]
+300 windows 3.7 s
+600 windows 7.5 s
+900 windows 11.8 s
+Sealed ME-002 548c73d90f38172f1073d80e00fa8160805bf301f9d9722a478b363eb1fcb082 complete 1188 of 1188 time ms [13.426043, 17.14574525]
+    method device_id   n  pose  xyz20  tip20  wall50  joint  corner_px_p50  axis_deg_p50  wall_mm_p50  wall_mm_p95
+ cv-subpix     OT-17 200   200    200    183       0      0          0.676         3.363      324.832      691.223
+ cv-subpix     OT-42 200   192    192    158       0      0          0.681         3.983      346.521      702.619
+      edge     OT-17 200   200    200    199      45     45          0.247         0.967       92.011      311.369
+      edge     OT-42 200   192    192    188      32     32          0.305         1.248      104.878      392.751
+photometry     OT-17 200   200    200    200     200    200          0.017         0.076        7.047       17.442
+photometry     OT-42 200   192    192    192     192    192          0.018         0.102        8.787       21.635
+Sealed MF-002 9df0cde9de7c2cba0282304c6f5f5335bffebb877bfb68069a3e0474929583a5 3600 requests 36 summary rows
+Frame selection 003 / 1 / 1 / april
+s1-60-1-APRILTAG_36h11 X 4 Verified 200 whole frames. Total windows 155 2.4
+s1-60-1-APRILTAG_36h11 X 5 Verified 200 whole frames. Total windows 302 4.9
+s1-60-1-APRILTAG_36h11 X 6 Verified 200 whole frames. Total windows 443 7.3
+Sealed MW-003 2145a29ff607cd4f470e61accb9dbe1c05f2f217f5f121a3a2d0e53050d6c6f9
+Gradient max error 6.29883700753453e-10 blank rejected
+300 windows 0.0 s
+Sealed MP-003 213982938ad8898f2429d006d560663b90a45df26a5f07185561f3df533fb42c complete 0 of 443 time ms [0.049379, 0.06736049999999999]
+300 windows 4.1 s
+Sealed ME-003 c9d310e0475dcca9dff1e127770f30f209077fe8f833bbb09befb1d203ccab7a complete 433 of 443 time ms [11.056778, 25.144124899999998]
+Traceback (most recent call last):
+  File "vault/lab/development/markers/compare.py", line 65, in <module>
+    collect(ROOT/'runs'/a,keys)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/markers/compare.py", line 43, in collect
+    d['method']=method;observations.append(d[['camera','tick','code','method',*corners]])
+                                           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/frame.py", line 4336, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6557, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6609, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['u0', 'u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7'] not in index"

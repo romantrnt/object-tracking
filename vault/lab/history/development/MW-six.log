@@ -1,0 +1,20 @@
+Frame selection 006 / 4 / 8 / april
+s4-60-8-APRILTAG_36h11 X 4 Verified 200 whole frames. Total windows 281 15.3
+s4-60-8-APRILTAG_36h11 X 5 Verified 200 whole frames. Total windows 563 29.9
+s4-60-8-APRILTAG_36h11 X 6 Verified 200 whole frames. Total windows 848 47.0
+Sealed MW-006 366ef5e55bcbec42b747c8294d0fe0525b07efe94359a51f54a18c401bedadc1
+Gradient max error 6.29883700753453e-10 blank rejected
+300 windows 6.2 s
+600 windows 13.0 s
+Sealed MP-006 5ffd1ebb6cab55d8718e71fca4b544af049cab7ea514a34604c8bc8bbae66c2b complete 845 of 848 time ms [22.844645999999997, 30.089348299999997]
+300 windows 2.8 s
+600 windows 5.3 s
+Sealed ME-006 01a47c0841b713dfa9e3bd516af8305296a6e39fa14cc64537a340d25cb6cccd complete 848 of 848 time ms [8.0878415, 14.082204199999994]
+    method device_id   n  pose  xyz20  tip20  wall50  joint  corner_px_p50  axis_deg_p50  wall_mm_p50  wall_mm_p95
+april-full     OT-17 200   131    131    130      61     61          0.194         0.742       70.445      249.450
+april-full     OT-42 200   126    126    126      52     52          0.194         0.908       77.806      239.271
+      edge     OT-17 200   131    131    131      62     62          0.242         0.584       57.458      193.848
+      edge     OT-42 200   126    126    126      49     49          0.275         0.839       73.825      196.443
+photometry     OT-17 200   130    130    130      92     92          0.126         0.264       24.626      168.655
+photometry     OT-42 200   126    126    126      89     89          0.138         0.352       30.284       78.671
+Sealed MF-006 e8c35fab3b26d72203a5971f702847529e810c03f37dc98cd800caece4043278 3600 requests 36 summary rows

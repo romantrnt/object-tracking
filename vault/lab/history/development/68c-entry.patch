@@ -1,0 +1,18 @@
+--- a/tools/entry.cjs
++++ b/tools/entry.cjs
+@@ -26,9 +26,12 @@
+     const btn=page.getByRole('button',{name:q,exact:true});
+     if(await btn.isVisible())await btn.click()
+   }
+-  const expected=JSON.parse(fs.readFileSync(path.join(process.env.LAB,'notebooks','Object Tracking R&D','00-Index.ipynb'))).cells[0].source.join('').match(/\.ipynb\)/g).length;
+-  console.log('Rendered index headings',await cell.locator('h2').allTextContents(),'linked experiments',await cell.locator('a:not(.jp-InternalAnchorLink)').count());
+-  if(await cell.locator('a:not(.jp-InternalAnchorLink)').count()!==expected)throw Error('Incomplete chapter list');
++  const src=JSON.parse(fs.readFileSync(path.join(process.env.LAB,'notebooks','Object Tracking R&D','00-Index.ipynb'))).cells[0].source.join('');
++  const expected=[...src.matchAll(/\]\((\d\d-[\w-]+\.ipynb)\)/g)].map(m=>m[1]);
++  const actual=await cell.locator('a:not(.jp-InternalAnchorLink)').evaluateAll(a=>a.map(x=>(x.getAttribute('data-file-path')||x.getAttribute('href')||'').split('/').pop().split('?')[0]));
++  const labs=actual.filter(a=>a.endsWith('.ipynb'));
++  console.log('Rendered index',labs.length,'chapters,',actual.length-labs.length,'other links');
++  if(expected.length!==37 || new Set(expected).size!==expected.length || labs.join('|')!==expected.join('|'))throw Error('Index target mismatch: '+JSON.stringify(labs.slice(0,2))+' ... '+JSON.stringify(labs.slice(-2)));
+   await page.screenshot({path:path.resolve('development/index-'+run+'.png')});
+   await cell.locator('a').filter({hasText:'The first 100 milliseconds'}).click({timeout:5000});
+   await page.locator('.jp-NotebookPanel:not(.lm-mod-hidden) .jp-RenderedHTMLCommon').filter({hasText:'The first 100 milliseconds'}).first().waitFor({timeout:18000});

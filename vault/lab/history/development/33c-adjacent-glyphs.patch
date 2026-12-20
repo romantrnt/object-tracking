@@ -1,0 +1,15 @@
+--- a/tools/annotate.py
++++ b/tools/annotate.py
+@@ -18,7 +18,11 @@
+             p=d[page-1]
+             matches=p.search_for(anchor,quads=True)
+             assert matches,(label,page,anchor)
+-            if len(matches)!=1:raise ValueError((label,page,anchor,len(matches)))
++            if len(matches)>1:
++                # PDF writers can split a single line into separate font runs. Accept adjacent quads only.
++                for q,r in zip(matches,matches[1:]):
++                    if abs(q.rect.y0-r.rect.y0)>1 or abs(q.rect.x1-r.rect.x0)>6:
++                        raise ValueError((label,page,anchor,len(matches)))
+             for q in matches:assert q.rect.intersects(p.rect)
+             a=p.add_highlight_annot(matches)
+             a.set_info(title='Object Tracking',subject=place,content=note)

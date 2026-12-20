@@ -1,0 +1,107 @@
+test_ages (__main__.Contract.test_ages) ... ok
+test_bad_frames (__main__.Contract.test_bad_frames) ... ok
+test_crossings_permutations (__main__.Contract.test_crossings_permutations) ... ok
+test_disruption (__main__.Contract.test_disruption) ... ok
+test_episodes (__main__.Contract.test_episodes) ... ok
+test_late_or_closed (__main__.Contract.test_late_or_closed) ... ok
+test_no_hit (__main__.Contract.test_no_hit) ... ok
+test_route_errors_do_not_steal_a_track (__main__.Contract.test_route_errors_do_not_steal_a_track) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.114s
+
+OK
+OT-17 maximum speed m/s 1.6544053767238869 peak deg/s 50.724996379092495
+OT-42 maximum speed m/s 1.6557523367554465 peak deg/s 49.95965170696065
+Minimum centre separation 0.5000000000859088 surface lower bound 0.10400000008590887
+Overlapping projections, 10 ms indices [ 19  20  21 259 260 261 499 500 501 739 740 741]
+reserved [('OT-17', 200, 200, 400), ('OT-42', 200, 200, 400)]
+elastic [('OT-17', 200, 200, 400), ('OT-42', 200, 200, 400)]
+priority [('OT-17', 400, 200, 800), ('OT-42', 0, 200, 0)]
+enough [('OT-17', 400, 200, 800), ('OT-42', 400, 200, 800)]
+reserved clear OT-17 200 200 400 198 Counter({np.str_('current'): 594, np.str_('predicted'): 197, np.str_('unavailable'): 9})
+reserved clear OT-42 200 200 400 1 Counter({np.str_('current'): 790, np.str_('unavailable'): 10})
+reserved mixed OT-17 108 108 400 106 Counter({np.str_('unavailable'): 365, np.str_('current'): 318, np.str_('predicted'): 117})
+reserved mixed OT-42 136 135 400 3 Counter({np.str_('current'): 533, np.str_('unavailable'): 257, np.str_('predicted'): 10})
+phase clear OT-17 200 200 400 1 Counter({np.str_('current'): 790, np.str_('unavailable'): 10})
+phase clear OT-42 200 200 400 1 Counter({np.str_('current'): 790, np.str_('unavailable'): 10})
+phase mixed OT-17 108 108 400 4 Counter({np.str_('current'): 423, np.str_('unavailable'): 362, np.str_('predicted'): 15})
+phase mixed OT-42 136 135 400 3 Counter({np.str_('current'): 534, np.str_('unavailable'): 256, np.str_('predicted'): 10})
+First {'OT-17': {'present': 800, 'camera': 108, 'sweep': 108, 'radio': 400, 'expired': 0, 'wrong_input': 0, 'received': 611, 'ambiguous': 0, 'transitions': 2848, 'draw0_segments': 106, 'draw0_append': 212}, 'OT-42': {'present': 635, 'camera': 96, 'sweep': 93, 'radio': 317, 'expired': 7, 'wrong_input': 0, 'received': 493, 'ambiguous': 0, 'transitions': 2222, 'draw0_segments': 5, 'draw0_append': 345}}
+Order invariance, both devices, 800 ticks
+1 66 clear-enough elapsed 19.8 wrong input 0
+2 66 clear-enough-OT-17 elapsed 29.5 wrong input 0
+3 66 clear-enough-OT-42 elapsed 38.9 wrong input 0
+4 66 clear-reserved elapsed 50.6 wrong input 0
+5 66 clear-priority elapsed 63.0 wrong input 0
+6 66 clear-phase elapsed 74.1 wrong input 0
+7 66 clear-common elapsed 84.5 wrong input 0
+8 66 clear-common-OT-17 elapsed 89.7 wrong input 0
+9 66 clear-common-OT-42 elapsed 94.6 wrong input 0
+10 66 mixed-enough elapsed 109.4 wrong input 0
+11 66 mixed-enough-OT-17 elapsed 116.2 wrong input 0
+12 66 mixed-enough-OT-42 elapsed 124.0 wrong input 0
+13 66 mixed-reserved elapsed 133.5 wrong input 0
+14 66 mixed-priority elapsed 142.4 wrong input 0
+15 66 mixed-phase elapsed 151.6 wrong input 0
+16 66 mixed-common elapsed 160.9 wrong input 0
+17 66 mixed-common-OT-17 elapsed 165.8 wrong input 0
+18 66 mixed-common-OT-42 elapsed 170.9 wrong input 0
+19 66 visits-first elapsed 179.8 wrong input 0
+20 66 visits-first-OT-17 elapsed 184.6 wrong input 0
+21 66 visits-first-OT-42 elapsed 188.5 wrong input 0
+22 66 visits-second elapsed 196.3 wrong input 0
+23 66 visits-second-OT-17 elapsed 199.1 wrong input 0
+24 66 visits-second-OT-42 elapsed 202.8 wrong input 0
+25 66 visits-alternate elapsed 207.4 wrong input 0
+26 66 visits-alternate-OT-17 elapsed 209.6 wrong input 0
+27 66 visits-alternate-OT-42 elapsed 212.2 wrong input 0
+28 66 visits-joint elapsed 217.9 wrong input 0
+29 66 visits-joint-OT-17 elapsed 220.5 wrong input 0
+30 66 visits-joint-OT-42 elapsed 223.4 wrong input 0
+31 66 visits-reordered elapsed 229.4 wrong input 0
+32 66 visits-elastic elapsed 236.4 wrong input 0
+33 66 roles-reversed elapsed 243.5 wrong input 0
+34 66 mixed-bias_open elapsed 250.6 wrong input 0
+35 66 mixed-bias elapsed 258.6 wrong input 0
+36 66 mixed-off elapsed 261.8 wrong input 0
+37 66 identity-order elapsed 264.1 wrong input 322
+38 66 identity-coded elapsed 266.4 wrong input 0
+39 66 identity-erased elapsed 268.4 wrong input 0
+40 66 identity-degraded elapsed 270.5 wrong input 0
+41 66 identity-swap elapsed 272.6 wrong input 134
+42 66 identity-overlap elapsed 277.1 wrong input 0
+43 66 transfer-one-0 elapsed 281.9 wrong input 0
+44 66 transfer-one-1 elapsed 286.7 wrong input 0
+45 66 transfer-one-2 elapsed 291.5 wrong input 0
+46 66 transfer-one-3 elapsed 296.5 wrong input 0
+47 66 transfer-one-4 elapsed 301.6 wrong input 0
+48 66 transfer-one-5 elapsed 306.6 wrong input 0
+49 66 transfer-one-6 elapsed 311.6 wrong input 0
+50 66 transfer-one-7 elapsed 316.5 wrong input 0
+51 66 transfer-two-0 elapsed 321.4 wrong input 0
+52 66 transfer-two-1 elapsed 326.1 wrong input 0
+53 66 transfer-two-2 elapsed 331.1 wrong input 0
+54 66 transfer-two-3 elapsed 336.4 wrong input 0
+55 66 transfer-two-4 elapsed 341.2 wrong input 0
+56 66 transfer-two-5 elapsed 345.7 wrong input 0
+57 66 transfer-two-6 elapsed 350.2 wrong input 0
+58 66 transfer-two-7 elapsed 354.7 wrong input 0
+59 66 transfer-cir-0 elapsed 357.8 wrong input 0
+60 66 transfer-cir-1 elapsed 361.0 wrong input 0
+61 66 transfer-cir-2 elapsed 364.0 wrong input 0
+62 66 transfer-cir-3 elapsed 367.3 wrong input 0
+63 66 transfer-cir-4 elapsed 370.3 wrong input 0
+64 66 transfer-cir-5 elapsed 373.5 wrong input 0
+65 66 transfer-cir-6 elapsed 376.5 wrong input 0
+66 66 transfer-cir-7 elapsed 379.6 wrong input 0
+Equivalent complete series 18
+Sealed DP-archive 71348380dfc7c337101cf94212c232c4aa4d28884f3a3616092fd32bb084bc54
+Checked 32 series and 25600 individually addressed status messages.
+Unsafe controls only: [('identity-order', 'OT-17', 161, 791), ('identity-order', 'OT-42', 161, 791), ('identity-swap', 'OT-17', 67, 477), ('identity-swap', 'OT-42', 67, 539)]
+Verified sixteen paired vs solo histories plus two message-order controls.
+Matches archived scores per-draw.csv 3340
+Matches archived scores joint.csv 1414
+Matches archived scores recovery.csv 10860
+Matches archived scores schedule-scores.csv 116
+Matches archived scores phase-scan.csv 16

@@ -1,0 +1,32 @@
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+vault/lab/development/paired/simultaneous.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
+Traceback (most recent call last):
+  File "vault/lab/development/paired/simultaneous.py", line 162, in <module>
+    run(dest)
+    ~~~^^^^^^
+  File "vault/lab/development/paired/simultaneous.py", line 60, in run
+    assert (passive.my_id//10==i).all()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+AssertionError

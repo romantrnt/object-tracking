@@ -1,0 +1,57 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -310,5 +310,54 @@
+         "Report missing opportunities as well as the residuals of received differences."
+       ]
+     ]
++  },
++  "SQPnP-2020": {
++    "source": "G. Terzakis and M. Lourakis. A Consistently Fast and Globally Optimal Solution to the Perspective-n-Point Problem. ECCV 2020, ECVA open proceedings.",
++    "access": "Public conference copy. Private marked reading copy only. Cite the proceedings.",
++    "use": "Monocular cold start and fallback on four synthetic LED centroids. Evaluate the metric tip and the wall separately from reprojection.",
++    "marks": [
++      [
++        2,
++        "unit direction vector",
++        "Fig. 1 and §1",
++        "A bearing is connected to a known 3D landmark. Swapped labels violate this assumption."
++      ],
++      [
++        5,
++        "replaces the reprojection error with a back-projection",
++        "Eq. 2",
++        "The squared cost is depth weighted in the calibrated coordinates. Benchmark pixel RMS and physical tip error separately."
++      ],
++      [
++        10,
++        "We empirically determined",
++        "§2.2 and Eq. 13",
++        "Two nearby starts are an empirical algorithmic choice. The library variant is used as implemented."
++      ],
++      [
++        10,
++        "positive depth test applies",
++        "§2.3",
++        "Check every observed marker for positive depth. Small patterns have additional ambiguities."
++      ],
++      [
++        12,
++        "randomly sampled from an isotropic Gaussian",
++        "§4.1",
++        "Point SD 3 m, focal length 1400 px, noise variance 2–17 px² and 4–10 points. A slender handheld pattern has different conditioning."
++      ],
++      [
++        13,
++        "Plots of maximum squared reprojection error for 500 executions",
++        "Fig. 3",
++        "The comparison concerns image error. Measure tip and wall directly rather than infer either from this curve."
++      ],
++      [
++        14,
++        "in any of the 500 executions",
++        "§4.1 Results and Table 1",
++        "The preceding reference is a maximum-likelihood reprojection fit initialized at truth. The metric does not imply submillimetre coordinates."
++      ]
++    ]
+   }
+ }

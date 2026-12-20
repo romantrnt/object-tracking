@@ -1,0 +1,14 @@
+{
+  "attribution": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stueckler, D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS, 2018. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://cvg.cit.tum.de/tumvi/imu_static/dataset-calib-imu-static2.npy",
+  "source_md5": "a1c62269c620a77b7c4b902887a26f54",
+  "source_sha256": "be597cac0117a8ed810b62c813ef15accd705900dfc4c013cafe66aa2b48f719",
+  "allantools": "0d0d20e3c45245c4aff5346c59ae0f6e56ed61e691e481a06ffbab94875df2c9",
+  "sample_count": 79964381,
+  "average_interval_s": 0.0050158428383487745,
+  "t0": 0.0,
+  "t1": 401088.76274599996,
+  "method": "All contiguous, fully overlapping rate differences, no resampling. Average axis deviations before unweighted least squares in log units. Nominal windows also used for the mean-cadence fit.",
+  "assumptions": "Columns t s, gyro rad/s, acceleration m/s^2, temperature deg C. Stationary record in instrument coordinates. No gravity or thermal regression is removed. Means cancel pairwise.",
+  "run_utc": "2026-12-20T15:07:45.714757+00:00"
+}

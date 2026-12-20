@@ -1,0 +1,20 @@
+Original glyphs 1080 expanded 1080 changed outlines or metrics 0
+3 12.9 681
+4 12.9 764
+5 10.8 765
+6 12.9 764
+7 12.9 690
+8 12.9 675
+9 12.9 713
+10 12.9 713
+11 12.9 680
+12 12.9 701
+13 12.9 695
+14 12.9 676
+15 12.9 685
+16 12.9 671
+Traceback (most recent call last):
+  File "vault/lab/publication/work/docs/report.py", line 338, in <module>
+    res=json.load(open('target/results.json'));box(44,174,508,196)
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'target/results.json'

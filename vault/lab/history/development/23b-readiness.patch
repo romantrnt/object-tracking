@@ -1,0 +1,69 @@
+--- /dev/null
++++ b/src/readiness.py
+@@ -0,0 +1,35 @@
++"""Compare full-session scoring against conditional readiness windows."""
++import numpy as np
++import pandas as pd
++from common import RUN,folder
++from ink import *
++from plates import two,head
++def main():
++    out=folder('field')
++    results=[]
++    for mode in ['visible','ir','lighthouse','inertial','ranges','arrival','biased','gate']:
++        d=np.load(RUN/'chain'/(mode+'.npz'))
++        trace=pd.read_csv(RUN/'chain'/(mode+'.csv'))
++        for label,start,end in [('whole',10,4210),('first_IR',30,4210),('first_both',60,4210),('gap_only',1500,3500)]:
++            mask=(trace.time_ms>=start)&(trace.time_ms<end)
++            e=d['tip_mm'][mask].max(axis=0)
++            w=d['predict30_mm'][mask].max(axis=0)
++            results.append([mode,label,start,end,int(mask.sum()),np.median(e),np.max(e),int((e<=20).sum()),
++                np.median(w),np.max(w),int((w<=20).sum())])
++    tab=pd.DataFrame(results,columns='mode scoring from_ms to_exclusive_ms slots median_tip_mm peak_tip_mm pass_tip median_wall_mm peak_wall_mm below20_wall'.split())
++    tab.to_csv(out/'readiness.csv',index=False)
++    print(tab[tab['mode'].isin(['visible','ranges','gate'])].round(2).to_string(index=False))
++    d=np.load(RUN/'chain/visible.npz')
++    fig,(a,b)=two(h=3.73)
++    t=np.arange(10,201,10)
++    for ax,key,title in [(a,'tip_mm','A.  Published tip'),(b,'predict30_mm','B.  Wall at +30 ms')]:
++        y=d[key][:len(t)]
++        ax.plot(t,y,color=MUTED,alpha=.22,lw=.75)
++        ax.plot(t,y[:,0],color=IR,lw=2.,label='Draw 0')
++        ax.plot(t,np.median(y,axis=1),color=IMU,ls='--',label='Median')
++        ax.axvline(30,color=IR,ls=':',lw=1.2);ax.axvline(60,color=LH,ls=':',lw=1.2)
++        if ax is a:ax.axhline(20,color=BAD,lw=1.2,ls='--')
++        head(ax,title);ax.set(xlim=(7,201),xlabel='Time from initial state (ms)',ylabel='Error (mm)',xticks=[10,30,60,100,150,200])
++        ax.legend(loc='upper right')
++    save(fig,'cold-start')
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/book_field.py
+@@ -0,0 +1,28 @@
++from workbooks import chapter,md,py
++def chapters():
++    yield chapter(11,'Field-check','What counts as a failed run?',
++        'Score the source-format synthetic records and remove a single row in memory. Never let a missing epoch disappear from a denominator.',
++        py("""
++        from evaluate import read,group,run as score_log
++        path=run/'field/observations-SYNTHETIC.csv'
++        args=(10_000_000,10_000_000,420)
++        table=pd.DataFrame(score_log(path,*args,allowance=2.))
++        display(table[['scenario','valid','invalid','missing','tip_over20','unmatched_wall','continuous_tip']])
++        """),
++        md('The 2 mm allowance is illustrative only. The missing-wall run passes the tip-only test while leaving 84 display samples unscored. A physical claim needs an independent uncertainty budget.'),
++        py("""
++        clean=next(iter(read(path).values()))
++        assert group(clean,*args)['continuous_tip']=='unassessed'
++        lost=group(clean[:40]+clean[41:],*args,allowance=2.)
++        assert lost['continuous_tip']=='fail'
++        print('Missing',lost['missing'],'   Closed gap',lost['closed_gaps_ms']['max'],'ms')
++        """),
++        md('### Audit the beginning too\n\nThe first IR and Lighthouse deliveries are marked by the blue and green rules. The published gap study evaluates a later time interval.'),
++        py("""
++        d=np.load(run/'chain/visible.npz')
++        for start in (0,2,5):
++            e=d['tip_mm'][start:].max(axis=0)
++            print('First scored publication',10*(start+1),'ms   ·  ',(e<=20).sum(),'of 32 passes')
++        figure('cold-start')
++        """),
++        md('Predeclare the start of requested tracking. If output is held for initialization inside that time window, preserve those slots as unavailable.'))

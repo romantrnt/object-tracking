@@ -1,0 +1,100 @@
+{
+  "start": "2026-12-20T11:14:52.093489+00:00",
+  "cv": "5.1.0",
+  "april": "94be783968e5091bcc9972c72c84fd63efce2935",
+  "seed": 184273,
+  "simulated": true,
+  "side": "Black border included, white quiet area adds 20% per side. Flat ideal plate at body centre.",
+  "scenarios": [
+    [
+      1,
+      60,
+      1,
+      "APRILTAG_36h11"
+    ],
+    [
+      1,
+      60,
+      1,
+      "4X4_50"
+    ],
+    [
+      2,
+      60,
+      1,
+      "APRILTAG_36h11"
+    ],
+    [
+      2,
+      60,
+      1,
+      "4X4_50"
+    ],
+    [
+      4,
+      60,
+      1,
+      "APRILTAG_36h11"
+    ],
+    [
+      4,
+      60,
+      1,
+      "4X4_50"
+    ],
+    [
+      1,
+      120,
+      1,
+      "APRILTAG_36h11"
+    ],
+    [
+      1,
+      120,
+      1,
+      "4X4_50"
+    ],
+    [
+      2,
+      60,
+      8,
+      "APRILTAG_36h11"
+    ],
+    [
+      2,
+      60,
+      8,
+      "4X4_50"
+    ],
+    [
+      4,
+      60,
+      8,
+      "APRILTAG_36h11"
+    ],
+    [
+      4,
+      60,
+      8,
+      "4X4_50"
+    ]
+  ],
+  "id_map": {
+    "OT-17": 17,
+    "OT-42": 42
+  },
+  "shift_ticks": 2,
+  "cameras": [
+    4,
+    5,
+    6
+  ],
+  "shots": [
+    22,
+    42,
+    102
+  ],
+  "image": "Synchronized mono pinholes at (X,0,1.5) looking along +Y. Focal 900s px, 1024s by 576s. Centre of sensor. No lens distortion.",
+  "shutter": "Seven inclusive uniform samples, constant instantaneous image velocity from the synthetic generator. Sixfold supersampling, 0.6 px blur, additive read noise SD 3 gray levels. Two ideal plates, no hands, no scenery.",
+  "deadline": "Runtime per detector for diagnostics only. No acquisition, transfer or real-time guarantee. One CPU thread per call."
+}

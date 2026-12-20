@@ -1,0 +1,57 @@
+--- a/tools/compare_measurements.py
++++ b/tools/compare_measurements.py
+@@ -40,6 +40,8 @@
+     delta=b.unique-a.unique
+     print('Re-extracted phases differing by >0.1 mrad',n_diff,'unique-count deltas by gap',delta[delta!=0])
+     assert delta.abs().max()<=1 and abs(delta).sum()==2
++    b=pub('winding').set_index(['hidden','speed_m_s','guard_mm'])
++    assert len(b)==84 and b.index.is_unique
+     audit=[]
+     altered=[]
+     replay=readings(record(2)['raw'])
+@@ -47,11 +49,21 @@
+         i=np.arange(4,len(t)-L-1)
+         i=i[np.logical_and.reduce([np.isfinite(z[i+j]).all(1) for j in range(-4,L+2)])]
+         j=i+1+L
+-        n,chosen=candidates(wrap(z[j]-z[i])*MM,t[j]-t[i],v,guard)
++        # Enumerate all cycles explicitly on the archived measurements. No rounding to a nearest cycle.
++        step=wrap(z[j]-z[i])*MM
++        bound=(2*v*(t[j]-t[i])*1000+guard)[:,None]
++        radius=int(np.ceil((bound.max()+np.max(abs(step)))/(1000*LAMBDA)))
++        candidates_mm=step[:,:,None]+LAMBDA*1000*np.arange(-radius,radius+1)
++        valid=np.abs(candidates_mm)<=bound[:,:,None]
++        chosen=np.take_along_axis(candidates_mm,valid.argmax(2)[:,:,None],axis=2)[:,:,0]
++        n=valid.sum(2)
+         ok=(n==1).all(1)
+         impossible=(n==0).any(1)
+         bad=np.max(abs(chosen-(m[j]-m[i])*MM),axis=1)>LAMBDA*500
+-        other,_=candidates(wrap(replay[j]-replay[i])*MM,t[j]-t[i],v,guard)
++        if v<.35:
++            other=n
++        else:
++            other,_=candidates(wrap(replay[j]-replay[i])*MM,t[j]-t[i],v,guard)
+         for k in np.flatnonzero(ok!=(other==1).all(1)):
+             altered.append(dict(last_packet=int(i[k]+1),return_packet=int(j[k]+1),speed_m_s=v,allowance_mm=guard,
+                      archive_unique=bool(ok[k]),replay_unique=bool((other[k]==1).all()),
+--- a/tools/site.cjs
++++ b/tools/site.cjs
+@@ -104,7 +104,9 @@
+    assert.match(await value('readQ13'),/5[.,]02/);
+    await choose('clockC',2);assert.match(await value('readQ13'),/27[.,]12/);
+    await set('hiddenC',3);assert.match(await value('readQ14'),/0\/1856/);
+-   await choose('guardC',0);await el('speedC').selectOption('0');
++   await set('hiddenC',6);await el('speedC').selectOption('0');
++   assert.match(await value('readQ14'),/1783\/1783/);assert.match(await value('readQ14'),/266$/);
++   await choose('guardC',0);
+    await el('caseC').selectOption('4');assert.match(await value('readQ15'),/43$/);
+    if(vw>500)await el('reentry').screenshot({path:path.join(dest,name+'-slow.png')});
+    await el('rangeC').selectOption('1');assert.match(await value('readQ15'),/0$/);
+@@ -116,7 +118,7 @@
+    await set('groupC',555);assert.match(await value('readQ18'),/3\/556/);
+    await choose('waitC',1);assert.match(await value('readQ19'),/2596/);
+    await el('detectorC').selectOption('1');assert.match(await value('readQ19'),/246/);
+-   for(const [k,total] of [['detectorC',3],['heightC',4],['linkC',12],['caseC',5],['rangeC',4],['ruleC',9],['speedC',3],['aidQ',16],['priorB',3],['showQ',7],['showB',7],['scheduleQ',9],['stateQ',6],['viewsQ',8]]){
++   for(const [k,total] of [['detectorC',3],['heightC',4],['linkC',12],['caseC',5],['rangeC',4],['ruleC',9],['speedC',4],['aidQ',16],['priorB',3],['showQ',7],['showB',7],['scheduleQ',9],['stateQ',6],['viewsQ',8]]){
+     assert.equal(await el(k).locator('option').count(),total);
+     const answers=await el(k).evaluate((e)=>Array.from(e.options).map(it=>{
+       e.value=it.value;e.dispatchEvent(new Event('input',{bubbles:true}));

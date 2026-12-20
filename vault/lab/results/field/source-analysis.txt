@@ -1,0 +1,69 @@
+SYN-DRY-01 wand-1 visible SYN-K0
+availability 420/420
+sample interval ms n=419 P50 10.000 P95 10.000 P99 10.000 max 10.000
+arrival lag ms n=420 P50 2.000 P95 2.000 P99 2.000 max 2.000
+sample to light ms n=420 P50 30.000 P95 30.000 P99 30.000 max 30.000
+tip mm n=420 P50 2.286 P95 4.469 P99 6.634 max 17.175
+tip over 20 mm 0/420
+rotation deg n=420 P50 0.055 P95 0.124 P99 0.193 max 3.463
+matched wall hits 420/420
+wall mm n=420 P50 8.880 P95 18.729 P99 21.020 max 311.883
+matched first wall after gap hits 0/0
+SYN-DRY-01 wand-1 noisy-radio SYN-K0
+availability 420/420
+sample interval ms n=419 P50 10.000 P95 10.000 P99 10.000 max 10.000
+arrival lag ms n=420 P50 2.000 P95 2.000 P99 2.000 max 2.000
+sample to light ms n=420 P50 30.000 P95 30.000 P99 30.000 max 30.000
+tip mm n=420 P50 4.469 P95 20.392 P99 24.821 max 26.461
+tip over 20 mm 24/420
+rotation deg n=420 P50 0.103 P95 0.165 P99 0.193 max 3.463
+matched wall hits 420/420
+wall mm n=420 P50 10.002 P95 19.105 P99 21.579 max 311.883
+matched first wall after gap hits 0/0
+SYN-DRY-01 wand-1 held SYN-K0
+availability 226/420
+sample interval ms n=419 P50 10.000 P95 10.000 P99 10.000 max 10.000
+arrival lag ms n=226 P50 2.000 P95 2.000 P99 2.000 max 2.000
+sample to light ms n=226 P50 30.000 P95 30.000 P99 30.000 max 30.000
+closed gaps ms n=1 P50 1940.000 P95 1940.000 P99 1940.000 max 1940.000
+tip mm n=226 P50 3.203 P95 5.749 P99 9.493 max 17.175
+tip over 20 mm 0/226
+rotation deg n=226 P50 0.084 P95 0.147 P99 0.364 max 3.463
+matched wall hits 226/226
+wall mm n=226 P50 9.977 P95 20.021 P99 21.579 max 311.883
+matched first wall after gap hits 1/1
+first wall after gap mm n=1 P50 11.680 P95 11.680 P99 11.680 max 11.680
+SYN-DRY-01 wand-1 biased SYN-K0
+availability 420/420
+sample interval ms n=419 P50 10.000 P95 10.000 P99 10.000 max 10.000
+arrival lag ms n=420 P50 2.000 P95 2.000 P99 2.000 max 2.000
+sample to light ms n=420 P50 30.000 P95 30.000 P99 30.000 max 30.000
+tip mm n=420 P50 5.100 P95 304.346 P99 329.197 max 338.258
+tip over 20 mm 143/420
+rotation deg n=420 P50 0.123 P95 0.677 P99 0.714 max 3.463
+matched wall hits 420/420
+wall mm n=420 P50 14.851 P95 221.724 P99 232.860 max 311.883
+matched first wall after gap hits 0/0
+SYN-DRY-01 wand-1 terminal SYN-K0
+availability 409/420
+sample interval ms n=419 P50 10.000 P95 10.000 P99 10.000 max 10.000
+arrival lag ms n=409 P50 2.000 P95 2.000 P99 2.000 max 2.000
+sample to light ms n=409 P50 30.000 P95 30.000 P99 30.000 max 30.000
+unresolved final gap >= 100.000 ms
+tip mm n=409 P50 2.260 P95 4.471 P99 6.634 max 17.175
+tip over 20 mm 0/409
+rotation deg n=409 P50 0.054 P95 0.124 P99 0.193 max 3.463
+matched wall hits 409/409
+wall mm n=409 P50 8.866 P95 18.757 P99 21.020 max 311.883
+matched first wall after gap hits 0/0
+SYN-DRY-01 wand-1 missing-wall SYN-K0
+availability 420/420
+sample interval ms n=419 P50 10.000 P95 10.000 P99 10.000 max 10.000
+arrival lag ms n=420 P50 2.000 P95 2.000 P99 2.000 max 2.000
+sample to light ms n=420 P50 30.000 P95 30.000 P99 30.000 max 30.000
+tip mm n=420 P50 2.286 P95 4.469 P99 6.634 max 17.175
+tip over 20 mm 0/420
+rotation deg n=420 P50 0.055 P95 0.124 P99 0.193 max 3.463
+matched wall hits 336/420
+wall mm n=336 P50 8.878 P95 18.729 P99 21.020 max 311.883
+matched first wall after gap hits 0/0

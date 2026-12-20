@@ -1,0 +1,494 @@
+{
+  "id": "OT-002",
+  "provenance": "Synthetic experiments, third-party measurements, analytical checks and application sessions. No new hardware measurements.",
+  "commit": "5e98fcf37e4c6dd621b0ee91a004971c18347181",
+  "tracked_files": 166,
+  "max_reference_delta": 1.8530954548623413e-11,
+  "dimensions": {
+    "browser/installed-blackout": [
+      6001,
+      36
+    ],
+    "timing/blackout": [
+      6001,
+      36
+    ],
+    "timing/subsets": [
+      16,
+      7
+    ],
+    "timing/paired": [
+      165,
+      6
+    ],
+    "geometry/bounds": [
+      30,
+      8
+    ],
+    "timing/unseen_onsets": [
+      1536,
+      9
+    ],
+    "sync/against_source": [
+      12,
+      7
+    ],
+    "chain/against_source": [
+      8,
+      7
+    ],
+    "extensions/summary": [
+      52,
+      23
+    ],
+    "extensions/trials": [
+      3328,
+      10
+    ],
+    "transfer/summary": [
+      12,
+      18
+    ],
+    "field/observations-SYNTHETIC": [
+      2520,
+      28
+    ],
+    "field/source-parity": [
+      32,
+      4
+    ],
+    "field/planned-matrix": [
+      2268,
+      9
+    ],
+    "mujoco/cradle": [
+      10001,
+      30
+    ],
+    "mujoco/rail": [
+      6001,
+      32
+    ],
+    "mujoco/pivot": [
+      6001,
+      32
+    ],
+    "abi/grip-direct": [
+      130,
+      16
+    ],
+    "sweeps/frames": [
+      2700,
+      10
+    ],
+    "output/receiver": [
+      420,
+      13
+    ],
+    "surface/residuals": [
+      6001,
+      8
+    ],
+    "diversity/pose-trials": [
+      640,
+      11
+    ],
+    "diversity/scalar-trials": [
+      16,
+      12
+    ],
+    "stylus/captures": [
+      480,
+      18
+    ],
+    "stylus/recoveries": [
+      10,
+      8
+    ],
+    "radio-data/links": [
+      233,
+      7
+    ],
+    "radio-data/epochs": [
+      95915,
+      22
+    ],
+    "clusters/draws": [
+      5888,
+      7
+    ],
+    "clusters/holdout-draws": [
+      4800,
+      5
+    ],
+    "tdoa/flights": [
+      39,
+      26
+    ],
+    "tdoa/static": [
+      97,
+      18
+    ],
+    "pnp/results": [
+      72,
+      20
+    ],
+    "pnp/leverage-summary": [
+      24,
+      14
+    ],
+    "channel/erasures": [
+      27837,
+      8
+    ],
+    "channel/returns": [
+      320,
+      10
+    ],
+    "vive/pairs": [
+      995,
+      4
+    ],
+    "vive/return-trials": [
+      110,
+      12
+    ],
+    "ambiguity/paths": [
+      2001,
+      11
+    ],
+    "ambiguity/window": [
+      105,
+      15
+    ],
+    "axis/roll": [
+      32445,
+      13
+    ],
+    "block/coast-trials": [
+      576,
+      9
+    ],
+    "block/trials": [
+      1536,
+      19
+    ],
+    "mixture/draws": [
+      15360,
+      5
+    ],
+    "opaque/controls": [
+      140,
+      16
+    ],
+    "opaque/policy": [
+      18,
+      24
+    ],
+    "passive/records": [
+      7,
+      27
+    ],
+    "passive/paper-track": [
+      556,
+      37
+    ],
+    "passive/poses-empty": [
+      16497,
+      21
+    ],
+    "passive/poses-nw": [
+      20977,
+      21
+    ],
+    "wifi/transfer": [
+      12,
+      10
+    ],
+    "wifi/records": [
+      44,
+      16
+    ],
+    "wifi/trials": [
+      2240,
+      12
+    ],
+    "wifi/c3-clips": [
+      8944,
+      7
+    ],
+    "wifi/confirmed": [
+      5760,
+      11
+    ],
+    "wifi/return-cue": [
+      140,
+      18
+    ],
+    "wifi/keypoint-control": [
+      4,
+      8
+    ]
+  },
+  "browser_abs_max": 8.787992555880919e-11,
+  "median_peak_abs_max_mm": 3.518607627484016e-11,
+  "mcap_messages": 1811,
+  "release": "a1b4f0b02a072add1b7d21f3f60de26fedce2664",
+  "comparisons": {
+    "new-chapters": {
+      "series": 15,
+      "values": 16840
+    },
+    "measurements": {
+      "series": 20,
+      "values": 123192
+    }
+  },
+  "native_rrds": 10,
+  "executed_cells": 148,
+  "notebooks": {
+    "00-Index": 1,
+    "01-Blackout": 4,
+    "02-Geometry": 4,
+    "03-Square-root": 4,
+    "04-Late-packets": 4,
+    "05-Bias": 4,
+    "06-Mechanics": 3,
+    "07-Centroids": 4,
+    "08-Calibration": 4,
+    "09-Transfer": 4,
+    "10-MCAP": 4,
+    "11-Field-check": 4,
+    "12-Surface": 4,
+    "13-Grip": 4,
+    "14-Sweeps": 4,
+    "15-Display": 4,
+    "16-Diversity": 4,
+    "17-Ambiguity": 4,
+    "18-Returns": 3,
+    "19-Dependence": 4,
+    "20-Radio": 4,
+    "21-Reentry": 4,
+    "22-Selection": 5,
+    "23-Flight": 5,
+    "24-Depth": 5,
+    "25-Block": 6,
+    "26-Axis": 4,
+    "27-Order": 4,
+    "28-Phase": 3,
+    "29-Channel": 4,
+    "30-Transfer": 4,
+    "31-Cue": 4,
+    "32-Presence": 3,
+    "33-Prism": 3,
+    "34-Empty": 3,
+    "35-Landmarks": 3,
+    "36-Confirmed": 5,
+    "37-Winding": 4
+  },
+  "screens": {
+    "browser/simulator-dark": [
+      1330,
+      880,
+      28.57
+    ],
+    "browser/simulator-light": [
+      1330,
+      880,
+      26.85
+    ],
+    "views/studio-pivot": [
+      1540,
+      950,
+      94.04
+    ],
+    "views/studio-rail": [
+      1540,
+      950,
+      97.12
+    ],
+    "views/studio-cradle": [
+      1540,
+      950,
+      106.28
+    ],
+    "views/studio-balance": [
+      1540,
+      950,
+      102.98
+    ],
+    "views/rerun-four-streams": [
+      3100,
+      1980,
+      25.41
+    ],
+    "views/rerun-fixed-gain": [
+      3100,
+      1980,
+      52.77
+    ],
+    "views/rerun-pivot": [
+      3100,
+      1980,
+      51.1
+    ],
+    "views/rerun-cradle": [
+      3100,
+      1980,
+      52.57
+    ],
+    "views/rerun-centroids": [
+      3100,
+      1980,
+      31.82
+    ],
+    "views/rerun-twins": [
+      3100,
+      1980,
+      44.35
+    ],
+    "views/rerun-flight": [
+      3100,
+      1980,
+      45.88
+    ],
+    "views/rerun-block": [
+      3100,
+      1980,
+      24.95
+    ],
+    "views/rerun-order": [
+      3100,
+      1980,
+      36.22
+    ],
+    "views/rerun-passive": [
+      3100,
+      1980,
+      26.0
+    ],
+    "views/jupyter-01-Blackout": [
+      1520,
+      1070,
+      36.51
+    ],
+    "views/jupyter-06-Mechanics": [
+      1520,
+      1070,
+      33.89
+    ],
+    "views/jupyter-14-Sweeps": [
+      1520,
+      1070,
+      33.18
+    ],
+    "views/jupyter-18-Returns": [
+      1520,
+      1070,
+      35.09
+    ],
+    "views/jupyter-25-Block": [
+      1520,
+      1070,
+      32.96
+    ],
+    "views/jupyter-26-Axis": [
+      1520,
+      1070,
+      34.07
+    ],
+    "views/jupyter-27-Order": [
+      1520,
+      1070,
+      34.69
+    ],
+    "views/jupyter-29-Channel": [
+      1520,
+      1070,
+      33.45
+    ],
+    "views/jupyter-31-Cue": [
+      1520,
+      1070,
+      35.42
+    ],
+    "views/jupyter-33-Prism": [
+      1520,
+      1070,
+      41.81
+    ],
+    "views/jupyter-34-Empty": [
+      1520,
+      1070,
+      37.29
+    ],
+    "views/jupyter-36-Confirmed": [
+      1520,
+      1070,
+      33.68
+    ],
+    "views/jupyter-37-Winding": [
+      1520,
+      1070,
+      35.45
+    ]
+  },
+  "figures": [
+    "air-links",
+    "air-thresholds",
+    "air-trials",
+    "axial-roll",
+    "bearing-trials",
+    "block-effect",
+    "centroids",
+    "coast",
+    "cold-start",
+    "dependent-poses",
+    "device-time",
+    "difference-cycle",
+    "difference-flight",
+    "difference-sign",
+    "diversity",
+    "endpoint",
+    "first-crossing",
+    "gate-choice",
+    "gate-transfer",
+    "grip",
+    "mechanical-lever",
+    "mixture-prior",
+    "moving-reference",
+    "packet-clocks",
+    "paired-fusion",
+    "paired-returns",
+    "panel",
+    "passive-background",
+    "passive-deadlines",
+    "passive-empty",
+    "passive-peak",
+    "passive-stationary",
+    "path-holdout",
+    "path-order",
+    "phase-return",
+    "pivot-fit",
+    "pixel-depth",
+    "pixel-fit",
+    "pose-screen",
+    "presence-time",
+    "radio-layout",
+    "radio-quality",
+    "rail-study",
+    "recovery-cue",
+    "return-radius",
+    "return-spread",
+    "return-test",
+    "room-frame",
+    "room-slice",
+    "same-history",
+    "station-scale",
+    "stroke",
+    "sweeps",
+    "wand",
+    "weak-bias",
+    "window-modes"
+  ]
+}

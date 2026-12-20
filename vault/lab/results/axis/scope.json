@@ -1,0 +1,56 @@
+{
+  "seed": null,
+  "roll_step_deg": 0.5,
+  "bands": 45,
+  "rows": 32445,
+  "scoring": "Discrepancy from a zero-roll assumption, pixels absent. No accuracy probability.",
+  "layout": [
+    [
+      -0.035,
+      0.0,
+      0.005
+    ],
+    [
+      0.035,
+      -0.012,
+      0.002
+    ],
+    [
+      0.009,
+      0.022,
+      -0.026
+    ]
+  ],
+  "reference_direction": [
+    0.13152129319219683,
+    0.9611171425583613,
+    0.2428085412779018
+  ],
+  "source_rotation": [
+    [
+      0.9406327021355937,
+      -0.3103465233100729,
+      0.13745964914272657
+    ],
+    [
+      0.28877212387457146,
+      0.9445310575203684,
+      0.15643446504023084
+    ],
+    [
+      -0.17838380012226518,
+      -0.10745285872792987,
+      0.9780762255597131
+    ]
+  ],
+  "exact": "Normal incidence only",
+  "validity": {
+    "ok": 21014,
+    "outside": 5299,
+    "behind": 4684,
+    "parallel": 1448
+  },
+  "paired": 19467,
+  "radius_50_margin_mm": 25,
+  "threshold_tilt_deg_at_5m": 0.2971746147790362
+}

@@ -1,0 +1,15 @@
+.                                                                        [100%]
+1 passed in 0.44s
+  case      method   n  median_px  tip_p95_mm  tip_max_mm  wall_p95_mm  wall_max_mm  attitude_p95_deg  axis_p95_deg  roll_p95_deg  cond_after
+  open triangulate 601     0.2783      0.9365      1.5576      20.3281      30.8530            0.9387        0.2272        0.9324   6932.7783
+  open      pixels 601     0.2614      0.7340      0.9979      15.1956      21.4204            0.8174        0.1716        0.8024   6932.7783
+screen triangulate 601     0.4662      3.2126      7.1973      67.4898     156.0024            2.6219        0.7493        2.5666  11364.5910
+screen      pixels 601     0.2425      1.0380      1.7163      21.1565      39.6142            1.4585        0.2442        1.4580  11364.5910
+  grip triangulate 601     0.5428      4.0031      9.1247      78.2752     189.4084            3.9457        0.8744        3.8711  13324.6932
+  grip      pixels 601     0.2146      1.2619      2.1247      27.6917      45.5533            1.9649        0.3152        1.9644  13324.6932
+       slots  altered  admitted  wrong_admitted  over20  failed  tip_p95_mm
+fault                                                                      
+fixed    601      100       601               0       0       0      3.2126
+none    4808        0      4802               0       0       6      3.1131
+one     4808     4808      4802               0       0       6      3.1131
+two     4808     4808         0               0       0    4808         NaN

@@ -1,0 +1,32 @@
+{
+  "figure": "11c",
+  "page": 16,
+  "printed_trial": 18,
+  "dimensions": "Y cm Z cm yaw pitch roll degrees",
+  "printed": [
+    153.0,
+    -57.0,
+    6.2,
+    18.6,
+    -3.9
+  ],
+  "observed_at_18": [
+    -9.137232479121971,
+    2.0604868133862753,
+    -0.7813865619235543,
+    -0.4609622875849393,
+    0.7237925612264211
+  ],
+  "matched_trials": [
+    19
+  ],
+  "observed_at_19": [
+    152.80582383937303,
+    -57.37270665831037,
+    6.172958293490936,
+    18.649940000640022,
+    -3.8811104506254193
+  ],
+  "max_array_difference": 8.952838470577262e-13,
+  "conclusion": "The five printed components for trial 18 match row 19 in v1.0.0. Preserve both and keep all trial labels in file order."
+}

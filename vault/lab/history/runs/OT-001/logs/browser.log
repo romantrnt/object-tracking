@@ -1,0 +1,22 @@
+[
+  {
+    edition: 'installed',
+    location: 'pinned-rebuild/dist/index.html',
+    before: '4.098 s',
+    after: '4.118 s',
+    delayed: '4.100 s',
+    width: 826,
+    errors: [],
+    chromium: '159.0.8154.58'
+  },
+  {
+    edition: 'commit',
+    location: 'pinned-checkout/dist/index.html',
+    before: '4.098 s',
+    after: '4.118 s',
+    delayed: '4.100 s',
+    width: 826,
+    errors: [],
+    chromium: '159.0.8154.58'
+  }
+]

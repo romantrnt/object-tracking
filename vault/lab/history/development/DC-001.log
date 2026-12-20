@@ -1,0 +1,36 @@
+1 29 shift-0-see 8.93 0 {'coded': 400}
+2 29 shift-0-hide 16.69 0 {'coded': 400}
+3 29 shift-1-see 24.32 4 {'coded': 400}
+4 29 shift-1-hide 31.75 4 {'coded': 392}
+5 29 shift-2-see 39.31 4 {'coded': 400}
+6 29 shift-2-hide 46.86 4 {'coded': 392}
+7 29 shift-3-see 54.2 4 {'coded': 400}
+8 29 shift-3-hide 62.63 4 {'coded': 392}
+9 29 ok-coded 70.84 4 {'coded': 392}
+10 29 ok-confirm 78.87 4 {'corroborated': 392}
+11 29 ok-repair 87.3 4 {'corroborated': 392}
+12 29 ok-assign 95.11 4 {'corroborated': 392}
+13 29 erased-coded 102.36 4 {'coded': 392}
+14 29 erased-confirm 111.07 4 {'corroborated': 328, 'conflict': 64}
+15 29 erased-repair 118.95 4 {'corroborated': 328, 'matched': 64}
+16 29 erased-assign 127.63 4 {'corroborated': 328, 'matched': 64}
+17 29 swap-coded 135.62 4 {'coded': 392}
+18 29 swap-confirm 145.87 4 {'corroborated': 328, 'conflict': 64}
+19 29 swap-repair 155.84 4 {'corroborated': 328, 'conflict': 64}
+20 29 swap-assign 164.83 4 {'corroborated': 328, 'matched': 64}
+21 29 sweep_gap-coded 173.46 4 {'coded': 392}
+22 29 sweep_gap-confirm 183.79 4 {'corroborated': 316, 'no_reference': 76}
+23 29 local_error-coded 194.1 4 {'coded': 392}
+Traceback (most recent call last):
+  File "vault/lab/development/paired/crossing.py", line 56, in <module>
+    main(dest)
+    ~~~~^^^^^^
+  File "vault/lab/development/paired/crossing.py", line 39, in main
+    z=simulate(cfg,IDS,data,g,export=selected,frontend=check)
+  File "vault/lab/development/paired/paired.py", line 41, in simulate
+    if frontend is not None:exposures=frontend(k,exposures,dict(live))
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/paired/corroborate.py", line 62, in __call__
+    if len(set(routes))>1 or len(set(reasons))>1:raise RuntimeError('Rerun per draw for heterogeneous assignments')
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Rerun per draw for heterogeneous assignments

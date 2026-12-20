@@ -1,0 +1,51 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1023,5 +1023,48 @@
+         "Static obstacle results cannot validate dynamic soft occlusion."
+       ]
+     ]
++  },
++  "AprilTag-2": {
++    "source": "J. Wang and E. Olson. AprilTag 2: Efficient and robust fiducial detection. IROS 2016, doi:10.1109/IROS.2016.7759617.",
++    "access": "Author-hosted paper, retained as a private reading copy. The AprilTag 3.4.5 detector used here has a separate BSD-2-Clause license.",
++    "use": "Distinguish payload, quad generation, decimation, edge localization and measured marker size. Test both a full frame and decimation on identical images.",
++    "marks": [
++      [
++        2,
++        "partially occluded tags is of limited",
++        "§III-A, tradeoff",
++        "A detector that prizes speed and specificity can lose a partly hidden border. Suppression and label substitution must be scored separately."
++      ],
++      [
++        3,
++        "single pixel wide",
++        "§III-C, nearby borders",
++        "Codes must first yield separable quadrilaterals. Count independent body tracks during image overlap."
++      ],
++      [
++        4,
++        "421,049 images",
++        "Table I, negatives",
++        "The false positive denominator is a large set of natural images. The small noise-only control in this lab has a different scene distribution."
++      ],
++      [
++        5,
++        "ideal pinhole camera model",
++        "§IV-B, figures 5–7",
++        "The synthetic pose study varies distance and off-axis angle separately. Inspect identity, translation and wall error on the same moving frames."
++      ],
++      [
++        5,
++        "0.167m wide",
++        "Figure 8, physical target",
++        "The rectified 1296 × 964 camera observed a mosaic of 167 mm markers. A 60 mm moving patch cannot inherit the 7 m result."
++      ],
++      [
++        6,
++        "varies by processing speed",
++        "§IV-C, computation",
++        "Use local service measurements on the actual images. The paper's absolute timings depend on both the processor and quad count."
++      ]
++    ]
+   }
+ }

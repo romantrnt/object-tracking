@@ -1,0 +1,29 @@
+Ground-truth loaded. Frame count=[6861.], time=[57.175]
+filepath=./raw_data/test2/cirtest_COM5.log statistics: send: 2071.0, received: 2071, reception ratio=1.0, error detected=1, packet rate=77.64269999165549Hz
+error: defaultdict(<class 'int'>, {'04800102': 1})
+filepath=./raw_data/test2/cirtest_COM11.log statistics: send: 2071.0, received: 2068, reception ratio=0.9985514244326412, error detected=4, packet rate=77.53019670041125Hz
+error: defaultdict(<class 'int'>, {'04800102': 4})
+filepath=./raw_data/test2/cirtest_COM12.log statistics: send: 2071.0, received: 2071, reception ratio=1.0, error detected=0, packet rate=77.64268834822148Hz
+error: defaultdict(<class 'int'>, {})
+Receive 6210 CIRs, take time = 2.312333822250366s
+i_seq=0, time elapsed=1.2159347534179688e-05s
+i_seq=100, time elapsed=0.328899621963501s
+i_seq=200, time elapsed=0.6722917556762695s
+i_seq=300, time elapsed=1.0219981670379639s
+i_seq=400, time elapsed=1.3537158966064453s
+i_seq=500, time elapsed=1.695786714553833s
+i_seq=600, time elapsed=2.027820110321045s
+i_seq=700, time elapsed=2.356657028198242s
+i_seq=800, time elapsed=2.6995131969451904s
+i_seq=900, time elapsed=3.0531692504882812s
+i_seq=1000, time elapsed=3.399132251739502s
+i_seq=1100, time elapsed=3.7707443237304688s
+i_seq=1200, time elapsed=4.147518873214722s
+i_seq=1300, time elapsed=4.486910820007324s
+i_seq=1400, time elapsed=4.875549077987671s
+i_seq=1500, time elapsed=5.237415075302124s
+i_seq=1600, time elapsed=5.574268341064453s
+i_seq=1700, time elapsed=5.917017459869385s
+i_seq=1800, time elapsed=6.304881811141968s
+i_seq=1900, time elapsed=6.649894952774048s
+i_seq=2000, time elapsed=6.988129138946533s

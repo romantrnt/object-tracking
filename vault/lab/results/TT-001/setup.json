@@ -1,0 +1,11 @@
+{
+ "catalog": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf",
+ "data": "https://doi.org/10.17632/jxww2xj2dr.2",
+ "digest": "7a365cff666c5d1e55d758e7a265856daf3e7e5825341324ed063e367fcba498",
+ "input_run": "TP-001",
+ "numpy": "2.5.5",
+ "precision_mm": 0.01,
+ "python": "3.13.16",
+ "scipy": "1.18.1",
+ "start": "2026-12-20T13:02:13+00:00"
+}

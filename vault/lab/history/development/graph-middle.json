@@ -1,0 +1,747 @@
+{
+  "notes": 33,
+  "file_links": 205,
+  "wiki_mentions": 173,
+  "distinct_directed": 173,
+  "distinct_pairs": 120,
+  "non_index_pairs": 94,
+  "reachable": 33,
+  "unreachable": [],
+  "orphans": [],
+  "broken_wiki": [],
+  "missing_files": [],
+  "embedded_assets": 18,
+  "unembedded": [],
+  "colour_groups": 10,
+  "scale": 0.6666666666666666,
+  "distance": 112,
+  "degree": {
+    "Lab Notebook.md": 20,
+    "Study design.md": 17,
+    "Sensors/UWB.md": 12,
+    "Methods/Packet clocks.md": 10,
+    "Research/Room and rays.md": 9,
+    "Methods/Fixed gain replay.md": 9,
+    "Trials/Delayed fusion.md": 9,
+    "Sensors/IR cameras.md": 9,
+    "Sensors/IMU.md": 8,
+    "Methods/Square root ESKF.md": 8,
+    "Journal/04 False restart.md": 8,
+    "Instrument gallery.md": 8,
+    "Journal/07 Refit.md": 7,
+    "Start Here.md": 7,
+    "Journal/06 State test.md": 7,
+    "Journal/12 Recording.md": 6,
+    "Journal/09 Parity.md": 6,
+    "Journal/01 Rebuild.md": 6,
+    "Trials/Weak bias.md": 6,
+    "Trials/Release rule.md": 6,
+    "Methods/Frames and units.md": 6,
+    "Journal/11 Fixtures.md": 6,
+    "Journal/05 Four rays.md": 6,
+    "Sensors/Lighthouse.md": 6,
+    "Journal/14 Derivations.md": 5,
+    "Source record.md": 5,
+    "Trials/Synchronous gap.md": 5,
+    "Journal/02 WASM export.md": 5,
+    "Journal/08 QR filter.md": 4,
+    "Journal/03 Replay.md": 4,
+    "Journal/13 Clean kernel.md": 4,
+    "Journal/10 Clock test.md": 3,
+    "Journal/Upstream chronology.md": 3
+  },
+  "edges": [
+    [
+      "Instrument gallery.md",
+      "Journal/02 WASM export.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Journal/04 False restart.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Journal/11 Fixtures.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Journal/12 Recording.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Journal/13 Clean kernel.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/01 Rebuild.md",
+      "Journal/02 WASM export.md"
+    ],
+    [
+      "Journal/01 Rebuild.md",
+      "Journal/Upstream chronology.md"
+    ],
+    [
+      "Journal/01 Rebuild.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/01 Rebuild.md",
+      "Source record.md"
+    ],
+    [
+      "Journal/01 Rebuild.md",
+      "Study design.md"
+    ],
+    [
+      "Journal/02 WASM export.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/02 WASM export.md",
+      "Methods/Fixed gain replay.md"
+    ],
+    [
+      "Journal/02 WASM export.md",
+      "Methods/Frames and units.md"
+    ],
+    [
+      "Journal/03 Replay.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/03 Replay.md",
+      "Methods/Fixed gain replay.md"
+    ],
+    [
+      "Journal/03 Replay.md",
+      "Methods/Packet clocks.md"
+    ],
+    [
+      "Journal/04 False restart.md",
+      "Journal/03 Replay.md"
+    ],
+    [
+      "Journal/04 False restart.md",
+      "Journal/07 Refit.md"
+    ],
+    [
+      "Journal/04 False restart.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/04 False restart.md",
+      "Trials/Release rule.md"
+    ],
+    [
+      "Journal/05 Four rays.md",
+      "Journal/04 False restart.md"
+    ],
+    [
+      "Journal/05 Four rays.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/05 Four rays.md",
+      "Research/Room and rays.md"
+    ],
+    [
+      "Journal/05 Four rays.md",
+      "Sensors/UWB.md"
+    ],
+    [
+      "Journal/06 State test.md",
+      "Journal/04 False restart.md"
+    ],
+    [
+      "Journal/06 State test.md",
+      "Journal/05 Four rays.md"
+    ],
+    [
+      "Journal/06 State test.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/06 State test.md",
+      "Sensors/IR cameras.md"
+    ],
+    [
+      "Journal/06 State test.md",
+      "Trials/Release rule.md"
+    ],
+    [
+      "Journal/07 Refit.md",
+      "Journal/06 State test.md"
+    ],
+    [
+      "Journal/07 Refit.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/07 Refit.md",
+      "Methods/Fixed gain replay.md"
+    ],
+    [
+      "Journal/07 Refit.md",
+      "Methods/Packet clocks.md"
+    ],
+    [
+      "Journal/08 QR filter.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/08 QR filter.md",
+      "Methods/Square root ESKF.md"
+    ],
+    [
+      "Journal/08 QR filter.md",
+      "Sensors/UWB.md"
+    ],
+    [
+      "Journal/09 Parity.md",
+      "Journal/08 QR filter.md"
+    ],
+    [
+      "Journal/09 Parity.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/09 Parity.md",
+      "Methods/Square root ESKF.md"
+    ],
+    [
+      "Journal/09 Parity.md",
+      "Trials/Delayed fusion.md"
+    ],
+    [
+      "Journal/09 Parity.md",
+      "Trials/Synchronous gap.md"
+    ],
+    [
+      "Journal/10 Clock test.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/10 Clock test.md",
+      "Methods/Packet clocks.md"
+    ],
+    [
+      "Journal/10 Clock test.md",
+      "Trials/Weak bias.md"
+    ],
+    [
+      "Journal/11 Fixtures.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Journal/11 Fixtures.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/11 Fixtures.md",
+      "Sensors/IMU.md"
+    ],
+    [
+      "Journal/11 Fixtures.md",
+      "Sensors/IR cameras.md"
+    ],
+    [
+      "Journal/12 Recording.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Journal/12 Recording.md",
+      "Journal/09 Parity.md"
+    ],
+    [
+      "Journal/12 Recording.md",
+      "Journal/11 Fixtures.md"
+    ],
+    [
+      "Journal/12 Recording.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/12 Recording.md",
+      "Sensors/IMU.md"
+    ],
+    [
+      "Journal/12 Recording.md",
+      "Trials/Delayed fusion.md"
+    ],
+    [
+      "Journal/13 Clean kernel.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Journal/13 Clean kernel.md",
+      "Journal/07 Refit.md"
+    ],
+    [
+      "Journal/13 Clean kernel.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/13 Clean kernel.md",
+      "Trials/Release rule.md"
+    ],
+    [
+      "Journal/14 Derivations.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Journal/14 Derivations.md",
+      "Journal/11 Fixtures.md"
+    ],
+    [
+      "Journal/14 Derivations.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/14 Derivations.md",
+      "Methods/Square root ESKF.md"
+    ],
+    [
+      "Journal/14 Derivations.md",
+      "Research/Room and rays.md"
+    ],
+    [
+      "Journal/Upstream chronology.md",
+      "Journal/01 Rebuild.md"
+    ],
+    [
+      "Journal/Upstream chronology.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/Upstream chronology.md",
+      "Source record.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/01 Rebuild.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/02 WASM export.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/03 Replay.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/04 False restart.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/05 Four rays.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/06 State test.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/07 Refit.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/08 QR filter.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/09 Parity.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/10 Clock test.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/11 Fixtures.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/12 Recording.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/13 Clean kernel.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/14 Derivations.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/Upstream chronology.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Source record.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Start Here.md"
+    ],
+    [
+      "Methods/Fixed gain replay.md",
+      "Journal/02 WASM export.md"
+    ],
+    [
+      "Methods/Fixed gain replay.md",
+      "Journal/03 Replay.md"
+    ],
+    [
+      "Methods/Fixed gain replay.md",
+      "Methods/Packet clocks.md"
+    ],
+    [
+      "Methods/Fixed gain replay.md",
+      "Sensors/IR cameras.md"
+    ],
+    [
+      "Methods/Fixed gain replay.md",
+      "Sensors/Lighthouse.md"
+    ],
+    [
+      "Methods/Fixed gain replay.md",
+      "Sensors/UWB.md"
+    ],
+    [
+      "Methods/Fixed gain replay.md",
+      "Trials/Release rule.md"
+    ],
+    [
+      "Methods/Frames and units.md",
+      "Sensors/IMU.md"
+    ],
+    [
+      "Methods/Frames and units.md",
+      "Sensors/IR cameras.md"
+    ],
+    [
+      "Methods/Frames and units.md",
+      "Sensors/UWB.md"
+    ],
+    [
+      "Methods/Frames and units.md",
+      "Trials/Delayed fusion.md"
+    ],
+    [
+      "Methods/Packet clocks.md",
+      "Journal/10 Clock test.md"
+    ],
+    [
+      "Methods/Packet clocks.md",
+      "Methods/Fixed gain replay.md"
+    ],
+    [
+      "Methods/Packet clocks.md",
+      "Sensors/IMU.md"
+    ],
+    [
+      "Methods/Packet clocks.md",
+      "Sensors/IR cameras.md"
+    ],
+    [
+      "Methods/Packet clocks.md",
+      "Sensors/Lighthouse.md"
+    ],
+    [
+      "Methods/Packet clocks.md",
+      "Sensors/UWB.md"
+    ],
+    [
+      "Methods/Packet clocks.md",
+      "Trials/Delayed fusion.md"
+    ],
+    [
+      "Methods/Square root ESKF.md",
+      "Journal/08 QR filter.md"
+    ],
+    [
+      "Methods/Square root ESKF.md",
+      "Sensors/IMU.md"
+    ],
+    [
+      "Methods/Square root ESKF.md",
+      "Sensors/UWB.md"
+    ],
+    [
+      "Methods/Square root ESKF.md",
+      "Trials/Delayed fusion.md"
+    ],
+    [
+      "Methods/Square root ESKF.md",
+      "Trials/Synchronous gap.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Journal/05 Four rays.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Journal/06 State test.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Start Here.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Study design.md"
+    ],
+    [
+      "Sensors/IMU.md",
+      "Journal/11 Fixtures.md"
+    ],
+    [
+      "Sensors/IMU.md",
+      "Methods/Frames and units.md"
+    ],
+    [
+      "Sensors/IMU.md",
+      "Methods/Square root ESKF.md"
+    ],
+    [
+      "Sensors/IR cameras.md",
+      "Journal/05 Four rays.md"
+    ],
+    [
+      "Sensors/IR cameras.md",
+      "Methods/Fixed gain replay.md"
+    ],
+    [
+      "Sensors/IR cameras.md",
+      "Research/Room and rays.md"
+    ],
+    [
+      "Sensors/IR cameras.md",
+      "Sensors/Lighthouse.md"
+    ],
+    [
+      "Sensors/Lighthouse.md",
+      "Methods/Packet clocks.md"
+    ],
+    [
+      "Sensors/Lighthouse.md",
+      "Sensors/IMU.md"
+    ],
+    [
+      "Sensors/Lighthouse.md",
+      "Sensors/IR cameras.md"
+    ],
+    [
+      "Sensors/Lighthouse.md",
+      "Trials/Delayed fusion.md"
+    ],
+    [
+      "Sensors/UWB.md",
+      "Methods/Fixed gain replay.md"
+    ],
+    [
+      "Sensors/UWB.md",
+      "Methods/Square root ESKF.md"
+    ],
+    [
+      "Sensors/UWB.md",
+      "Research/Room and rays.md"
+    ],
+    [
+      "Sensors/UWB.md",
+      "Sensors/IMU.md"
+    ],
+    [
+      "Sensors/UWB.md",
+      "Trials/Delayed fusion.md"
+    ],
+    [
+      "Sensors/UWB.md",
+      "Trials/Weak bias.md"
+    ],
+    [
+      "Source record.md",
+      "Journal/01 Rebuild.md"
+    ],
+    [
+      "Source record.md",
+      "Journal/Upstream chronology.md"
+    ],
+    [
+      "Source record.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Start Here.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Start Here.md",
+      "Journal/01 Rebuild.md"
+    ],
+    [
+      "Start Here.md",
+      "Journal/04 False restart.md"
+    ],
+    [
+      "Start Here.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Start Here.md",
+      "Source record.md"
+    ],
+    [
+      "Start Here.md",
+      "Study design.md"
+    ],
+    [
+      "Study design.md",
+      "Journal/01 Rebuild.md"
+    ],
+    [
+      "Study design.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Study design.md",
+      "Methods/Fixed gain replay.md"
+    ],
+    [
+      "Study design.md",
+      "Methods/Frames and units.md"
+    ],
+    [
+      "Study design.md",
+      "Methods/Packet clocks.md"
+    ],
+    [
+      "Study design.md",
+      "Methods/Square root ESKF.md"
+    ],
+    [
+      "Study design.md",
+      "Research/Room and rays.md"
+    ],
+    [
+      "Study design.md",
+      "Sensors/IMU.md"
+    ],
+    [
+      "Study design.md",
+      "Sensors/IR cameras.md"
+    ],
+    [
+      "Study design.md",
+      "Sensors/Lighthouse.md"
+    ],
+    [
+      "Study design.md",
+      "Sensors/UWB.md"
+    ],
+    [
+      "Study design.md",
+      "Source record.md"
+    ],
+    [
+      "Study design.md",
+      "Start Here.md"
+    ],
+    [
+      "Study design.md",
+      "Trials/Delayed fusion.md"
+    ],
+    [
+      "Study design.md",
+      "Trials/Release rule.md"
+    ],
+    [
+      "Study design.md",
+      "Trials/Synchronous gap.md"
+    ],
+    [
+      "Study design.md",
+      "Trials/Weak bias.md"
+    ],
+    [
+      "Trials/Delayed fusion.md",
+      "Journal/09 Parity.md"
+    ],
+    [
+      "Trials/Delayed fusion.md",
+      "Journal/12 Recording.md"
+    ],
+    [
+      "Trials/Delayed fusion.md",
+      "Methods/Frames and units.md"
+    ],
+    [
+      "Trials/Delayed fusion.md",
+      "Methods/Packet clocks.md"
+    ],
+    [
+      "Trials/Delayed fusion.md",
+      "Trials/Weak bias.md"
+    ],
+    [
+      "Trials/Release rule.md",
+      "Journal/04 False restart.md"
+    ],
+    [
+      "Trials/Release rule.md",
+      "Journal/06 State test.md"
+    ],
+    [
+      "Trials/Release rule.md",
+      "Journal/07 Refit.md"
+    ],
+    [
+      "Trials/Release rule.md",
+      "Methods/Fixed gain replay.md"
+    ],
+    [
+      "Trials/Synchronous gap.md",
+      "Journal/09 Parity.md"
+    ],
+    [
+      "Trials/Synchronous gap.md",
+      "Methods/Square root ESKF.md"
+    ],
+    [
+      "Trials/Synchronous gap.md",
+      "Sensors/UWB.md"
+    ],
+    [
+      "Trials/Synchronous gap.md",
+      "Trials/Weak bias.md"
+    ],
+    [
+      "Trials/Weak bias.md",
+      "Journal/10 Clock test.md"
+    ],
+    [
+      "Trials/Weak bias.md",
+      "Research/Room and rays.md"
+    ],
+    [
+      "Trials/Weak bias.md",
+      "Trials/Delayed fusion.md"
+    ],
+    [
+      "Trials/Weak bias.md",
+      "Trials/Synchronous gap.md"
+    ]
+  ]
+}

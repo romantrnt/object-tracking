@@ -1,0 +1,4 @@
+Open3D 0.20.0 intercepted 905 plane max (um) 1.0803093642278547
+{'model': 'flat', 'samples': 6001, 'p95_xz_mm': np.float64(61.306930694397145), 'peak_xz_mm': np.float64(73.54799048342574), 'p95_3d_mm': np.float64(95.64416781187379), 'peak_3d_mm': np.float64(111.08779918364041)}
+{'model': 'fine', 'samples': 6001, 'p95_xz_mm': np.float64(0.011308759059918565), 'peak_xz_mm': np.float64(0.0202343875683921), 'p95_3d_mm': np.float64(0.026035581358235575), 'peak_3d_mm': np.float64(0.03131876346914854)}
+{'model': 'survey', 'samples': 6001, 'p95_xz_mm': np.float64(1.3119329349494449), 'peak_xz_mm': np.float64(2.1084386493348473), 'p95_3d_mm': np.float64(2.9586375197780033), 'peak_3d_mm': np.float64(4.166889463597473)}

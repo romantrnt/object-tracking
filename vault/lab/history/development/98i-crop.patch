@@ -1,0 +1,11 @@
+--- a/focus.py
++++ b/focus.py
+@@ -18,7 +18,7 @@
+     H=homography((q-c)/scale,SQ)
+     if M is None:M=pattern(FAM,tag)
+     result=np.empty(13)
+-    step=direct(dims,r-u,s-v,w,img.ctypes.data+v*w+u,c[0]-u,c[1]-v,scale,len(M),M,H,result)
++    step=direct(dims,r-u,s-v,w,img.ctypes.data+int(v)*w+int(u),c[0]-u,c[1]-v,scale,len(M),M,H,result)
+     if step<=0:return None,(step,None)
+     answer=warp(SQ,np.linalg.inv(result[:9].reshape(3,3)))*scale+c
+     if np.max(norm(answer-q))>2. or not np.isfinite(answer).all():return None,(0,None)

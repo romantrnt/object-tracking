@@ -1,0 +1,46 @@
+--- a/focus.c
++++ b/focus.c
+@@ -123,7 +123,7 @@
+         if(!solve12(A,dim))return -1;
+         double q=0.;
+         for(int i=0;i<8;++i){h[i]+=A[i][dim];q+=A[i][dim]*A[i][dim];}
+-        double u=advance(sx,A[8][dim]),v=advance(sy,A[7+dims][dim]);
++        double u=dims?advance(sx,A[8][dim]):sx,v=dims?advance(sy,A[7+dims][dim]):sy;
+         if(q*scale*scale+(u-sx)*(u-sx)+(v-sy)*(v-sy)<1.e-6)break;
+         sx=u;sy=v;
+     }
+@@ -131,7 +131,7 @@
+ }
+ int adaptive(int dims,int width,int height,int stride,const uint8_t *img,double cx,double cy,
+              double scale,int m,const double *tag,double *h,double *out){
+-    if(!ready||dims<1||dims>2||width<1||height<1||width>72||height>72||stride<width||m<2||m>12||!(scale>=6))return -1;
++    if(!ready||dims<0||dims>2||width<1||height<1||width>72||height>72||stride<width||m<2||m>12||!(scale>=6))return -1;
+     sample *a=malloc((size_t)(width*height)*sizeof(sample));if(!a)return -1;
+     int n=0;double rim=1.+fmin(.27,2.75/scale);
+     for(int v=0;v<height;++v)for(int u=0;u<width;++u){
+--- a/focus.py
++++ b/focus.py
+@@ -51,5 +51,22 @@
+             assert recovered is not None and not veto(trace)
+             diff=max(norm(q-recovered));fitted=trace[1][:2]
+             print(dims,x,y,fitted,round(diff,6),trace[0])
+-            assert diff<.01 and max(abs(fitted-[x,y]))<.006
++            # The two original tangents are at the origin of the renderer's local frame.
++            # The estimated widths refer to the mean of the four initial image points.
++            m=(guess.mean(0)-centre)/size
++            d=H[2,:2]@m+1
++            A=norm(H[:2,:2]-H[:2,2,None]*H[2,:2])
++            B=norm(H[:2,:2]-warp(m[None],H)[0,:,None]*H[2,:2])
++            expected=np.array([x,y])*A*d/B
++            print('same tangent',expected,'largest difference',max(abs(fitted-expected)))
++            assert diff<.01 and max(abs(fitted-expected))<.006
++            # Second construction. Use the same reference pixel in both models.
++            c0=guess.mean(0)
++            model=homography((q-c0)/size,SQ)
++            points2=(np.column_stack([u.ravel(),v.ravel()])-c0)/size
++            duplicate=np.rint(192.-160*prediction(points2,model,M,x/size,y/size)).astype('u1').reshape(90,90)
++            alt,spec=adapting(duplicate,guess,17,dims)
++            assert not veto(spec) and max(norm(alt-q))<.01 and max(abs(spec[1][:2]-[x,y]))<.006
++            _,locked=adapting(duplicate,guess,17,0)
++            if locked[0]>0:assert (locked[1][:2]==.68).all()
+ if __name__=='__main__':test()

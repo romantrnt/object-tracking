@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "vault/lab/src/twins.py", line 158, in <module>
+    if __name__=='__main__':run()
+                            ~~~^^
+  File "vault/lab/src/twins.py", line 127, in run
+    h=histories(t)
+  File "vault/lab/src/twins.py", line 13, in histories
+    r=Rotation.from_euler('z',(w*t[None]).ravel()).as_matrix().reshape(2,len(t),3,3)
+      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/scipy/spatial/transform/_rotation.py", line 814, in from_euler
+    quat = backend.from_euler(seq, angles, degrees=degrees)
+  File "scipy/spatial/transform/_rotation_cy.pyx", line 454, in scipy.spatial.transform._rotation_cy.from_euler
+ValueError: Expected last dimension of `angles` to match number of sequence axes specified, got 4002.

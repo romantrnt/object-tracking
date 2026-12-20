@@ -1,0 +1,31 @@
+{
+  "source": "MI-001",
+  "manifest": null,
+  "input_hashes": {
+    "s1-60-1-APRILTAG_36h11-detected.csv": "55cb0fdfaca30ba6351581c52368f6b9204a609bc86210761004b40ad45c1f9f",
+    "s1-60-1-APRILTAG_36h11-frames.csv": "3a604f85332724a953e357830ccdcfc07d30b90ff7d45a572b388a139cee3efd",
+    "s1-60-1-APRILTAG_36h11-reference.csv": "55b27b1a2a5bcd51f22bb15561e402897e2e8326ce77ef7608523f3d3329f831",
+    "s1-60-1-4X4_50-detected.csv": "a332741ade5dad1310d246e4f61ac068913389a5a72084cea2e02f1483f90c11",
+    "s1-60-1-4X4_50-frames.csv": "5a1df832177b1252aa12cba3c2c950922a3791ba3fd1cb553b76afff3b4946b3",
+    "s1-60-1-4X4_50-reference.csv": "55b27b1a2a5bcd51f22bb15561e402897e2e8326ce77ef7608523f3d3329f831",
+    "s2-60-1-APRILTAG_36h11-detected.csv": "0752a04264d770d2d976ced32fd73c5ee9811f6f87d6f9e2ee03a9933640140a",
+    "s2-60-1-APRILTAG_36h11-frames.csv": "6f8b5d2ed3c2d562a203d0f400f0c2a6fbbfdfc0ab743d1e43e2eeb1ddde166b",
+    "s2-60-1-APRILTAG_36h11-reference.csv": "3e16c3f4a6d0fe4ef8200b6ea1fc598cde27feccea1517135b4222e90eaa2714",
+    "s2-60-1-4X4_50-detected.csv": "c21e58a6bac0b714f99896ec2892adf54d586d0497de8661f2989c0b42765531",
+    "s2-60-1-4X4_50-frames.csv": "c3d2ec208cac7e3e128a819d9f4f14ca85f42c1575340dd5ffdfa0079b055594",
+    "s2-60-1-4X4_50-reference.csv": "3e16c3f4a6d0fe4ef8200b6ea1fc598cde27feccea1517135b4222e90eaa2714"
+  },
+  "control_max": [
+    1.988976975078197e-10,
+    8.070898943820294e-08,
+    8.255054997508015e-08,
+    1.7392725361682105e-07,
+    1.4912510307531875e-09,
+    1.4683093856608852e-09
+  ],
+  "run": "2026-12-20T11:31:13.005034+00:00",
+  "opencv": "5.1.0",
+  "conventions": "Each device and timestamp requested exactly once per method. Central camera IPPE or SQPnP. Outer pair rectified rigid fit and joint reprojection. No temporal prior or extrapolation.",
+  "budget": "Simultaneous cameras share no pose estimate. Centre-only uses one image, outer pair uses two. Equal input for both one-camera solvers.",
+  "exposure": "Physical reference labels used only after all fits for each setup. Finite-wall errors condition on an intersection. Counts always use all requested frames."
+}

@@ -1,0 +1,9 @@
+Pad 1188 278 default 58 strokes [ '0', '25', '58', '85', '100' ]
+Error: ENOENT: no such file or directory, open 'runs/OT-001/output/pad.json'
+    at Object.writeFileSync (node:fs:3031:20)
+    at vault/lab/tools/pad.cjs:30:6 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'runs/OT-001/output/pad.json'
+}

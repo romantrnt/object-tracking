@@ -1,0 +1,40 @@
+{
+  "train_points": 96,
+  "ids": [
+    5,
+    6,
+    8,
+    9
+  ],
+  "rule": "checkerboard on 8x8 XY cells, three heights, P95 bound tie at 9 decimals then index order",
+  "balanced": {
+    "train_p95_mm": 11.121238344880082,
+    "test_p95_mm": 11.388624852142366,
+    "test_max_mm": 27.25234683216645,
+    "test_over20": 9
+  },
+  "west_only": {
+    "train_p95_mm": 14.917997591136416,
+    "test_p95_mm": 15.107522758449505,
+    "test_max_mm": 35.49261813676179,
+    "test_over20": 47
+  },
+  "upper": {
+    "train_p95_mm": 12.064576185749036,
+    "test_p95_mm": 12.071052412372632,
+    "test_max_mm": 21.664478498125856,
+    "test_over20": 4
+  },
+  "pick": {
+    "train_p95_mm": 7.953134616364469,
+    "test_p95_mm": 7.985065750751382,
+    "test_max_mm": 15.666523923885986,
+    "test_over20": 0
+  },
+  "all": {
+    "train_p95_mm": 6.465142458244026,
+    "test_p95_mm": 6.472745522811761,
+    "test_max_mm": 10.505074209606466,
+    "test_over20": 0
+  }
+}

@@ -1,0 +1,14 @@
+1 33.5998 33.6252
+2 48.5784 48.6121
+3 54.5624 54.5939
+Traceback (most recent call last):
+  File "vault/lab/development/metrology/cones.py", line 127, in <module>
+    if __name__=='__main__':run(*sys.argv[1:])
+                            ~~~^^^^^^^^^^^^^^^
+  File "vault/lab/development/metrology/cones.py", line 99, in run
+    lo,hi,steps=contact(v,center,rad,pt,*spec)
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/development/metrology/cones.py", line 73, in contact
+    assert len(cand)<190000,(a,k,len(cand),minval,upper)
+           ^^^^^^^^^^^^^^^^
+AssertionError: (48.0, 9, 471316, 33.5009736475966, 33.55735261743516)

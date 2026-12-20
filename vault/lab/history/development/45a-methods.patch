@@ -1,0 +1,408 @@
+--- /dev/null
++++ b/docs/bounds.md
+@@ -0,0 +1,133 @@
++[English](bounds.md) · [Русский](bounds.ru.md) · [简体中文](bounds.zh-CN.md)
++
++# Which observations can we trust?
++
++The object moves in a 10 × 10 × 3 m room. Track the body origin, full attitude, a physical tip 180 mm along its +Y axis and the forward ray. The wall is at room Y = 10 m. **A complete pass requires a tip within 20 mm at every requested instant and no missing output.** Report centre and wall errors separately. The hypothetical 95% time budget, 100 mm excursions and 50 mm wall threshold answer different questions.
++
++**Reproduction.** Follow the [build instructions](../README.md) and run `sh docs/reproduce.sh` from the project root. The individual steps below use [pinned Python packages](requirements.txt). The only measured inputs to these figures are two public records on page 60. All motion, noise and failures in the other tests are constructed. The time examples illustrate API contracts. No hardware measurements are required to build the figures.
++
++```sh
++python docs/boundaries.py
++python docs/sight.py
++python docs/returns.py
++python docs/budgets.py
++python docs/bridge.py
++```
++
++<a id="twins"></a>
++
++## [57 · Two trajectories with identical observations](https://romantrnt.github.io/object-tracking/?lang=en#twins)
++
++Let `s(t) = (4.5 + 0.5t, 5, 1.5)` m be the radio tag. Set `r = (0, −0.08, 0)` m in body axes. Rotate by ±ωt about vertical, set `p = s − Rr` and choose the opposite constant gyro bias in each case. The tag position is identical. Both gyroscopes report zero and both accelerometers measure `Rᵀ(p″ − g) = ω²r − g` because r is horizontal. The IMU origins have different initial velocities by 2ω‖r‖. Setting r to zero removes that difference.
++
++At ω = 0.5°/s and t = 2 s the two wall hits differ by `10 tan(1°)` m. The triangle inequality forces a miss of at least 87.27 mm in one history for any single answer. This witness assumes unknown biases and no optical direction during the interval. It does not imply that every excited trajectory is ambiguous. [Equations and tests](boundaries.py) · [126 samples](opposite.csv) · [Solà on attitude conventions](https://arxiv.org/abs/1711.02508).
++
++<a id="incidence"></a>
++
++## [58 · From a tip to a finite surface](https://romantrnt.github.io/object-tracking/?lang=en#incidence)
++
++The normal distance d is measured from the rotation centre. The tip and beam are coaxial. A yaw error of magnitude δ moves the tip by `360 sin(δ/2)` mm. With a fixed wall the hit moves by `d [tan(θ + δ) − tan θ]` along X. Compare that exact result with the local derivative at θ. Evaluate both rays on their own planes. A survey error moves the wall centre along Y or rotates the plane about its vertical centre line.
++
++Withhold if `abs(n·u) < 10⁻⁸`, the parameter along the beam is negative, or the hit lies outside the 10 × 3 m rectangle. This numerical guard alone cannot protect against uncertain incidence. Propagate sensor and wall survey uncertainty before release. A depth or LiDAR scan can supply static geometry. It provides no through-fabric pose here. [Cases](incidence.csv) · [RoomAlive](https://www.microsoft.com/en-us/research/project/roomalive/).
++
++<a id="centroids"></a>
++
++## [59 · What eight image points buy](https://romantrnt.github.io/object-tracking/?lang=en#centroids)
++
++A 0.50 kg carriage and a torsional spring follow analytical step responses for 6 s. For each of 601 poses, project known, uniquely labelled lights with the Brown–Conrady model into 1920 × 1200 images. Check emission angle and image bounds. Pixel noise has SD 0.18 px on each axis. A second sample from the same view is independent at the same time. The normal budget is eight 2D points. The grip mask leaves five for N3 + N4 and eight for four cameras.
++
++[Fit](sight.py) translation and a right rotation increment from the same neutral start every frame. Check the projection Jacobian numerically. The RMS is per point. An illustrative check combines RMS below 0.55 px and a three-standard-deviation major semiaxis of tip uncertainty ≤20 mm, using the local inverse normal matrix. It omits extrinsic uncertainty. Add +30 mm in X to every surveyed camera. Every N3 + N4 frame passes both checks and every tip misses the target. A global shift cancels from the images. [24 comparisons](sight.csv).
++
++[Camera model](camera-model.json) uses seed 440719 and preserves the generator state after 26 calibration views and a separate 3D survey. Reserve visible control points with indices divisible by four. Repeat exposures use 706352. Optional `python docs/camera_setup.py` checks the fit with OpenCV 5.1. Only `--write` replaces the calibration. [Survey code](camera_setup.py).
++
++<a id="returns"></a>
++
++## [60 · How far apart are stationary returns?](https://romantrnt.github.io/object-tracking/?lang=en#returns)
++
++**Measured records, reanalysed.** Keep each instrument in its own coordinate system. Assume a single unknown fixed point within a record. For each k find the smallest ball covering at least k positions. Enumerate centres supported by one to four affinely independent points in their affine hull. For each centre take the kth nearest distance and minimize over centres. For the full set, half the farthest pair distance supplies a lower bound. Its midpoint attains that bound in both records.
++
++**K. Rijnieks (2026)**, [Lighthouse Stylus, Tracking Characterization Dataset v2.1.0](https://doi.org/10.5281/zenodo.23338806). The [public snapshot](https://gitlab.com/kriwkrow/lighthouse-stylus-dataset/-/tree/162d9f7506554e409e2cabe0b2321be80f4fa084) supplies `occlusion_recovery_2026-07-20.csv`. Ten single readings about four seconds after uncovering. Trials 1 and 8 differ by 195.22 mm. At most 3/10 fit a 20 mm ball.
++
++**D. C. Niehorster, L. Li and M. Lappe (2017)**, [ViveTestCodeData v1.0.0](https://doi.org/10.5281/zenodo.569884), [Fig. 8](https://doi.org/10.1177/2041669517708205), `cover_uncover_HMD3.mat`. Five seconds after recovery, average 180 frames per hold. Among 20 means, 16 fit a 20 mm ball. All need 54.66 mm. These bounds describe different protocols. They cannot identify first safe return time, absolute room accuracy or a product ranking.
++
++Both source series and the [derived rows](returns.csv) and [bounds](returns.json) use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Positions were converted from metres to millimetres and centred independently after the reductions above. [Importer and solver](returns.py) verify member hashes. To rebuild from the two archives with `h5py` installed, run `python docs/returns.py --from-archives STYLUS.tar.gz VIVE.zip`.
++
++<a id="runtime"></a>
++
++## [61 · A pose query is timed at the requested instant](https://romantrnt.github.io/object-tracking/?lang=en#runtime)
++
++Separate the physical sample time, packet receipt, filter decision, time requested by the renderer and first emitted light. Convert to one clock with a measured offset and rate. Store uncertainty, sequence ID, reference space and any origin reset. A requested time in the future implies prediction. Zero prediction horizon does not certify a fresh optical observation.
++
++[OpenXR](https://github.com/KhronosGroup/OpenXR-Docs/blob/18ebc0374da23c020ef4c949f9b144ffae6160ef/specification/sources/chapters/spaces.adoc#L657-L862) distinguishes valid from tracked separately for position and orientation. Discard invalid components. A last-known position may remain valid. An orientation may still be tracked by inertia. [OpenVR pose](https://github.com/ValveSoftware/openvr/blob/89a78f2224fae83a99334ee87609be92daed17f1/headers/openvr.h#L357-L369) has an aggregate status and a [prediction argument](https://github.com/ValveSoftware/openvr/blob/89a78f2224fae83a99334ee87609be92daed17f1/headers/openvr.h#L2514-L2531) on the absolute pose query. Optical age, covariance and sharing of IMU data remain unknown from those fields.
++
++The [306 decisions](pose-policy.csv) illustrate six input types. Receipt is at 100 ms. At 110 ms the qualified sample at 95 ms passes an illustrative 30 ms limit, the one at 79 ms fails. An opaque pose can supply a preview. An independent update needs a unique, calibrated, time-aligned observation with checked uncertainty and dependence. Reset the stroke on a reference jump. Device behaviour during loss still requires a logged test.
++
++<a id="dependence"></a>
++
++## [62 · What if the reports share an error?](https://romantrnt.github.io/object-tracking/?lang=en#dependence)
++
++Generate 8192 independent static trials with seed 206173. Each axis has standard deviation 8 mm. A fraction f of the variance comes from one common normal variable. The rest is independent in the prior and follows a stationary first-order process with coefficient ρ in successive reports. Let C denote the resulting correlation matrix. For weights w summing to one the exact per-axis variance is `64 wᵀCw` mm². The known-correlation solution uses weights proportional to `C⁻¹1`. Collapse identical copies to one observation.
++
++With f = 0.6, ρ = 0.9 and 60 reports, the flat mean has SD 6.71 mm. Compare the empirical coverage of nominal 95% regions with a three-dimensional noncentral chi-square CDF. Equal-weight covariance intersection preserves one 8 mm marginal here. It protects against unknown dependence under the stated covariance assumptions. A 30 mm bias in the reports violates the centring assumption. [Rows](dependence.csv) · [Cros et al., Eq. 4](https://arxiv.org/abs/2403.03543).
++
++<a id="masking"></a>
++
++## [63 · Rejection depends on the prior](https://romantrnt.github.io/object-tracking/?lang=en#masking)
++
++Keep the observed ranges fixed. Set the body at (5, 5, 1.5) m, with the radio tag 80 mm behind its origin. Replace the four western ranges by exact distances from a point 420 mm east. The other five remain exact. Process N1 to N9 once in sequence, using `H = [uᵀ, 0, −uᵀR[r]×, 0, 0]` where u points from anchor to tag. Accept if the absolute residual is within k standard deviations of the innovation, `S = HPHᵀ + σ²`. Use a 60 mm range SD and an 8 mm prior position SD.
++
++At k = 3 a displaced, overconfident prior accepts all four biased readings, rejects four clean ones and ends 419.70 mm east. A correct start rejects the four biases. These deliberately coordinated errors expose masking and false rejection. A scalar threshold cannot certify the accepted set. [183 prior and gate pairs](boundaries.json) · [Update](inertial.py).
++
++<a id="closure"></a>
++
++## [64 · What a closed loop misses](https://romantrnt.github.io/object-tracking/?lang=en#closure)
++
++Take eight corner paths with signed differences in the order `d(i+1) − d(i)`. For a false location with distances D add `b = D − d − min(D − d)` to the true distances d. All delays in metres are nonnegative. The differencing operator cancels the constant, so the measurements match the false location and sum to zero around the cycle. With a 300 mm X shift the longest extra path is about 420 mm. We check 101 shifts between −500 and +500 mm. This is a geometric construction with simultaneous observations.
++
++In a moving experiment, preserve individual timestamps, anchor order and antenna offset. [Zhao et al., UTIL, Eqs. 1–4](https://arxiv.org/abs/2203.14471) and the [dataset](https://learnsyslab.github.io/util-uwb-dataset/) document a flying radio platform with optical reference. Its metal obstacle and flight paths do not supply a fabric propagation law. This figure uses the [constructed paths](boundaries.py) only.
++
++<a id="budgets"></a>
++
++## [65 · A fair comparison of two pose streams](https://romantrnt.github.io/object-tracking/?lang=en#budgets)
++
++Use the [15-state filter](inertial.md) and [motion](chain.py). There are 64 independent disturbances at 100 Hz with seed 29643 and two arrays of synthetic pose errors with seed 29644. After 1.5 s of shared history, score 200 ticks without radio or packet lag. Each pose has independent axes with SD 4 mm and 0.18°. The two-stream covariance has off-diagonal blocks ρR. The motion is fixed and the estimator receives no truth during scoring.
++
++In `same_loss` both 25 Hz streams are available only from 2.50 through 3.49 s. In `reassign` move exactly the same 25 B errors to 1.50–2.49 s. The script asserts equality of the complete lists of 50 error indices. The median peak falls from 18.19 to 5.37 mm. A continuous single 25 Hz stream gives 5.53 mm. Relabelling two colocated streams produces identical estimates. Physical diversity is valuable when it changes the joint loss or error process.
++
++For 64 independent endpoint errors, a nominal Gaussian 95% interval for mean NEES is 13.69–16.37 with 15 coordinates per trial. Ignoring ρ = 0.90 yields 19.07 while the reported NIS per coordinate is near one. Modelling ρ yields 14.47. NIS divides by 6 or 12 according to the update. Successive innovations are not counted as independent trials. [Trial rows](budget-trials.csv) · [Code](budgets.py).
++
++<a id="availability"></a>
++
++## [66 · Coverage and accuracy have different denominators](https://romantrnt.github.io/object-tracking/?lang=en#availability)
++
++For each of the 12800 requests, classify the result as withheld, issued within 20 mm or issued outside 20 mm. In the shared outage, 12216 tip positions and 12212 body positions meet the limit without suppression. Only 37 of 64 trials have complete tip success. With an 80 ms optical age limit, 6848 tips pass and 5952 are missing. Conditional accuracy is 100% and useful time is 53.5%. In each run the loss is 930 ms. Zero passes are complete.
++
++[Table](budgets.csv) uses `age_ms=2500` as an inactive cut. `withheld_ms` is per run. Counts pool trials. The P95 and maximum use released estimates. Median peaks use the whole underlying trajectory so that gating never changes the estimator score. Discrete samples do not bound the continuous path. For physical validation log aligned time to first light, P50/P95/P99, maximum error, gaps and reacquisition. [Protocol](fieldwork.md).
++
++<a id="relative"></a>
++
++## [67 · Can a moving reference locate the wall?](https://romantrnt.github.io/object-tracking/?lang=en#relative)
++
++W is the room, B a single optional wearable block and H the object. `T(W,B)` maps B coordinates to W. A local sensor can provide both displacement and rotation in `T(B,H) = inv(T(W,B)) T(W,H)`. A common rigid displacement applied to both world poses cancels exactly. The [test](bridge.py) translates both by 150 mm parallel to the wall. The relative measurements are unchanged while the hits move by 150 mm. A known block attitude restores a direction. A world or surface origin still needs independent registration.
++
++[Whitmire, Salemi Parizi and Patel, Aura](https://doi.org/10.1145/3307334.3326090) report 5.5 mm filtered and 0.8° median at arm’s reach relative to a headset. [Sections 5.1 and 7.2](https://ubicomplab.cs.washington.edu/pdfs/aura.pdf#page=7) use reference position to select among four regressors and reference-derived gravity in a separate 0.5° calculation. [Roetenberg, Slycke and Veltink](https://doi.org/10.1109/TBME.2006.889184) measured motion relative to a moving source. Our tests use no headset, no scoring truth in the updates and no error parameter fitted to either study.
++
++<a id="bridge"></a>
++
++## [68 · When the room still sees the block](https://romantrnt.github.io/object-tracking/?lang=en#bridge)
++
++The object loses both optical streams for 2 s. It keeps a 100 Hz IMU and nine ranges at 10 Hz with 50 ms delay and 60 mm per-link SD. Add updates at 25 Hz with 20 ms lag. A direct pose has axis SD 4 mm and 0.18°. A second design uses the same accuracy for the room pose of B plus a local pose with 5 mm and 0.50° axis SD at a separation of 0.46–0.61 m. These are chosen independent Gaussian errors. The direct path requires one pose. The indirect path requires two synchronized poses, mounting calibration, a local sensor and power.
++
++For block position b and orientation U, local vector d and rotation A, use `p = b + Ud` and `R = UA`. In the order block position, block rotation, local position, local rotation, the two block rows of the right-error Jacobian are `[I, −U[d]×, U, 0]` and `[0, Aᵀ, 0, I]`. Propagate `JΣJᵀ` including its cross terms. Insert late observations at capture and replay only through the current tick. A 60 ms aligned delay gives 8.29 mm median peak tip error. A 10 ms mismatch between factors gives 17.29 mm. Common occlusion erases the gain.
++
++The [curves](bridge.json) are medians at each tick. [Rows](bridge.csv) summarize 64 independent draws of one trajectory. Take per-draw peaks for positions, wall, full rotation and beam direction. Use the final gyro bias error and RMS angular-rate error. Attitude alone changes these last two medians from 0.0983 to 0.0797°/s and from 0.5996 to 0.5979°/s. Only 6/64 tip paths pass. A 0.5° mounting slip raises the median peak wall miss from 32.57 to 51.98 mm.
++
++<a id="coast"></a>
++
++## [69 · When both optical references disappear](https://romantrnt.github.io/object-tracking/?lang=en#coast)
++
++Keep the object ranges. Add the block rotation and gyro bias to make 21 error coordinates. The relative rotation update has first-order error `δθH − AᵀδθB`. Preserve cross-covariance through prediction, Joseph correction and both right-Jacobian resets. With a fixed relative pose the local link constrains a bias difference. The second gyro measures the block’s own motion. It cannot alone establish absolute yaw. Score the object marginal with 15 degrees of freedom at 3.49 s.
++
++Use seed 6319 for the common [motion experiment](chain.md), 192745 for poses and 192747 for the second gyro. Subtract the room-only peak from the alternative peak within each draw. Resample 64 paired differences with replacement 20000 times using seed 192746. Quote the median and 2.5th and 97.5th percentiles of the bootstrap medians. This interval covers simulation noise for one trajectory. It excludes device, route and model uncertainty.
++
++With block priors 0.10° and 0.05°/s the wall change is −2.19 mm [−4.35, −0.35]. At 0.50° and 0.25°/s it is +0.63 mm [−0.53, +1.34]. Understating the latter by a factor of 50 gives mean NEES 69.45. Prefer a direct independent view if available. Test the block where it can preserve an otherwise missing observation. [1280 paired trial rows](bridge-trials.csv) · [Implementation](bridge.py).
+--- /dev/null
++++ b/docs/bounds.ru.md
+@@ -0,0 +1,133 @@
++[English](bounds.md) · [Русский](bounds.ru.md) · [简体中文](bounds.zh-CN.md)
++
++# Каким измерениям можно доверять
++
++Объект движется в комнате 10 × 10 × 3 м. Оцениваем начало системы координат корпуса, полный поворот, кончик в 180 мм вдоль оси +Y корпуса и направленный вперёд луч. Стена находится при Y = 10 м в комнате. **Для полного зачёта нужно выдать все точки и удержать ошибку кончика в пределах 20 мм в каждый запрошенный момент.** Ошибки центра и попадания на стену считаем отдельно. Доля времени 95%, выбросы за 100 мм и порог 50 мм на стене служат для дополнительных проверок.
++
++**Воспроизведение.** Следуйте [инструкции](../README.ru.md) и запустите `sh docs/reproduce.sh` из корня проекта. Для отдельных расчётов ниже указаны [версии библиотек Python](requirements.txt). Измеренные данные в этих иллюстрациях есть только на странице 60, в двух открытых сериях. Движение, шум и отказы в остальных опытах заданы моделью. Примеры со временем поясняют смысл полей API. Для сборки рисунков оборудование не требуется.
++
++```sh
++python docs/boundaries.py
++python docs/sight.py
++python docs/returns.py
++python docs/budgets.py
++python docs/bridge.py
++```
++
++<a id="twins"></a>
++
++## [57 · Две траектории с одинаковыми измерениями](https://romantrnt.github.io/object-tracking/?lang=ru#twins)
++
++Радиометка движется по закону `s(t) = (4,5 + 0,5t, 5, 1,5)` м. Её смещение относительно IMU в осях корпуса равно `r = (0, −0,08, 0)` м. Поворот вокруг вертикали равен ±ωt, а `p = s − Rr`. В каждом случае постоянное смещение гироскопа компенсирует угловую скорость. Положение метки совпадает. Оба гироскопа показывают ноль, а оба акселерометра дают `Rᵀ(p″ − g) = ω²r − g`, поскольку r горизонтален. Начальные скорости IMU различаются на 2ω‖r‖. При r = 0 различие исчезает.
++
++При ω = 0,5°/с и t = 2 с точки на стене разнесены на `10 tan(1°)` м. По неравенству треугольника любой единичный ответ ошибается минимум на 87,27 мм в одном из двух случаев. Для примера нужны неизвестные смещения и отсутствие оптического направления. Иные движения могут снять неоднозначность. [Формулы и тесты](boundaries.py) · [126 отсчётов](opposite.csv) · [Solà о представлении поворота](https://arxiv.org/abs/1711.02508).
++
++<a id="incidence"></a>
++
++## [58 · От кончика до ограниченной плоскости](https://romantrnt.github.io/object-tracking/?lang=ru#incidence)
++
++Расстояние d по нормали отсчитывается от центра вращения. Кончик и луч лежат на одной оси. При ошибке поворота δ кончик смещается по модулю на `360 sin(δ/2)` мм. При точной стене сдвиг по X равен `d [tan(θ + δ) − tan θ]`. Сравните точное значение с производной в θ. Каждый луч пересекает свою плоскость. Ошибка обмера сдвигает центр стены по Y или поворачивает её вокруг центральной вертикали.
++
++Не выдавайте точку при `abs(n·u) < 10⁻⁸`, отрицательном параметре луча или пересечении вне прямоугольника 10 × 3 м. Численная проверка защищает лишь от вырождения. Перед выдачей нужна оценка неопределённости позы и плоскости. Камера глубины или лидар могут дать геометрию неподвижной стены. Наблюдение объекта сквозь ткань здесь не предполагается. [Расчёты](incidence.csv) · [RoomAlive](https://www.microsoft.com/en-us/research/project/roomalive/).
++
++<a id="centroids"></a>
++
++## [59 · Что дают восемь точек на снимках](https://romantrnt.github.io/object-tracking/?lang=ru#centroids)
++
++Каретка массой 0,50 кг и торсионная пружина движутся 6 с по аналитическому решению. Для каждой из 601 поз проецируем известные метки с однозначными номерами по модели Брауна — Конради на кадры 1920 × 1200. Проверяем угол излучения и границы кадра. Стандартное отклонение по каждой оси равно 0,18 пикселя. Повтор в той же камере независим и одновременен. Обычно доступны восемь двумерных точек. С маской хвата пара N3 + N4 видит пять, четыре камеры видят восемь.
++
++Каждый кадр [оцениваем](sight.py) из одной нейтральной позы с переносом и правым приращением поворота. Якобиан проекции проверяется численно. RMS считается на точку. Для примера требуем RMS меньше 0,55 пикселя и старшую полуось неопределённости кончика на уровне трёх стандартных отклонений ≤20 мм. Локальная обратная нормальная матрица не учитывает ошибку внешней калибровки. Сдвинем центры всех камер на +30 мм по X. Каждый кадр пары N3 + N4 проходит обе проверки, и каждый кончик выходит за допуск. Общий сдвиг сокращается в уравнениях проекции. [24 сравнения](sight.csv).
++
++[Модель камеры](camera-model.json) хранит состояние генератора с начальным значением 440719 после 26 калибровочных снимков и отдельного трёхмерного обмера. Контрольные точки выбираются по индексу, кратному четырём. Для повторов задано 706352. Команда `python docs/camera_setup.py` проверяет калибровку в OpenCV 5.1. Только ключ `--write` меняет файл. [Код](camera_setup.py).
++
++<a id="returns"></a>
++
++## [60 · Разброс после восстановления видимости](https://romantrnt.github.io/object-tracking/?lang=ru#returns)
++
++**Повторный анализ открытых измерений.** Для каждого прибора сохраняем его систему координат и предполагаем одну неподвижную точку с неизвестным положением. Для каждого k ищем наименьший шар, содержащий хотя бы k точек. Перебираем центры, определяемые одной, двумя, тремя или четырьмя аффинно независимыми точками в их аффинной оболочке. Минимизируем расстояние до k-й ближайшей точки. Для всей серии нижнюю границу даёт половина наибольшего расстояния между точками. В обеих сериях середина этой пары достигает границы.
++
++**K. Rijnieks (2026)**, [Lighthouse Stylus, Tracking Characterization Dataset v2.1.0](https://doi.org/10.5281/zenodo.23338806). Файл `occlusion_recovery_2026-07-20.csv` взят из [публичной версии](https://gitlab.com/kriwkrow/lighthouse-stylus-dataset/-/tree/162d9f7506554e409e2cabe0b2321be80f4fa084). Десять одиночных отсчётов примерно через четыре секунды после снятия преграды. Между опытами 1 и 8 получено 195,22 мм. В шар радиусом 20 мм попадают максимум 3 из 10.
++
++**D. C. Niehorster, L. Li и M. Lappe (2017)**, [ViveTestCodeData v1.0.0](https://doi.org/10.5281/zenodo.569884), [рис. 8](https://doi.org/10.1177/2041669517708205), `cover_uncover_HMD3.mat`. Через пять секунд после восстановления усредняются 180 кадров для каждого удержания. В шар радиусом 20 мм помещаются 16 из 20 средних. Для всех требуется 54,66 мм. Протоколы различаются. По этим границам нельзя определить момент безопасного возврата, абсолютную точность в комнате или лучший прибор.
++
++Обе исходные серии, [производные строки](returns.csv) и [границы](returns.json) доступны по [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). После описанной обработки координаты переведены из метров в миллиметры и центрированы отдельно для каждой серии. [Скрипт](returns.py) сверяет хеши файлов в архивах. При наличии `h5py` запустите `python docs/returns.py --from-archives STYLUS.tar.gz VIVE.zip`.
++
++<a id="runtime"></a>
++
++## [61 · К какому моменту относится ответ о позе](https://romantrnt.github.io/object-tracking/?lang=ru#runtime)
++
++Разделяйте момент физического измерения, получение пакета, решение фильтра, время запроса визуализатора и появление света. Переведите времена на общую шкалу по измеренному смещению и ходу часов. Сохраняйте неопределённость, номер отсчёта, систему координат и смены начала отсчёта. Для будущего момента нужен прогноз. Нулевой горизонт прогноза не гарантирует свежего оптического измерения.
++
++В [OpenXR](https://github.com/KhronosGroup/OpenXR-Docs/blob/18ebc0374da23c020ef4c949f9b144ffae6160ef/specification/sources/chapters/spaces.adoc#L657-L862) допустимость и активное отслеживание задаются отдельно для положения и ориентации. Отбрасывайте недопустимые компоненты. Последняя известная позиция может оставаться допустимой. Ориентация может отслеживаться по инерции. В [OpenVR](https://github.com/ValveSoftware/openvr/blob/89a78f2224fae83a99334ee87609be92daed17f1/headers/openvr.h#L357-L369) статус общий, а запрос абсолютной позы принимает [горизонт прогноза](https://github.com/ValveSoftware/openvr/blob/89a78f2224fae83a99334ee87609be92daed17f1/headers/openvr.h#L2514-L2531). Из этих полей нельзя узнать давность оптического отсчёта, ковариацию или повторное использование IMU.
++
++В [306 решениях](pose-policy.csv) сравниваются шесть видов входа. Пакет поступает в 100 мс. В 110 мс проверенный отсчёт с меткой 95 мс проходит условный порог 30 мс, а с меткой 79 мс уже нет. Для предварительного просмотра можно использовать готовую позу. Для независимой коррекции нужны уникальный откалиброванный отсчёт, синхронизация, оценка неопределённости и проверка зависимости. При скачке системы координат завершите штрих. Реакцию устройства на потерю обзора ещё предстоит измерить.
++
++<a id="dependence"></a>
++
++## [62 · Если у отчётов общая ошибка](https://romantrnt.github.io/object-tracking/?lang=ru#dependence)
++
++Генерируем 8192 независимых статических опыта с начальным значением 206173. Стандартное отклонение по оси равно 8 мм. Доля дисперсии f приходится на общую нормальную величину. Оставшаяся часть независима у исходной оценки, а в потоке подчиняется стационарному процессу первого порядка с параметром ρ. Обозначим корреляционную матрицу через C. Для весов w с единичной суммой точная дисперсия по оси равна `64 wᵀCw` мм². При известной зависимости веса пропорциональны `C⁻¹1`. Идентичные копии сводим к одному наблюдению.
++
++При f = 0,6, ρ = 0,9 и 60 отчётах стандартное отклонение простого среднего равно 6,71 мм. Частоту попадания в номинальную область 95% сверяем с функцией распределения нецентрального хи-квадрат с тремя степенями свободы. При равных весах метод пересечения ковариаций здесь сохраняет исходные 8 мм и учитывает неизвестную зависимость в рамках модели. Сдвиг отчётов на 30 мм нарушает условие нулевого среднего. [Таблица](dependence.csv) · [Cros и др., формула 4](https://arxiv.org/abs/2403.03543).
++
++<a id="masking"></a>
++
++## [63 · Решение о выбросе зависит от начальной оценки](https://romantrnt.github.io/object-tracking/?lang=ru#masking)
++
++Сохраним измеренные дальности. Корпус находится в точке (5, 5, 1,5) м, радиометка на 80 мм позади начала координат. Четыре западные дальности заменяем точными расстояниями от точки на 420 мм восточнее. Остальные пять точны. Обходим N1–N9 один раз по порядку с `H = [uᵀ, 0, −uᵀR[r]×, 0, 0]`, где u направлен от якоря к метке. Принимаем невязку в пределах k стандартных отклонений с дисперсией `S = HPHᵀ + σ²`. Стандартные отклонения дальности и начального положения равны 60 и 8 мм.
++
++При k = 3 чрезмерно уверенная смещённая оценка принимает все четыре искажённые дальности, отвергает четыре верные и остаётся на 419,70 мм восточнее. При точном старте все четыре искажения отбрасываются. Согласованные ошибки могут маскировать друг друга и вытеснять верные измерения. Одного порога недостаточно. [183 сочетания](boundaries.json) · [Коррекция](inertial.py).
++
++<a id="closure"></a>
++
++## [64 · Когда контур замыкается в неверной точке](https://romantrnt.github.io/object-tracking/?lang=ru#closure)
++
++Для восьми угловых путей берём разности в порядке `d(i+1) − d(i)`. Пусть D — расстояния от ложной точки. К истинным дальностям d прибавим `b = D − d − min(D − d)`. Все задержки в метрах неотрицательны. Разности уничтожают константу, дают те же наблюдения, что и в ложной точке, и нулевую сумму по циклу. При сдвиге на 300 мм по X наибольшее удлинение около 420 мм. Проверяем 101 сдвиг от −500 до +500 мм. Это геометрическое построение для одновременных измерений.
++
++В движении сохраняйте времена отдельных измерений, порядок якорей и смещение антенны. [Zhao и др., UTIL, формулы 1–4](https://arxiv.org/abs/2203.14471) и [набор данных](https://learnsyslab.github.io/util-uwb-dataset/) описывают летающую радиоплатформу с оптическим эталоном. Металлическая преграда в полёте не даёт модели распространения через ткань. На рисунке только [расчётные пути](boundaries.py).
++
++<a id="budgets"></a>
++
++## [65 · Сравнение при равном числе наблюдений](https://romantrnt.github.io/object-tracking/?lang=ru#budgets)
++
++Берём [фильтр с 15 состояниями](inertial.md) и [траекторию](chain.py). Используем 64 независимые реализации возмущений на частоте 100 Гц с начальным значением 29643 и два массива ошибок позы с начальным значением 29644. После общей предыстории 1,5 с оцениваем 200 тактов без радио и задержек. Оси в каждой позе независимы, стандартные отклонения 4 мм и 0,18°. Внедиагональные блоки ковариации двух потоков равны ρR. Движение фиксировано. В период оценки истинная поза фильтру недоступна.
++
++В `same_loss` оба потока по 25 Гц доступны лишь во вторую секунду. В `reassign` те же 25 ошибок канала B переносим в первую секунду. Скрипт сверяет все 50 индексов ошибок. Медиана максимума снижается с 18,19 до 5,37 мм. Единственный непрерывный поток 25 Гц даёт 5,53 мм. Смена названий двух одинаково расположенных каналов не меняет оценок. Физическое разнообразие полезно, когда меняет совместные пропуски или ошибки.
++
++Для 64 независимых конечных ошибок с 15 координатами номинальный гауссов интервал 95% для среднего NEES равен 13,69–16,37. Игнорирование ρ = 0,90 даёт 19,07, хотя NIS на координату близок к единице. При учёте ρ получаем 14,47. Для NIS делитель равен 6 или 12 по размерности коррекции. Последовательные невязки не считаются независимыми опытами. [Прогоны](budget-trials.csv) · [Код](budgets.py).
++
++<a id="availability"></a>
++
++## [66 · Доступность и точность имеют разные знаменатели](https://romantrnt.github.io/object-tracking/?lang=ru#availability)
++
++Каждый из 12800 запросов получает один из трёх исходов. Точка пропущена, выдана в пределах 20 мм или выдана с большей ошибкой. При общем перерыве без отсечения в допуске 12216 кончиков и 12212 положений корпуса. Только 37 из 64 испытаний проходят полностью по кончику. При пороге давности оптического отсчёта 80 мс получаем 6848 успешных точек и 5952 пропуска. Среди выданных точек точность 100%, а полезное время 53,5%. В каждом прогоне потеряно 930 мс. Ни один не проходит полностью.
++
++В [таблице](budgets.csv) `age_ms=2500` отключает отсечение в этом окне. `withheld_ms` дано на прогон, количества суммируются. P95 и максимум относятся к выданным оценкам. Медиана пиков считается по исходной траектории, чтобы отсечение не меняло оценку фильтра. Дискретные такты не ограничивают ошибку между ними. В физическом опыте записывайте время до появления света на общей шкале, P50/P95/P99, максимум ошибки, пропуски и возврат. [Протокол](fieldwork.md).
++
++<a id="relative"></a>
++
++## [67 · Где стена относительно движущегося блока](https://romantrnt.github.io/object-tracking/?lang=ru#relative)
++
++W обозначает комнату, B — один дополнительный блок на теле, H — объект. `T(W,B)` переводит координаты B в W. Локальное измерение `T(B,H) = inv(T(W,B)) T(W,H)` может включать и положение, и поворот. Общее жёсткое перемещение двух мировых поз полностью сокращается. В [проверке](bridge.py) переносим оба тела на 150 мм вдоль стены. Относительная поза сохраняется, а попадания сдвигаются на 150 мм. Известная ориентация блока восстанавливает направление. Для начала координат комнаты или поверхности нужна независимая привязка.
++
++[Whitmire, Salemi Parizi и Patel, Aura](https://doi.org/10.1145/3307334.3326090) получили медианы 5,5 мм после фильтрации и 0,8° на расстоянии вытянутой руки относительно гарнитуры. В [разделах 5.1 и 7.2](https://ubicomplab.cs.washington.edu/pdfs/aura.pdf#page=7) эталонная позиция выбирает один из четырёх регрессоров, а направление тяжести по эталону используется в отдельном расчёте с результатом 0,5°. [Roetenberg, Slycke и Veltink](https://doi.org/10.1109/TBME.2006.889184) измеряли движение относительно подвижного источника. В наших опытах нет гарнитуры, эталон недоступен оценивателю, параметры ошибок заданы независимо от обеих работ.
++
++<a id="bridge"></a>
++
++## [68 · Комната ещё видит блок](https://romantrnt.github.io/object-tracking/?lang=ru#bridge)
++
++Объект теряет оба оптических канала на 2 с. Остаются IMU с частотой 100 Гц и девять дальностей с частотой 10 Гц, задержкой 50 мс и стандартным отклонением 60 мм на путь. Добавляем коррекции с частотой 25 Гц и задержкой 20 мс. Для прямой позы отклонения по оси равны 4 мм и 0,18°. Второй вариант использует такую же точность для позы блока в комнате и локальную позу с отклонениями 5 мм и 0,50° при расстоянии 0,46–0,61 м. Ошибки заданы независимыми гауссовыми. Прямому пути нужна одна поза. Косвенному нужны две синхронные позы, калибровка крепления, локальный датчик и питание.
++
++Пусть b и U — положение и ориентация блока, d и A — локальные вектор и поворот. Тогда `p = b + Ud` и `R = UA`. В порядке «позиция блока, его поворот, локальная позиция, локальный поворот» строки блоков якобиана правой ошибки равны `[I, −U[d]×, U, 0]` и `[0, Aᵀ, 0, I]`. В `JΣJᵀ` сохраняем перекрёстные члены. Поздние данные вставляем на момент измерения и пересчитываем до текущего такта. При известной задержке 60 мс медиана пика для кончика равна 8,29 мм. Рассогласование двух поз на 10 мс даёт 17,29 мм. Общее перекрытие устраняет выигрыш.
++
++На [кривых](bridge.json) показаны медианы в каждый такт. В [таблице](bridge.csv) сведены 64 реализации шума на одной траектории. Для позиций, стены, полного поворота и направления берём максимум за прогон. Для смещения гироскопа используем ошибку в конце, для угловой скорости — среднеквадратическую ошибку. При коррекции только ориентации последние две медианы меняются с 0,0983 до 0,0797°/с и с 0,5996 до 0,5979°/с. Для кончика проходят лишь 6 из 64 траекторий. Перекос крепления 0,5° повышает медиану пикового промаха на стене с 32,57 до 51,98 мм.
++
++<a id="coast"></a>
++
++## [69 · Когда скрыты оба устройства](https://romantrnt.github.io/object-tracking/?lang=ru#coast)
++
++Сохраняем дальности до объекта. Добавляем поворот блока и смещение его гироскопа, получаем 21 координату ошибки. Ошибка относительного поворота в первом порядке равна `δθH − AᵀδθB`. Сохраняем взаимную ковариацию при прогнозе, коррекции в форме Джозефа и обоих сбросах с правым якобианом. При фиксированном взаимном положении связь ограничивает разность смещений. Второй гироскоп измеряет вращение своего блока и сам по себе не задаёт абсолютный курс. В 3,49 с оцениваем 15-мерное маргинальное распределение ошибки объекта.
++
++Для общего [эксперимента](chain.md) берём начальное значение 6319, для поз 192745, для второго гироскопа 192747. В каждой паре вычитаем пик базовой схемы из пика альтернативы. С возвращением набираем выборки из 64 парных разностей 20000 раз с начальным значением 192746. Приводим медиану и процентили 2,5 и 97,5 бутстреп-медиан. Интервал учитывает шум модели на одной траектории. В него не входят неопределённости устройства, маршрута и модели.
++
++При исходных отклонениях блока 0,10° и 0,05°/с изменение промаха на стене равно −2,19 мм [−4,35, −0,35]. При 0,50° и 0,25°/с получаем +0,63 мм [−0,53, +1,34]. Занижение последних отклонений в 50 раз даёт среднее NEES 69,45. Если есть независимый прямой обзор, начните с него. Блок стоит проверять там, где он сохраняет иначе недоступное наблюдение. [1280 строк парных прогонов](bridge-trials.csv) · [Реализация](bridge.py).
+--- /dev/null
++++ b/docs/bounds.zh-CN.md
+@@ -0,0 +1,133 @@
++[English](bounds.md) · [Русский](bounds.ru.md) · [简体中文](bounds.zh-CN.md)
++
++# 哪些观测值得信任
++
++物体在 10 × 10 × 3 米的房间内运动。分别估计物体坐标原点、完整姿态、沿物体 +Y 轴偏移 180 毫米的尖端以及前向射线。墙面位于房间坐标 Y = 10 米处。**一次试验要完全达标，每个请求时刻都必须有输出且尖端误差不超过 20 毫米。** 中心误差和墙面误差单独计算。95% 的时间占比、超过 100 毫米的偏差和墙面 50 毫米阈值只用于补充分析。
++
++**复现。** 按[构建说明](../README.zh-CN.md)在项目根目录运行 `sh docs/reproduce.sh`。单项计算使用[指定版本的 Python 软件包](requirements.txt)。本组图中只有第 60 页使用两组公开实测记录。其余试验采用设定的运动、噪声和故障。时间示例说明接口语义。生成图表无需实物设备。
++
++```sh
++python docs/boundaries.py
++python docs/sight.py
++python docs/returns.py
++python docs/budgets.py
++python docs/bridge.py
++```
++
++<a id="twins"></a>
++
++## [57 · 观测完全相同的两条轨迹](https://romantrnt.github.io/object-tracking/?lang=zh#twins)
++
++令无线电标签位置为 `s(t) = (4.5 + 0.5t, 5, 1.5)` 米，在物体坐标系中的偏移为 `r = (0, −0.08, 0)` 米。绕竖直轴旋转 ±ωt，令 `p = s − Rr`，分别设置与角速度相反的恒定陀螺仪偏置。标签位置相同。两只陀螺仪都读零。由于 r 水平，两个加速度计都测得 `Rᵀ(p″ − g) = ω²r − g`。两个 IMU 原点的初速度相差 2ω‖r‖。令 r 为零即可消除此差异。
++
++当 ω = 0.5°/秒且 t = 2 秒时，两处墙面交点相距 `10 tan(1°)` 米。由三角不等式，任何单一答案在至少一种情形下都将偏离 87.27 毫米以上。此反例假设偏置未知且区间内没有光学方向观测。其他运动激励可能消除歧义。[公式和检验](boundaries.py) · [126 个样本](opposite.csv) · [Solà 的姿态约定](https://arxiv.org/abs/1711.02508)。
++
++<a id="incidence"></a>
++
++## [58 · 从尖端到有限墙面](https://romantrnt.github.io/object-tracking/?lang=zh#incidence)
++
++法向距离 d 从旋转中心量起。尖端与光束同轴。偏航误差 δ 引起的尖端位移大小为 `360 sin(δ/2)` 毫米。墙面准确时，交点沿 X 轴移动 `d [tan(θ + δ) − tan θ]`。可将精确结果与 θ 处的局部导数比较。两条射线各自与对应平面相交。测绘误差会沿 Y 轴移动墙面中心，或使墙面绕中心竖线旋转。
++
++当 `abs(n·u) < 10⁻⁸`、射线参数为负或交点超出 10 × 3 米的矩形时，停止输出。这只是数值检查。输出前还需传播位姿和墙面测绘的不确定度。深度相机或激光雷达可以提供静态几何，本模型没有穿透织物的位姿观测。[算例](incidence.csv) · [RoomAlive](https://www.microsoft.com/en-us/research/project/roomalive/)。
++
++<a id="centroids"></a>
++
++## [59 · 八个图像点能提供什么](https://romantrnt.github.io/object-tracking/?lang=zh#centroids)
++
++质量 0.50 千克的滑台和扭转弹簧按阶跃响应解析解运动 6 秒。对 601 个位姿逐一用 Brown–Conrady 模型将编号已知的发光点投影到 1920 × 1200 的图像上。检查发射角和图像边界。各轴像素噪声标准差为 0.18 像素。同一视角的重复采样相互独立且同时发生。通常使用八个二维点。加入握持遮挡后，N3 + N4 可见五点，四台相机可见八点。
++
++每帧从相同的初始位姿[拟合](sight.py)平移和右乘旋转增量。用数值差分检验投影雅可比矩阵。按点计算均方根误差。示例筛选要求该误差低于 0.55 像素，同时尖端不确定椭球的三倍标准差长半轴不超过 20 毫米。局部法矩阵的逆没有计入外参误差。将所有标定相机中心沿 X 轴平移 +30 毫米后，N3 + N4 的所有帧都通过两项筛选，却全部超出尖端误差限值。共同平移在投影方程中抵消。[24 组比较](sight.csv)。
++
++[相机模型](camera-model.json)保存种子 440719 在 26 幅标定图像和独立三维测量之后的生成器状态。保留索引能被 4 整除的可见点作检验。重复曝光使用种子 706352。可用 OpenCV 5.1 运行 `python docs/camera_setup.py` 核对拟合，只有 `--write` 会更新模型。[标定代码](camera_setup.py)。
++
++<a id="returns"></a>
++
++## [60 · 静止设备恢复后的离散程度](https://romantrnt.github.io/object-tracking/?lang=zh#returns)
++
++**公开实测数据再分析。** 每台设备保留自己的坐标系。假设每组记录对应同一未知固定点。对每个 k 求至少覆盖 k 个位置的最小球。枚举由一至四个仿射无关点在其仿射包中确定的球心。取各球心到第 k 个最近点的距离，再取最小值。全组的下界为最远点对距离的一半。两组数据中，该点对的中点都能达到下界。
++
++**K. Rijnieks (2026)**，[Lighthouse Stylus, Tracking Characterization Dataset v2.1.0](https://doi.org/10.5281/zenodo.23338806)。从[公开版本](https://gitlab.com/kriwkrow/lighthouse-stylus-dataset/-/tree/162d9f7506554e409e2cabe0b2321be80f4fa084)读取 `occlusion_recovery_2026-07-20.csv`。移除遮挡约四秒后各取一个位置，共十次。第 1 与第 8 次相距 195.22 毫米。半径 20 毫米的球最多容纳 3/10。
++
++**D. C. Niehorster、L. Li 和 M. Lappe (2017)**，[ViveTestCodeData v1.0.0](https://doi.org/10.5281/zenodo.569884)，[图 8](https://doi.org/10.1177/2041669517708205)，`cover_uncover_HMD3.mat`。恢复五秒后，每次用 180 帧求均值。20 个均值中有 16 个能落在半径 20 毫米的球内。覆盖所有点需要 54.66 毫米。这些界限来自不同试验方案，不能确定首次安全恢复时间、房间绝对精度或产品排名。
++
++两组原始记录、[派生数据](returns.csv)和[计算界限](returns.json)均采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。按上述方法处理后，将米转换为毫米，并分别按各组均值平移。[导入和计算脚本](returns.py)核验压缩包内文件的哈希值。安装 `h5py` 后运行 `python docs/returns.py --from-archives STYLUS.tar.gz VIVE.zip` 可从两个压缩包重新计算。
++
++<a id="runtime"></a>
++
++## [61 · 位姿查询针对哪个时刻](https://romantrnt.github.io/object-tracking/?lang=zh#runtime)
++
++分开记录物理采样、数据包到达、滤波决策、渲染器请求的目标时刻和首次发光。测量时钟偏移及频率差，转换到同一时间轴。保留时间不确定度、序号、参考空间及原点重置事件。请求未来位姿需要预测。预测时长为零也不能保证光学观测是新的。
++
++[OpenXR](https://github.com/KhronosGroup/OpenXR-Docs/blob/18ebc0374da23c020ef4c949f9b144ffae6160ef/specification/sources/chapters/spaces.adoc#L657-L862) 对位置和姿态分别区分有效性和主动跟踪状态。丢弃无效分量。上次位置可能仍有效，惯性传感器也可能继续跟踪姿态。[OpenVR 位姿](https://github.com/ValveSoftware/openvr/blob/89a78f2224fae83a99334ee87609be92daed17f1/headers/openvr.h#L357-L369)提供总体状态，绝对位姿查询带有[预测时长参数](https://github.com/ValveSoftware/openvr/blob/89a78f2224fae83a99334ee87609be92daed17f1/headers/openvr.h#L2514-L2531)。这些字段不能说明最近光学观测的时间、协方差或是否共用了 IMU 数据。
++
++[306 次判定](pose-policy.csv)比较六种输入。数据包在 100 毫秒到达。到 110 毫秒时，已核验的 95 毫秒样本满足示例时限 30 毫秒，79 毫秒样本则超时。来源不透明的位姿可供预览。独立更新需要唯一、已标定并完成时间对齐的观测，还需核验不确定度与相关性。参考系跳变时应结束笔画。设备失去视线后的实际行为仍需记录验证。
++
++<a id="dependence"></a>
++
++## [62 · 多份报告共享误差会怎样](https://romantrnt.github.io/object-tracking/?lang=zh#dependence)
++
++以种子 206173 生成 8192 次独立静态试验。各轴标准差为 8 毫米。方差中占比 f 的部分来自一个公共正态变量。其余部分在先验中独立，后续报告中服从系数为 ρ 的一阶平稳过程。记相关矩阵为 C。若权重 w 之和为一，则各轴精确方差为 `64 wᵀCw` 平方毫米。已知相关性时权重正比于 `C⁻¹1`。完全相同的副本按单个观测处理。
++
++当 f = 0.6、ρ = 0.9 且有 60 份报告时，等权均值的标准差为 6.71 毫米。将名义 95% 区域的经验覆盖率与三自由度非中心卡方分布函数核对。等权协方差交集在这里保留原先的 8 毫米标准差，在给定协方差假设下处理未知相关性。报告中存在 30 毫米偏移会违反零均值假设。[数据](dependence.csv) · [Cros 等，式 4](https://arxiv.org/abs/2403.03543)。
++
++<a id="masking"></a>
++
++## [63 · 异常值判定取决于先验](https://romantrnt.github.io/object-tracking/?lang=zh#masking)
++
++固定测距观测。物体位于 (5, 5, 1.5) 米，标签在原点后方 80 毫米。用向东平移 420 毫米后的精确距离替换西侧四条测距值，另外五条保持准确。按 N1 至 N9 的顺序依次更新，`H = [uᵀ, 0, −uᵀR[r]×, 0, 0]`，其中 u 从锚点指向标签。若残差绝对值不超过新息标准差的 k 倍则接受，新息方差为 `S = HPHᵀ + σ²`。测距与初始位置的标准差分别为 60 和 8 毫米。
++
++当 k = 3 时，偏移且过度自信的先验会接受四条有偏测量，拒绝四条正确测量，最终仍向东偏移 419.70 毫米。从真值出发则拒绝全部四条偏差。这组协调误差展示了异常值掩蔽和误拒。标量门限无法保证整组观测可靠。[183 种组合](boundaries.json) · [更新](inertial.py)。
++
++<a id="closure"></a>
++
++## [64 · 闭环遗漏了什么](https://romantrnt.github.io/object-tracking/?lang=zh#closure)
++
++沿八个角点按 `d(i+1) − d(i)` 顺序取有符号距离差。设错误位置的距离为 D，向真距离 d 加上 `b = D − d − min(D − d)`。以米表示的延迟全部非负。差分消去常数，观测与错误位置完全吻合且环路和为零。沿 X 轴平移 300 毫米时，最长附加路径约 420 毫米。共核验从 −500 到 +500 毫米的 101 种平移。该几何构造假设观测同时发生。
++
++运动试验应保留各观测的时间戳、锚点顺序和天线偏移。[Zhao 等，UTIL，式 1–4](https://arxiv.org/abs/2203.14471)及[数据集](https://learnsyslab.github.io/util-uwb-dataset/)记录了带有光学参考的飞行无线电平台。金属障碍物和飞行路径不能确定织物的传播规律。本图仅使用[构造路径](boundaries.py)。
++
++<a id="budgets"></a>
++
++## [65 · 等观测预算下的两路位姿](https://romantrnt.github.io/object-tracking/?lang=zh#budgets)
++
++采用 [15 维滤波器](inertial.md)和[运动模型](chain.py)。种子 29643 生成 64 组独立的 100 赫兹扰动，种子 29644 生成两组模拟位姿误差。经过 1.5 秒共同历史后，对无无线电、无数据包延迟的 200 个时刻评分。每个位姿的各轴误差独立，标准差为 4 毫米和 0.18°。两路观测协方差的非对角块为 ρR。运动固定，评分期间估计器无法访问真值。
++
++在 `same_loss` 中，两路 25 赫兹观测都仅在第二秒有效。在 `reassign` 中，将 B 路相同的 25 个误差向量移到第一秒。脚本核对全部 50 个误差索引。峰值中位数从 18.19 降至 5.37 毫米，而单路连续 25 赫兹为 5.53 毫米。仅改变两个同位置通道的名称不会改变估计。不同物理路径的价值在于改变联合中断或误差过程。
++
++每次试验取 15 维终点误差。对 64 个独立终点，高斯假设下平均 NEES 的名义 95% 区间为 13.69–16.37。忽略 ρ = 0.90 时为 19.07，而单位维数 NIS 仍接近一。计入 ρ 后为 14.47。NIS 按更新维数除以 6 或 12。连续新息不当作独立试验。[逐次数据](budget-trials.csv) · [代码](budgets.py)。
++
++<a id="availability"></a>
++
++## [66 · 可用率和精度的分母不同](https://romantrnt.github.io/object-tracking/?lang=zh#availability)
++
++对 12800 个请求逐个分类为未输出、已输出且误差不超过 20 毫米、已输出但超差。共同中断且不限制观测时龄时，12216 个尖端位置和 12212 个物体中心位置达标，64 次中只有 37 次尖端全程达标。若光学时限设为 80 毫秒，6848 个尖端位置达标，5952 个缺失。已输出点的达标率为 100%，有效时间占比为 53.5%。每次缺失 930 毫秒，无一次全程达标。
++
++[表格](budgets.csv)中 `age_ms=2500` 在此窗口内相当于不限时。`withheld_ms` 按单次记录，计数对所有试验求和。P95 和最大值只统计已输出结果。峰值中位数使用完整估计轨迹，避免筛选改变估计器评分。离散采样无法约束采样间的连续轨迹。实体试验应在统一时钟下记录首次发光延迟及 P50/P95/P99、最大误差、缺失和恢复。[试验方案](fieldwork.md)。
++
++<a id="relative"></a>
++
++## [67 · 移动参考系能否定位墙面](https://romantrnt.github.io/object-tracking/?lang=zh#relative)
++
++W 为房间，B 为可选的单个可穿戴模块，H 为物体。`T(W,B)` 将 B 系坐标转换至 W 系。局部传感器可同时测量位移与旋转，即 `T(B,H) = inv(T(W,B)) T(W,H)`。两个世界位姿共同施加的刚体变换会完全抵消。[检验](bridge.py)让两者沿墙面平移 150 毫米，相对观测保持不变，交点却移动 150 毫米。已知模块姿态可恢复方向。房间或表面坐标原点仍需独立配准。
++
++[Whitmire、Salemi Parizi 和 Patel 的 Aura](https://doi.org/10.1145/3307334.3326090) 报告了手臂可及范围内相对头显的中位误差，滤波后为 5.5 毫米，姿态为 0.8°。[第 5.1 和 7.2 节](https://ubicomplab.cs.washington.edu/pdfs/aura.pdf#page=7)用参考位置选择四个回归器之一，另一个 0.5° 的计算使用参考系统推导的重力方向。[Roetenberg、Slycke 和 Veltink](https://doi.org/10.1109/TBME.2006.889184)测量了相对移动源的运动。本试验无需头显，估计时不使用真值，噪声参数也未用这两项研究拟合。
++
++<a id="bridge"></a>
++
++## [68 · 房间仍可跟踪模块](https://romantrnt.github.io/object-tracking/?lang=zh#bridge)
++
++物体的两路光学观测中断 2 秒。保留 100 赫兹 IMU 和 10 赫兹的九条测距，延迟 50 毫秒，每条标准差 60 毫米。以 25 赫兹增加延迟 20 毫秒的更新。直接位姿各轴标准差为 4 毫米和 0.18°。另一方案让模块 B 的房间位姿具有同样精度，并在 0.46–0.61 米间距下增加各轴标准差为 5 毫米和 0.50° 的局部位姿。假设误差为独立高斯变量。直视路径只需一个位姿。间接路径需要两个同步位姿、安装标定、局部传感器和电源。
++
++设模块位置和姿态为 b 和 U，局部向量和旋转为 d 和 A，则 `p = b + Ud`、`R = UA`。按模块位置、模块旋转、局部位置、局部旋转排列，右扰动雅可比矩阵的两行分块为 `[I, −U[d]×, U, 0]` 和 `[0, Aᵀ, 0, I]`。传播 `JΣJᵀ` 时保留交叉项。迟到观测按采样时刻插入，只重算到当前时刻。已对齐的 60 毫秒延迟使尖端峰值中位数为 8.29 毫米。两位姿间错时 10 毫秒则为 17.29 毫米。共同遮挡会抵消收益。
++
++[曲线](bridge.json)绘制每个时刻的中位数。[表格](bridge.csv)汇总同一轨迹的 64 个独立噪声样本。对位置、墙面、完整旋转和光束方向分别取单次峰值，对陀螺仪偏置取终点误差，对角速度取均方根误差。仅更新姿态时，后两项中位数分别从 0.0983 降至 0.0797°/秒、从 0.5996 降至 0.5979°/秒。尖端全程达标的只有 6/64。安装偏差 0.5° 使墙面误差峰值中位数从 32.57 增至 51.98 毫米。
++
++<a id="coast"></a>
++
++## [69 · 两路光学定位都中断时](https://romantrnt.github.io/object-tracking/?lang=zh#coast)
++
++保留物体测距。加入模块旋转和陀螺仪偏置后得到 21 维误差。相对旋转的一阶误差为 `δθH − AᵀδθB`。在预测、Joseph 形式更新及两个右雅可比重置中保留交叉协方差。相对姿态固定时，局部测量约束偏置之差。第二个陀螺仪测量模块自身运动，单独无法给出绝对航向。在 3.49 秒用 15 个自由度评估物体的边缘分布。
++
++共同[运动试验](chain.md)使用种子 6319，位姿使用 192745，第二个陀螺仪使用 192747。在每组内将替代方案峰值减去房间基线峰值。用种子 192746 对 64 个配对差有放回重采样 20000 次。报告原配对差中位数，以及自助法中位数的第 2.5 和 97.5 百分位数。此区间只反映单条轨迹的模拟噪声，不包含硬件、路线或模型不确定性。
++
++当模块先验标准差为 0.10° 和 0.05°/秒时，墙面误差变化为 −2.19 毫米 [−4.35, −0.35]。改为 0.50° 和 0.25°/秒后为 +0.63 毫米 [−0.53, +1.34]。将后者低估 50 倍会使平均 NEES 达到 69.45。有独立直视路径时优先验证该路径。在模块能保留原本缺失的观测时再测试其收益。[1280 行配对试验数据](bridge-trials.csv) · [实现](bridge.py)。

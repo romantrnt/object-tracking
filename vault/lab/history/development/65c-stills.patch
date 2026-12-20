@@ -1,0 +1,309 @@
+--- a/docs/gallery.py
++++ b/docs/gallery.py
+@@ -23,7 +23,8 @@
+ 
+ # Use exactly the same crops on the three language editions.
+ plates = [(57,'opposite'),(59,'eight-points'),(60,'stationary'),(62,'dependence'),
+-          (63,'reject'),(65,'schedules'),(66,'withheld'),(67,'reference'),(68,'one-block'),(69,'two-gyros')]
++          (63,'reject'),(65,'schedules'),(66,'withheld'),(67,'reference'),(68,'one-block'),(69,'two-gyros'),
++          (70,'order'),(71,'winding'),(72,'after'),(73,'two-minutes'),(74,'clock-control'),(75,'prism'),(76,'empty')]
+ for code in ('EN','RU','ZH'):
+     with fitz.open(f'dist/Object-Tracking-{code}.pdf') as d:
+         for n, name in plates:
+--- a/docs/proof_plates.py
++++ b/docs/proof_plates.py
+@@ -1,4 +1,4 @@
+-"""Vector figures 57–69. Executed inside report.py with the same layout and type."""
++"""Vector figures 57–76. Executed inside report.py with the same layout and type."""
+ import csv
+ import evidence as proof
+ from pathlib import Path as File
+@@ -26,7 +26,11 @@
+     global rowsQ
+     rowsQ = [A(*s.split('|')) for s in proof.chapters[index]]
+     route[57+index] = proof.anchors[index]
+-    page(*rowsQ[:2], domQ if index < 10 else A('An optional reference', 'Дополнительная привязка', '可选参考系'))
++    section = domQ
++    if index>=10:section = A('An optional reference', 'Дополнительная привязка', '可选参考系')
++    if index>=13:section = A('Radio timing', 'Время и фаза', '无线电时序')
++    if index>=16:section = A('Wi-Fi sensing', 'Наблюдение Wi-Fi', 'Wi-Fi 感知')
++    page(*rowsQ[:2],section)
+     assert pg == 57+index
+     assert len(wrap(rowsQ[1], 12.1, 508, 's')) <= 3
+ 
+@@ -55,7 +59,7 @@
+     for v in ticks:
+         y = height(v)
+         line([(left,y), (right,y)], grey if v == 0 else dark, .6)
+-        text(left-7, y+3.2, dec(v, 0 if v == int(v) else 1), 9.8, mut, 's', 'r')
++        text(left-7, y+3.2, dec(v, 0 if v == int(v) else 1 if abs(v*10-round(v*10))<1.e-8 else 2), 9.8, mut, 's', 'r')
+     for f, label in xmarks:
+         x = scale(f)
+         line([(x,bottom), (x,bottom+4)], grey, .65)
+@@ -405,3 +409,211 @@
+     legendQ(x0,401,128 if x0!=412 else 139,lab,col,[4,3] if col==Y else None)
+ noteQ(timingQ+'    ·    '+A('Pointwise medians across 64 trials','Медианы 64 прогонов в каждый момент','64 次试验各时刻的中位数'))
+ endQ()
++
++# 70. Same positions, opposite order. Keep equal X and Z scales and score all three axes.
++startQ(13)
++orderQ=dataQ['order']['path']
++pairsQ=orderQ['rows']
++for flip in (0,1):
++    center=165+266*flip
++    project=lambda row,j:(center+.45*(row[j]-20),292-.45*(row[j+2]-20))
++    qtext(center,192,A('Recorded','По записи','正序') if not flip else A('Reversed','В обратном порядке','倒序'),232,12,ink,'b')
++    for v in [-100,0,100]:
++        line([project([v,0,-155],0),project([v,0,200],0)],dark,.55)
++        line([project([-165,0,v],0),project([205,0,v],0)],dark,.55)
++    line([project(r,8) for r in pairsQ],M,1.15)
++    line([project(r,1) for r in pairsQ],V,.92,[1.7,2.1])
++    p=project(pairsQ[103 if flip else 1560],1)
++    q=project(pairsQ[1560],8)
++    line([p,q],R,1.8)
++    dot(*p,V,3.7)
++    dot(*q,M,4.6,True)
++    qtext(center,395,'P90   '+dec(orderQ['scores'][flip*3+1][1],2)+' '+unitQ,228,12.1,M if not flip else R,'b')
++noteQ(A('At 20.102 s. UWB in violet, reference in blue. X and Z grid at 100 mm. Scores use XYZ.',
++        'Момент 20,102 с. UWB фиолетовым, эталон синим. Сетка XZ через 100 мм. Оценка по XYZ.',
++        '时刻 20.102 秒。紫色为 UWB，蓝色为参考。XZ 网格间距 100 毫米，按 XYZ 计分。'))
++endQ()
++
++# 71. Counts after fixed-peak erasures, without treating overlaps as independent trials.
++startQ(14)
++gapQ=dataQ['order']['phase']['gaps']
++for j,v in enumerate([.35,.65,1.45]):
++    left=48+j*171
++    group=[r for r in gapQ if r[1:3]==[v,4]]
++    qtext(left+78,193,dec(v,2)+' '+A('m/s','м/с','米/秒'),140,12,ink,'b')
++    for b,row in enumerate(group):
++        y=213+22*b
++        text(left+14,y+4.5,str(row[0]),10,mut,'s','r')
++        pos=left+21
++        for n,col in [(row[6],B),(row[5],Y),(row[4],R)]:
++            dx=104*n/row[3]
++            if n:box(pos,y-4,dx,10,col)
++            pos+=dx
++        text(left+159,y+4.5,str(row[6]),10,ink,'s','r')
++for x0,lab,clr in [(68,A('One answer','Один ответ','唯一解'),B),(236,A('Several','Несколько','多解'),Y),(393,A('Impossible','Невозможно','无解'),R)]:
++    box(x0,375,12,9,clr)
++    qtext(x0+19,384,lab,137,11.1,clr,'s','l')
++noteQ(A('Left, missing packets. Right, windows with one answer. Each bar spans all trials. Allowance 4 mm.',
++        'Слева число пропусков, справа число однозначных окон. Длина полосы равна 100%. Запас 4 мм.',
++        '左侧为丢包数，右侧为唯一解窗口数。每条代表全部窗口，余量 4 毫米。'))
++endQ()
++
++# 72. The first return and the later tail use identical vertical scales.
++startQ(15)
++testQ=dataQ['reentry']['cases']
++for i,key in enumerate(['original','slow']):
++    left=69+263*i
++    caseQ=testQ[key]['modes']
++    xq,yq=chartQ(left,left+206,218,354,32,[0,8,16,24,32],
++        [((j+50)/450,str(j)) for j in [0,100,200,300,400]],
++        A('Original','Исходная скорость','原始速度') if not i else A('Slower motion','Медленное движение','较慢运动'))
++    line([(xq(50/450),218),(xq(50/450),354)],grey,.7,[2,3])
++    for dt,age,origin,tip,future,wrong,sent in caseQ['biased']['profiles']['fresh80']:
++        x0=xq((dt+50)/450)
++        if wrong:box(x0-1.65,yq(wrong),3.3,yq(0)-yq(wrong),R)
++    traceQ(xq,yq,[r[5] for r in caseQ['gate']['profiles']['fresh80']],B)
++legendQ(53,398,223,A('Biased ranges','Дальности со смещением','有偏测距'),R)
++legendQ(300,398,249,A('With range check','С проверкой дальностей','加入测距检验'),B)
++noteQ(A('Wrong emissions per 32 draws. Optical age at most 80 ms. Time from reopening (ms).',
++        'Ошибки на 32 прогона. Возраст оптики до 80 мс. Время от открытия (мс).',
++        '每 32 次试验中的错误输出数。光学时龄不超过 80 毫秒。横轴为解除遮挡后的时间（毫秒）。'))
++endQ()
++
++# 73. Each change has the same pair of held-out test segments.
++startQ(16)
++radioQ=dataQ['radio_checks']
++linksQ=radioQ['links']
++for j,(labelQ,colorQ) in enumerate([(A('False positive rate','Ложные срабатывания','误报率'),R),
++                                      (A('Recall','Полнота','召回率'),B)]):
++    left=126+228*j
++    qtext(left+87,188,labelQ,194,12,ink,'b')
++    for m in range(5):
++        x0=left+43.5*m
++        ct(x0,204,str(25*m)+'%',9.3,mut)
++        line([(x0,210),(x0,382)],dark,.6)
++    for i,(pair,row) in enumerate(zip(linksQ['pairs'],linksQ['sets'][0])):
++        y=215+i*14.6
++        if not j:qtext(45,y+3,' → '.join(pair),62,10.3,mut if i!=8 else ink,'b' if i==8 else 's','l')
++        a,b=[left+174*r[5+j]/r[3+j] for r in row]
++        line([(a,y),(b,y)],grey,.85)
++        dot(a,y,V,3.25,True)
++        dot(b,y,colorQ,2.1)
++dot(65,398,V,3.4,True)
++qtext(76,401,A('Original threshold','Исходный порог','原阈值'),188,10.6,V,'s','l')
++dot(299,398,R,2.5)
++dot(309,398,B,2.5)
++qtext(321,401,A('Local P99','Местный P99','本地 P99'),207,10.6,ink,'s','l')
++noteQ(A('Trees trained on the first link, tested on the second. Only the threshold changes.',
++        'Ансамбль обучен на первой линии, проверен на второй. Меняется только порог.',
++        '树模型在第一条链路训练，在第二条链路测试。只改变阈值。'))
++endQ()
++
++# 74. Preserve the gaps and show both folds on the same clock.
++from itertools import groupby
++startQ(17)
++colorsQ=[M,Y,B]
++for i,session in enumerate(radioQ['sessions']):
++    bins=session['bins']
++    y=188+i*98
++    qtext(46,y,A('Train','Обучение','训练')+' '+str(i+1)+'  →  '+A('test','тест','测试')+' '+str(2-i),244,11,ink,'b','l')
++    for m in [0,100,200,300,400,490]:
++        ct(150+331*m/491,y,str(m),9.5,mut)
++    for j,titleQ in enumerate([A('Labels','Метки','标签'),A('Time only','Часы','仅时间'),A('Signal','Сигнал','信号')]):
++        cy=y+15+j*21
++        qtext(46,cy+5,titleQ,95,10.7,ink,'s','l')
++        offset=0
++        correct=totalQ=0
++        for code,block in groupby(bins,key=lambda b:b[j]):
++            chunk=list(block)
++            if code>=0:
++                box(150+331*offset/491,cy-4,331*len(chunk)/491,11,colorsQ[code])
++                correct+=sum(b[0]==code for b in chunk)
++                totalQ+=len(chunk)
++            offset+=len(chunk)
++        qtext(550,cy+5,str(correct)+'/'+str(totalQ) if j else str(totalQ),61,10.6,mut,'s','r')
++for j,word in enumerate([A('Empty','Пусто','空房'),A('Present','Стоит','有人'),A('Moving','Движение','运动')]):
++    x0=81+j*163
++    box(x0,381,12,9,colorsQ[j])
++    qtext(x0+19,390,word,118,11,colorsQ[j],'s','l')
++noteQ(A('Elapsed time in seconds. Blank intervals are unscored. Counts on the right show correct labels.',
++        'Время в секундах. Пробелы вне зачёта. Справа число верных ответов.',
++        '横轴为经过时间（秒）。空白区间不计分。右侧为正确标签数。'))
++endQ()
++
++# A common metre frame for the walking and empty recordings.
++from math import log1p, hypot
++from collections import Counter
++def floorQ(left,top,scale):
++    coord=lambda r:(left+(r[0]+3.6)*scale,top+(7.95-r[1])*scale)
++    for v in range(-3,6):
++        line([coord([v,-.6]),coord([v,7.9])],dark,.55)
++    for v in range(0,8):
++        line([coord([-3.55,v]),coord([5.5,v])],dark,.55)
++    for pt in radioQ['prism']['receivers']:
++        x0,y0=coord(pt)
++        box(x0-2.1,y0-2.1,4.2,4.2,ink)
++    return coord
++
++
++# 75. Preserve the tail and put the worst case next to its CDF.
++startQ(18)
++walkQ=radioQ['prism']
++itemsQ=walkQ['rows']
++mapQ=floorQ(48,209,21.3)
++qtext(146,193,A('Group 264','Группа 264','第 264 组'),209,12,ink,'b')
++line([mapQ(r[2:4]) for r in itemsQ],M,.7)
++rowQ=itemsQ[walkQ['worst']]
++assert walkQ['worst']==264
++pa,pb=mapQ(rowQ[2:4]),mapQ(rowQ[6:8])
++line([pa,pb],R,1.5,[3,2])
++dot(*pa,M,4.5,True)
++dot(*pb,V,3.85)
++ct((pa[0]+pb[0])/2,pa[1]-11,dec(walkQ['scores'][0][0][2],2)+' '+A('m','м','米'),11.2,R)
++xq,yq=chartQ(312,539,214,361,1,[0,.25,.5,.75,1],
++            [(j/6,str(j)) for j in [0,1,2,3,4,5,6]],
++            A('Share within distance (m)','Доля в пределах ошибки (м)','误差不超过给定距离（米）的比例'))
++for j,col in [(2,M),(4,Y)]:
++    errs=sorted(hypot(r[j]-r[6],r[j+1]-r[7]) for r in itemsQ)
++    xy=[(xq(0),yq(0))]
++    for k,e in enumerate(errs):
++        xy.extend([(xq(e/6),yq(k/len(errs))),(xq(e/6),yq((k+1)/len(errs)))])
++    line(xy,col,1.3)
++    dot(xq(walkQ['scores'][0][int(j==4)][1]/6),yq(.95),col,2.65)
++legendQ(306,400,117,A('Mean','Средняя','平均'),M)
++legendQ(429,400,120,A('Last','Последняя','末次'),Y)
++noteQ(A('One metre grid. Squares mark arrays. The purple point is the fit. Both curves use 556 groups.',
++        'Сетка 1 м. Квадраты обозначают решётки. Фиолетовая точка даёт оценку. Обе кривые по 556 группам.',
++        '网格间距 1 米，方块为阵列，紫色点为估计位置。两条曲线均包含 556 组。'))
++endQ()
++
++# 76. No-coordinate control and the cost of waiting. All seconds remain in the denominator.
++startQ(19)
++quietQ=radioQ['quiet']
++mapQ=floorQ(45,207,21.6)
++histQ=Counter(map(tuple,quietQ['falseXY']))
++largest=max(histQ.values())
++qtext(144,192,A('Forced XY','Все оценки XY','强制输出 XY'),196,12,ink,'b')
++for p,count in sorted(histQ.items(),key=lambda item:item[1]):
++    x0,y0=mapQ(p)
++    c.saveState()
++    c.setFillAlpha(.2+.8*log1p(count)/log1p(largest))
++    dot(x0,y0,V,1.4)
++    c.restoreState()
++qtext(409,192,A('Flagged seconds','Секунды со срабатыванием','触发秒数'),257,12,ink,'b')
++for j,(lab,col) in enumerate([(A('Empty','Пусто','空房'),R),(A('Still','Стоит','站立'),Y),
++                             (A('Walk','Ходьба','步行'),B),(A('Robot','Робот','机器人'),M)]):
++    cy=226+j*44
++    qtext(270,cy+3,lab,58,10.6,col,'s','l')
++    for k in range(2):
++        n,elig,hit,episodes=quietQ['scores'][0]['counts'][k][j]
++        y=cy-9+15*k
++        box(330,y-1,144,6,panel if k==0 else dark)
++        box(330,y-1,144*hit/n,6,col if not k else ink)
++        text(550,y+5,str(hit)+'/'+str(n),10.15,col if not k else ink,'s','r')
++qtext(271,396,A('Colour, one second. Black, two in a row.',
++                  'Цветом одна секунда, чёрным две подряд.',
++                  '彩色为一秒，黑色为连续两秒。'),280,10.6,mut,'s','l')
++noteQ(A('Grid at 1 m. Darker dots repeat more often. The bars use packet decorrelation.',
++        'Сетка 1 м. Чем темнее точка, тем чаще она встречается. Справа тест декорреляции.',
++        '网格间距 1 米。深色点出现更频繁。右侧用数据包去相关判定。'))
++endQ()
+--- a/docs/report.py
++++ b/docs/report.py
+@@ -20,6 +20,8 @@
+ def font(s,f):return 'zh' if chinese(s) else f
+ if lang=='ZH':pm.registerFont(TTFont('zh','fonts/SC.ttf'))
+ W,H=596,842
++# Use the publication day in UTC. Allow a new release to supply its own build timestamp.
++os.environ.setdefault('SOURCE_DATE_EPOCH','1797724800')
+ c=canvas.Canvas(f'dist/Object-Tracking-{lang}.pdf',pagesize=(W,H),pageCompression=1, lang=A('en','ru','zh-CN'))
+ c.setTitle(T(0))
+ c.setAuthor('Object Tracking')
+@@ -169,11 +171,13 @@
+ y=par(225,T(11),11.8)
+ line([(44,292),(44,365)],M,1.4)
+ par(310,T(12),11.1,476,60,white,h=1.38)
+-text(44,414,T(13),18,white,'t')
++text(44,394,T(13),18,white,'t')
+ for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Coordinates','Координаты','坐标'),A('Reference frames and sensor positions','Положение узлов и систем отсчёта','参考系与传感器位置'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28),(A('Recovery','Возврат','恢复'),A('Error peaks and interruption length','Пики и длительность перекрытия','误差峰值与遮挡时长'),29),(A('Sensor timing','Частоты','传感器时序'),A('Packets, corrections and prediction','Пакеты, поправки и прогноз','数据包、校正与预测'),31),(A('Geometry tests','Сравнение','几何实验'),A('Body, grip and station coverage','Корпус, хват и видимость станций','外壳、握持与基站可见性'),34),(A('Comparisons','Опыты','对照'),A('Sensor subsets, geometry, ESKF and limits','Состав системы, геометрия, ESKF и границы','传感器组合、几何、ESKF 与局限'),37),(A('Inside the IMU','Внутри IMU','惯性传感器'),A('From moving masses to the wall','От движения массы до точки на стене','从质量块到墙面'),49),
+     (A('Evidence','Проверки','证据'),A('Geometry, failures and coverage','Геометрия, отказы и пропуски','几何、失效与覆盖率'),57),
+-    (A('Moving reference','Подвижная опора','移动参考系'),A('What an optional block adds','Что даёт блок на теле','可穿戴模块带来的变化'),67)]):
+- y=436+j*17.65;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-8,554,H-y+9),thickness=0)
++    (A('Moving reference','Подвижная опора','移动参考系'),A('What an optional block adds','Что даёт блок на теле','可穿戴模块带来的变化'),67),
++    (A('Radio timing','Время и фаза','无线电时序'),A('Path order, phase and recovery','Порядок точек, фаза и возврат','路径顺序、相位与恢复'),70),
++    (A('Wi-Fi sensing','Наблюдение Wi-Fi','Wi-Fi 感知'),A('Motion, location and an empty room','Движение, координаты и пустая комната','运动、定位与空房间'),73)]):
++ y=416+j*16.8;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-7.5,554,H-y+8.5),thickness=0)
+ page(T(34),T(35))
+ box(44,180,508,186);o=(151,300)
+ for dest,col,k in [((236,327),R,'x'),((82,332),M,'y'),((151,210),B,'z')]:
+--- a/docs/reproduce.sh
++++ b/docs/reproduce.sh
+@@ -15,6 +15,9 @@
+ python3 docs/budgets.py
+ python3 docs/boundaries.py
+ python3 docs/bridge.py
++python3 docs/order.py
++python3 docs/reentry.py
++python3 docs/radio_checks.py
+ for l in EN RU ZH; do python3 docs/report.py "$l"; done
+ python3 docs/gallery.py
+ python3 build.py
+--- a/web/evidence.js
++++ b/web/evidence.js
+@@ -489,9 +489,9 @@
+   label(tr('Time from reopening (ms)|От открытия (мс)|解除遮挡后时间（毫秒）'),w/2,h-20,D,14);
+   const confirm=stats[11]?ms(stats[13]):'—';
+   read(15,tr('Sent|Выдано|已输出')+' '+stats[0]+'/'+reentry.requested+' ('+pct(stats[0]/reentry.requested,1)+')   ·   '+
+-   tr('Wrong|С ошибкой|超限')+' '+stats[4]+'   ·   '+tr('After|После|恢复后')+' '+stats[7]+'. '+
+-   tr('First output|Первая выдача|首次输出')+' '+(stats[8]===stats[9]?ms(stats[8]):stats[8]+'–'+ms(stats[9]))+'   ·   '+
+-   tr('Fifth consecutive pass, P95|Пять верных подряд, P95|连续第 5 次合格，P95')+' '+confirm+' ('+stats[11]+'/32). '+tr('Wrong after five|Сбоев после пяти|之后超限')+' '+stats[15])
++   tr('Wrong|С ошибкой|超限')+' '+stats[4]+'   ·   '+tr('After reopening|После открытия|解除遮挡后')+' '+stats[7]+'. '+
++   tr('First after reopening|Первая после открытия|恢复后首次输出')+' '+(stats[8]===stats[9]?ms(stats[8]):stats[8]+'–'+ms(stats[9]))+'   ·   '+
++   tr('Fifth consecutive pass, P95|Пять верных подряд, P95|连续第 5 次合格，P95')+' '+confirm+' ('+stats[11]+'/32). '+tr('Later errors|Затем ошибок|随后超限次数')+' '+stats[15])
+  }
+  function linkPlot(){
+   const {w,h,line,dot,ring,label,box}=plate(16);

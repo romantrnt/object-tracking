@@ -1,0 +1,19 @@
+{
+ "catalog": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf",
+ "data": "https://doi.org/10.17632/jxww2xj2dr.2",
+ "eps_mm": 2e-05,
+ "inputs": {
+  "clear.csv": "fadf7fbcfd4f995cf3f5550cd0496a6afab50a87ce4658cb133b1c2b753bce56",
+  "seats.csv": "f6b960c9fd7353084f26f64fc1dea350e753c99980d9585c08cdafa4be19fb33",
+  "setup.json": "7e4539cdd4a18adca95ade84a06243a5a22b479ce1b13fa23d29c35a823f5a57"
+ },
+ "method": "adaptive triangle bounds",
+ "numpy": "2.5.5",
+ "python": "3.13.16",
+ "scipy": "1.18.1",
+ "seed": 160907,
+ "source_cast": "TM-001",
+ "source_ref": "TC-001",
+ "start": "2026-12-20T13:11:14+00:00",
+ "tolerance_degrees": 0.25
+}

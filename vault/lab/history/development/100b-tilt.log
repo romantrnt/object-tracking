@@ -1,0 +1,12 @@
+max miss by acceleration {0.0: 0.0, 0.5: 44.907, 1.5: 133.687, 3.0: 260.775}
+Traceback (most recent call last):
+  File "vault/lab/development/paired/bearing_plate.py", line 77, in <module>
+    if __name__=='__main__':main_plate(sys.argv[1])
+                            ~~~~~~~~~~^^^^^^^^^^^^^
+  File "vault/lab/development/paired/bearing_plate.py", line 75, in main_plate
+    shutil.copyfile(p,RUN)
+    ~~~~~~~~~~~~~~~^^^^^^^
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/shutil.py", line 262, in copyfile
+    with open(dst, 'wb') as fdst:
+         ~~~~^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: 'vault/lab/runs/PL-012'

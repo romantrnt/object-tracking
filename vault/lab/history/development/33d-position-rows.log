@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "vault/lab/src/cttc.py", line 122, in <module>
+    if __name__=='__main__':run()
+                            ~~~^^
+  File "vault/lab/src/cttc.py", line 82, in run
+    j,e=read(p)
+        ~~~~^^^
+  File "vault/lab/src/cttc.py", line 41, in read
+    assert not j.isna().any().any() and j.valid.isin([0,1]).all(),p
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: vault/lab/library/datasets/UWB-5996710/data_ScenarioA2_25062021_v3.rar

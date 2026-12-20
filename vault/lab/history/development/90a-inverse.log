@@ -1,0 +1,9 @@
+plain 8 images 14 decoded {'edge': 14, 'native': 14, 'photo': 14} elapsed 3.62
+room 8 images 14 decoded {'edge': 14, 'native': 14, 'photo': 14} elapsed 7.26
+soft 8 images 13 decoded {'edge': 13, 'native': 13, 'photo': 13} elapsed 10.8
+jpeg 8 images 14 decoded {'edge': 14, 'native': 14, 'photo': 14} elapsed 13.02
+drag 8 images 12 decoded {'edge': 12, 'native': 12, 'photo': 12} elapsed 16.52
+late 8 images 14 decoded {'edge': 14, 'native': 14, 'photo': 14} elapsed 20.04
+solo17 8 images 8 decoded {'edge': 8, 'native': 8, 'photo': 8} elapsed 23.3
+solo42 8 images 8 decoded {'edge': 8, 'native': 8, 'photo': 8} elapsed 26.58
+Sealed XI-probe e346c41e9c3385b9d1ea04c5e137e9eb78f448d13b6f0c1522b88136da9d9110

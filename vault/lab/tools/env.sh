@@ -1,0 +1,7 @@
+# Source from vault/lab. Override OT_RUN to read a separate reproduction.
+export LAB="$PWD"
+export PYTHONPATH="$PWD/src" PYTHONDONTWRITEBYTECODE=1
+export RERUN_ANALYTICS_ENABLED=false
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=2
+export MPLBACKEND=Agg MPLCONFIGDIR="$PWD/.runtime/mpl"
+export PYTHONHASHSEED=0

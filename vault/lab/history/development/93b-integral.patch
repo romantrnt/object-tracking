@@ -1,0 +1,135 @@
+--- /dev/null
++++ b/blur.c
+@@ -0,0 +1,37 @@
++/* Same intensity integral and analytic Jacobian as photo.py. The matrix solve stays in LAPACK. */
++#include <math.h>
++#include <stddef.h>
++static void cells(double x,double sd,int m,double *v,double *d){
++    double last=0.,last_grad=0.;
++    for (int i=0;i<=m;i++) {
++        double z=(x+1.-i*(2./m))/sd;
++        double cdf=.5*erfc(-z*0.7071067811865475244);
++        double g=exp(-.5*z*z)*0.398942280401432678/sd;
++        if(i){v[i-1]=last-cdf;d[i-1]=last_grad-g;}
++        last=cdf;last_grad=g;
++    }
++}
++int blur(int n,int m,const double *xy,const double *h,const double *tag,double sigma,double *out,double *j){
++    if(n<=0||m<1||m>12||sigma<=0.||h[8]!=1.) return -1;
++    double sx=sigma*hypot(h[0]-h[2]*h[6],h[1]-h[2]*h[7]);
++    double sy=sigma*hypot(h[3]-h[5]*h[6],h[4]-h[5]*h[7]);
++    if(sx<1.e-15||sy<1.e-15) return -2;
++    for(int i=0;i<n;i++){
++        double a=xy[2*i],b=xy[2*i+1],r=1./(a*h[6]+b*h[7]+1.);
++        double x=(a*h[0]+b*h[1]+h[2])*r,y=(a*h[3]+b*h[4]+h[5])*r;
++        double fx[12],fy[12],dx[12],dy[12];
++        cells(x,sx,m,fx,dx);cells(y,sy,m,fy,dy);
++        double z=0.,u=0.,v=0.;
++        for(int k=0;k<m;k++){
++            double f=0.,g=0.;
++            for(int l=0;l<m;l++){ f+=tag[k*m+l]*fx[l];g+=tag[k*m+l]*dx[l]; }
++            z+=f*fy[k];u+=g*fy[k];v+=f*dy[k];
++        }
++        out[i]=z;
++        double *q=j+8*i;
++        q[0]=r*u*a;q[1]=r*u*b;q[2]=r*u;
++        q[3]=r*v*a;q[4]=r*v*b;q[5]=r*v;
++        q[6]=-r*a*(u*x+v*y);q[7]=-r*b*(u*x+v*y);
++    }
++    return 0;
++}
+--- /dev/null
++++ b/blur.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env bash
++set -euo pipefail
++here=$(cd "$(dirname "$0")" && pwd)
++mkdir -p .runtime/markers
++cc -std=c11 -O3 -Wall -Wextra -Werror -fPIC -shared "$here/blur.c" -lm -o .runtime/markers/blur.so
+--- /dev/null
++++ b/compiled.py
+@@ -0,0 +1,60 @@
++"""Independent C implementation of the same module integral. Verify numerics before benchmarking."""
++from common import ROOT,norm
++from photo import design,pattern,refine,homography,warp,SQ
++from independent import IDS,TAG,FAM,cases,truth,phase,correspondence,render
++from contrast import selective,April
++from pathlib import Path
++from scipy.special import ndtr
++import numpy as np,ctypes as ct,time
++F=np.ctypeslib.ndpointer(dtype=np.float64,flags='C_CONTIGUOUS')
++kernel=ct.CDLL(str(ROOT/'.runtime/markers/blur.so')).blur
++kernel.argtypes=[ct.c_int,ct.c_int,F,F,F,ct.c_double,F,F]
++kernel.restype=ct.c_int
++def model(pos,H,M,sigma,derivative=True):
++    k=len(pos)
++    assert pos.shape==(k,2) and H.shape==(3,3) and M.shape==(len(M),len(M))
++    z=np.empty(k);J=np.empty((k,8))
++    code=kernel(k,len(M),*(np.ascontiguousarray(p,dtype=np.float64) for p in (pos,H,M)),float(sigma),z,J)
++    assert code==0,code
++    return (z,J) if derivative else z
++def update(img,q,tag,accelerated=True):
++    center=np.rint(q.mean(0)).astype(int)
++    lo=np.maximum(center-36,0);hi=np.minimum(center+36,img.shape[::-1])
++    small=img[lo[1]:hi[1],lo[0]:hi[0]]
++    ans=refine(small,lo,q,pattern(FAM,tag),design=model if accelerated else design)
++    return ans[0] if ans is not None else None
++def check():
++    rng=np.random.default_rng(68041)
++    m=[0.,0.]
++    for f in ['4X4_50',FAM]:
++        for k in range(50):
++            tag=pattern(f,k)
++            pts=rng.uniform(-1.4,1.4,(1000,2))
++            H=homography(SQ+rng.uniform(-.06,.06,(4,2)),SQ)
++            width=.68/rng.uniform(6.,30.)
++            for i,(a,b) in enumerate(zip(design(pts,H,tag,width),model(pts,H,tag,width))):
++                m[i]=max(m[i],abs(a-b).max())
++    print('100,000 integrals. Max error in fraction and derivative',*m)
++    assert max(m)<5.e-11
++    t=0;d=0.;g={a:truth(a,shift=phase) for a in IDS}
++    detector=April(1);stats=[[],[]]
++    for case in ['room','plain','soft','drag']:
++        for k in [2,38,278,330,650]:
++            for c in [4,6]:
++                img=render(g,c,k,cases[case])
++                for tag,p,*_ in selective(img,detector)[0]:
++                    if tag not in TAG.values():continue
++                    q=correspondence('april-full',p)
++                    out=[]
++                    for i in range(2):
++                        h=time.perf_counter_ns()
++                        out.append(update(img,q,tag,accelerated=bool(i)))
++                        stats[i].append((time.perf_counter_ns()-h)*1.e-6)
++                    t+=1
++                    a,b=out
++                    assert (a is None)==(b is None)
++                    if a is not None:d=max(d,max(norm(a-b)))
++    print(t,'fits, max px difference',d,'P50/P95 ms',np.percentile(stats,[50,95],axis=1))
++    assert d<1.e-7
++    detector.close()
++if __name__=='__main__':check()
+--- a/photo.py
++++ b/photo.py
+@@ -47,7 +47,7 @@
+     u,v=grad
+     J=np.c_[B*u[:,None],B*v[:,None],-B[:,:2]*(u*A[:,0]+v*A[:,1])[:,None]]
+     return weight,J
+-def refine(image,left_top,corners,M,sigma=.68,steps=7):
++def refine(image,left_top,corners,M,sigma=.68,steps=7,design=design):
+     centre=corners.mean(axis=0)
+     scale=np.mean(np.linalg.norm(np.roll(corners,-1,axis=0)-corners,axis=1))*.5
+     if scale<6:return None
+--- /dev/null
++++ b/service.md
+@@ -0,0 +1,10 @@
++# What reaches an application on time?
++
++Use the sealed inverse-sampled stereo pair and the registered symbols 17 and 42. Compare a full sensor read against contrast proposals made from the same image without predictions, template locations, projection truth or motion history. Two-to-one area reduction, morphology over five samples, contrast >48 in mono8, one dilation and a 12 px margin around merged components. Fall back to a full read when the area exceeds 55% or more than 120 components remain. A naive full search on the uniform noisy synthetic background can be especially slow. Also test the proposal rule on the textured TUM VI images where that simplifying assumption fails.
++
++Keep measurement, throughput and estimator results separate.
++
++1. Verify every image checksum. Count lost and gained registered identities, unknown codes, multiple detections and corner changes. Retain missing poses. Test a second implementation of the module integral against the original model. Time both total camera cost and the pieces. Count at most one stereo solution per registered code and never infer an absent code by elimination.
++2. A stereo request arrives every 40 ms. The two cameras share a serial queue, or run concurrently in a stated best-case comparison with a serial pose solve. Add a constant 2 ms delivery assumption only in the downstream queue study. Count deadline misses, backlog and output validity. The operating system, calibration fixture, exposure controller and GPU of a final build have not been tested.
++3. Feed solved stereo poses into the same bounded replay filter. Preserve the existing 100 Hz inertial cadence and 25 Hz optical schedule. Use a fresh cropped image only if its capture belongs to the same device visit. Use a clean schedule and the existing mixed blackout. Repeat with and without the independent sweep proxy. Compare fixed delays, the measured service traces, native corners and full-code refinement. Ground truth only synthesizes the scene and determines scores. Keep one camera sequence per condition shared across noise draws. Post-detection masking models lost observations, not fabric optics.
++4. Distinguish submission, completion, current estimates and predictions. Score emitted and withheld requests separately. A geometric hit at capture cannot by itself establish a usable wall sample. The printed tags and fixed synthetic illumination do not specify a production optical design.

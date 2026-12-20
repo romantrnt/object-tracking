@@ -1,0 +1,38 @@
+--- /dev/null
++++ b/tools/public_ranges.py
+@@ -0,0 +1,35 @@
++"""Fetch and checksum one named, public CC BY 4.0 dataset. Run separately from the offline benchmark."""
++from pathlib import Path
++import json,subprocess as sp,re,time,sys,hashlib
++from urllib.parse import quote
++base=Path(__file__).resolve().parents[1]/'library'
++out=base/'datasets'/'UWB-5996710'
++out.mkdir(exist_ok=True)
++record=json.loads((base/'catalog/5996710.json').read_text())
++assert str(record['id'])=='5996710' and record['metadata']['access_right']=='open' and record['metadata']['license']['id']=='cc-by-4.0'
++def valid(p,meta):
++    return p.is_file() and p.stat().st_size==meta['size'] and 'md5:'+hashlib.md5(p.read_bytes()).hexdigest()==meta['checksum']
++def run():
++    bad=[]
++    records=sorted(record['files'],key=lambda p:p['key'])
++    assert sum(f['size'] for f in records)<3e6 and len(records)==64
++    for entry in records:
++        key=entry['key']
++        assert re.fullmatch(r'data_Scenario[A-D]\d?_\d{8}_v\d+\.rar|Anchor and tag nodes coordinates\.xlsx|README\.pdf',key)
++        dest=out/key if key!='README.pdf' else base/'original/Moragrega-README.pdf'
++        if valid(dest,entry):continue
++        assert not dest.exists(),'Existing artifact mismatch'
++        assert entry['links']['self'].startswith('https://zenodo.org/api/records/5996710/files/')
++        url='https://zenodo.org/api/records/5996710/files/'+quote(key)+'/content'
++        tmp=out/(key+'.part')
++        result=sp.run(['curl','--proto','=https','--proto-redir','=https','--max-filesize',str(entry['size']+32),'-fsSL','--max-time','45','--retry','2','-o',str(tmp),url])
++        if result.returncode or not valid(tmp,entry):
++            bad.append(key)
++            if len(bad)>=3:break
++        else:
++            tmp.replace(dest);print(key,entry['size'],flush=True)
++        time.sleep(1)
++    print('Missing or failed:',bad,flush=True)
++    if bad:raise SystemExit(1)
++    print('Verified all',len(records),'files including README, CC BY 4.0.')
++if __name__=='__main__':run()

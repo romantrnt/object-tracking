@@ -1,0 +1,17 @@
+  mode  cam_A_ms  cam_B_ms  min_gap_ms  worst_A_ms  worst_B_ms  both_fresh  slots
+single         0        10          10          40          40           2      4
+single         0        20          20          40          30           3      4
+single         0        30          10          40          30           3      4
+single        10         0          10          40          40           2      4
+single        10        20          10          40          30           3      4
+single        10        30          20          40          30           3      4
+single        20         0          20          30          40           3      4
+single        20        10          10          30          40           3      4
+single        20        30          10          30          30           4      4
+single        30         0          10          30          40           3      4
+single        30        10          20          30          40           3      4
+single        30        20          10          30          30           4      4
+common         0         0          40          40          50           2      4
+common        10        10          40          40          40           3      4
+common        20        20          40          30          30           4      4
+common        30        30          40          30          40           3      4

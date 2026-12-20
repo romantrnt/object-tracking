@@ -1,0 +1,201 @@
+--- a/docs/boundaries.txt
++++ b/docs/boundaries.txt
+@@ -67,3 +67,24 @@
+ The primary test requires every sampled tip to stay within 20 mm and every requested output to be present. In the shared outage, 12,216 of 12,800 requested tips meet 20 mm with no age cut. That is 95.44% of the time, yet only 37 of 64 runs pass throughout. With an 80 ms cut, 6,848 meet the limit and 5,952 are withheld.|Основной тест требует выдать каждую точку и удержать ошибку кончика в пределах 20 мм. При совместной потере без ограничения возраста проходят 12 216 из 12 800 точек. Это 95,44% времени, но целиком проходят лишь 37 из 64 прогонов. При пороге 80 мс в допуске 6 848 точек, ещё 5 952 не выданы.|主要检验要求每个时刻都有输出，且尖端误差始终不超过 20 毫米。共同中断且不限时龄时，12,800 个请求中有 12,216 个达标，占 95.44%，但仅 37 组全程达标。时龄限制为 80 毫秒时，6,848 个达标，另有 5,952 个停止输出。
+ What else should be reported?|Что ещё нужно показать?|还需报告什么？
+ Compare the centre and tip separately. Count wall misses above 50 mm and tip excursions above 100 mm as additional diagnostics. These are illustrative thresholds. The 2 s window has 200 ticks per draw and excludes display latency. Measure actual capture, delivery, calculation and first light on a common clock before using a release rule in hardware.|Раздельно проверяйте центр и кончик. Как дополнительные показатели считайте промахи на стене свыше 50 мм и выбросы кончика свыше 100 мм. Эти пороги иллюстративны. За 2 с в каждом прогоне 200 тактов без задержки экрана. На стенде привяжите съёмку, доставку, расчёт и появление света к общим часам.|应分别检查中心和尖端。另行统计墙面误差超过 50 毫米和尖端误差超过 100 毫米的次数，这些阈值只用于辅助分析。每次试验的两秒窗口有 200 个时刻，不含显示延迟。部署前应以统一时钟实测采集、接收、计算和首次发光的时刻。
++
++A reference that moves|Подвижная система отсчёта|移动参考系
++The room normally tracks the object H. One optional body-worn block B can also measure its pose. Try moving both together parallel to the wall. What changes for each observer?|Обычно комнатная система отслеживает объект H. Дополнительный блок B на теле тоже может измерять его позу. Сдвиньте оба параллельно стене. Что заметит каждый наблюдатель?|通常由房间内的系统跟踪物体 H。佩戴在身体上的可选模块 B 也可测量物体相对它的位姿。将二者一起沿墙面平移，各观测者能看到什么变化？
++When is a relative position useful?|Чем полезна относительная позиция?|相对位置有什么用？
++The local pose is T(B,H) = T(W,B)⁻¹ T(W,H). A common translation or rotation leaves it unchanged. A 150 mm translation along the wall changes the true hit by 150 mm. A known block attitude gives the ray direction in room axes. Its origin still needs a position. A separate block-to-wall survey can suffice for wall coordinates alone.|Локальная поза T(B,H) = T(W,B)⁻¹ T(W,H) сохраняется при общем переносе или повороте. Сдвиг вдоль стены на 150 мм смещает точку на стене на те же 150 мм. Зная ориентацию блока, получаем направление луча в осях комнаты. Для начала луча нужна позиция. Для координат на стене может хватить отдельной привязки блока к стене.|局部位姿 T(B,H) = T(W,B)⁻¹ T(W,H) 在共同平移或旋转下不变。沿墙平移 150 毫米，实际落点也平移 150 毫米。已知模块姿态即可把方向转换到房间坐标轴下，但射线起点仍需定位。若只需墙面坐标，可单独确定模块与墙面的相对位姿。
++What has been demonstrated?|Что подтверждают опыты?|公开实验说明了什么？
++Aura reported medians of 5.5 mm after filtering and 0.8° at arm’s reach in headset coordinates. Reference position selected the regression region. Roetenberg and colleagues measured body segments relative to a moving source. These results motivate a local link. The comparison here uses one optional block and no headset.|В Aura медианы составили 5,5 мм после фильтрации и 0,8° в системе шлема в пределах досягаемости руки. Область регрессии выбирали по эталонной позиции. В работе Roetenberg и соавторов отслеживали сегменты тела относительно движущегося источника. Здесь рассматривается один дополнительный блок без шлема.|Aura 在手臂可及范围内，以头显为参考，报告滤波后位置误差中位数 5.5 毫米、姿态误差中位数 0.8°。回归区域由参考位置选择。Roetenberg 等人测量了肢体相对移动源的位姿。这里的对照只增加一个可穿戴模块，无需头显。
++
++What does one block add?|Что даёт один блок?|增加一个模块有何作用？
++Direct optics disappear for two seconds. The IMU and radio remain. Compare an extra direct sightline with an indirect observation through a block that stays visible to the room. The curves show medians at each time in 64 paired simulations.|На две секунды пропадает прямая оптическая связь. Инерциальные датчики и радио работают. Сравните дополнительный прямой обзор с наблюдением через блок, который виден из комнаты. На графике медианы в каждый момент для 64 парных симуляций.|物体的直接光学观测中断两秒，惯性与无线电观测仍在。对比新增直视路径和经由仍可见模块的间接路径。曲线给出 64 组配对模拟在各时刻的中位数。
++Does a better direction fix the tip?|Исправляет ли угол положение кончика?|方向变准，尖端也准吗？
++Adding attitude alone moves the median peak direction error from 0.200° to 0.173°. Median peak tip error falls from 32.56 to 31.96 mm. The full block pose reaches 7.78 mm, a surviving direct pose 5.59 mm. The latter needs another sightline. The block needs two synchronized poses, a mount calibration and a power supply.|Поправка ориентации снижает медиану пиков ошибки направления с 0,200° до 0,173°. Для кончика улучшение с 32,56 до 31,96 мм. С полной позой через блок получаем 7,78 мм, при дополнительном прямом обзоре — 5,59 мм. Первый путь требует двух синхронных поз, калибровки крепления и питания, второй — свободной линии обзора.|仅增加姿态观测，方向误差峰值的中位数从 0.200° 降至 0.173°，尖端从 32.56 降至 31.96 毫米。经模块获得完整位姿时为 7.78 毫米，新增直视路径为 5.59 毫米。后者需要额外视线，而模块需要两份同步位姿、安装标定和供电。
++What can reverse the gain?|Когда выигрыш исчезает?|什么会让收益逆转？
++A 0.5° mounting error raises the median peak wall miss to 51.98 mm for attitude updates alone. With correct calibration, the paired wall change is −4.15 mm, with a 95% bootstrap interval of −6.11 to −3.13 mm. The corrected angular-rate RMS barely changes. These noise levels are design choices for a single trajectory.|При ошибке крепления 0,5° и поправке лишь ориентации медиана пиков промаха на стене растёт до 51,98 мм. При точной калибровке медиана парных изменений равна −4,15 мм, 95%-й бутстреп-интервал от −6,11 до −3,13 мм. Среднеквадратическая ошибка угловой скорости меняется мало. Шум задан для одной траектории.|仅更新姿态时，0.5° 的安装偏差会使墙面误差峰值的中位数增至 51.98 毫米。标定正确时，墙面峰值配对差的中位数为 −4.15 毫米，95% 自助法区间为 −6.11 至 −3.13 毫米。校正角速度的均方根误差几乎不变。噪声为单条轨迹设定的模拟参数。
++
++Two gyroscopes under cover|Два гироскопа за преградой|遮挡下的两个陀螺仪
++The block loses its room view too. The object still has radio ranges. Both gyroscopes propagate the last orientations. A local link measures relative rotation at 25 Hz. How much can we trust the block’s last room pose?|Теперь и блок теряет оптическую привязку к комнате. Объект всё ещё получает дальности по радио. Два гироскопа продолжают отсчёт от последних ориентаций. Относительный поворот измеряется на частоте 25 Гц. Насколько точной была последняя привязка блока?|模块也失去光学定位。物体仍有无线电测距。两个陀螺仪从上次姿态继续积分，局部链路以 25 赫兹测量相对旋转。上次确定的模块姿态有多可靠？
++What does the second gyro measure?|Что измеряет второй гироскоп?|第二个陀螺仪测量什么？
++It measures the block’s own angular rate. With fixed relative attitude, the link constrains a difference of gyro biases. Independent rotations can expose more components. The 21-state filter tracks both biases and carries the covariance between the two rotations. An unregistered pair still lacks an absolute heading.|Гироскоп измеряет угловую скорость самого блока. При постоянном взаимном повороте связь ограничивает разность смещений гироскопов. Разнообразные вращения помогают различить компоненты. Фильтр с 21 состоянием учитывает оба смещения и взаимную ковариацию поворотов. Без начальной привязки у пары нет абсолютного курса.|它测量模块自身的角速度。相对姿态固定时，局部观测约束两个陀螺仪的偏置之差。不同轴向的旋转可以揭示更多分量。21 维滤波器估计两个偏置并保留两个姿态之间的协方差。无初始配准时，这对设备仍缺乏绝对航向。
++Does a loose prior help?|Полезна ли слабая привязка?|先验较弱时还有帮助吗？
++At 0.10° and 0.05°/s initial uncertainty, the median paired change in peak wall distance is −2.19 mm. At 0.50° and 0.25°/s it is +0.63 mm with an interval spanning zero. Treat the latter as 0.01° and 0.005°/s and the median of peaks reaches 64.58 mm. NEES scores the object’s 15 states at 3.49 s.|При начальной неопределённости 0,10° и 0,05°/с медиана парных изменений пикового промаха на стене равна −2,19 мм. При 0,50° и 0,25°/с это +0,63 мм с интервалом, включающим ноль. Если ошибочно задать 0,01° и 0,005°/с, медиана пиков достигает 64,58 мм. NEES рассчитана по 15 компонентам объекта в момент 3,49 с.|初始不确定度为 0.10° 和 0.05°/秒时，墙面误差峰值的配对差中位数为 −2.19 毫米。增至 0.50° 和 0.25°/秒时为 +0.63 毫米，区间跨零。若将后者误设为 0.01° 和 0.005°/秒，峰值中位数将达到 64.58 毫米。NEES 在 3.49 秒时按物体的 15 个状态计算。
+--- a/evidence.py
++++ b/evidence.py
+@@ -1,16 +1,16 @@
+-"""Shared text, controls and data for the boundary experiments, figures 57–66."""
++"""Shared text, controls and data for the boundary experiments, figures 57–69."""
+ from html import escape
+ from pathlib import Path
+ import json
+ from inside import slider, buttons
+ 
+-anchors = 'twins incidence centroids returns runtime dependence masking closure budgets availability'.split()
++anchors = 'twins incidence centroids returns runtime dependence masking closure budgets availability relative bridge coast'.split()
+ chapters = [s.splitlines() for s in Path('docs/boundaries.txt').read_text().strip().split('\n\n')]
+ assert len(chapters) == len(anchors)
+ assert all(len(c) == 6 and all(line.count('|') == 2 for line in c) for c in chapters)
+ root = 'https://github.com/romantrnt/object-tracking/blob/main/docs/'
+ files = ['opposite.csv', 'incidence.csv', 'sight.csv', 'returns.csv', 'pose-policy.csv', 'dependence.csv',
+-         'boundaries.py', 'boundaries.py', 'budget-trials.csv', 'budgets.csv']
++         'boundaries.py', 'boundaries.py', 'budget-trials.csv', 'budgets.csv', 'bridge.py', 'bridge.csv', 'bridge-trials.csv']
+ papers = [
+     [('Solà', 'https://arxiv.org/abs/1711.02508')],
+     [('RoomAlive', 'https://www.microsoft.com/en-us/research/project/roomalive/')],
+@@ -24,11 +24,15 @@
+     [('ESKF', root+'inertial.py')],
+     [('Zhao et al.', 'https://arxiv.org/abs/2203.14471')],
+     [('Python', root+'budgets.py')],
+-    [('Python', root+'budgets.py')]]
++    [('Python', root+'budgets.py')],
++    [('Aura', 'https://doi.org/10.1145/3307334.3326090'), ('Roetenberg et al.', 'https://doi.org/10.1109/TBME.2006.889184')],
++    [('Python', root+'bridge.py')],
++    [('Python', root+'bridge.py')]]
+ nav = ['Two motions|Два движения|两种运动', 'Wall|Стена|墙面', 'Pixels|Пиксели|像素',
+        'Returns|Возврат|恢复', 'Pose query|Запрос позы|位姿查询', 'Correlation|Корреляция|相关性',
+        'Rejection|Отбраковка|拒绝观测', 'Differences|Разности|距离差', 'Schedules|Расписания|时序',
+-       'Coverage|Доступность|可用率']
++       'Coverage|Доступность|可用率', 'Reference|Привязка|参考系',
++       'Optional block|Блок на теле|可穿戴模块', 'Two gyros|Два гироскопа|两个陀螺仪']
+ 
+ 
+ def select(key, title, opts, default=0):
+@@ -38,6 +42,8 @@
+ 
+ 
+ def controls():
++    measures = ['Wall|Стена|墙面', 'Tip|Кончик|尖端', 'Direction|Луч|方向',
++                'Attitude|Поворот|姿态', 'Bias|Смещение|偏置', 'Rate|Скорость|角速度', 'Centre|Центр|中心']
+     return [
+         slider('timeQ', 'Elapsed|Прошло|经过时间', 0, 2, .01, 2) +
+         slider('turnQ', 'Yaw rate|Скорость поворота|偏航角速度', 0, 1.5, .05, .5) +
+@@ -74,7 +80,30 @@
+         buttons('traceQ', ['Tip|Кончик|尖端', 'Centre|Центр|中心', 'Angle|Угол|角度', 'Wall|Стена|墙面']),
+         select('lossQ', 'Schedule|Расписание|时序', ['Shared gap|Общий перерыв|共同中断',
+                'Redistributed|Разнесённые|错开', 'IMU', 'Common offset|Общий сдвиг|共同偏移']) +
+-        buttons('ageQ', ['No cut|Все точки|不限', '80 ms|80 мс|80 毫秒', '30 ms|30 мс|30 毫秒'])
++        buttons('ageQ', ['No cut|Все точки|不限', '80 ms|80 мс|80 毫秒', '30 ms|30 мс|30 毫秒']),
++        slider('shiftQ', 'Common shift|Общий сдвиг|共同平移', -200, 200, 5, 150) +
++        buttons('frameQ', ['Room|Комната|房间', 'Block|Блок|模块', 'Both|Оба|组合']),
++        select('aidQ', 'Observation|Поправка|观测', [
++            'Block attitude|Ориентация через блок|经模块的姿态',
++            'Block pose|Поза через блок|经模块的位姿',
++            'Block position|Позиция через блок|经模块的位置',
++            'Direct attitude|Прямой угол|直视姿态',
++            'Direct pose|Прямая поза|直视位姿',
++            'Attitude · 0.10°|Угол · 0,10°|姿态 · 0.10°',
++            'Attitude · 0.25°|Угол · 0,25°|姿态 · 0.25°',
++            'Attitude · 1°|Угол · 1°|姿态 · 1°',
++            'Attitude · 2°|Угол · 2°|姿态 · 2°',
++            'Attitude · slip|Угол · перекос|姿态 · 安装偏差',
++            'Pose · slip|Поза · перекос|位姿 · 安装偏差',
++            'Pose · X +30 mm|Поза · X +30 мм|位姿 · X +30 毫米',
++            'Pose · −10 ms|Поза · −10 мс|位姿 · −10 毫秒',
++            'Pose · first second|Поза · первая секунда|位姿 · 仅第一秒',
++            'Both hidden|Оба скрыты|同时遮挡',
++            'Pose · 60 ms lag|Поза · задержка 60 мс|位姿 · 延迟 60 毫秒']) +
++        select('showQ', 'Error|Ошибка|误差', measures),
++        select('priorB', 'Block prior|Привязка|先验', [
++            'Tight|Точная|较强', 'Loose|Слабая|较弱', 'Overconfident|Завышена точность|过度自信']) +
++        select('showB', 'Error|Ошибка|误差', measures)
+     ]
+ 
+ 
+@@ -102,5 +131,5 @@
+ 
+ def evidence_data():
+     data = {k: json.loads(Path('docs/'+k+'.json').read_text())
+-            for k in ('boundaries', 'sight', 'returns', 'budgets')}
++            for k in ('boundaries', 'sight', 'returns', 'budgets', 'bridge')}
+     return json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+--- a/web/evidence.js
++++ b/web/evidence.js
+@@ -1,7 +1,7 @@
+ // The same observations and conditioning choices feed the print figures.
+ const evidenceLab=(()=>{
+- const {boundaries:source,sight,returns:records,budgets}=@@WITNESSES@@;
+- const tags={tagQ:1,depthQ:0,surveyQ:1,metricQ:0,recordQ:0,reportsQ:6,sigmaQ:1,pathQ:1,traceQ:0,ageQ:1};
++ const {boundaries:source,sight,returns:records,budgets,bridge}=@@WITNESSES@@;
++ const tags={tagQ:1,depthQ:0,surveyQ:1,metricQ:0,recordQ:0,reportsQ:6,sigmaQ:1,pathQ:1,traceQ:0,ageQ:1,frameQ:1};
+  const num=(x,d=2)=>(Math.abs(x)<.5*10**(-d)?0:+x).toFixed(d).replace('.',lang===1?',':'.');
+  const mm=(x,d=2)=>num(x,d)+tr(' mm| мм| 毫米');
+  const ms=x=>num(x,0)+tr(' ms| мс| 毫秒');
+@@ -304,7 +304,72 @@
+     tr('Tip peak|Пик кончика|尖端峰值')+' '+(s.max_tip_mm===null?'—':mm(s.max_tip_mm))+
+     '   ·   > '+mm(100,0)+'  '+s.tip_over100+'   ·   '+tr('Full passes|Без нарушений|全程达标')+'  '+s.complete_pass+'/64')
+  }
+- const renderers=[twins,incidence,pixels,returnsChart,poseQuery,dependence,gate,cycle,budget,coverage];
++ function referenceFrame(){
++  const {w,h,label,line,dot,ring}=plate(10),mode=tags.frameQ,q=val('shiftQ');
++  set('shiftQ',mm(q,0));
++  const x=w*.55,scale=.29*w/200,dx=scale*q,top=54,bottom=h-54;
++  const move=(v,ghost)=>{
++   const c=ghost?D:W,stroke=ghost?[3,4]:[],a=x+v,b=[a-.09*w,bottom],hand=[a,top+(bottom-top)*.68];
++   if(mode!==0){
++    line([b,hand],ghost?D:B,1.85,stroke);dot(b,4,ghost?D:G);
++    if(!ghost)label('B',b[0]-6,b[1]+17,G,15)
++   }
++   dot(hand,4.6,c);
++   if(!ghost)label('H',a+9,hand[1]+8,c,15,'left');
++   if(mode!==1){
++    line([hand,[a,top]],c,1.35,stroke);ring(a,top,4,c);
++    if(!ghost)line([[13,h*.46],mode===2?b:hand],M,1.6,[5,3])
++   }
++  };
++  if(mode!==1){
++   label(tr('Wall|Стена|墙面')+'   ·   ΔX '+mm(Math.abs(q),0),w*.5,18);
++   line([[10,top],[w-10,top]],D,1.3);
++   dot([13,h*.46],4,M);label('W',14,h*.46-10,M,14)
++  }else label(tr('No room origin|Начало отсчёта неизвестно|房间原点未知'),w*.5,18);
++  if(q!==0)move(0,true);
++  move(dx,false);
++  label(tr('Schematic, top view|Схема, вид сверху|俯视示意图'),w/2,h-7,D,13);
++  const note=[tr('Direct room pose|Прямая поза в комнате|房间直接定位'),
++    tr('Relative pose unchanged. Withhold room output.|Относительная поза прежняя. Без выдачи в комнатных координатах.|相对位姿不变。暂停输出房间坐标。'),
++    tr('Compose the block and local poses|Объединяем позу блока и локальную позу|组合模块位姿与局部位姿')][mode];
++  read(10,note+'   ·   '+tr('True wall shift|Истинный сдвиг на стене|实际墙面偏移')+'  '+mm(Math.abs(q),0))
++ }
++ const variants=['registered_axis','registered_pose','position_only','direct_axis','direct_pose','axis_010',
++   'axis_025','axis_100','axis_200','axis_slip','pose_slip','pose_shift','pose_skew','pose_half','pose_common','pose_60ms'];
++ function bodyLink(coast){
++  const id=coast?12:11;
++  const {w,h,label,line}=plate(id);
++  const key=coast?['coast','loose','optimistic'][val('priorB')]:variants[val('aidQ')];
++  const field=coast?'showB':'showQ',k=[4,1,3,2,5,6,0][val(field)];
++  const prop=['centre_mm','tip_mm','angle_deg','direction_deg','wall_mm','bias_dps','rate_dps'][k];
++  const a=bridge.room,b=bridge[key],s=b.summary;
++  const units=k<2||k===4?unitQ():k>=5?tr('°/s|°/с|°/秒'):'°';
++  const fmt=v=>num(v,[2,2,3,3,2,4,4][k])+' '+units;
++  const left=49,right=w-17,base=h-79,top=42;
++  const lim=Math.max(...a.series.map(m=>m[k]),...b.series.map(m=>m[k]))*1.1;
++  const x=j=>left+(right-left)*j/199,y=v=>base-(base-top)*v/lim;
++  const colour=key==='optimistic'||key.includes('slip')||key==='pose_shift'||key==='pose_skew'?R:B;
++  label(tr('Median error|Медиана ошибки|误差中位数')+'   ·   '+$(field).selectedOptions[0].textContent+' ('+units+')',w/2,17);
++  for(let j=0;j<=4;j++){
++   const v=j*lim/4;
++   line([[left,y(v)],[right,y(v)]],grid,.8);
++   label(num(v,lim>.95?1:3),left-8,y(v)+4,D,12,'right',left-10);
++   const t=[0,50,100,150,199][j];
++   label(num(t/100,2),x(t),base+17,D,12)
++  }
++  line(a.series.map((row,j)=>[x(j),y(row[k])]),violet(),1.6,[4,3]);
++  line(b.series.map((row,j)=>[x(j),y(row[k])]),colour,1.8);
++  label(tr('Time in gap (s)|С начала перерыва (с)|中断后时间（秒）'),w*.5,base+39,D,14);
++  label(tr('Room + UWB|Комната + UWB|房间 + UWB'),3,h-10,violet(),14,'left',w*.4);
++  label($(coast?'priorB':'aidQ').selectedOptions[0].textContent,w-3,h-10,colour,14,'right',w*.56);
++  const title=k===5?tr('Final bias error|Ошибка смещения в конце|末次偏置误差'):
++    k===6?tr('Rate RMS error|Среднеквадратическая ошибка скорости|角速度均方根误差'):tr('Median of peaks|Медиана пиков|峰值中位数');
++  const difference=tr('Paired wall change|Парное изменение на стене|墙面配对变化')+' '+mm(s.wall_delta)+
++    '   [ '+num(s.wall_lo)+' … '+num(s.wall_hi)+' ]';
++  const extra=coast?'NEES '+num(s.nees):tr('Tip passes|Кончик в допуске|尖端达标')+' '+s.tip20+'/64';
++  read(id,title+'   '+fmt(a.summary[prop])+' → '+fmt(s[prop])+'   ·   '+extra+'. '+difference)
++ }
++ const renderers=[twins,incidence,pixels,returnsChart,poseQuery,dependence,gate,cycle,budget,coverage,referenceFrame,()=>bodyLink(false),()=>bodyLink(true)];
+  function draw(){
+   all('.methodQ').forEach(a=>{a.href='https://github.com/romantrnt/object-tracking/blob/main/docs/bounds'+['','.ru','.zh-CN'][lang]+'.md#'+a.dataset.part});
+   for(const key of Object.keys(tags))group(key,tags[key]);

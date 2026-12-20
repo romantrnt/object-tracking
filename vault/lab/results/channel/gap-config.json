@@ -1,0 +1,16 @@
+{
+  "wavelength_m": 0.07507950363135488,
+  "hz": 3993000000.0,
+  "seed": null,
+  "policies": [
+    "released",
+    "short",
+    "project",
+    "slope5"
+  ],
+  "peak_selection": "Fixed to the full CIR replay. Undetected peak pairs count as unavailable.",
+  "hidden": "All boards, clean five-packet history through return. All overlapping windows.",
+  "measure": "Largest absolute inter-antenna path-change discrepancy against complete processing at return. mm.",
+  "clocks": "Packet-index slope. Optical pairing follows dataset.json.",
+  "source": "Cao & Dhekne, data 10.5281/zenodo.11496545, CC BY 4.0. Derived controls and analysis."
+}

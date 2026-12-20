@@ -1,0 +1,17 @@
+{
+  "source": "10.18419/DARUS-4973",
+  "fit_s": [
+    30,
+    90
+  ],
+  "threshold_s": [
+    120,
+    480
+  ],
+  "score_empty_s": [
+    500,
+    3105
+  ],
+  "threshold": "strictly above empirical upper P99 (higher) per 1 s metric. All four sources, consecutive same-source interval <=200 ms within bin.",
+  "interpretation": "Separate recordings and specific scattering targets. Empty is a temporal holdout in the same recording. No optical obstruction labels."
+}

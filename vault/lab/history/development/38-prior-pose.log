@@ -1,0 +1,19 @@
+   case method phase      guard  requested  eligible  refined  fallback  issued  suppressed  behind  bad_tip  ok_tip  bad_centre  tip_p50_mm  tip_p95_mm  max_mm  attitude_p95_deg  miss_wall  wall50
+  clean     sq fault unfiltered        900       456        0         0     456           0       0      341     115         327       89.57      402.79  919.69             16.81          3      66
+  clean     sq fault      three        900       456        0         0     456           0       0      341     115         327       89.57      402.79  919.69             16.81          3      66
+  clean     sq fault      tight        900       456        0         0     453           3       0      338     115         324       87.34      403.02  919.69             13.71          0      66
+  clean    vvs fault unfiltered        900       456      454         0     456           0       0      326     130         326       89.22      408.26  828.86              6.78          0      78
+  clean    vvs fault      three        900       456      454         0     456           0       0      326     130         326       89.22      408.26  828.86              6.78          0      78
+  clean    vvs fault      tight        900       456      454         0     456           0       0      326     130         326       89.22      408.26  828.86              6.78          0      78
+closest     sq fault unfiltered        900       456        0         0     456           0      82      456       0         456     3044.01     5866.10 6023.86            143.21        270       0
+closest     sq fault      three        900       456        0         0     100         356       0      100       0         100     2555.24     3044.83 3347.22            162.79         13       0
+closest     sq fault      tight        900       456        0         0       0         456       0        0       0           0         NaN         NaN     NaN               NaN          0       0
+closest    vvs fault unfiltered        900       456       97       357     456           0      82      456       0         456     2989.55     5866.10 6023.86            160.13        349       0
+closest    vvs fault      three        900       456       97       357     100         356       0      100       0         100     1582.39     2082.90 3347.22            162.24         92       0
+closest    vvs fault      tight        900       456       97       357       0         456       0        0       0           0         NaN         NaN     NaN               NaN          0       0
+uniform     sq fault unfiltered        900       456        0         0     456           0      40      456       0         456     4443.26     6053.22 6482.59            148.71        351       0
+uniform     sq fault      three        900       456        0         0      62         394       0       62       0          62     3153.92     5705.09 5783.46            135.32         50       0
+uniform     sq fault      tight        900       456        0         0       0         456       0        0       0           0         NaN         NaN     NaN               NaN          0       0
+uniform    vvs fault unfiltered        900       456       35       419     456           0      40      456       0         456     4443.26     6053.22 6482.59            149.78        354       0
+uniform    vvs fault      three        900       456       35       419      62         394       0       62       0          62     3059.82     5649.74 5728.63            157.99         53       0
+uniform    vvs fault      tight        900       456       35       419       0         456       0        0       0           0         NaN         NaN     NaN               NaN          0       0

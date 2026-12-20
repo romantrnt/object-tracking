@@ -1,0 +1,2 @@
+Loaded (2236, 52, 741) raw source 85f3df633c5b1a48ca4b1423467fce22821b21eeb3eed085a8d9f983dc156660
+Probe 70 complete, seed repeated. Raw sequence and prefix checks pass. {'fit_and_transform_s': 42.43113238195656, 'readouts_s': 0.7095917250262573, 'alpha': 10.0}

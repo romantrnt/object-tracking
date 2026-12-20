@@ -1,0 +1,17 @@
+--- a/tools/compare_release.py
++++ b/tools/compare_release.py
+@@ -40,6 +40,14 @@
+     for data,tag in zip(get(docs/'returns.json'),['fixed-tip','8']):
+         check('radii '+tag,z[z.fig==tag].r_mm,[x['radius'] for x in data['bounds']],1e-6)
+     z=get(docs/'boundaries.json')
++    from opaque import examples,decide
++    from dataclasses import replace
++    poses={p.case:p for p in examples()}
++    checks=[]
++    for row in z['policy']:
++        p=replace(poses[row['case']],draw_ms=row['decision_ms'],request_ms=row['requested_ms'])
++        checks.append([int(decide(p)['independent_update']),row['independent_update']])
++    check('ingestion rule',*np.asarray(checks).T,0)
+     r=local('clusters/masking')
+     for prior,key in [(0,'centred'),(420,'drifted')]:
+         g=next(k for k in z['gates'] if k['prior']==prior and k['gate']==3)

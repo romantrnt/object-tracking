@@ -1,0 +1,13 @@
+560 clips
+1120 clips
+1680 clips
+2240 clips
+ code   readme    label  matching_blobs
+    1      run      run              80
+    2     fall     walk              80
+    3     walk     jump              80
+    4     turn    squat              80
+    5     jump arm_wave              80
+    6    squat     turn              80
+    7 arm_wave     fall              80
+duplicated arrays 2 all-zero packets 0 zeros 8282

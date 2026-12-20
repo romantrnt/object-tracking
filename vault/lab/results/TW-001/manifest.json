@@ -1,0 +1,18 @@
+{
+ "fixture.json": "7a98d325a7d95d7eeb2af73da752e0dedc8c4fe44fef32ae48a74fc4af526b67",
+ "setup.json": "e1729731ef1b67e8608db1430a8efe6643a93527ad3c6a6eb9a14439392e4b2e",
+ "source/access.py": "746358ac3d9ae119c81b3468b25bed3cbc39c5370e382a30c601a8b790faed1e",
+ "source/allsets.py": "4ddd545ab68483f6fef330be876df3d02e3e3e63ec03060fd2c17aa9eccd142f",
+ "source/cones.py": "6a50a079a1fe8eb30fed806ab3309ab738f9860dac029911dea79539bb791729",
+ "source/fetch.py": "87cf335dd56203f20fa098f63ec345d527c1191835b8114823e2547beab79176",
+ "source/fixture.py": "720e0dc2fdaea140426770383c1bfb3486ffb0bfeffd832a425ef2c2a8a6a082",
+ "source/fixture_export.py": "84f6fc7a355e2f8c307c70457fa3385e46bb4106a8211363955f632f5ccbc381",
+ "source/margin.py": "23102deb00975e8ac3aae44f56b3c9e471489fa5173e24d886392b2bb681ee48",
+ "source/paper.py": "5e404e131c8d37773c08361e6d674e226f122083af8e5254b7529fb8e0a2d984",
+ "source/plan.md": "0bdeab915fd28b24cc437796825a2111a84935a0e1af131650b38953586af710",
+ "source/plates.py": "7151f9b90a5f08edad1ba20672ce3d6433078a82b4b2fb49945d427c0f00c2b8",
+ "source/register.py": "fbe7e86d15280a38e2274d40d3b690ccc50f4a98d5ddfbae6f141b0798610d4d",
+ "source/seats.py": "60b57c27d613a0039ed4319e70cf03c0da55e537b5b8e865dffd7968f0c8dd88",
+ "source/tables.py": "de77eb92b102266c0fcc1fc7320bb3ca7bc880ba130bbbd6928f65a99be3c502",
+ "source/v2.json": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf"
+}

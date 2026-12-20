@@ -1,0 +1,25 @@
+{'max_J_error': np.float64(4.6297254918670205e-10), 'reach_m': [np.float64(0.46025309201595205), np.float64(0.6056177364486951)], 'local_gauge': {'yaw_deg': 1, 'shift_mm': 100, 'wall_gap_mm': [np.float64(1.9247618194922047), np.float64(13.141804833458218)], 'conditions': 'The local transform sequence is unchanged. No absolute ranges or optical priors in this gauge test.'}}
+room axis wall tip bias 0.20019 35.81344 32.56282 0.09827 0
+direct_axis axis wall tip bias 0.10582 25.51294 28.82195 0.0618 0
+direct_pose axis wall tip bias 0.10858 10.88508 5.58818 0.06311 0
+registered_axis axis wall tip bias 0.17326 32.57277 31.95674 0.07974 0
+registered_pose axis wall tip bias 0.17224 16.71822 7.78102 0.07493 0
+position_only axis wall tip bias 0.18667 18.54152 8.01386 0.08948 0
+pose_no_cross axis wall tip bias 0.17214 16.77961 7.72849 0.07563 0
+axis_010 axis wall tip bias 0.11337 26.44624 29.15208 0.06331 0
+axis_025 axis wall tip bias 0.14353 28.55823 29.84275 0.07215 0
+axis_100 axis wall tip bias 0.19564 33.06752 32.84577 0.09067 0
+axis_200 axis wall tip bias 0.20028 34.99231 32.79145 0.09526 0
+axis_weak_frame axis wall tip bias 0.20498 34.90438 31.85228 0.09507 0
+axis_slip axis wall tip bias 0.46531 51.97832 31.7144 0.1698 0
+pose_slip axis wall tip bias 0.45215 46.97075 10.60743 0.16478 0
+pose_shift axis wall tip bias 0.17286 43.10251 42.44878 0.08666 0
+axis_skew axis wall tip bias 0.21289 33.09274 31.1759 0.08765 0
+pose_skew axis wall tip bias 0.2143 31.24938 17.2945 0.08374 0
+pose_half axis wall tip bias 0.17074 24.92143 20.87776 0.09737 0
+pose_common axis wall tip bias 0.20019 35.81344 32.56282 0.09827 0
+axis_half axis wall tip bias 0.17287 31.46415 32.51775 0.09606 0
+pose_60ms axis wall tip bias 0.17573 17.09018 8.28653 0.07798 0
+rf_stress axis wall tip bias 0.20151 37.65509 35.06211 0.09496 0
+axis_stress axis wall tip bias 0.17209 32.82226 33.64594 0.07811 0
+pose_stress axis wall tip bias 0.17192 16.69333 7.85977 0.07463 0

@@ -1,0 +1,258 @@
+--- /dev/null
++++ b/focus.c
+@@ -0,0 +1,145 @@
++/* Adaptive optical width. The capped 10 + d parameter normal system is
++ * rejected on weak pivots. See focus.py for output semantics and tests.
++ */
++#include "blur.c"
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++typedef struct {double x,y,t,z,j[10];} sample;
++static int solve12(double A[12][13],int n){
++    /* Normalize columns before Cholesky, reject a poorly conditioned trial. */
++    double s[12],b[12];
++    for(int i=0;i<n;++i){
++        if(!(A[i][i]>1.e-12))return 0;
++        s[i]=1./sqrt(A[i][i]);
++    }
++    for(int i=0;i<n;++i){
++        for(int j=0;j<=i;++j){
++            double v=A[i][j]*s[i]*s[j];
++            for(int k=0;k<j;++k)v-=A[i][k]*A[j][k];
++            if(i==j){
++                if(!(v>1.e-6))return 0;
++                A[i][j]=sqrt(v);
++            }else A[i][j]=v/A[j][j];
++        }
++        double g=A[i][n]*s[i];
++        for(int j=0;j<i;++j)g-=A[i][j]*b[j];
++        b[i]=g/A[i][i];
++    }
++    for(int i=n-1;i>=0;--i){
++        for(int j=i+1;j<n;++j)b[i]-=A[j][i]*b[j];
++        b[i]/=A[i][i];
++        A[i][n]=b[i]*s[i];
++        if(!isfinite(A[i][n]))return 0;
++    }
++    return 1;
++}
++static inline void span(double x,double sd,int m,double *v,double *d,double *w,int *first,int *end){
++    int lo=(int)floor(fmax(0.,fmin((x+1.-9.*sd)*(.5*m),m)));
++    int hi=(int)ceil(fmax(0.,fmin((x+1.+9.*sd)*(.5*m),m)));
++    double prev=0.,slope=0.,wid=0.;
++    for(int k=lo;k<=hi;++k){
++        double f,g;
++        double z=(x+1.-k*(2./m))/sd;
++        fast(z,&f,&g);
++        double next=-z*g;g/=sd;
++        if(k>lo){v[k-1]=prev-f;d[k-1]=slope-g;w[k-1]=wid-next;}
++        prev=f;slope=g;wid=next;
++    }
++    *first=lo;*end=hi;
++}
++static int model(sample *a,int n,int m,const double *tag,double sx,double sy,const double *h){
++    double ax=h[0]-h[2]*h[6],bx=h[1]-h[2]*h[7],ay=h[3]-h[5]*h[6],by=h[4]-h[5]*h[7];
++    double xx=ax*ax+bx*bx,yy=ay*ay+by*by;
++    sx*=sqrt(xx);sy*=sqrt(yy);
++    if(!(sx>1.e-10&&sy>1.e-10))return -1;
++    for(int i=0;i<n;++i){
++        sample *p=a+i;
++        double c=p->x,d=p->y,r=1./(c*h[6]+d*h[7]+1.);
++        double x=(c*h[0]+d*h[1]+h[2])*r,y=(c*h[3]+d*h[4]+h[5])*r;
++        if(!isfinite(x+y))return -1;
++        double fx[12],fy[12],dx[12],dy[12],wx[12],wy[12];int x0,x1,y0,y1;
++        span(x,sx,m,fx,dx,wx,&x0,&x1);span(y,sy,m,fy,dy,wy,&y0,&y1);
++        double z=0.,u=0.,v=0.,ex=0.,ey=0.;
++        for(int k=y0;k<y1;++k){
++            double f=0.,g=0.,w=0.;
++            for(int l=x0;l<x1;++l){f+=tag[k*m+l]*fx[l];g+=tag[k*m+l]*dx[l];w+=tag[k*m+l]*wx[l];}
++            z+=f*fy[k];u+=g*fy[k];v+=f*dy[k];ex+=w*fy[k];ey+=f*wy[k];
++        }
++        p->z=z;
++        double *q=p->j;
++        double da=ex*ax/xx,db=ex*bx/xx,dc=ey*ay/yy,dd=ey*by/yy;
++        q[0]=r*u*c+da;q[1]=r*u*d+db;q[2]=r*u-da*h[6]-db*h[7];
++        q[3]=r*v*c+dc;q[4]=r*v*d+dd;q[5]=r*v-dc*h[6]-dd*h[7];
++        q[6]=-r*c*(u*x+v*y)-da*h[2]-dc*h[5];
++        q[7]=-r*d*(u*x+v*y)-db*h[2]-dd*h[5];
++        q[8]=ex;q[9]=ey;
++    }
++    return 0;
++}
++int derivatives(int n,int m,const double *xy,const double *h,const double *tag,double sx,double sy,double *z,double *J){
++    if(!ready||n<1||n>100000||m<1||m>12)return -1;
++    sample *a=malloc(sizeof(sample)*(size_t)n);if(!a)return -1;
++    for(int i=0;i<n;++i){a[i].x=xy[i*2];a[i].y=xy[i*2+1];}
++    int ret=model(a,n,m,tag,sx,sy,h);
++    if(!ret)for(int i=0;i<n;++i){z[i]=a[i].z;memcpy(J+i*10,a[i].j,sizeof(double)*10);}
++    free(a);return ret;
++}
++static double advance(double x,double inc){
++    return fmin(2.5,fmax(.35,x*exp(fmin(.35,fmax(-.35,inc)))));
++}
++static int fit(sample *a,int n,int m,const double *tag,double scale,double *h,double *out,int dims){
++    double best=INFINITY,sx=.68,sy=.68;
++    int accepted=0,dim=10+dims;
++    for(int iter=0;iter<=7;++iter){
++        if(model(a,n,m,tag,sx/scale,sy/scale,h))return -1;
++        double zt=0.,zz=0.,sum=0.,obs=0.;
++        for(int i=0;i<n;++i){
++            double z=a[i].z;sum+=z;obs+=a[i].t;zt+=z*a[i].t;zz+=z*z;
++        }
++        if(!(n*zz-sum*sum>1.e-7))return -1;
++        double b=(n*zt-sum*obs)/(n*zz-sum*sum),base=(obs-b*sum)/n;
++        if(b>=-30.)return 0;
++        double loss=0.,A[12][13]={{0}},ss=0.;
++        for(int i=0;i<n;++i){
++            sample *p=a+i;
++            double e=p->t-base-b*p->z,w=sqrt(1.+e*e/144.);
++            loss+=w-1.;ss+=e*e;
++            double g[12];
++            for(int k=0;k<10;++k)g[k]=p->j[k]*b;
++            if(dims==1)g[8]+=g[9];
++            g[dim-2]=1.;g[dim-1]=p->z;
++            for(int k=0;k<dim;++k){
++                double f=g[k]/w;
++                for(int j=0;j<=k;++j)A[k][j]+=f*g[j];
++                A[k][dim]+=f*e;
++            }
++        }
++        if(!isfinite(loss))return -1;
++        if(loss>=best)break;
++        best=loss;memcpy(out,h,9*sizeof(double));accepted=iter+1;
++        out[9]=sx;out[10]=sy;out[11]=sqrt(ss/n);out[12]=b;
++        if(iter==7)break;
++        if(!solve12(A,dim))return -1;
++        double q=0.;
++        for(int i=0;i<8;++i){h[i]+=A[i][dim];q+=A[i][dim]*A[i][dim];}
++        double u=advance(sx,A[8][dim]),v=advance(sy,A[7+dims][dim]);
++        if(q*scale*scale+(u-sx)*(u-sx)+(v-sy)*(v-sy)<1.e-6)break;
++        sx=u;sy=v;
++    }
++    return accepted;
++}
++int adaptive(int dims,int width,int height,int stride,const uint8_t *img,double cx,double cy,
++             double scale,int m,const double *tag,double *h,double *out){
++    if(!ready||dims<1||dims>2||width<1||height<1||width>72||height>72||stride<width||m<2||m>12||!(scale>=6))return -1;
++    sample *a=malloc((size_t)(width*height)*sizeof(sample));if(!a)return -1;
++    int n=0;double rim=1.+fmin(.27,2.75/scale);
++    for(int v=0;v<height;++v)for(int u=0;u<width;++u){
++        double x=(u-cx)/scale,y=(v-cy)/scale,limit=fabs(x*h[6]+y*h[7]+1.)*rim;
++        if(fabs(x*h[0]+y*h[1]+h[2])>limit||fabs(x*h[3]+y*h[4]+h[5])>limit)continue;
++        sample *p=a+n++;p->t=img[v*stride+u];p->x=x;p->y=y;
++    }
++    int ans=n<100 ? 0 : fit(a,n,m,tag,scale,h,out,dims);
++    free(a);
++    return ans;
++}
+--- /dev/null
++++ b/focus.py
+@@ -0,0 +1,55 @@
++"""Estimate one or two effective log-widths along with pose and tone. No time, label or true scale."""
++from compiled import *
++from focus_controls import check,prediction
++lib=ct.CDLL(str(ROOT/'.runtime/markers/focus.so'))
++lib.init_curve.restype=None;lib.init_curve()
++direct=lib.adaptive
++direct.argtypes=[ct.c_int]*4+[ct.c_void_p]+[ct.c_double]*3+[ct.c_int,F,F,F]
++direct.restype=ct.c_int
++def adapting(img,q,tag,dims=1,M=None):
++    assert img.dtype==np.uint8 and img.ndim==2 and img.flags.c_contiguous and q.shape==(4,2) and np.isfinite(q).all()
++    c=q.mean(0);x,y=map(round,c);u=max(x-36,0);v=max(y-36,0)
++    h,w=img.shape;r=min(x+36,w);s=min(y+36,h)
++    scale=float(norm(q[[1,2,3,0]]-q).mean()*.5)
++    if r<=u or s<=v or scale<6:return None,(0,None)
++    H=homography((q-c)/scale,SQ)
++    if M is None:M=pattern(FAM,tag)
++    result=np.empty(13)
++    step=direct(dims,r-u,s-v,w,img.ctypes.data+v*w+u,c[0]-u,c[1]-v,scale,len(M),M,H,result)
++    if step<=0:return None,(step,None)
++    answer=warp(SQ,np.linalg.inv(result[:9].reshape(3,3)))*scale+c
++    if np.max(norm(answer-q))>2. or not np.isfinite(answer).all():return None,(0,None)
++    return answer,(step,result[9:])
++
++def derivative(pts,H,M,x,y):
++    mat=lib.derivatives
++    mat.argtypes=[ct.c_int,ct.c_int,F,F,F,ct.c_double,ct.c_double,F,F]
++    mat.restype=ct.c_int
++    z=np.empty(len(pts));J=np.empty((len(pts),10))
++    ret=mat(len(pts),len(M),pts,H,M,x,y,z,J)
++    assert ret==0
++    return z,J
++def veto(record):
++    n,x=record
++    return n<=0 or x[0]<=.35 or x[0]>=2.5 or x[1]<=.35 or x[1]>=2.5 or x[2]>24.
++def test():
++    check(derivative)
++    size=24.
++    centre=np.array([41.1,42.7])
++    H=np.array([[1.07,.05,-.01],[.04,.962,.05],[.07,-.048,1.]])
++    M=pattern(FAM,17)
++    q=warp(SQ,np.linalg.inv(H))*size+centre
++    v,u=np.indices((90,90))
++    points=(np.column_stack([u.ravel(),v.ravel()])-centre)/size
++    for dims in [1,2]:
++        assert adapting(np.full((90,90),123,dtype=np.uint8),q,17,dims)[0] is None
++        for x,y in [(.5,.5),(.8,.8),(1.1,1.1)]+([(.5,1.3),(1.6,.6)] if dims==2 else []):
++            img=np.rint(192.-160*prediction(points,H,M,x/size,y/size)).astype('u1').reshape(90,90)
++            guess=q+[[.07,-.06],[.06,.03],[-.08,.06],[.04,-.12]]
++            assert adapting(255-img,guess,17,dims)[0] is None
++            recovered,trace=adapting(img,guess,17,dims)
++            assert recovered is not None and not veto(trace)
++            diff=max(norm(q-recovered));fitted=trace[1][:2]
++            print(dims,x,y,fitted,round(diff,6),trace[0])
++            assert diff<.01 and max(abs(fitted-[x,y]))<.006
++if __name__=='__main__':test()
+--- /dev/null
++++ b/focus.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env bash
++set -euo pipefail
++here=$(cd "$(dirname "$0")" && pwd)
++mkdir -p .runtime/markers
++cc -std=c11 -O3 -Wall -Wextra -Werror -fPIC -shared "$here/focus.c" -lm -o .runtime/markers/focus.so
+--- /dev/null
++++ b/focus_controls.py
+@@ -0,0 +1,26 @@
++"""Reference for the logarithmic optical width Jacobian. No measured sequence is used here."""
++from photo import *
++def prediction(pos,H,M,wx,wy):
++    A=warp(pos,H)
++    f=H[:2,:2]-H[:2,2,None]*H[2,:2]
++    sx,sy=np.array([wx,wy])*np.linalg.norm(f,axis=1)
++    e=np.linspace(-1.,1.,len(M)+1)
++    x=(A[:,0,None]-e)/sx;y=(A[:,1,None]-e)/sy
++    fx,fy=[-np.diff(ndtr(q),axis=1) for q in (x,y)]
++    return ((fx@M.T)*fy).sum(1)
++def check(fn):
++    rng=np.random.default_rng(78624)
++    worst=np.zeros(10)
++    for f in ['4X4_50','APRILTAG_36h11']:
++        for k in range(20):
++            M=pattern(f,k)
++            pts=rng.uniform(-1.45,1.45,(450,2));H=homography(SQ+rng.uniform(-.18,.18,(4,2)),SQ)
++            wx,wy=rng.uniform(.04,.16,(2,))
++            Z,G=fn(pts,H,M,wx,wy)
++            assert np.max(abs(Z-prediction(pts,H,M,wx,wy)))<2.e-12
++            for i in range(10):
++                u=np.zeros(10);eps=1.5e-6;u[i]=eps
++                def offset(a):return prediction(pts,H+np.r_[a[:8],0].reshape(3,3),M,wx*np.exp(a[8]),wy*np.exp(a[9]))
++                worst[i]=max(worst[i],np.max(abs(G[:,i]-(offset(u)-offset(-u))/(2*eps))))
++    print('18,000 positions, worst across 10 columns',worst)
++    assert worst.max()<1.e-6
+--- /dev/null
++++ b/width.md
+@@ -0,0 +1,12 @@
++# Can the whole pattern estimate its own optical width?
++
++The fixed solution in XE-002 assumed 0.68 px for every frame. In the defocus condition a fresh optical observation can be confidently wrong. Test a physically motivated change first. For the same square cells, fit the effective Gaussian width jointly with the inverse warp and the illumination. Initialize every fit at 0.68 px, never at the renderer parameter. Keep the same cutoff at a two-pixel corner correction. Use either a single isotropic width or two independent widths along the module axes. The latter can absorb directional smear imperfectly. It is not a shutter or rolling exposure model.
++
++Use log-width coordinates, cap each update at a factor exp(0.35) and allow 0.35 to 2.5 px. A width on the boundary remains in the main score. Compare a separate veto if a width reaches the allowed limits or the residual RMS exceeds twice the 12-gray robust scale. Report error and withholding together. The heuristic is a diagnostic. A shifted timestamp and a common bias can preserve the appearance of both views. Do not tune against held scores.
++
++1. Verify the analytic width and warp derivatives against differences, including tilted patches. Reject uniform patches, test photometric contrast reversal and projected squares at known noise-free widths.
++2. Keep the register, pixels, clocks, per-eye workers and stereo solver of XB-001. Time full stereo calls for the original fixed and new width rules on the same hardware in a balanced order. Use the same observations for each rule. Verify input digests, preserve undecoded and ambiguous IDs and assign no geometry to an absent device. Report synthetic capture metrics for both instruments and conditional errors by ID. Separate fitted width from actual camera calibration.
++3. Evaluate both variants on an unreleased-to-the-fit condition with a different phase, noise and sensor spread. Report any loss relative to the original method. Replay the recorded timing and a matched fixed-cost baseline under the existing shared receiver, with both solo streams, continuous visits and returns. Only use camera information available by the decision time.
++4. Challenge the portable width model on the real fixed board where slow and fast AprilGrid pairs are already available. Use the exact same selectors for IDs and calibration. Compare a common tag subset and a coverage denominator. A board is not an individual tool pose.
++
++No threshold selection from a test label. Keep this new solver separate from the original ledger. Retain negative results including a weak tilt, an ambiguous shutter or an unresolved time offset.

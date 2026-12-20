@@ -1,0 +1,323 @@
+--- /dev/null
++++ b/web/evidence.js
+@@ -0,0 +1,320 @@
++// The same observations and conditioning choices feed the print figures.
++const evidenceLab=(()=>{
++ const {boundaries:source,sight,returns:records,budgets}=@@WITNESSES@@;
++ const tags={tagQ:1,depthQ:0,surveyQ:1,metricQ:0,recordQ:0,reportsQ:6,sigmaQ:1,pathQ:1,traceQ:0,ageQ:1};
++ const num=(x,d=2)=>(Math.abs(x)<.5*10**(-d)?0:+x).toFixed(d).replace('.',lang===1?',':'.');
++ const mm=(x,d=2)=>num(x,d)+tr(' mm| мм| 毫米');
++ const ms=x=>num(x,0)+tr(' ms| мс| 毫秒');
++ const pct=(x,n=2)=>num(100*x,n)+'%';
++ const violet=()=>night?'#c3acf1':'#553786';
++ const tip=()=>tr('Tip|Кончик|尖端'), wall=()=>tr('Wall|Стена|墙面');
++ const set=(key,s)=>{$(key+'O').textContent=s;$(key).setAttribute('aria-valuetext',s)};
++ const unitQ=()=>tr('mm|мм|毫米');
++ function read(i,s){
++  const p=$('readQ'+i);
++  if(p.textContent!==s)p.textContent=s;
++  $('plotQ'+i).setAttribute('aria-label',s);
++ }
++ function plate(i){
++  const c=canvas('plotQ'+i),{w,h,g,line,dot}=c;
++  function label(str,x,y,color=W,size=15,align='center',limit=w-6){
++   g.save();g.font=size+'px CM, Georgia, serif';g.textAlign=align;g.fillStyle=color;
++   g.fillText(str,x,y,Math.max(1,limit));g.restore()
++  }
++  function box(x,y,dx,dy,col,opacity=1){
++   g.save();g.globalAlpha=opacity;g.fillStyle=col;g.fillRect(x,y,dx,dy);g.restore()
++  }
++  function ring(x,y,r,c){
++   g.save();g.setLineDash([]);g.strokeStyle=c;g.lineWidth=1.6;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.stroke();g.restore()
++  }
++  return {w,h,g,line,dot,label,box,ring}
++ }
++ function twins(){
++  const {w,h,line,dot,label,ring}=plate(0),t=val('timeQ'),rate=val('turnQ'),r=.08*tags.tagQ;
++  const a=t*rate*unit,d=2*5000*Math.tan(a),dist=2000*(r+.18)*Math.sin(a);
++  set('timeQ',num(t)+tr(' s| с| 秒'));set('turnQ',num(rate)+tr('°/s|°/с|°/秒'));
++  const x=w*.5,b=h-56,top=53;
++  // Local horizontal scale in millimetres, vertical in metres. Use the same transformation on all points.
++  const u=diff=>x+(w-42)*diff/600, v=dy=>b-(b-top)*dy/5;
++  label(tr('Wall · X relative to the tag|Стена · X относительно метки|墙面 · 相对标签的 X')+' ('+unitQ()+')',x,16);
++  line([[u(-300),top],[u(300),top]],D,1.5);
++  for(let j=-3;j<=3;j++){
++   const px=u(100*j);
++   line([[px,top-5],[px,top+5]],D,1);
++   label(j*100,px,top-10,D,12)
++  }
++  for(let j=1;j<=4;j++)line([[u(-300),v(j)],[u(300),v(j)]],grid,.7,[2,5]);
++  line([[x,b],[x,top]],D,.8,[4,4]);
++  for(const s of [-1,1]){
++   const col=s<0?M:G;
++   const end=[u(s*d/2),top],point=[u(s*dist/2),v((.18+r)*Math.cos(a))];
++   line([[x,b],end],col,1.65);
++   dot(end,4,col);dot(point,3,col)
++  }
++  ring(x,b,6,violet());dot([x,b],2.5,violet());
++  label('UWB',x,b+20,violet(),14);label('5 '+tr('m|м|米'),8,(b+top)/2-5,D,13,'left');
++  label(tr('Different X and Y scales|Масштабы X и Y различаются|横纵轴比例不同'),x,h-5,D,13);
++  read(0,tip()+'  '+mm(dist)+'   ·   '+wall()+'  '+mm(d)+'   ·   Δψ '+num(2*rate*t)+'°. '+
++   tr('At least one wall miss ≥ |Хотя бы один промах на стене ≥ |至少一次墙面误差 ≥ ')+mm(Math.floor(d*50)/100))
++ }
++ function incidence(){
++  const {w,h,g,line,dot,label,ring}=plate(1);
++  const theta=val('angleQ'),err=val('biasQ'),shift=val('planeQ'),phi=val('tiltQ'),depth=tags.depthQ ? .5 : 5;
++  set('angleQ',num(theta,1)+'°');set('biasQ',num(err)+'°');set('planeQ',mm(shift,0));set('tiltQ',num(phi,1)+'°');
++  const f=Math.min((w-30)/10,(h-73)/6),x=w/2,y=53,pt=(u,v)=>[x+u*f,y-v*f];
++  const at=pt(0,-depth);
++  function trace(a,b,c,col){
++   const u=Math.sin(a*unit),v=Math.cos(a*unit),s=Math.sin(b*unit),n=Math.cos(b*unit),den=u*s+v*n;
++   const side=t=>pt(t*n,c-t*s);
++   line([side(-5),side(5)],col,1.7,c||b?[5,4]:[]);
++   const step=n*(depth+c)/den,dx=u*step,dy=v*step-depth;
++   const reason=Math.abs(den)<1e-8?'parallel':step<.18?'behind':Math.abs(dx*n-(dy-c)*s)>5+1e-9?'outside':'inside';
++   const length=reason==='inside'?step:Math.min(5,Math.max(1,depth));
++   line([at,pt(length*u,-depth+length*v)],col,1.7,reason==='inside'?[]:[4,4]);
++   if(reason==='inside')dot(pt(dx,dy),4,col);
++   return {reason,dx,dy}
++  }
++  label(tr('Survey|Обмер|标定墙面'),9,16,G,14,'left',w*.36);
++  label(tr('True wall|Истинная стена|真实墙面'),w-9,16,M,14,'right',w*.39);
++  const est=trace(theta+err,phi,shift/1000,G),actual=trace(theta,0,0,M);
++  ring(...at,5,D);
++  const valid=actual.reason==='inside'&&est.reason==='inside';
++  const keys={inside:'On wall|На стене|墙内',outside:'Off wall|Вне стены|墙外',parallel:'Parallel|Параллельно|平行',behind:'Behind tip|Позади|尖端后方'};
++  const gap=valid?mm(1000*Math.hypot(actual.dx-est.dx,actual.dy-est.dy)):tr('Withhold|Прервать штрих|停止绘制');
++  label(tr(keys[est.reason]),8,h-10,G,14,'left',w*.48);label(tr(keys[actual.reason]),w-8,h-10,M,14,'right',w*.48);
++  read(1,tip()+'  '+mm(360*Math.abs(Math.sin(err*unit/2)))+'   ·   '+wall()+'  '+gap+
++    (valid?'':'   ·   '+tr('No comparable hit|Нет пары точек|没有可比较的落点')))
++ }
++ function series(c,s,origin,span,base,top,col,threshold){
++  const {w,h,label,line,dot}=c,x0=53,x1=w-19;
++  const high=Math.max(...s,threshold||0,.001)*1.09;
++  const x=i=>x0+i*(x1-x0)/(s.length-1),y=v=>base-v*(base-top)/high;
++  for(let j=0;j<=4;j++){
++   const v=j*high/4;
++   line([[x0,y(v)],[x1,y(v)]],grid,.8);
++   label(num(v,high>100?0:high>8?1:2),x0-7,y(v)+4,D,12,'right',x0-9)
++  }
++  if(threshold)line([[x0,y(threshold)],[x1,y(threshold)]],R,1.1,[4,4]);
++  line(s.map((v,i)=>[x(i),y(v)]),col,1.65);
++  const k=s.indexOf(Math.max(...s));
++  dot([x(k),y(s[k])],3.2,col);
++  for(let j=0;j<=4;j++)label(num(origin+span*j/4,span===6?1:2),x(j*(s.length-1)/4),base+17,D,12);
++  return x
++ }
++ function pixels(){
++  const c=plate(2),{w,h,label}=c,i=val('viewsQ'),j=tags.surveyQ,k=tags.metricQ;
++  const stats=sight.rows[i*3+j],rows=sight.traces[i][j],a=[tip(),wall(),'RMS'][k];
++  label(a+'  ·  '+(k===2?'px':unitQ())+'   /   '+tr('10 Hz trace|График 10 Гц|曲线 10 赫兹'),w/2,18);
++  const bound=[20,50,null][k];
++  series(c,rows.map(row=>row[k]),0,6,h-52,38,j===2?G:M,bound);
++  label(tr('Time (s)|Время (с)|时间（秒）'),w/2,h-9,D,14);
++  read(2,stats.n+' '+tr('points|точек|个点')+'   ·   P95 RMS '+num(stats.rms95,3)+' px   ·   '+
++   tip()+' P95 '+mm(+stats.tip95)+'   ·   '+wall()+' P95 '+mm(+stats.wall95)+'. '+
++   tr('Tip > 20 mm|Кончик > 20 мм|尖端 > 20 毫米')+'   '+stats.bad+' / '+stats.frames)
++ }
++
++
++ function returnsChart(){
++  const {w,h,label,line,dot,box,ring}=plate(3),d=records[tags.recordQ],r=val('radiusQ');
++  set('radiusQ',mm(r,1));
++  const L=42,H=h-48,Rx=w-19,px=i=>L+(Rx-L)*i/(d.bounds.length-1),py=a=>H-(H-34)*a/115;
++  label(tr('Smallest enclosing radius|Наименьший радиус|最小包围半径')+' · '+unitQ(),w/2,16);
++  box(L,py(r),Rx-L,H-py(r),M,.07);
++  for(const k of [0,20,40,60,80,100]){
++   line([[L,py(k)],[Rx,py(k)]],grid,.8);label(k,L-9,py(k)+4,D,12,'right')
++  }
++  line([[L,py(r)],[Rx,py(r)]],M,1.2,[5,4]);
++  const data=d.bounds.map((a,i)=>[px(i),py(a.radius)]);
++  const count=d.bounds.filter(a=>a.radius<=r+1e-8).length;
++  line(data,D,1.2);
++  data.forEach(([x,y],i)=>{
++   dot([x,y],3.1,i<count?M:R);
++   if(d.bounds.length===10||i===0||i%2)label(i+1,x,H+17,D,12)
++  });
++  if(count)ring(...data[count-1],6,M);
++  label(tr('Number of returns|Число возвратов|恢复次数'),w/2,h-6,D,14);
++  const allR=d.bounds.at(-1).radius;
++  read(3,tr('At most|Не более|至多')+' '+count+' / '+d.xyz.length+'   ·   '+
++    tr('All readings need|Для всех нужен радиус|覆盖全部所需半径')+' '+mm(allR)+'. '+
++    tr('Farthest pair|Дальняя пара|最远一对')+' '+d.pair.join('–')+'   ·   '+mm(2*allR))
++ }
++ function poseQuery(){
++  const {w,h,label,line,dot,box,ring}=plate(4),id=val('stateQ'),now=val('deadlineQ');
++  const real=id===3||id===4,stamp=real?(id===3?95:79):null;
++  const ready=now>=100,trusted=real&&ready&&now-stamp<=30;
++  set('deadlineQ',ms(now));
++  const x=a=>19+(w-38)*(a-70)/80;
++  label(tr('One clock|Единая шкала времени|统一时间轴')+' · '+tr('ms|мс|毫秒'),w/2,17);
++  const top=68;
++  line([[x(70),top],[x(150),top]],D,1.1);
++  for(let t=70;t<=150;t+=10){
++   line([[x(t),top-4],[x(t),top+4]],D,1);
++   label(t,x(t),top+20,D,12)
++  }
++  const event=(t,col,name,baseline,align)=>{
++   const px=x(t),py=baseline>top?baseline-15:baseline+6;
++   line([[px,py],[px,top]],col,1.2,[3,4]);dot([px,top],3.8,col);
++   label(name,px,baseline,col,13,align,Math.min(110,w*.32))
++  };
++  event(100,D,tr('Receipt|Приём|接收'),top-25,'center');
++  if(real)event(stamp,M,tr('Capture|Съёмка|采集'),top+44,'left');
++  else event(120,G,tr('Requested|Запрос|请求时刻'),top+44,'center');
++  ring(x(now),top,6.5,B);
++  label(tr('Decision|Решение|决策')+'  '+ms(now),w-8,top-25,B,13,'right',w*.35);
++  const dash='—',active=tr('Tracked|Отслеживается|跟踪中'),unknown=tr('Unknown|Неизвестно|未知');
++  const position=id===2?tr('Invalid|Нет данных|无效'):id===1?tr('Valid, held|Последняя|保留值'):id===5?unknown:active;
++  const rotation=id===5?unknown:active;
++  const age=stamp===null?unknown:ms(now-stamp);
++  const rows=[
++   [tr('Position|Положение|位置'),position,position===active],
++   [tr('Orientation|Ориентация|姿态'),rotation,rotation===active],
++   [tr('Optical age|Возраст оптики|光学时龄'),age,trusted],
++   [tr('Independent update|Независимая поправка|独立更新'),trusted?tr('Eligible|Допустима|可用'):tr('Hold|Пропустить|暂缓'),trusted]];
++  rows.forEach(([key,v,ok],i)=>{
++   const y=127+(h-137)*(i+.65)/4;
++   line([[4,y+7],[w-4,y+7]],grid,.8);
++   label(key,7,y,D,14,'left',w*.55);label(ready?v:dash,w-6,y,ready?(ok?B:G):D,14,'right',w*.41)
++  });
++  const state=!ready?tr('No packet at this deadline.|К этому сроку пакет не пришёл.|截止时仍未收到数据。'):
++   trusted?tr('Unique synchronized capture. Check error before drawing.|Уникальный синхронный кадр. Перед штрихом проверьте ошибку.|唯一且同步的采样。落笔前还需检查误差。'):
++   real?tr('Capture age exceeds 30 ms.|Возраст кадра превышает 30 мс.|采集时龄超过 30 毫秒。'):
++   tr('Runtime example. No verified capture clock or covariance.|Пример ответа среды. Время съёмки и ковариация не подтверждены.|运行时示例。没有核验的采集时刻或协方差。');
++  read(4,state+' '+tr('Illustrative input rule, 30 ms limit.|Пример правила приёма с порогом 30 мс.|示例输入规则，时龄上限为 30 毫秒。'))
++ }
++ function dependence(){
++  const {w,h,line,label,box,dot}=plate(5),caseId=['iid','serial','shared','copies','offset'][val('correlationQ')];
++  const n=[1,2,4,8,16,32,60][tags.reportsQ];
++  const rows=source.dependence.filter(q=>q.case===caseId&&q.n===n);
++  const L=w<390?82:106,x=v=>L+(w-L-58)*v;
++  label(tr('Coverage of a nominal 95% region|Охват расчётной 95%-й области|标称 95% 区域的实际覆盖率'),w/2,16);
++  for(const p of [0,.25,.5,.75,.95]){
++   line([[x(p),40],[x(p),h-50]],p===.95?D:grid,1,p===.95?[4,4]:[]);
++   label(pct(p,0),x(p),h-33,D,12)
++  }
++  rows.forEach((q,i)=>{
++   const a=[tr('Independent|Независимо|假设独立'),'CI',tr('Joint|Совместно|联合')][i],y=40+(h-90)*(i+.5)/3;
++   const col=[M,G,B][i];
++   label(a,L-8,y+4,W,14,'right',L-11);
++   box(L,y-7,x(q.empirical)-L,14,col,.75);dot([x(q.analytic),y],3.1,W);
++   label(pct(q.empirical,1),w-2,y+4,col,13,'right',51)
++  });
++  label(tr('Bars · simulation     Dots · exact probability|Полосы · опыт     Точки · расчёт|条形 · 模拟     圆点 · 理论概率'),w/2,h-6,D,13);
++  const q=rows[0];
++  read(5,tr('Assuming independence|При допущении независимости|假设独立时')+'   '+mm(q.assumed_mm)+'   ·   '+
++    tr('Actual axis SD|Фактическое СКО по оси|实际单轴标准差')+'  '+mm(q.actual_mm)+'   ·   '+
++    tr('Mean X offset|Среднее смещение X|X 平均偏移')+'  '+mm(q.mean_mm))
++ }
++
++
++ function gate(){
++  const {w,h,line,label,box,dot}=plate(6);
++  const prior=val('priorQ'),k=tags.sigmaQ+2;
++  const row=source.gates.find(a=>a.prior===prior&&a.gate===k);
++  set('priorQ',mm(prior,0));
++  const L=33,H=h-55,x=i=>L+(w-L-7)*(i+.5)/9;
++  const extent=Math.ceil(Math.max(6,...row.nodes.map(a=>Math.abs(a[0]))));
++  const y=a=>H-(H-40)*(a/extent+1)/2;
++  label(tr('Innovation divided by its SD|Невязка в единицах СКО|新息除以标准差'),w/2,17);
++  box(L,y(k),w-L-7,y(-k)-y(k),B,.08);
++  for(const z of [-k,0,k]){
++   line([[L,y(z)],[w-7,y(z)]],z?B:D,1,z?[5,4]:[]);
++   label((z>0?'+':'')+z,L-7,y(z)+4,D,12,'right')
++  }
++  row.nodes.forEach(([v,keep,biased],i)=>{
++   const col=biased?R:violet();
++   const a=x(i),b=y(v);
++   line([[a,y(0)],[a,b]],col,1.5);
++   if(keep)dot([a,b],4,col);
++   else for(let s of [-1,1])line([[a-4,b+s*4],[a+4,b-s*4]],col,1.9);
++   label('N'+(i+1),a,H+17,col,13)
++  });
++  label(tr('Biased|Сдвиг|有偏'),7,h-7,R,13,'left',w*.24);
++  label(tr('Clean|Чистые|无偏'),w*.31,h-7,violet(),13,'left',w*.24);
++  label(tr('× rejected|× отклонено|× 已拒绝'),w-7,h-7,D,13,'right',w*.38);
++  read(6,tr('Biased accepted|Принято со сдвигом|接受有偏值')+'  '+row.biased_kept+'/4   ·   '+
++    tr('Clean rejected|Отклонено верных|拒绝无偏值')+'  '+row.clean_lost+'/5   ·   '+
++    tr('Final X error|Ошибка X в итоге|最终 X 误差')+'  '+mm(row.after_mm))
++ }
++ function cycle(){
++  const {w,h,line,label,box,dot}=plate(7),shift=val('fakeQ'),diff=tags.pathQ;
++  set('fakeQ',mm(shift,0));
++  const m=source.cycles.find(q=>q.shift_mm===shift),rows=diff?m.errors_mm:m.delays_mm;
++  const L=46,H=h-56,t=39;
++  const limit=800;
++  const y=v=>H-(v/limit+diff)/(1+diff)*(H-t);
++  label((diff?tr('Error in the directed difference|Ошибка направленной разности|有向差值误差'):
++     tr('Extra path length|Удлинение пути|路径增加量'))+' · '+unitQ(),w/2,16);
++  for(const k of (diff?[-800,-400,0,400,800]:[0,200,400,600,800])){
++   line([[L,y(k)],[w-6,y(k)]],k?grid:D,.9);
++   label(k,L-7,y(k)+4,D,12,'right')
++  }
++  const dx=(w-5-L)/8;
++  rows.forEach((v,i)=>{
++   const a=L+dx*(i+.5),b=y(v);
++   const color=diff&&v<0?R:violet();
++   line([[a,y(0)],[a,b]],color,1.8);dot([a,b],3.2,color);
++   label(diff?(i+1)+'→'+((i+1)%8+1):'N'+(i+1),a,H+19,D,13,'center',dx-2)
++  });
++  label(tr('Eight corner stations|Восемь угловых узлов|八个角点基站'),w/2,h-8,D,13);
++  read(7,tr('Loop residual|Невязка контура|环路残差')+'  '+mm(m.closure_mm)+'   ·   '+
++    tr('Position error|Ошибка положения|位置误差')+'  '+mm(Math.abs(shift),0)+'   ·   '+
++    tr('Longest extra path|Наибольшая добавка|最大附加路径')+'  '+mm(Math.max(...m.delays_mm),1))
++ }
++ const schedules=['same_loss','reassign','one25','one50','pair25','rho_naive','rho_joint','common_bias','copies'];
++ function budget(){
++  const c=plate(8),{w,h,label,line,box}=c;
++  const q=budgets.series[schedules[val('scheduleQ')]],k=tags.traceQ;
++  const j=q.stats[0],lab=[tip(),tr('Centre|Центр|中心'),tr('Angle|Угол|角度'),wall()][k];
++  label(tr('Median at each time|Медиана в каждый момент|各时刻的中位数')+'   ·   '+lab+' ('+(k===2?'°':unitQ())+')',w/2,17);
++  const x=series(c,q.median.map(r=>r[k]),1.50,1.99,h-99,34,M,null);
++  for(let h0=0;h0<2;h0++){
++   const y=h-51+18*h0;
++   label(h0?'B':'A',44,y+4,h0?B:M,13,'right');line([[53,y],[w-19,y]],grid,.8);
++   q.schedule.forEach((row,i)=>{if(row[1+h0])box(x(i)-.8,y-4,1.6,8,h0?B:M)})
++  }
++  label(tr('Capture time (s)|Время съёмки (с)|采集时刻（秒）'),w/2,h-6,D,13);
++  const m=j[['median_peak_tip_mm','median_peak_centre_mm','median_peak_angle_deg','median_peak_wall_mm'][k]];
++  read(8,j.packets+' '+tr('poses|поз|个位姿')+'   ·   '+tr('Median of peaks|Медиана пиков|峰值中位数')+
++    '  '+(k===2?num(m,3)+'°':mm(m))+'   ·   '+tr('Tip passes|Прогоны в допуске по кончику|尖端全程达标')+
++    '  '+j.complete_pass+'/64   ·   NEES '+num(j.nees))
++ }
++ function coverage(){
++  const {w,h,label,line,box}=plate(9),key=['same_loss','reassign','blind','common_bias'][val('lossQ')];
++  const s=budgets.series[key].stats[tags.ageQ],left=w*.24,width=w-left-62,plotY=45;
++  label(tr('All requested samples|Все запрошенные точки|全部请求时刻')+'  ·  '+s.requested,w/2,17);
++  for(const k of [0,.25,.5,.75,1]){
++   const x=left+width*k;
++   line([[x,plotY],[x,h-59]],grid,.8);label(pct(k,0),x,h-40,D,12)
++  }
++  const ok=[s.centre20,s.tip20,s.wall50];
++  const keys=[tr('Centre|Центр|中心'),tip(),wall()];
++  keys.forEach((k,i)=>{
++   const y=plotY+(h-59-plotY)*(i+.5)/3;
++   label(k,left-6,y,W,14,'right',left-9);
++   label((i===2?50:20)+' '+unitQ(),left-6,y+15,D,12,'right',left-9);
++   box(left,y-9,width,20,grid);
++   box(left,y-9,width*s.issued/s.requested,20,R);
++   box(left,y-9,width*ok[i]/s.requested,20,M);
++   label(pct(ok[i]/s.requested,1),w-2,y+5,W,13,'right',55)
++  });
++  label(tr('Within|В допуске|达标'),6,h-10,M,13,'left',w*.32);
++  label(tr('Over|За пределом|超差'),w/2,h-10,R,13,'center',w*.3);
++  label(tr('Withheld|Пропуск|未输出'),w-6,h-10,D,13,'right',w*.32);
++  read(9,tr('Withheld per run|Пропуск за прогон|每组未输出时长')+'  '+ms(s.withheld_ms)+'   ·   '+
++    tr('Tip peak|Пик кончика|尖端峰值')+' '+(s.max_tip_mm===null?'—':mm(s.max_tip_mm))+
++    '   ·   > '+mm(100,0)+'  '+s.tip_over100+'   ·   '+tr('Full passes|Без нарушений|全程达标')+'  '+s.complete_pass+'/64')
++ }
++ const renderers=[twins,incidence,pixels,returnsChart,poseQuery,dependence,gate,cycle,budget,coverage];
++ function draw(){
++  all('.methodQ').forEach(a=>{a.href='https://github.com/romantrnt/object-tracking/blob/main/docs/bounds'+['','.ru','.zh-CN'][lang]+'.md#'+a.dataset.part});
++  for(const key of Object.keys(tags))group(key,tags[key]);
++  renderers.forEach(fn=>fn())
++ }
++ all('.proofQ').forEach((el,i)=>{
++  el.querySelectorAll('input,select').forEach(item=>{item.oninput=renderers[i];item.onchange=renderers[i]});
++  el.querySelectorAll('.choicesR').forEach(row=>{
++   [...row.children].forEach((b,j)=>b.onclick=()=>{tags[row.id]=j;group(row.id,j);renderers[i]()})
++  })
++ });
++ return {draw}
++})();

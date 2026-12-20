@@ -1,0 +1,21 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: vault/lab/.runtime/markers/build
+ninja: no work to do.
+April [(17, array([[160.        ,  39.99999619],
+       [ 40.        ,  40.00000381],
+       [ 40.        , 160.        ],
+       [160.        , 160.        ]]), 0, np.float64(244.9342041015625))]
+April [(17, array([[160.        ,  39.99999619],
+       [ 40.        ,  40.00000381],
+       [ 40.        , 160.        ],
+       [160.        , 160.        ]]), 0, np.float64(244.9342041015625))]
+Open [(17, array([[ 40.,  40.],
+       [159.,  40.],
+       [159., 159.],
+       [ 40., 159.]]), None, None)]
+Open [(17, array([[ 39.56895065,  39.56895065],
+       [159.43104553,  39.56895065],
+       [159.43104553, 159.43104553],
+       [ 39.56895065, 159.43104553]]), None, None)]
+Two IDs, all four rotations, four readers.

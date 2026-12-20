@@ -1,0 +1,73 @@
+{
+  "doi": "10.25452/figshare.plus.28386041.v1",
+  "url": "https://ndownloader.figshare.com/files/52289807",
+  "archive": "oneTagPerRobot_3_random_0.zip",
+  "size": 4317281944,
+  "members": {
+    "oneTagPerRobot_3_random_0/ifo002/mocap.csv": {
+      "bytes": 1536493,
+      "crc32": "d368775b",
+      "sha256": "227ad6186a1d6c772004fffd3593074dbc494199e9e49744d996b8c9645223a2"
+    },
+    "oneTagPerRobot_3_random_0/ifo002/imu_px4.csv": {
+      "bytes": 2641819,
+      "crc32": "71a255a0",
+      "sha256": "d9f2b2b67e08a3171d683111af84f56ae9acd0e361385b05672f74110d829242"
+    },
+    "oneTagPerRobot_3_random_0/ifo002/uwb_range.csv": {
+      "bytes": 2879604,
+      "crc32": "4f2cea0f",
+      "sha256": "6a37a753bcfde396f3867f43ccd40e4cfc861dd1daa0be8da0ad889aee9eac0e"
+    },
+    "oneTagPerRobot_3_random_0/ifo002/uwb_passive.csv": {
+      "bytes": 9377447,
+      "crc32": "cf8daa3e",
+      "sha256": "7e29ce9e4ceb6b89b0f7f5ecc295379e1112b19f2246d09eb80a052a5d84b851"
+    },
+    "oneTagPerRobot_3_random_0/ifo003/mocap.csv": {
+      "bytes": 1534419,
+      "crc32": "60be12c0",
+      "sha256": "8ab3b5ba85d3d760bb8a404a7be4b6e0ac50d9db791ec6d147896f3a5cf02588"
+    },
+    "oneTagPerRobot_3_random_0/ifo003/imu_px4.csv": {
+      "bytes": 2675295,
+      "crc32": "62120570",
+      "sha256": "6b26d74af4c4bf06345eb85a683edc42f43e70235850f1253ae156f57962fa40"
+    },
+    "oneTagPerRobot_3_random_0/ifo003/uwb_range.csv": {
+      "bytes": 2865643,
+      "crc32": "45bf8d33",
+      "sha256": "61ff3de197cbd74b83a6437bd4ec29b249f115a2ebdf80c98f5d76db11eec260"
+    },
+    "oneTagPerRobot_3_random_0/ifo003/uwb_passive.csv": {
+      "bytes": 9387633,
+      "crc32": "7cd25147",
+      "sha256": "c253f3ce217166567954afd0bb1c96f203509124ee3ef7d28fbe7b3965b902dd"
+    },
+    "oneTagPerRobot_3_random_0/ifo001/imu_px4.csv": {
+      "bytes": 2732458,
+      "crc32": "5f76211c",
+      "sha256": "405a11a72a51ea065caca55f0c44a9d5d333578bea6b3240a2e4fd0ae7bff68e"
+    },
+    "oneTagPerRobot_3_random_0/ifo001/mocap.csv": {
+      "bytes": 1539265,
+      "crc32": "553df02f",
+      "sha256": "dc4cfff27edd0f225e65a2a849926467143deac3075b40408fe8a285abb3bbe1"
+    },
+    "oneTagPerRobot_3_random_0/ifo001/uwb_range.csv": {
+      "bytes": 2885618,
+      "crc32": "bbb224bc",
+      "sha256": "0d9abc3ee45f7b95180d804bdd85a71725907872e5c6597d4fd6f61aa0b17632"
+    },
+    "oneTagPerRobot_3_random_0/ifo001/uwb_passive.csv": {
+      "bytes": 7477234,
+      "crc32": "de8df341",
+      "sha256": "7bc6081fc22b3643c5f2a9969b6272ef7e44bc673579695328441855a8f6904a"
+    },
+    "oneTagPerRobot_3_random_0/timeshift.yaml": {
+      "bytes": 48,
+      "crc32": "90f11812",
+      "sha256": "5ba97e876bb5b51964debed152cbbb4bf19c5bf0909fb6ab5f6b8d1724573269"
+    }
+  }
+}

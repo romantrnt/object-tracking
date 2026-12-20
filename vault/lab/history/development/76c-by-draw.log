@@ -1,0 +1,9 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.164s
+
+OK
+Running as unit: object-tracking-DC-002 (one-shot)
+ActiveState=active
+Result=success
+WorkingDirectory=vault/lab

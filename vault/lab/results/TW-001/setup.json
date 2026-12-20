@@ -1,0 +1,16 @@
+{
+ "catalog": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf",
+ "coordinates": "Rigid change into local axes per file, remove three frame points, permute file order, round to 8 decimals in mm. Procrustes scores are invariant under this operation.",
+ "data": "https://doi.org/10.17632/jxww2xj2dr.2",
+ "numpy": "2.5.5",
+ "operator_labels": false,
+ "python": "3.13.16",
+ "scipy": "1.18.1",
+ "seed": 702015,
+ "source_runs": [
+  "TG-001",
+  "TR-001",
+  "TM-001"
+ ],
+ "start": "2026-12-20T14:05:34+00:00"
+}

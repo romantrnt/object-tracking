@@ -1,0 +1,19 @@
+APRILTAG_36h11 cv-subpix identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 cv-default identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 april-full identity and canonical corners: 8/8. Uniform field empty.
+APRILTAG_36h11 april-half identity and canonical corners: 8/8. Uniform field empty.
+4X4_50 cv-subpix identity and canonical corners: 8/8. Uniform field empty.
+4X4_50 cv-default identity and canonical corners: 8/8. Uniform field empty.
+1 s1-60-1-APRILTAG_36h11 36 reader calls {'april-full': 8, 'april-half': 0, 'cv-default': 2, 'cv-subpix': 2} 1.5
+2 s1-60-1-4X4_50 18 reader calls {'cv-default': 13, 'cv-subpix': 13} 1.7
+3 s2-60-1-APRILTAG_36h11 36 reader calls {'april-full': 17, 'april-half': 18, 'cv-default': 17, 'cv-subpix': 17} 7.5
+4 s2-60-1-4X4_50 18 reader calls {'cv-default': 17, 'cv-subpix': 17} 8.0
+5 s4-60-1-APRILTAG_36h11 36 reader calls {'april-full': 18, 'april-half': 17, 'cv-default': 17, 'cv-subpix': 17} 30.9
+6 s4-60-1-4X4_50 18 reader calls {'cv-default': 17, 'cv-subpix': 17} 33.1
+7 s1-120-1-APRILTAG_36h11 36 reader calls {'april-full': 15, 'april-half': 15, 'cv-default': 15, 'cv-subpix': 15} 34.5
+8 s1-120-1-4X4_50 18 reader calls {'cv-default': 15, 'cv-subpix': 15} 34.7
+9 s2-60-8-APRILTAG_36h11 36 reader calls {'april-full': 7, 'april-half': 12, 'cv-default': 9, 'cv-subpix': 9} 40.8
+10 s2-60-8-4X4_50 18 reader calls {'cv-default': 14, 'cv-subpix': 14} 41.4
+11 s4-60-8-APRILTAG_36h11 36 reader calls {'april-full': 9, 'april-half': 12, 'cv-default': 6, 'cv-subpix': 6} 65.3
+12 s4-60-8-4X4_50 18 reader calls {'cv-default': 6, 'cv-subpix': 6} 67.4
+Sealed MI-check 33a21ed2662d13b7c010d5b4ee7fe86ac83c4796eac210351e38e9663ebaabc1

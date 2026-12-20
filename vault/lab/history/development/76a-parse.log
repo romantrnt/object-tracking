@@ -1,0 +1,2 @@
+Checked 32 series and 25600 individually addressed status messages.
+Unsafe controls only: [('identity-order', 'OT-17', 161, 791), ('identity-order', 'OT-42', 161, 791), ('identity-swap', 'OT-17', 67, 477), ('identity-swap', 'OT-42', 67, 539)]

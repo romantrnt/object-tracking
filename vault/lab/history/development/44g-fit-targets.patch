@@ -1,0 +1,13 @@
+--- a/tools/print_review.py
++++ b/tools/print_review.py
+@@ -46,7 +46,9 @@
+                 assert any('github.io' in row.get('uri','') for row in links)
+                 assert any('bounds' in row.get('uri','') for row in links)
+             else:
+-                targets=[r.get('page',-1)+1 for r in links if r['kind']==fitz.LINK_GOTO]
++                # MuPDF exposes explicit /Fit links with a one-based page string.
++                targets=[r['page']+1 if r['kind']==fitz.LINK_GOTO else int(r['page'])
++                         for r in links if r['kind']==fitz.LINK_GOTO or (r['kind']==fitz.LINK_NAMED and str(r.get('page')).isdigit())]
+                 assert 57 in targets and 67 in targets
+             for j,link in enumerate(links):
+                 z=link['from']

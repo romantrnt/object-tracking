@@ -1,0 +1,10 @@
+{
+ "compare.csv": "64075d3ace0bc69f710dbb8488d27a0834d75f02fa71f6a34b2ab716a3959afd",
+ "setup.json": "7cd5a39cf02a8295686d3902bbb04d0fdde88a884c37d848a7e595de3ee70c1c",
+ "source/fetch.py": "87cf335dd56203f20fa098f63ec345d527c1191835b8114823e2547beab79176",
+ "source/fixture.py": "720e0dc2fdaea140426770383c1bfb3486ffb0bfeffd832a425ef2c2a8a6a082",
+ "source/paper.py": "5e404e131c8d37773c08361e6d674e226f122083af8e5254b7529fb8e0a2d984",
+ "source/plan.md": "0bdeab915fd28b24cc437796825a2111a84935a0e1af131650b38953586af710",
+ "source/tables.py": "de77eb92b102266c0fcc1fc7320bb3ca7bc880ba130bbbd6928f65a99be3c502",
+ "source/v2.json": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf"
+}

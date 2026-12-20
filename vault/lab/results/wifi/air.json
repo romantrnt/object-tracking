@@ -1,0 +1,22 @@
+{
+  "seed": 12701,
+  "n_estimators": 128,
+  "train_end": 0.55,
+  "test_start": 0.6,
+  "features": [
+    "rssi_std",
+    "gain_cv",
+    "raw_sd",
+    "spread",
+    "diff1",
+    "diff5",
+    "ratio",
+    "step90",
+    "rssi90",
+    "mid_sd",
+    "high_sd",
+    "mad"
+  ],
+  "calibration": "Indicators exceed training-empty P99 using higher order statistic. Tree uses 0.5. tree99 fits first ~38.5%, calibrates final fifth of training empty.",
+  "zone": "Train walk vs test walk+wave and reverse on whole separate files within link or across antenna, same floor plan."
+}

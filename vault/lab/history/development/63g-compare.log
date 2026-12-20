@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "vault/lab/tools/compare_measurements.py", line 58, in <module>
+    if __name__=='__main__':review()
+                            ~~~~~~^^
+  File "vault/lab/tools/compare_measurements.py", line 31, in review
+    test('phase alternatives',a[['total','impossible','ambiguous','unique','wrong']],b[['windows','impossible','ambiguous','unique','wrong_unique']])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "vault/lab/tools/compare_measurements.py", line 12, in test
+    np.testing.assert_allclose(a,b,atol=tol,rtol=0,equal_nan=True,err_msg=key)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 1780, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=0
+phase alternatives
+Mismatched elements: 4 / 315 (1.27%)
+Mismatch at indices:
+ [22, 2]: 1342.0 (ACTUAL), 1341.0 (DESIRED)
+ [22, 3]: 524.0 (ACTUAL), 525.0 (DESIRED)
+ [28, 2]: 12.0 (ACTUAL), 13.0 (DESIRED)
+ [28, 3]: 1844.0 (ACTUAL), 1843.0 (DESIRED)
+Max absolute difference among violations: 1.
+Max relative difference among violations: 0.07692308
+ ACTUAL: array([[1886.,    0.,    0., 1886.,    0.],
+       [1886.,    0.,    0., 1886.,    0.],
+       [1886.,    0.,    0., 1886.,    0.],...
+ DESIRED: array([[1886.,    0.,    0., 1886.,    0.],
+       [1886.,    0.,    0., 1886.,    0.],
+       [1886.,    0.,    0., 1886.,    0.],...

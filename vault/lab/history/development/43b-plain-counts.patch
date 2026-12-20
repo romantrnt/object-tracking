@@ -1,0 +1,11 @@
+--- a/docs/bridge.py
++++ b/docs/bridge.py
+@@ -276,7 +276,7 @@
+     err = np.c_[p[now]-h.p, v[now]-h.v, angle, ba-h.ba, bg-h.bg]
+     assert np.linalg.eigvalsh(h.P).min() > 0
+     nees = np.sum(err*np.linalg.solve(h.P, err[..., None])[..., 0], axis=1)
+-    return np.stack(scored), nees, sum(t+case.lag < END for t in obs)
++    return np.stack(scored), nees, int(sum(t+case.lag < END for t in obs))
+ 
+ 
+ def save(name, rows):

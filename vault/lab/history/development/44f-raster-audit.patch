@@ -1,0 +1,64 @@
+--- /dev/null
++++ b/tools/print_review.py
+@@ -0,0 +1,61 @@
++"""Visual regression of existing pages, new-page links, clipping and overlapping line boxes.
++Invoke with the reproduction environment. The PDF authoring process stays independent.
++"""
++from pathlib import Path
++import hashlib, json,sys
++import fitz
++
++here=Path(__file__).resolve().parents[1]
++before=here.parents[1]/'object-tracking'/'dist'
++dest=here/'publication'/'audit'/('print-'+sys.argv[1])
++dest.mkdir(exist_ok=True)
++after=Path(sys.argv[2]) if len(sys.argv)>2 else here/'publication'/'work'/'dist'
++def digest(pg):
++    p=pg.get_pixmap(matrix=fitz.Matrix(1,1),alpha=False)
++    return hashlib.sha256(p.samples).hexdigest()
++reports=[]
++for lang in ['EN','RU','ZH']:
++    name='Object-Tracking-'+lang+'.pdf'
++    with fitz.open(before/name) as ref,fitz.open(after/name) as doc:
++        assert len(ref)==56
++        assert len(doc)==len(doc.get_toc())==69
++        delta=[]
++        for k in [0]+list(range(2,56)):
++            if digest(ref[k])!=digest(doc[k]):delta.append(k+1)
++        collisions=[];out=[];link_issues=[]
++        selected=[2]+list(range(57,70))
++        for n in selected:
++            p=doc[n-1]
++            if n!=2:
++                # All words must be extractable. Latent font problems should be visible.
++                assert not any(ch in p.get_text() for ch in ['\ufffd','\x00','\x1a'])
++            p.get_pixmap(matrix=fitz.Matrix(1.2,1.2)).save(dest/f'{lang}-{n:02}.png')
++            p.get_pixmap(matrix=fitz.Matrix(.92,.92),clip=fitz.Rect(38,171,560,444)).save(dest/f'{lang}-{n:02}-plate.png')
++            words=p.get_text('words')
++            boxes=[fitz.Rect(w[:4]) for w in words]
++            for j,w in enumerate(words):
++                if w[0]<31 or w[2]>565 or w[1]<10 or w[3]>835:out.append((n,w[:5]))
++                for m in range(j):
++                    if not boxes[j].intersects(boxes[m]):continue
++                    inter=boxes[j]&boxes[m]
++                    if inter.height>min(boxes[j].height,boxes[m].height)*.38 and inter.width>2:
++                        collisions.append([n,words[m][4],w[4],round(inter.width,1),round(inter.height,1)])
++            links=p.get_links()
++            if n>56:
++                assert len(links)>=5
++                assert any('github.io' in row.get('uri','') for row in links)
++                assert any('bounds' in row.get('uri','') for row in links)
++            else:
++                targets=[r.get('page',-1)+1 for r in links if r['kind']==fitz.LINK_GOTO]
++                assert 57 in targets and 67 in targets
++            for j,link in enumerate(links):
++                z=link['from']
++                for l in links[:j]:
++                    if z.intersects(l['from']) and (z&l['from']).get_area()>2:link_issues.append(n)
++        result=dict(lang=lang,prior_page_differences=delta,word_overlaps=collisions,outside=out,link_overlaps=link_issues,
++                    internal_and_external_links=sum(len(p.get_links()) for p in doc),
++                    sha256=hashlib.sha256((after/name).read_bytes()).hexdigest())
++        reports.append(result)
++        print(lang,'prior changes',delta,'overlaps',len(collisions),collisions[:10],'margins',len(out),out[:6],'links',link_issues[:3],flush=True)
++(dest/'report.json').write_text(json.dumps(reports,indent=2,ensure_ascii=False))
++assert not any(r['word_overlaps'] or r['outside'] or r['link_overlaps'] or r['prior_page_differences'] for r in reports)

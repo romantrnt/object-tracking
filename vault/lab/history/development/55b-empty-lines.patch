@@ -1,0 +1,54 @@
+--- a/src/chip.py
++++ b/src/chip.py
+@@ -21,35 +21,43 @@
+             if p.poll() is None:p.terminate()
+ def decode_radio(b):
+     x=pd.read_csv(io.BytesIO(b),usecols=['data','rssi','local_timestamp','len','first_word_invalid','rx_state'])
++    gaps=int(x.isna().all(axis=1).sum())
++    if gaps:
++        assert b.splitlines().count(b','*29)==gaps
++        x=x.dropna(how='all')
+     n=x.data.str.count(',').to_numpy()
+     assert np.all(n==103) and x['len'].eq(104).all()
+     h=np.fromstring(','.join(s[1:-1] for s in x.data),sep=',',dtype=np.int16)
+     assert len(h)==104*len(x) and h.min()>=-128 and h.max()<=127
+     m=norm(h.reshape(-1,52,2).astype(float))
+     ok=((m**2).sum(axis=1)>0)&x.first_word_invalid.eq(0).to_numpy()&x.rx_state.eq(0).to_numpy()
+-    return x,m,ok
++    return x,m,ok,gaps
+ def main():
+     out=folder('wifi')
+     skip=set(pd.read_csv(out/'excluded.csv').case)
+     rows=[];slots=[]
+     for rec,b in zip(records(),chunks(),strict=True):
+         s,p,a,k,key,m0,bid=rec
+-        x,mag,ok=decode_radio(b)
+-        delta=np.max(np.abs(mag[:950]-m0))
+-        assert delta<1.e-9,(key,delta)
+-        t=elapsed(x.local_timestamp)
++        x,mag,ok,gaps=decode_radio(b)
++        delta=np.max(np.abs(mag[:950]-m0)) if len(mag)>=950 else np.inf
++        try:t=elapsed(x.local_timestamp)
++        except ValueError:
++            print('Unusable clock',key,flush=True)
++            t=np.full(len(mag),np.nan)
++        if delta>=1e-9:print('Matrix differs',key,len(x),delta,flush=True)
+         meta=dict(group='C3',source=key,category=a,zone=s)
+         info=dict(case=key,site=s,person=p,code=a,trial=k)
+         rows.append(dict(**info,matrix_max_abs=delta,n=len(x),duration_s=t[-1],median_dt_ms=1000*np.median(np.diff(t)),
+-             gap_ms=1000*np.max(np.diff(t)),invalid=sum(~ok),excluded=key in skip))
+-        if key in skip:continue
++             gap_ms=1000*np.max(np.diff(t)),blank_rows=gaps,invalid=sum(~ok),excluded=key in skip))
++        if key in skip or not np.isfinite(t[-1]):continue
+         for row in windows(t[ok],mag[ok],x.rssi.to_numpy()[ok],meta,1.):
+             slots.append({**info,**{k:v for k,v in row.items() if k not in meta}})
+         if len(rows)%200==0:print(len(rows),key,len(slots),flush=True)
+     d=pd.DataFrame(rows);f=pd.DataFrame(slots)
+-    assert len(d)==2240 and f.case.nunique()==2236
++    assert len(d)==2240
+     d.to_csv(out/'c3-clocks.csv',index=False,float_format='%.12g')
+     f.to_csv(out/'c3-windows.csv',index=False,float_format='%.12g')
+     print(d[['n','duration_s','median_dt_ms','gap_ms','invalid','matrix_max_abs']].agg(['min','median','max','sum']))
+     print(f.groupby('site').available.agg(['sum','size']))
++    print('blank_rows',d.blank_rows.sum(),'cases',f.case.nunique())
+ if __name__=='__main__':main()

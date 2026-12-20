@@ -1,0 +1,192 @@
+{
+  "mode": "index",
+  "count": 5,
+  "profiles": {
+    ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "Object-Tracking-EN.pdf": "254e06a26b59b9699d7736f61b92efd743ea35e0a61528cdd4c97fa487ba38e7",
+    "Object-Tracking-RU.pdf": "ada2b3e492c58bdce40ea4e51939fc283a852e553aef62a41d4efb20bcc06215",
+    "Object-Tracking-ZH.pdf": "d43b96c30b8168113ace23871790ada1f4d3d21b627d2acae442a7241b4d118b",
+    "index.html": "2425f9904be58b66810f5bc6db485bf802ad1c9eb97e580d3785c07254608f28"
+  },
+  "metadata": {
+    "index.html#svg-65f30a6c8714": {
+      "bytes": 669,
+      "sha256": "65f30a6c8714ba56f1bb61b0ec0f7fc047b1f4646f7ecc9451ebe1ee79db1dfb",
+      "type": "svg"
+    },
+    "index.html#woff-c7006aab44cb": {
+      "bytes": 69268,
+      "sha256": "c7006aab44cbb07498d7ea41a64afd417886e756deb56ccdf341616772d077a9",
+      "type": "woff"
+    },
+    "index.html#woff-fcbfed703b65": {
+      "bytes": 89860,
+      "sha256": "fcbfed703b6509e21cdcea135cbde1bd68a1fe2b53163d36b971065fbc4b3bb0",
+      "type": "woff"
+    },
+    "index.html#png-f21aa7723f75": {
+      "bytes": 180298,
+      "sha256": "f21aa7723f75a269a965d00c625cfb6c6e2fab4b29c8f1520c9398685fe7b32f",
+      "type": "png"
+    },
+    "index.html#png-5cd520d792e0": {
+      "bytes": 187982,
+      "sha256": "5cd520d792e08406791ee2ec589df99eff36230f72ac5d28608c2743486fdbf9",
+      "type": "png"
+    },
+    "index.html#wasm-866ad73ac6a6": {
+      "bytes": 46852,
+      "sha256": "866ad73ac6a66f0a6732c79919b87b6d183535497a4a947e2be878f29734460e",
+      "type": "wasm"
+    },
+    "index.html#png-7bcaca1046d4": {
+      "bytes": 43290,
+      "sha256": "7bcaca1046d49ef808ec9a482cb0e268eccbec862a6c60080136fcd720e7503e",
+      "type": "png"
+    },
+    "index.html#png-7a54c1e89611": {
+      "bytes": 44262,
+      "sha256": "7a54c1e896110f1429f2f210a487bb8ea52645b2421948fde8caf050f1bfc3fd",
+      "type": "png"
+    },
+    "index.html#png-11ec690fadcf": {
+      "bytes": 42050,
+      "sha256": "11ec690fadcfe993602d9d6e85c6c3450720b93fa9ea5ec855bec6fceb5e8b33",
+      "type": "png"
+    }
+  },
+  "pdf": {
+    "Object-Tracking-EN.pdf": {
+      "info": {
+        "format": "PDF 1.4",
+        "title": "Object Tracking. Position and orientation in a 10 × 10 m room",
+        "author": "Object Tracking",
+        "subject": "How does accuracy change when a moving object leaves the field of view? A reproducible numerical study of tip position, axis direction and projection onto a wall.",
+        "keywords": "6DoF, infrared tracking, sensor fusion, Lighthouse, UWB, IMU, ESKF, occlusion, Rust, WebAssembly",
+        "creator": "Object Tracking · github.com/romantrnt/object-tracking",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "creationDate": "D:20261220000000+00'00'",
+        "modDate": "D:20261220000000+00'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "urls": 234,
+      "hosts": [
+        "arxiv.org",
+        "business.vive.com",
+        "creativecommons.org",
+        "developers.meta.com",
+        "doc.orbbec.com",
+        "docs.derivative.ca",
+        "docs.optitrack.com",
+        "docs.px4.io",
+        "doi.org",
+        "faculty.cc.gatech.edu",
+        "gery.casiez.net",
+        "github.com",
+        "polhemus.com",
+        "romantrnt.github.io",
+        "tundra-labs.github.io",
+        "www.analog.com",
+        "www.itl.nist.gov",
+        "www.microsoft.com",
+        "www.optitrack.com",
+        "www.orbbec.com",
+        "www.qorvo.com",
+        "www.valvesoftware.com"
+      ],
+      "pages": 76
+    },
+    "Object-Tracking-RU.pdf": {
+      "info": {
+        "format": "PDF 1.4",
+        "title": "Object Tracking. Положение и ориентация в комнате 10 × 10 м",
+        "author": "Object Tracking",
+        "subject": "Как меняется точность, когда движущийся объект исчезает из поля зрения? Исследуем положение наконечника, направление оси и проекцию на стену в воспроизводимой численной модели.",
+        "keywords": "6DoF, infrared tracking, sensor fusion, Lighthouse, UWB, IMU, ESKF, occlusion, Rust, WebAssembly",
+        "creator": "Object Tracking · github.com/romantrnt/object-tracking",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "creationDate": "D:20261220000000+00'00'",
+        "modDate": "D:20261220000000+00'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "urls": 234,
+      "hosts": [
+        "arxiv.org",
+        "business.vive.com",
+        "creativecommons.org",
+        "developers.meta.com",
+        "doc.orbbec.com",
+        "docs.derivative.ca",
+        "docs.optitrack.com",
+        "docs.px4.io",
+        "doi.org",
+        "faculty.cc.gatech.edu",
+        "gery.casiez.net",
+        "github.com",
+        "polhemus.com",
+        "romantrnt.github.io",
+        "tundra-labs.github.io",
+        "www.analog.com",
+        "www.itl.nist.gov",
+        "www.microsoft.com",
+        "www.optitrack.com",
+        "www.orbbec.com",
+        "www.qorvo.com",
+        "www.valvesoftware.com"
+      ],
+      "pages": 76
+    },
+    "Object-Tracking-ZH.pdf": {
+      "info": {
+        "format": "PDF 1.4",
+        "title": "Object Tracking：10 米见方房间中的位置与姿态",
+        "author": "Object Tracking",
+        "subject": "当运动物体离开视野时，精度会怎样变化？本研究通过可复现的数值实验分析尖端位置、轴向和墙面投影。",
+        "keywords": "6DoF, infrared tracking, sensor fusion, Lighthouse, UWB, IMU, ESKF, occlusion, Rust, WebAssembly",
+        "creator": "Object Tracking · github.com/romantrnt/object-tracking",
+        "producer": "ReportLab PDF Library - (opensource)",
+        "creationDate": "D:20261220000000+00'00'",
+        "modDate": "D:20261220000000+00'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "urls": 234,
+      "hosts": [
+        "arxiv.org",
+        "business.vive.com",
+        "creativecommons.org",
+        "developers.meta.com",
+        "doc.orbbec.com",
+        "docs.derivative.ca",
+        "docs.optitrack.com",
+        "docs.px4.io",
+        "doi.org",
+        "faculty.cc.gatech.edu",
+        "gery.casiez.net",
+        "github.com",
+        "polhemus.com",
+        "romantrnt.github.io",
+        "tundra-labs.github.io",
+        "www.analog.com",
+        "www.itl.nist.gov",
+        "www.microsoft.com",
+        "www.optitrack.com",
+        "www.orbbec.com",
+        "www.qorvo.com",
+        "www.valvesoftware.com"
+      ],
+      "pages": 76
+    }
+  },
+  "binaries": {
+    "svg": 1,
+    "woff": 2,
+    "png": 5,
+    "wasm": 1
+  },
+  "source_images": 0,
+  "distinct_pdf_images": 4,
+  "findings": []
+}

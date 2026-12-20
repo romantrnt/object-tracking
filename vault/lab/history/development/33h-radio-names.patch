@@ -1,0 +1,11 @@
+--- a/tools/book_radio.py
++++ b/tools/book_radio.py
+@@ -19,7 +19,7 @@
+                 assert events.setdefault(k,value) == value
+         s = pd.DataFrame([(*key,*v) for key,v in events.items()],
+                          columns=['file','date','time','valid','x','y','z','q'])
+-        s['setup'] = s.file.str.extract('scenario([A-D][1-4]?)',expand=False)
++        s['setup'] = s.file.str.extract('Scenario([A-D][1-4]?)',expand=False)
+         assert s.setup.notna().all() and (rows,len(s),s.valid.sum()) == (361248,95915,89823)
+         s.loc[s.valid==0,['x','y','z','q']] = np.nan
+         dx = 1000*(s[['x','y','z']].astype(float).to_numpy()-tag)

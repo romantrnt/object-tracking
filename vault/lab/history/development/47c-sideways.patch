@@ -1,0 +1,39 @@
+--- a/docs/bounds.md
++++ b/docs/bounds.md
+@@ -29,6 +29,10 @@
+ The normal distance d is measured from the rotation centre. The tip and beam are coaxial. A yaw error of magnitude δ moves the tip by `360 sin(δ/2)` mm. With a fixed wall the hit moves by `d [tan(θ + δ) − tan θ]` along X. Compare that exact result with the local derivative at θ. Evaluate both rays on their own planes. A survey error moves the wall centre along Y or rotates the plane about its vertical centre line.
+ 
+ Withhold if `abs(n·u) < 10⁻⁸`, the parameter along the beam is negative, or the hit lies outside the 10 × 3 m rectangle. This numerical guard alone cannot protect against uncertain incidence. Propagate sensor and wall survey uncertainty before release. A depth or LiDAR scan can supply static geometry. It provides no through-fabric pose here. [Cases](incidence.csv) · [RoomAlive](https://www.microsoft.com/en-us/research/project/roomalive/).
++
++**Axial roll.** Point the calibrated body axis at the wall along the normal. Let the tip sit 180 mm along the axis and e mm to one side. Let the beam tilt by β toward that side. The impact circle has signed radius `r = e + (1000d − 180) tan β` in mm for d in metres. Its chord for roll φ is `2 abs(r sin(φ/2))`. With e = 0 and β = 0.30°, a half turn at 5 m moves the hit by 50.48 mm while the tip stays fixed. The diameter compares two possible rolls. The best unconstrained centre estimate has worst-case distance abs(r). [730 exact checks](axial.csv).
++
++[Salemi Parizi, Whitmire and Patel, AuraRing](https://doi.org/10.1145/3369831) measured a position and a direction relative to the wrist, with a single magnetic axis. Roll is unobserved. Sections 3 and 7 and Table 1 describe the geometry and evaluation at separations of 8.1–15.6 cm. The handwriting comparison in Fig. 19 uses optical wrist data. No accuracy or reach is transferred to the block on page 68. A free object also needs a verified direction sign.
+ 
+ <a id="centroids"></a>
+ 
+--- a/docs/bounds.ru.md
++++ b/docs/bounds.ru.md
+@@ -29,6 +29,10 @@
+ Расстояние d по нормали отсчитывается от центра вращения. Кончик и луч лежат на одной оси. При ошибке поворота δ кончик смещается по модулю на `360 sin(δ/2)` мм. При точной стене сдвиг по X равен `d [tan(θ + δ) − tan θ]`. Сравните точное значение с производной в θ. Каждый луч пересекает свою плоскость. Ошибка обмера сдвигает центр стены по Y или поворачивает её вокруг центральной вертикали.
+ 
+ Не выдавайте точку при `abs(n·u) < 10⁻⁸`, отрицательном параметре луча или пересечении вне прямоугольника 10 × 3 м. Численная проверка защищает лишь от вырождения. Перед выдачей нужна оценка неопределённости позы и плоскости. Камера глубины или лидар могут дать геометрию неподвижной стены. Наблюдение объекта сквозь ткань здесь не предполагается. [Расчёты](incidence.csv) · [RoomAlive](https://www.microsoft.com/en-us/research/project/roomalive/).
++
++**Крен.** Направим ось по нормали к стене. Сместим кончик на 180 мм вдоль оси и на e мм вбок. Наклоним луч на β в сторону смещения. При расстоянии d в метрах знаковый радиус окружности попаданий в миллиметрах равен `r = e + (1000d − 180) tan β`. При крене φ длина хорды равна `2 abs(r sin(φ/2))`. При e = 0, β = 0,30° и d = 5 м пол-оборота смещает попадание на 50,48 мм, хотя кончик неподвижен. Диаметр сравнивает два возможных крена. Если разрешено выбрать центр круга, наибольший промах равен abs(r). [730 точных проверок](axial.csv).
++
++[Salemi Parizi, Whitmire и Patel, AuraRing](https://doi.org/10.1145/3369831) измеряли положение и направление относительно запястья с одной магнитной осью. Крен не наблюдается. В разделах 3 и 7 и таблице 1 описаны геометрия и опыты при расстояниях 8,1–15,6 см. В сравнении рукописных линий на рис. 19 использовано оптическое положение запястья. Точность и дальность не переносятся на блок со страницы 68. Для свободного предмета нужно также установить знак направления.
+ 
+ <a id="centroids"></a>
+ 
+--- a/docs/bounds.zh-CN.md
++++ b/docs/bounds.zh-CN.md
+@@ -29,6 +29,10 @@
+ 法向距离 d 从旋转中心量起。尖端与光束同轴。偏航误差 δ 引起的尖端位移大小为 `360 sin(δ/2)` 毫米。墙面准确时，交点沿 X 轴移动 `d [tan(θ + δ) − tan θ]`。可将精确结果与 θ 处的局部导数比较。两条射线各自与对应平面相交。测绘误差会沿 Y 轴移动墙面中心，或使墙面绕中心竖线旋转。
+ 
+ 当 `abs(n·u) < 10⁻⁸`、射线参数为负或交点超出 10 × 3 米的矩形时，停止输出。这只是数值检查。输出前还需传播位姿和墙面测绘的不确定度。深度相机或激光雷达可以提供静态几何，本模型没有穿透织物的位姿观测。[算例](incidence.csv) · [RoomAlive](https://www.microsoft.com/en-us/research/project/roomalive/)。
++
++**轴向旋转。** 将物体轴线对准墙面法线。尖端沿轴向偏移 180 毫米，横向偏移 e 毫米。光束向该侧倾斜 β。若距离 d 以米计，交点圆轨迹的带符号半径为 `r = e + (1000d − 180) tan β` 毫米。滚转角为 φ 时弦长为 `2 abs(r sin(φ/2))`。取 e = 0、β = 0.30°、d = 5 米时，旋转半圈会让交点移动 50.48 毫米，而尖端固定。直径比较两种滚转状态。若允许选圆心作为估计，最坏偏差为 abs(r)。[730 项精确检验](axial.csv)。
++
++[Salemi Parizi、Whitmire 和 Patel 的 AuraRing](https://doi.org/10.1145/3369831) 用单一磁轴测量相对手腕的位置及方向。滚转角不可观测。第 3 和第 7 节及表 1 说明几何与 8.1–15.6 厘米间距下的试验条件。图 19 的书写比较使用手腕的光学位置。本研究未将其精度或量程用于第 68 页的模块。自由运动的物体还需确认方向正负。
+ 
+ <a id="centroids"></a>
+ 

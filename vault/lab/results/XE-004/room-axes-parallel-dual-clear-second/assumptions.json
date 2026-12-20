@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "key": "room-axes-parallel-dual-clear-second",
+    "profile": "second",
+    "mask": "clear",
+    "budget": "common",
+    "optics": "coded",
+    "rf": "clean",
+    "blind_sweep": false,
+    "codes": "ok",
+    "physical_overlap": false,
+    "reverse": false,
+    "segment": 0,
+    "fast_optics": true,
+    "on_demand": true
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 635,
+      "camera": 160,
+      "sweep": 158,
+      "radio": 318,
+      "expired": 8,
+      "wrong_input": 0,
+      "received": 316,
+      "ambiguous": 0,
+      "transitions": 988,
+      "draw0_segments": 3,
+      "draw0_append": 603
+    },
+    "OT-42": {
+      "present": 800,
+      "camera": 200,
+      "sweep": 200,
+      "radio": 400,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 394,
+      "ambiguous": 0,
+      "transitions": 1249,
+      "draw0_segments": 8,
+      "draw0_append": 776
+    }
+  }
+}

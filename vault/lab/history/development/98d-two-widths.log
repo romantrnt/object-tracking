@@ -1,0 +1,28 @@
+plain 400 1600 elapsed 23.9
+room 800 3200 elapsed 46.5
+soft 1200 4800 elapsed 74.0
+jpeg 1600 6400 elapsed 103.5
+drag 2000 8000 elapsed 129.8
+late 2400 9600 elapsed 155.3
+solo17 2800 11200 elapsed 172.9
+solo42 3200 12800 elapsed 189.2
+method  axes  iso  locked  photo
+case                            
+drag     146  150     135    160
+jpeg     275  276     284    280
+late     267  268     273    270
+plain    387  387     387    387
+room     306  310     302    302
+soft     131  131      62    117
+solo17   148  149     145    145
+solo42   165  168     163    163
+Sealed YA-001 85db7dfbe61bbc89e0a667c4e6f6ae6253c9c7f82d90166a01d84d1de0b5aad7
+room 400 1600 elapsed 24.7
+solo17 800 3200 elapsed 40.2
+solo42 1200 4800 elapsed 56.1
+method  axes  iso  locked  photo
+case                            
+room     172  173     149    180
+solo17    78   79      78     90
+solo42    97   97      76     95
+Sealed YA-002 af1b40272dd4efba354bad0cca1349545bd0e42f940190b930f32f3f5afe7858

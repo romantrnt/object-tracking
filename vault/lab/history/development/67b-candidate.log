@@ -1,0 +1,21 @@
+docs/rates.json 11 (8.526512829121202e-14, '/8/wall_mm') 0c9f7587c5117e2168465eb43da8cbe93d6a254baf16f577f4db21221055bba8 4ba4e748ce6b05b20fcff553fd7af5516c648d92ee8fcc716efb63ac565e9fe1
+docs/events.json 13 (4.547473508864641e-13, '/reference/5/maxWall') fa43dcd3e5baecae72b60af6c52fb2e0c8369be490b49fb6e2063d82c318943f 7c14328c10de9860c4b1b4976989ab4752124365d5478835c12b023e8607c72e
+docs/peaks.csv 2 (1.3145040611561853e-13, '/2/2') 7468799b006a1a5d71adbddf204b7c2d64deabd323e2502b796d2d713afa62c8 dbd8a79657f737c0ceecb6e4784faa69875022c76684901fbcc88cbf00215063
+docs/inertial.json 92 (5.059064278611913e-12, '/paired/9/ci95_mm/1') 6ce1cc33410473ca453dc14e83e7f2ca4fa284463fb7238d337cbfbf8a710b24 447bdb728195daee32b42c56cfebad0c8205af4e3f1011586a0d2a84a3d5f2c2
+docs/rays.json 129 (2.460254222569347e-12, '/rows/top/trial_p95/25') 636a7745cbdc5fd3672083d25a7d7e395cdc8f5b8468f3dea9b2ddefc5dd4335 828c68b82b9e84d52fff8c5528c8e5e6df7709c4f8d928d1b7dfb1fd48321769
+docs/chain.json 1026 (1.8530954548623413e-11, '/summary/inertial/trials/6/1') d6525792c57cd169914aeed0c93ef0ba989d307e44583511368d321925f682bb b3e1810c34a031f4feeafc1d0cc0ec86d8ace8d1a0cb182fc9a93bbc00d71502
+Unchanged baseline tables kept byte-for-byte.
+    Finished `release` profile [optimized] target(s) in 0.01s
+en pages 76 links 332
+ru pages 76 links 332
+zh pages 76 links 332
+Checked local targets and 419 unique HTML anchors
+EN prior changes [] overlaps 0 [] margins 0 [] links []
+RU prior changes [] overlaps 0 [] margins 0 [] links []
+ZH prior changes [] overlaps 0 [] margins 0 [] links []
+en-1320 ok []
+ru-1280 ok []
+zh-390 ok []
+ru-360 ok []
+en-320 ok []
+zh-1400 ok []

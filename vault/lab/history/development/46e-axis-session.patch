@@ -1,0 +1,11 @@
+--- a/tools/jupyter.cjs
++++ b/tools/jupyter.cjs
+@@ -41,7 +41,7 @@
+     await button.click({timeout:7000});
+     await page.locator('.lm-Menu-item').filter({hasText:/^Run All Cells$/}).first().click({timeout:5000});
+     await page.waitForTimeout(1000);
+-    const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':name.startsWith('14')?'Candidate crossings':name.startsWith('15')?'Verified 404':name.startsWith('18')?'Best enclosing radius':name.startsWith('25')?'Paired blackout trials':'';
++    const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':name.startsWith('14')?'Candidate crossings':name.startsWith('15')?'Verified 404':name.startsWith('18')?'Best enclosing radius':name.startsWith('25')?'Paired blackout trials':name.startsWith('26')?'candidate intersections':'';
+     if(target)await nb.locator('.jp-OutputArea-output').filter({hasText:target}).first().waitFor({timeout:25000});
+     await page.waitForTimeout(3600);
+     if(await nb.locator('.jp-OutputArea-error').count())throw Error('Error output');

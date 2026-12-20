@@ -1,0 +1,16 @@
+{
+  "cam3-corners.csv.gz": "f1a47ac277e4b3c7e824843cf2c60f5fa52222de61edf55b56a74a42888382b2",
+  "cam3-frames.csv.gz": "cd894d8ad855264c687aed17b47f3d6499623ac55a1c0c98214cc613c3a4e630",
+  "camera_grid.md": "4fc52d7d3b494f0c3813c79b9827eb3db2f9dd94fb2e9ac124ca56ae4cea1e40",
+  "grid.c": "a2fa39c71f1b602dbf79d38bd87b59061e0a497612b5848c7b69fd7ac1b70582",
+  "grid.py": "3abef067d2a4a88cafbc032d20ec43dbd7d8572dd9dbf8334c5ea57ba6798ff8",
+  "grid.sh": "a6b7f47d7e28e8f7081ec2ed353ff480a1bd54e784c45d9d3e1b0392ce43d2c3",
+  "grid_capture.py": "61a13969829dc12bc9f3df221dc0ce796e37094bdf7154ce129ad01a21cc8560",
+  "grid_wheel.py": "d535fe9e506cfc20e14bf45cd2b9aefe7bfbed68ec911974ab9d3c78f3f2ae90",
+  "imu4-corners.csv.gz": "a983de2ec8a8b722cf0c0374202ebdcbb71b68a6e8d6ca84946e08e5108d64ab",
+  "imu4-frames.csv.gz": "7c2b653f5d637f00027ca2ce97b06b48a5e22ff285ff5de94c8d1c157ef91d1d",
+  "level.py": "eb3861b4313144318fb461b8122732f4714cd63da800edb83d47101757078911",
+  "setup.json": "b39b10ca0017101c79364f0e23499464c8372021c5c0855ba91e8242c221f49f",
+  "tum_fetch.py": "e26c6219fab1aaf2657e7f7e24eeabcbad05886bd5688dae41c23f22d2c611d0",
+  "winding.csv": "02aca6baac3e0ab7cff44cc071535625e24ba7109d13524b735bbbfdfc1709af"
+}

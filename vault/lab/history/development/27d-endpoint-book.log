@@ -1,0 +1,38 @@
+Training P95 ceiling 16.40550621886338 qualified [('predict', 1), ('extrapolate', 5), ('extrapolate', 7), ('smooth', 9), ('extrapolate', 9), ('extrapolate', 11), ('extrapolate', 13), ('extrapolate', 15), ('extrapolate', 17)] selected ('extrapolate', 17)
+   series      split      method  samples   p95_mm  peak_mm  rms_d2_mm
+     bias diagnostic extrapolate       17 227.4466 233.1933     2.9709
+     bias diagnostic     predict        1 217.2873 222.5720     5.7964
+   faster  challenge extrapolate       17  23.6403  27.8579     2.5301
+   faster  challenge         pad        1 454.2258 494.3233     2.2859
+   faster  challenge     predict        1  23.6420  28.1378     4.6054
+    radio diagnostic extrapolate       17  36.6416  42.1872     2.1435
+    radio diagnostic     predict        1  36.6966  40.0095     4.7347
+reference       test extrapolate       17  14.2293  18.5721     1.6960
+reference       test         pad        1 374.2091 390.7182     1.3660
+reference       test     predict        1  17.8083  22.4520     4.2295
+reference      train extrapolate       17  14.8781  18.6860     1.7014
+reference      train         pad        1 376.2059 393.2754     1.3670
+reference      train     predict        1  16.4055  20.8045     4.2349
+[{'series': 'bias', 'split': 'diagnostic', 'p95_better': np.int64(0), 'smoother': np.int64(32), 'size': 32}, {'series': 'faster', 'split': 'challenge', 'p95_better': np.int64(15), 'smoother': np.int64(32), 'size': 32}, {'series': 'radio', 'split': 'diagnostic', 'p95_better': np.int64(12), 'smoother': np.int64(32), 'size': 32}, {'series': 'reference', 'split': 'test', 'p95_better': np.int64(16), 'smoother': np.int64(16), 'size': 16}, {'series': 'reference', 'split': 'train', 'p95_better': np.int64(12), 'smoother': np.int64(16), 'size': 16}]
+Executing 00-Index
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+00-Index [1] 5654
+Executing 15-Display
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+15-Display [1, 2, 3, 4] 361106
+Installed 00-Index.ipynb 515602322fd6
+Installed 01-Blackout.ipynb 77245216cedb
+Installed 02-Geometry.ipynb c6d2c023e78e
+Installed 03-Square-root.ipynb f67853711277
+Installed 04-Late-packets.ipynb dccc58094951
+Installed 05-Bias.ipynb 2830a65d6358
+Installed 06-Mechanics.ipynb 68f25431f2f6
+Installed 07-Centroids.ipynb 189fd3e4f20a
+Installed 08-Calibration.ipynb c2b1f7b781b5
+Installed 09-Transfer.ipynb d46cbe3826f5
+Installed 10-MCAP.ipynb 0af0aa177b39
+Installed 11-Field-check.ipynb acbae8c54105
+Installed 12-Surface.ipynb 6844e7a73294
+Installed 13-Grip.ipynb 29c71288ace0
+Installed 14-Sweeps.ipynb 34dbc9a8694d
+Installed 15-Display.ipynb 8790bde7be47

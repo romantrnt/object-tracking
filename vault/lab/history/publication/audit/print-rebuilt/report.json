@@ -1,0 +1,29 @@
+[
+  {
+    "lang": "EN",
+    "prior_page_differences": [],
+    "word_overlaps": [],
+    "outside": [],
+    "link_overlaps": [],
+    "internal_and_external_links": 282,
+    "sha256": "70b6df26f1d55eb133a84438b8e70f85e4f153c50b9d9428c17f247df1136292"
+  },
+  {
+    "lang": "RU",
+    "prior_page_differences": [],
+    "word_overlaps": [],
+    "outside": [],
+    "link_overlaps": [],
+    "internal_and_external_links": 282,
+    "sha256": "73d0aa1cb3bcb24e877e1f3555e77c2d90fa670858c68e803e63b8bfc3c94fdf"
+  },
+  {
+    "lang": "ZH",
+    "prior_page_differences": [],
+    "word_overlaps": [],
+    "outside": [],
+    "link_overlaps": [],
+    "internal_and_external_links": 282,
+    "sha256": "d060771c0aff0e829561fd1ee7c8a345c46f534c7660b6bc40c3e5851c92604f"
+  }
+]

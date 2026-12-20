@@ -1,0 +1,5 @@
+{'extra_mm': 0.0, 'max_tilt': 10, 'certified': 1820, 'possible': 1820, 'rank': 2, 'controls': '9 10 21 32', 'expected': 1.0640207457543207, 'HoloLens': 2.4679658256459147, 'RealSense': 2.984096807450298}
+{'extra_mm': 0.1, 'max_tilt': 10, 'certified': 1820, 'possible': 1820, 'rank': 2, 'controls': '9 10 21 32', 'expected': 1.0640207457543207, 'HoloLens': 2.4679658256459147, 'RealSense': 2.984096807450298}
+{'extra_mm': 0.25, 'max_tilt': 10, 'certified': 330, 'possible': 330, 'rank': 664, 'controls': '9 21 28 32', 'expected': 1.2540822398043219, 'HoloLens': 2.517705616734827, 'RealSense': 3.3849970597598875}
+{'extra_mm': 0.5, 'max_tilt': 10, 'certified': 35, 'possible': 35, 'rank': 1549, 'controls': '1 9 19 28', 'expected': 1.3873566503741896, 'HoloLens': 2.9025688847424562, 'RealSense': 3.2694251875543667}
+Sealed TR-001 9d0a40ce464ec23db6ba0d8384badc05696e8a1fe94cf0c8ec672e0bff43acde

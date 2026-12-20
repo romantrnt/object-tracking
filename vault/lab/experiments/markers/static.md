@@ -1,0 +1,7 @@
+# Static parameters and deployed process noise
+
+Test the full stationary TUM VI NPY sequence against Fig. 5 of Schubert et al., IROS 2018. The binary file is public under CC BY 4.0. Keep the 28 GB bag out of the workspace. Read all eight columns. Confirm header, order, sample count, publisher checksum and units before using the numbers. Keep temperature and time alongside all axes, rather than treating the nominal 200 Hz as a measurement.
+
+Apply the overlapping estimator of Appendix A to consecutive sample blocks. Count every possible complete difference once, including pairs straddling storage chunks. Compare direct and cumulative calculations on a small prefix. Check constant offset, deterministic ramp and seeded white-noise controls. Report nominal-time and measured-cadence sensitivity, gap statistics, slopes and axis subsets. Fit the two stated slope constraints over 0.02–1 s and 1000–6000 s. Average all accelerometer axes and all short-window gyro axes. Preserve the long-window gyro X axis as a documented countercheck against the authors' YZ selection. The authors did not publish every averaging detail in the caption. Record our own time grid and aggregation rule.
+
+Compare static values to the inflated TUM VI Kalibr configuration and the synthetic two-device covariance model. Qualification and tuning are different operations. A stationary sequence alone cannot predict dynamic room performance. Avoid interpreting overlapping samples as independent uncertainty estimates.

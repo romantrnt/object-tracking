@@ -1,0 +1,41 @@
+plain lost 0 new 0 p50/95 ms 2.541 3.427 time 26.3
+room lost 0 new 0 p50/95 ms 2.418 3.122 time 52.5
+soft lost 0 new 0 p50/95 ms 2.148 2.721 time 78.1
+jpeg lost 0 new 0 p50/95 ms 1.942 2.531 time 105.7
+drag lost 0 new 0 p50/95 ms 2.178 2.976 time 131.3
+late lost 0 new 0 p50/95 ms 2.375 3.121 time 157.4
+solo17 lost 0 new 0 p50/95 ms 1.894 2.486 time 176.1
+solo42 lost 0 new 0 p50/95 ms 1.83 2.496 time 193.9
+Sealed XR-001 1a91b2183348a8c59e6401327a2889d43105417c600f0e960a121f0c2358b566
+Ideal projection round trip max RMS px, centre/tip/wall mm, attitude/axis deg: [1.98897698e-10 8.07089894e-08 8.25505500e-08 1.73927254e-07
+ 1.49125103e-09 1.46830939e-09]
+                 n  pose  centre20  tip20  wall50  joint  other  shift_bad  swap_bad
+case   method                                                                       
+drag   native  400   326       326    324      66     66      0        326       326
+       photo   400   324       324    324     160    160      0        324       324
+jpeg   native  400   388       388    388     166    166      0        388       388
+       photo   400   388       388    388     280    280      0        388       388
+late   native  400   388       388    388     173    173      0        388       388
+       photo   400   388       388    388     270    270      0        388       388
+plain  native  400   388       388    388      38     38      0        388       388
+       photo   400   388       388    388     387    387      0        388       388
+room   native  400   388       388    388     203    203      0        388       388
+       photo   400   388       388    388     302    302      0        388       388
+soft   native  400   374       374    374      56     56      0        374       374
+       photo   400   374       374    374     117    117      0        374       374
+solo17 native  200   200       200    200     175    175      0        200       200
+       photo   200   200       200    200     145    145      0        200       200
+solo42 native  200   200       200    200      35     35      0        200       200
+       photo   200   200       200    200     163    163      0        200       200
+Sealed XS-003 6eeb1c17acb13785a3e394c0f5af99f164c0804c3a514253ad08fec0fba38f85
+cam3 0
+cam3 400
+imu4 0
+imu4 400
+imu4 800
+imu4 1200
+imu4 1600
+sequence  frames      full  proposed  fraction  matched  lost  added  fallback
+    cam3     674 15.787627 16.149506       1.0     4264     0      0       674
+    imu4    1758 22.000929 22.679368       1.0    51214     0      0      1758
+Sealed GU-001 c9948358bd4ee03e21df2d30fc0787f47541ef2f02c9b2311a44ab6ff1a2b434

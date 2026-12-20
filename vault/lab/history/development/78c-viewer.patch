@@ -1,0 +1,145 @@
+--- /dev/null
++++ b/pair_view.py
+@@ -0,0 +1,60 @@
++"""Device-keyed Rerun inspection. No line or held pose across loss or a new visit."""
++from recordings import *
++from common import ROOT,norm
++from room import IDS,truth
++from wire import decode
++from plates_pair import table
++import gzip
++def point(w):return [w[0],10.,w[1]]
++def main():
++    rr.set_strict_mode(True)
++    src=table('DP-001')/'visits-first'
++    with gzip.open(src/'poses.jsonl.gz','rb') as f:rows=[decode(x) for x in f]
++    indexed={(m['pose_us']//10000,m['device_id']):m for m in rows}
++    assert len(indexed)==len(rows)==1600
++    fig=bp.Spatial3DView(origin='/world',name='Y = 10 m    /    wall, tips and rays',background=[18,25,35],
++        line_grid=bp.LineGrid3D(visible=False),eye_controls=bp.EyeControls3D(position=[8.6,1.5,5.6],look_target=[5,7.3,1.48],eye_up=[0,0,1]))
++    plots=[bp.TimeSeriesView(origin='/'+k,name=title) for k,title in [
++        ('states','3  current     2  preview     1  held back     0  absent'),
++        ('tip','Internal tip error    /    mm'),
++        ('hits','Wall X when issued    /    m')]]
++    blue=bp.Blueprint(bp.Horizontal(fig,bp.Vertical(*plots),column_shares=[1.02,1]),
++        bp.TimePanel(state='expanded',timeline='motion',playback_speed=.4),
++        bp.BlueprintPanel(state='collapsed'),bp.SelectionPanel(state='collapsed'),auto_views=False)
++    rec,path=begin('pair',blue)
++    line(rec,'wall',[[2,10,0],[8,10,0],[8,10,3],[2,10,3],[2,10,0]],GREY,.012)
++    for i in (1,2):line(rec,'Z'+str(i),[[2,10,i],[8,10,i]],[64,81,100],.006)
++    for i in range(3,8):line(rec,'X'+str(i),[[i,10,0],[i,10,3]],[64,81,100],.006)
++    score=pd.read_csv(src/'timeline.csv')
++    # Inspect the middle of the recording. Start where both objects have acquired a valid estimate.
++    for j,(d,c) in enumerate(zip(IDS,(BLUE,GOLD))):
++        g=truth(d)
++        s=score[(score.device_id==d)&(score.time_ms>=1200)]
++        t=s.time_ms.to_numpy()/1000
++        rows=[indexed[k,d] for k in range(120,800)]
++        states=np.array([0 if m['reason']=='absent' else {'unavailable':1,'predicted':2,'current':3}[m['status']] for m in rows])
++        plot(rec,'states/'+d,states+(j-.5)*.11,t,c,d,markers=True)
++        keep=s.tip_mm.notna().to_numpy()
++        plot(rec,'tip/'+d,s.tip_mm.to_numpy()[keep],t[keep],c,d,markers=True)
++        hit_x=np.array([m['wall_xz_m'][0] if m['valid']['wall'] else np.nan for m in rows])
++        keep=np.isfinite(hit_x);plot(rec,'hits/'+d,hit_x[keep],t[keep],c,d,markers=True)
++        seen=False
++        for k,m in enumerate(rows,120):
++            rec.set_time('motion',duration=k/100.)
++            node='world/'+d
++            if not m['valid']['tip']:
++                if seen:rec.log(node,rr.Clear(recursive=True))
++                seen=False;continue
++            assert m['valid']['wall'] and m['visit']>0
++            measured=np.array(m['tip_m']);target=point(m['wall_xz_m'])
++            err=norm(measured-g['tip'][k])*1000
++            assert abs(err-s.tip_mm.iloc[k-120])<1e-7
++            colour=c if m['status']=='current' else GREY
++            rec.log(node+'/arm',rr.LineStrips3D([[m['centre_m'],measured]],colors=[colour],radii=.028))
++            rec.log(node+'/ray',rr.LineStrips3D([[measured,target]],colors=[colour],radii=.007))
++            rec.log(node+'/body',rr.Points3D([m['centre_m']],radii=.059,colors=[colour],
++                labels=[d+'   /   '+str(m['visit'])+'   '+m['status']],show_labels=True))
++            rec.log(node+'/hit',rr.Points3D([target],radii=.033,colors=[colour]))
++            seen=True
++    finish(rec,path)
++if __name__=='__main__':main()
+--- a/plates_pair.py
++++ b/plates_pair.py
+@@ -22,28 +22,28 @@
+        'The trigger stays down. Each gap ends a stroke. OT-42 leaves twice while OT-17 remains registered.')
+     f.text(.149,.721,'Current',color=LH,size=12);f.text(.29,.721,'Preview',color=IMU,size=12)
+     f.text(.434,.721,'Withheld',color=MUTED,size=12);f.text(.619,.721,'Absent',color=INK,size=12)
+-    f.text(.74,.721,'Both optics lost',color=BAD,size=12)
++    f.text(.74,.721,'Shared outages',color=BAD,size=12)
+     x=pd.read_csv(table('DP-001')/'visits-first/timeline.csv')
+     a=f.add_axes([.15,.494,.79,.18]);b=f.add_axes([.15,.193,.79,.211])
+     for ax in (a,b):
+         ax.set_xlim(0,8)
+-        for lo,hi in [(1.68,3.68),(6.96,7.53)]:ax.axvspan(lo,hi,color=BAD,alpha=.082,lw=0)
++        for lo,hi in [(1.68,3.68),(6.96,7.53)]:ax.axvspan(lo,hi,color=BAD,alpha=.115,lw=0)
+     for y,d,c in [(1,'OT-17',IR),(0,'OT-42',UWB)]:
+         g=x[x.device_id==d]
+         for cond,col in [(g.visit==0,INK),((g.visit>0)&~g.issued,RULE),(g.predicted,IMU),(g.current,LH)]:
+             bands(a,y,cond,col)
+-        b.plot(g.time_ms/1000,g.tip_mm.where(g.visit>0),lw=1.45,label=d,color=c)
+-        b.scatter(g.time_ms[g.issued]/1000,g.tip_mm[g.issued],color=c,s=4,linewidths=0)
++        b.plot(g.time_ms/1000,g.tip_mm.where(g.visit>0),lw=1.2,label=d,color=c)
++        b.scatter(g.time_ms[g.issued]/1000,g.tip_mm[g.issued],color=c,s=6,linewidths=0)
+     a.set_ylim(-.46,1.44);a.set_yticks([1,0],['OT-17','OT-42']);a.grid(False);a.spines['bottom'].set_visible(False);a.set_xticks([])
+     a.annotate('20 ms exit',xy=(3.88,-.16),xytext=(3.28,-.75),ha='center',va='center',fontsize=11.2,arrowprops=dict(arrowstyle='-',lw=.8,color=MUTED))
+     b.axhline(20,color=BAD,ls=(0,(3,3)),lw=1.05);b.set_ylabel('Tip error (mm)',labelpad=7)
+     b.set_xlabel('Time (s)',labelpad=5);b.legend(loc='upper right',ncols=2,frameon=False,handlelength=1.2)
+     b.set_ylim(0,max(70,np.nanmax(x.tip_mm)*1.1))
+-    note(f,'Draw 0    /    Both lines show internal estimates. Dots mark issued geometry. OT-17 also loses optics alone at 4.50–5.60 s.')
++    note(f,'Draw 0    /    Internal estimates. Dots mark issued geometry. OT-17 also loses optics alone at 4.50–5.60 s.')
+     save(f,'two-visits')
+ def risk():
+     f=plate('04     /     IMAGE CROSSING    ·    DC-002','When both labels agree on the wrong body',
+-            'A projected overlap costs four exposures. A valid but transposed identity can corrupt the rest of the stroke.')
++            'Four projected overlaps cost four exposures. A valid but transposed identity can corrupt the rest of the stroke.')
+     a=f.add_axes([.079,.24,.404,.43]);b=f.add_axes([.557,.24,.386,.43])
+     a.set_title('Image separation (px)',loc='left');b.set_title('Wrong current answers (%)',loc='left')
+     z=np.load(table('DC-002')/'cross-2.npz')
+@@ -65,11 +65,11 @@
+         values=100*g.wrong_current/g.current
+         b.bar(x0,values,color=c,width=.29,label=d)
+         for i,(k,v) in enumerate(zip(x0,values)):
+-            b.text(k,v+2,'%.1f'%v if v>=.1 else str(g.wrong_current.iloc[i]),ha='center',size=11,color=c)
++            b.text(k,v+2,'%.1f'%v if v>=.1 else f'{v:.3f}',ha='center',size=11,color=c)
+     b.set_xticks([0,1,2],['Trust code','Require\nmatch','Both\nswapped'])
+     b.set_ylim(0,96);b.set_yticks([0,20,40,60,80])
+     b.legend(loc='upper left',ncols=2,frameon=False,handlelength=1.2)
+-    note(f,'32 draws    /    Centre or tip >20 mm, or no wall hit within 50 mm. Middle labels give counts of 1 and 3 in 22,976 current answers each.')
++    note(f,'32 draws    /    Centre or tip >20 mm, or no wall hit within 50 mm. Match required, 1 and 3 failures in 22,976 current answers each.')
+     save(f,'two-codes')
+ def deadline():
+     f=plate('05     /     TIME OF USE    ·    DT-001   +   DX-001','Which pose reaches the wall in time?',
+@@ -79,7 +79,7 @@
+     g=pd.read_csv(table('DT-001')/'joint.csv').set_index('plan').loc[['clear-tandem','clear-fast','clear-select']]
+     for k,c,z in [('current',RULE,'Producer'),('candidate',IMU,'Fresh'),('delivered',LH,'Delivered')]:
+         a.bar(range(3),100*g[k]/g.present,width=.55,color=c,label=z)
+-    for i,v in enumerate(100*g.delivered/g.present):a.text(i,v*.45,f'{v:.1f}',ha='center',color='#ffffff')
++    for i,v in enumerate(100*g.delivered/g.present):a.text(i,v*.45,f'{v:.1f}',ha='center',color='#fefefe')
+     a.set_xticks(range(3),['Staggered','Fast','Selective']);a.set_ylim(0,130);a.set_yticks([0,25,50,75,100])
+     a.legend(loc='upper left',ncols=3,frameon=False,handlelength=.85,columnspacing=.85,fontsize=10.85)
+     g=pd.read_csv(table('DX-001')/'summary.csv').query("plan=='mixed-select'").groupby(['display_ms','forecast_ms'])[['used','wrong']].sum()
+--- /dev/null
++++ b/show.sh
+@@ -0,0 +1,19 @@
++#!/usr/bin/env bash
++# Run from the research root. Use the standard viewer unless the private capture mode is requested.
++set -euo pipefail
++if [[ -f tools/env.sh ]]; then . tools/env.sh; fi
++export RERUN_ANALYTICS_ENABLED=false
++run="${OT_RUN:-PL-002}"
++[[ "$run" =~ ^PL-[a-zA-Z0-9-]+$ ]]
++folder="$PWD/runs/$run"
++if [[ ! -s "$folder/rerun/pair.rrd" ]]; then folder="$PWD/results/$run"; fi
++test -s "$folder/rerun/pair.rrd"
++extra=()
++if [[ "${1:-}" == capture ]]; then
++  test ! -e "$folder/manifest.json"
++  mkdir -p "$folder/views" "$PWD/.runtime/rerun-viewer"
++  export XDG_DATA_HOME="$PWD/.runtime/rerun-viewer"
++  export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json WGPU_BACKEND=vulkan RUST_LOG=error LP_NUM_THREADS=2
++  extra+=(--threads 2 --hide-welcome-screen --window-size 1550x990 --screenshot-to "$folder/views/rerun-pair.png")
++fi
++exec rerun --port auto --bind 127.0.0.1 "${extra[@]}" "$folder/rerun/pair.rrd"

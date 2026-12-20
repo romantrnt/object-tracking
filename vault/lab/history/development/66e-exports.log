@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "vault/lab/publication/audit/public_hygiene.py", line 138, in <module>
+    assert len(pages)==3 and types['wasm']==1 and types['png']==7 and types['woff']==2 and types['svg']==1,types
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Counter({'png': 5, 'woff': 2, 'svg': 1, 'wasm': 1})

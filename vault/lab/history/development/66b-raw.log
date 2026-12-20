@@ -1,0 +1,37 @@
+numpy 2.5.5
+pandas 3.1.2
+scipy 1.18.1
+scikit-learn 1.10.0
+google-crc32c 1.9.1
+protobuf 7.36.2
+Order and timing. n = 1664 P90 mm [14.62605, 16.3494, 27.11623, 14.62605, 340.15296, 341.17405]
+Deliberately low speed [12, 0.1, 4, 1783, 0, 0, 1783, 266, 266, 221, 97, 167.517]
+Phase returns 42 above 0.1 mm 41
+0.65 m/s, guard 4 mm [[1, 0.65, 4, 1886, 0, 0, 1886, 0, 0, 0, 0, 25.772], [2, 0.65, 4, 1876, 0, 0, 1876, 0, 0, 0, 4, 38.656], [3, 0.65, 4, 1866, 0, 1341, 525, 0, 0, 3, 4, 51.541], [4, 0.65, 4, 1856, 0, 1856, 0, 0, 0, 3, 7, 64.427], [6, 0.65, 4, 1836, 0, 1836, 0, 0, 1, 18, 23, 90.2], [8, 0.65, 4, 1817, 0, 1817, 0, 0, 67, 99, 35, 115.972], [12, 0.65, 4, 1783, 0, 1783, 0, 0, 266, 221, 97, 167.517]]
+payload range -1208.0 1214.0 rows outside int8 8516
+Dominant shares [0.97433764 0.95731914 0.95905596 0.96525013] residual 2.7017131e-05
+Processing empty
+Processing still
+Processing walk
+Processing robot
+Order and timing. n = 1664 P90 mm [14.62605, 16.3494, 27.11623, 14.62605, 340.15296, 341.17405]
+Deliberately low speed [12, 0.1, 4, 1783, 0, 0, 1783, 266, 266, 221, 97, 167.517]
+Phase returns 42 above 0.1 mm 41
+0.65 m/s, guard 4 mm [[1, 0.65, 4, 1886, 0, 0, 1886, 0, 0, 0, 0, 25.772], [2, 0.65, 4, 1876, 0, 0, 1876, 0, 0, 0, 4, 38.656], [3, 0.65, 4, 1866, 0, 1341, 525, 0, 0, 3, 4, 51.541], [4, 0.65, 4, 1856, 0, 1856, 0, 0, 0, 3, 7, 64.427], [6, 0.65, 4, 1836, 0, 1836, 0, 0, 1, 18, 23, 90.2], [8, 0.65, 4, 1817, 0, 1817, 0, 0, 67, 99, 35, 115.972], [12, 0.65, 4, 1783, 0, 1783, 0, 0, 266, 221, 97, 167.517]]
+Twelve directed changes. Mean FPR and recall [[0.28958213 0.01755065]
+ [0.92660783 0.92434948]]
+Elapsed-time control correct 826 of 826
+Planar human triangulation. MAE, RMS, median and P95 in m [0.32213 0.49886 0.22715 0.77479]
+Empty one-second positions 2605 two-slot trigger [[2605, 2596, 0, 0], [82, 81, 0, 0], [560, 559, 424, 43], [1290, 1285, 3, 3]]
+ac06e04fcc3fdf0b5db84ec9ebb48e04f934f6fe287df790710384b8bb0d4847  docs/order.csv
+c1f721a881e08bfab6bf32b5970cb15c7802aa225a57edfd27b2bc57a404000c  docs/phase.csv
+ffa480cf82837ab10d7c323643803b5a2b527a141dc21a1bf0fc0dbad604fd90  docs/winding.csv
+725253cd2883360939d377f7b754101f0ec4dd11877efcf77666ee841a5c8e95  docs/order.json
+ea59b3aaf3b9fb5cae34f04091e0cdd9484635a9667536e9be9ca444c829a16f  docs/links-csi.csv
+024376b466d125aec79d0bed451a1664d85d987294113935d507ce566ec63e4a  docs/schedule.csv
+33ca2cb832299200a646a2f40343bcc2f9d5574090aefab165994ccce67b30f2  docs/bearings.csv
+dcbb3e1cfb7e58ae8b5f6c4d00b0c0c5d35572901b13e08288c81cddab135efa  docs/receivers.csv
+4931c92c096be70e5df0868e4507ba85f59898c01a6f13e566523190acbb4352  docs/quiet.csv
+3d3988f6f43ca6199c0aa53c3a9d4f48bf84220c9584847503b7f91c02c87ff0  docs/prism.csv
+b4d7854f3e2cbbbd5584505ca5fcb85aa8ca4aa9a74f2860e3e246f50e2e83de  docs/trigger.csv
+c132ac7d166296aa37774b33292b21028b13401095d1304573aabb34dd0f3c46  docs/radio_checks.json

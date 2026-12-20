@@ -1,0 +1,20 @@
+sequence       method  n  frames  side_mae_mm_p50  side_mae_mm_p95  epipolar_mrad_p50
+    cam3          raw 70       5           0.4654          13.6808             0.4267
+    cam3        photo 61       5           0.4841           1.0763             0.2570
+    cam3       subpix 61       5           0.3716           1.2708             0.3118
+    cam3       locked 61       5           0.4874           1.0727             0.2741
+    cam3 locked_check 52       4           0.4912           1.0852             0.2683
+    cam3          iso 61       5           0.4184           1.1204             0.2764
+    cam3    iso_check 58       4           0.4202           1.1284             0.2821
+    cam3         axes 61       5           0.4173           1.1117             0.2786
+    cam3   axes_check 58       4           0.4218           1.1157             0.2815
+    imu4          raw 86       8           1.4264          31.3065             1.1308
+    imu4        photo 60       7           0.4264           0.8216             0.4077
+    imu4       subpix 53       7           0.3110          15.4477             0.4457
+    imu4       locked 60       7           0.4886           0.8346             0.4117
+    imu4 locked_check 47       7           0.4420           0.7867             0.3933
+    imu4          iso 60       7           0.3169           0.6987             0.4187
+    imu4    iso_check 52       7           0.2937           0.6386             0.4154
+    imu4         axes 60       7           0.3161           0.6966             0.4151
+    imu4   axes_check 52       7           0.2951           0.6324             0.4134
+Sealed YG-probe2 c856ad76b70390b2da64579f3807043db425458f3569f821427640044b144cc3

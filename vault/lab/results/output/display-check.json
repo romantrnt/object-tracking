@@ -1,0 +1,17 @@
+{
+  "pad_worst_px": {
+    "0": 0.0,
+    "25": 4.547473508864641e-13,
+    "58": 4.547473508864641e-13,
+    "85": 3.410605131648481e-13,
+    "100": 4.547473508864641e-13
+  },
+  "source_paths": 5,
+  "controls": 4410,
+  "segments": 5,
+  "curves": 184,
+  "delay_ms": 30,
+  "score": "P95 of endpoint error in mm on visible draw 0 from 500 through 4200 ms vs truth 30 ms later",
+  "smoothness": "RMS magnitude of second spatial differences of predicted endpoints on a 10 ms grid, in mm. Motion is included.",
+  "projection": "Normalize XZ by the width and height of the wall to reproduce the speed input in the pad."
+}

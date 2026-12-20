@@ -1,0 +1,128 @@
+same loss off 2 RF 0 median 53.113 sent 7072 wrong 0
+same loss ranges 2 RF 0 median 53.113 sent 7072 wrong 0
+same loss ranges 5 RF 7 median 36.636 sent 7072 wrong 0
+same loss ranges 8 RF 11 median 37.778 sent 7072 wrong 0
+same loss ranges 12 RF 16 median 34.589 sent 7072 wrong 0
+same loss ranges 20 RF 17 median 34.927 sent 7072 wrong 0
+same loss ranges 28 RF 20 median 31.993 sent 7072 wrong 0
+same loss biased 2 RF 0 median 53.113 sent 7072 wrong 0
+same loss biased 5 RF 7 median 274.5 sent 7072 wrong 2
+same loss biased 8 RF 11 median 328.842 sent 7072 wrong 14
+same loss biased 12 RF 16 median 336.699 sent 7072 wrong 48
+same loss biased 20 RF 17 median 341.012 sent 7072 wrong 58
+same loss biased 28 RF 20 median 343.848 sent 7072 wrong 83
+same loss gate 2 RF 0 median 53.113 sent 7072 wrong 0
+same loss gate 5 RF 7 median 38.332 sent 7072 wrong 0
+same loss gate 8 RF 11 median 38.172 sent 7072 wrong 0
+same loss gate 12 RF 16 median 36.293 sent 7072 wrong 0
+same loss gate 20 RF 17 median 36.627 sent 7072 wrong 0
+same loss gate 28 RF 20 median 34.976 sent 7072 wrong 0
+same clear off 2 RF 0 median 4.08 sent 13280 wrong 0
+same clear ranges 2 RF 0 median 4.08 sent 13280 wrong 0
+same clear ranges 5 RF 7 median 4.076 sent 13280 wrong 0
+same clear ranges 8 RF 11 median 4.074 sent 13280 wrong 0
+same clear ranges 12 RF 16 median 4.071 sent 13280 wrong 0
+same clear ranges 20 RF 17 median 4.067 sent 13280 wrong 0
+same clear ranges 28 RF 20 median 4.067 sent 13280 wrong 0
+same clear biased 2 RF 0 median 4.08 sent 13280 wrong 0
+same clear biased 5 RF 7 median 4.063 sent 13280 wrong 0
+same clear biased 8 RF 11 median 4.118 sent 13280 wrong 0
+same clear biased 12 RF 16 median 4.129 sent 13280 wrong 0
+same clear biased 20 RF 17 median 4.134 sent 13280 wrong 0
+same clear biased 28 RF 20 median 4.124 sent 13280 wrong 0
+same clear gate 2 RF 0 median 4.08 sent 13280 wrong 0
+same clear gate 5 RF 7 median 4.074 sent 13280 wrong 0
+same clear gate 8 RF 11 median 4.069 sent 13280 wrong 0
+same clear gate 12 RF 16 median 4.065 sent 13280 wrong 0
+same clear gate 20 RF 17 median 4.063 sent 13280 wrong 0
+same clear gate 28 RF 20 median 4.063 sent 13280 wrong 0
+new loss off 2 RF 0 median 55.708 sent 7072 wrong 0
+new loss ranges 2 RF 0 median 55.708 sent 7072 wrong 0
+new loss ranges 5 RF 7 median 38.673 sent 7072 wrong 0
+new loss ranges 8 RF 11 median 37.092 sent 7072 wrong 0
+new loss ranges 12 RF 16 median 35.582 sent 7072 wrong 0
+new loss ranges 20 RF 17 median 35.188 sent 7072 wrong 0
+new loss ranges 28 RF 20 median 33.764 sent 7072 wrong 0
+new loss biased 2 RF 0 median 55.708 sent 7072 wrong 0
+new loss biased 5 RF 7 median 281.536 sent 7072 wrong 0
+new loss biased 8 RF 11 median 328.608 sent 7072 wrong 9
+new loss biased 12 RF 16 median 340.32 sent 7072 wrong 38
+new loss biased 20 RF 17 median 345.412 sent 7072 wrong 50
+new loss biased 28 RF 20 median 349.722 sent 7072 wrong 78
+new loss gate 2 RF 0 median 55.708 sent 7072 wrong 0
+new loss gate 5 RF 7 median 37.394 sent 7072 wrong 0
+new loss gate 8 RF 11 median 36.984 sent 7072 wrong 0
+new loss gate 12 RF 16 median 36.518 sent 7072 wrong 0
+new loss gate 20 RF 17 median 37.398 sent 7072 wrong 0
+new loss gate 28 RF 20 median 35.13 sent 7072 wrong 0
+new clear off 2 RF 0 median 4.202 sent 13280 wrong 0
+new clear ranges 2 RF 0 median 4.202 sent 13280 wrong 0
+new clear ranges 5 RF 7 median 4.194 sent 13280 wrong 0
+new clear ranges 8 RF 11 median 4.193 sent 13280 wrong 0
+new clear ranges 12 RF 16 median 4.194 sent 13280 wrong 0
+new clear ranges 20 RF 17 median 4.194 sent 13280 wrong 0
+new clear ranges 28 RF 20 median 4.197 sent 13280 wrong 0
+new clear biased 2 RF 0 median 4.202 sent 13280 wrong 0
+new clear biased 5 RF 7 median 4.271 sent 13280 wrong 0
+new clear biased 8 RF 11 median 4.271 sent 13280 wrong 0
+new clear biased 12 RF 16 median 4.271 sent 13280 wrong 0
+new clear biased 20 RF 17 median 4.271 sent 13280 wrong 0
+new clear biased 28 RF 20 median 4.271 sent 13280 wrong 0
+new clear gate 2 RF 0 median 4.202 sent 13280 wrong 0
+new clear gate 5 RF 7 median 4.195 sent 13280 wrong 0
+new clear gate 8 RF 11 median 4.194 sent 13280 wrong 0
+new clear gate 12 RF 16 median 4.194 sent 13280 wrong 0
+new clear gate 20 RF 17 median 4.194 sent 13280 wrong 0
+new clear gate 28 RF 20 median 4.194 sent 13280 wrong 0
+slow loss off 2 RF 0 median 52.79 sent 7072 wrong 0
+slow loss ranges 2 RF 0 median 52.79 sent 7072 wrong 0
+slow loss ranges 5 RF 7 median 47.413 sent 7072 wrong 0
+slow loss ranges 8 RF 11 median 43.135 sent 7072 wrong 0
+slow loss ranges 12 RF 16 median 40.718 sent 7072 wrong 0
+slow loss ranges 20 RF 17 median 40.463 sent 7072 wrong 0
+slow loss ranges 28 RF 20 median 37.352 sent 7072 wrong 0
+slow loss biased 2 RF 0 median 52.79 sent 7072 wrong 0
+slow loss biased 5 RF 7 median 275.003 sent 7072 wrong 0
+slow loss biased 8 RF 11 median 322.476 sent 7072 wrong 2
+slow loss biased 12 RF 16 median 344.581 sent 7072 wrong 16
+slow loss biased 20 RF 17 median 349.855 sent 7072 wrong 16
+slow loss biased 28 RF 20 median 355.157 sent 7072 wrong 24
+slow loss gate 2 RF 0 median 52.79 sent 7072 wrong 0
+slow loss gate 5 RF 7 median 47.84 sent 7072 wrong 0
+slow loss gate 8 RF 11 median 47.25 sent 7072 wrong 0
+slow loss gate 12 RF 16 median 42.762 sent 7072 wrong 0
+slow loss gate 20 RF 17 median 43.143 sent 7072 wrong 0
+slow loss gate 28 RF 20 median 41.307 sent 7072 wrong 0
+slow clear off 2 RF 0 median 4.097 sent 13280 wrong 0
+slow clear ranges 2 RF 0 median 4.097 sent 13280 wrong 0
+slow clear ranges 5 RF 7 median 4.082 sent 13280 wrong 0
+slow clear ranges 8 RF 11 median 4.072 sent 13280 wrong 0
+slow clear ranges 12 RF 16 median 4.073 sent 13280 wrong 0
+slow clear ranges 20 RF 17 median 4.075 sent 13280 wrong 0
+slow clear ranges 28 RF 20 median 4.077 sent 13280 wrong 0
+slow clear biased 2 RF 0 median 4.097 sent 13280 wrong 0
+slow clear biased 5 RF 7 median 4.012 sent 13280 wrong 0
+slow clear biased 8 RF 11 median 4.051 sent 13280 wrong 0
+slow clear biased 12 RF 16 median 4.081 sent 13280 wrong 0
+slow clear biased 20 RF 17 median 4.067 sent 13280 wrong 0
+slow clear biased 28 RF 20 median 4.067 sent 13280 wrong 0
+slow clear gate 2 RF 0 median 4.097 sent 13280 wrong 0
+slow clear gate 5 RF 7 median 4.1 sent 13280 wrong 0
+slow clear gate 8 RF 11 median 4.093 sent 13280 wrong 0
+slow clear gate 12 RF 16 median 4.092 sent 13280 wrong 0
+slow clear gate 20 RF 17 median 4.094 sent 13280 wrong 0
+slow clear gate 28 RF 20 median 4.098 sent 13280 wrong 0
+     set    mode  median_peak  ...  better  issued  wrong
+6   same  ranges    31.992513  ...      26    7072      0
+12  same  biased   343.848239  ...       0    7072     83
+18  same    gate    34.976185  ...      27    7072      0
+44   new  ranges    33.764137  ...      28    7072      0
+50   new  biased   349.722400  ...       0    7072     78
+56   new    gate    35.129636  ...      27    7072      0
+82  slow  ranges    37.351569  ...      24    7072      0
+88  slow  biased   355.157010  ...       0    7072     24
+94  slow    gate    41.307426  ...      23    7072      0
+
+[9 rows x 9 columns]
+Single packet comparisons 270
+Sealed RT-001 e4a1e0e06666c3631ae837d8833abe56b3eee23064224897322920499570373f

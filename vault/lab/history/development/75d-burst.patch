@@ -1,0 +1,66 @@
+--- /dev/null
++++ b/cadence.py
+@@ -0,0 +1,24 @@
++"""Exhaustive phase scan over a 40 ms period. Ignore acquisition, failures, compute jitter and noise."""
++import itertools
++import pandas as pd
++import numpy as np
++def ages(exposure,delay,sweep=0,s_delay=2):
++    def last(k,p,lag):
++        return (k-lag-p)//4*4+p
++    return [10*(k-max(last(k,exposure,delay),last(k,sweep,s_delay))) for k in range(4)]
++def phases():
++    rows=[]
++    for modes in ('single','common'):
++        choices=itertools.permutations(range(4),2) if modes=='single' else [(k,k) for k in range(4)]
++        for i,j in choices:
++            a=ages(i,1);b=ages(j,1+(modes=='common'))
++            gap=40 if modes=='common' else min(abs(i-j),4-abs(i-j))*10
++            rows.append(dict(mode=modes,cam_A_ms=10*i,cam_B_ms=10*j,min_gap_ms=gap,
++                worst_A_ms=max(a),worst_B_ms=max(b),both_fresh=sum(max(x,y)<=30 for x,y in zip(a,b)),slots=4))
++    f=pd.DataFrame(rows)
++    assert len(f)==16
++    assert f.query("mode=='single' and min_gap_ms==20").both_fresh.max()==3
++    assert len(f.query("mode=='single' and both_fresh==4"))==2
++    assert len(f.query("mode=='common' and both_fresh==4"))==1
++    return f
++if __name__=='__main__':print(phases().to_string(index=False))
+--- a/room.py
++++ b/room.py
+@@ -137,7 +137,9 @@
+         return device==IDS[index%2] or (len(live)==1 and cfg.budget=='elastic')
+     for device in live:
+         # Phase plan: a two-job budget per 40 ms. Here camera jobs may start 10 ms apart.
+-        camera_due=((k%4==2+IDS.index(device)) if cfg.budget=='phase' else (not k%2 and eligible(device,k//2)))
++        if cfg.budget=='common':camera_due=k%4==2
++        elif cfg.budget=='phase':camera_due=k%4==2+IDS.index(device)
++        else:camera_due=not k%2 and eligible(device,k//2)
+         if camera_due:
+             cost[device,'camera_slot']+=1
+             if not blocked(k,device,cfg.mask) and not (len(live)==2 and cfg.physical_overlap and overlap[k]):
+@@ -148,11 +150,11 @@
+         if measured is not None:
+             for m in measured[k,device]:deliver(device,'range',m)
+         elif eligible(device,k) and cfg.rf!='off':
+-            a=(k//2 if cfg.budget in ('reserved','elastic','phase') else k)
++            a=(k//2 if cfg.budget in ('reserved','elastic','phase','common') else k)
+             if cfg.budget=='elastic' and device!=IDS[k%2]:a+=4
+             deliver(device,'range',a%len(NODES))
+-    cap=2 if cfg.budget=='enough' else 1
++    cap=2 if cfg.budget in ('enough','common') else 1
+     assert sum(v for (d,k0),v in cost.items() if k0=='camera_slot')<=cap
+-    if measured is None:assert sum(v for (d,k0),v in cost.items() if k0=='range')<=cap
++    if measured is None:assert sum(v for (d,k0),v in cost.items() if k0=='range')<=(2 if cfg.budget=='enough' else 1)
+     if cfg.reverse:result.reverse()
+     return result,cost
+--- a/tracker.py
++++ b/tracker.py
+@@ -48,7 +48,7 @@
+             drops.append((e.key,'unregistered'));continue
+         ep=active[d]
+         # A camera is already on the master clock. Radio and sweep sensors have per-visit clocks.
+-        if e.sensor=='camera':stamp=e.tick*10000;t=e.tick;delay=1
++        if e.sensor=='camera':stamp=e.tick*10000;t=e.tick;delay=1+(IDS.index(d) if cfg.budget=='common' else 0)
+         else:
+             b,a=local_clock(d,ep);stamp=round(b+e.tick*10000*a)
+             slope=(round(b+a*1_000_000)-b)/1_000_000

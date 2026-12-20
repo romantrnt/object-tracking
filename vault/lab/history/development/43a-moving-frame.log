@@ -1,0 +1,38 @@
+room 32.5628153 0.200193 35.8134396 0.0 0.0 0.0
+direct_axis 28.8219459 0.1058214 25.5129363 -6.4787566 -9.9343314 -3.4453776
+direct_pose 5.5881845 0.1085794 10.8850842 -23.251806 -26.6698694 -19.2339788
+registered_axis 31.9567378 0.1732632 32.5727721 -4.1490023 -6.1055078 -3.1313068
+registered_pose 7.7810151 0.1722387 16.7182237 -16.9956596 -21.8010564 -11.8842192
+position_only 8.0138553 0.1866657 18.5415223 -13.6094219 -19.5496573 -11.1967628
+axis_010 29.1520752 0.1133747 26.4462447 -5.6027313 -8.1480959 -3.8636674
+axis_025 29.842753 0.1435319 28.5582323 -5.8130497 -8.1039212 -3.7077894
+axis_100 32.8457679 0.1956402 33.0675245 -2.7788692 -3.5483887 -0.8198778
+axis_200 32.7914462 0.2002786 34.992309 -0.5524074 -2.0912823 0.035939
+axis_slip 31.714395 0.4653138 51.9783184 21.1864239 14.0839869 24.2893851
+pose_slip 10.6074347 0.4521462 46.9707505 13.4704444 6.98893 15.7689955
+pose_shift 42.4487764 0.172863 43.1025107 9.8521377 3.1417041 15.5475187
+pose_skew 17.2945039 0.2142954 31.24938 -3.1662551 -7.881018 1.3162505
+pose_half 20.8777577 0.1707402 24.9214295 -8.4854038 -12.0686427 -6.1450808
+pose_common 32.5628153 0.200193 35.8134396 0.0 0.0 0.0
+pose_60ms 8.2865287 0.1757269 17.090184 -16.6057932 -21.7350127 -10.7500312
+coast 32.053993 0.1748737 32.7620753 -2.1906409 -4.3499762 -0.3531155
+loose 32.168062 0.2006353 34.4230067 0.6258101 -0.5307147 1.3420399
+optimistic 48.4239575 0.4890467 64.5775135 29.4020435 21.085617 41.0239781
+Traceback (most recent call last):
+  File "vault/lab/publication/work/docs/bridge.py", line 325, in <module>
+    run()
+    ~~~^^
+  File "vault/lab/publication/work/docs/bridge.py", line 321, in run
+    (DOC/'bridge.json').write_text(json.dumps(graph, separators=(',', ':'), allow_nan=False)+'\n')
+                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable

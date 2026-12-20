@@ -1,0 +1,7 @@
+{
+  "dp": "DP-001",
+  "dc": "DC-002",
+  "seed": 220945,
+  "n": 5000,
+  "statistic": "Median within-draw difference. Schedule transfer first takes the median over eight windows per draw. No resampling of ticks or of windows."
+}

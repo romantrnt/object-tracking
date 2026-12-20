@@ -1,0 +1,98 @@
+--- a/images.py
++++ b/images.py
+@@ -22,6 +22,7 @@
+     if family==FAM:
+         yield 'april-full',April(1)
+         yield 'april-half',April(2)
++        yield 'april-contrast',April(1,2,25)
+ def correspondence(mode,q):
+     # Official 3.4.5 decoded order for an upright OpenCV bitmap is TR, TL, BL, BR.
+     # AprilTag reports edge coordinates from the image boundary. Pixel centres start at 0 in OpenCV.
+@@ -101,6 +102,24 @@
+     for s,width,blur in [(1,60,1),(2,60,1),(4,60,1),(1,120,1),(2,60,8),(4,60,8)]:
+         for family in (FAM,AR):
+             yield s,width,blur,family
++def empty(dest):
++    # Same background and read-noise distribution. A separate exposure seed stream, no targets.
++    results=[]
++    for scale in (1,2,4):
++        w,h,_=optics(scale)
++        detectors=[(fam,key,detector) for fam in (FAM,AR) for key,detector in models(fam)]
++        for i in range(20):
++            seed=SEED+100*scale+i
++            cv.setRNGSeed(seed)
++            gray=np.empty((h,w),np.uint8)
++            cv.randn(gray,171.,3.)
++            for fam,key,det in detectors:
++                hits=det(gray)
++                results.append(dict(scale=scale,seed=seed,family=fam,method=key,count=len(hits),
++                   registered=sum(int(k in TAG.values()) for k,*_ in hits),codes=' '.join(str(h[0]) for h in hits)))
++        for _,_,d in detectors:d.close()
++    pd.DataFrame(results).to_csv(dest/'empty.csv',index=False)
++    print('Empty image calls',len(results),flush=True)
+ def execute(dest,probe=False):
+     sanity();rev=ready()
+     g={d:truth(d,shift=2) for d in IDS}
+@@ -137,18 +156,21 @@
+                         i,j=np.round(p).astype(int);l=64*scale
+                         cut=img[max(0,j-l):j+l,max(0,i-l):i+l]
+                         assert cv.imwrite(str(dest/'crops'/f'{label}-{k}-{d}.png'),cut)
++                signature=hashlib.sha256(img).hexdigest()
+                 for mode,scan in decoders:
+                     t0=time.perf_counter_ns();hits=scan(img);ms=(time.perf_counter_ns()-t0)*1e-6
+-                    events.append(dict(**fid,method=mode,count=len(hits),ms=ms))
++                    events.append(dict(**fid,method=mode,count=len(hits),ms=ms,sha256=signature))
+                     for code,corners,ham,margin in hits:
+                         mapped=correspondence(mode,corners)
+                         found.append(dict(**fid,method=mode,code=code,hamming=ham,margin=margin,
+                                          **{'u'+str(i):v for i,v in enumerate(mapped.flat)}))
++                assert hashlib.sha256(img).hexdigest()==signature
+         for _,detector in decoders:detector.close()
+         for suffix,data in [('detected',found),('frames',events),('reference',reference)]:
+             pd.DataFrame(data).to_csv(dest/(label+'-'+suffix+'.csv'),index=False,float_format='%.12g')
+         print(number+1,label,len(events),'reader calls',dict(pd.DataFrame(events).groupby('method')['count'].sum().astype(int).items()),
+               round(time.monotonic()-start,1),flush=True)
++    if not probe:empty(dest)
+     dump(dest/'manifest.json',{str(p.relative_to(dest)):sha(p) for p in sorted(dest.rglob('*')) if p.is_file()})
+     print('Sealed',dest.name,sha(dest/'manifest.json'))
+ if __name__=='__main__':
+--- a/scan.py
++++ b/scan.py
+@@ -7,7 +7,7 @@
+ ROOT=Path(__file__).resolve().parents[2]
+ LIB=ct.CDLL(str(ROOT/'.runtime/markers/bridge.so'))
+ P,I=ct.c_void_p,ct.c_int
+-LIB.start_scanner.argtypes=[ct.c_float,I];LIB.start_scanner.restype=P
++LIB.start_scanner.argtypes=[ct.c_float,I,I];LIB.start_scanner.restype=P
+ LIB.end_scanner.argtypes=[P];LIB.end_scanner.restype=None
+ LIB.read_tags.argtypes=[P,P,I,I,P,I];LIB.read_tags.restype=I
+ def codebook(family):
+@@ -15,8 +15,8 @@
+ def bitmap(family,k,w=240):
+     return cv.aruco.generateImageMarker(codebook(family),k,w)
+ class April:
+-    def __init__(self,scale=1,bits=2):
+-        self.ptr=LIB.start_scanner(scale,bits);assert self.ptr
++    def __init__(self,scale=1,bits=2,minimum=5):
++        self.ptr=LIB.start_scanner(scale,bits,minimum);assert self.ptr
+     def __call__(self,p):
+         assert p.flags.c_contiguous and p.ndim==2 and p.dtype==np.uint8
+         a=np.empty((1024,11),np.float64)
+--- a/scanner.c
++++ b/scanner.c
+@@ -4,13 +4,14 @@
+ #include "apriltag.h"
+ #include "tag36h11.h"
+ typedef struct {apriltag_detector_t *d; apriltag_family_t *f;} scanner;
+-scanner* start_scanner(float decimate,int bits) {
++scanner* start_scanner(float decimate,int bits,int minimum) {
+     scanner *a=calloc(1,sizeof *a);
+     if (!a) return NULL;
+     a->d=apriltag_detector_create();
+     a->f=tag36h11_create();
+     apriltag_detector_add_family_bits(a->d,a->f,bits);
+     a->d->quad_decimate=decimate;
++    a->d->qtp.min_white_black_diff=minimum;
+     return a;
+ }
+ int read_tags(scanner* a,uint8_t *data,int width,int height,double *items,int capacity) {

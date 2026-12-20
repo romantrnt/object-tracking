@@ -1,0 +1,87 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -566,5 +566,84 @@
+         "This is detection of field changes. No pose accuracy at this range is reported."
+       ]
+     ]
++  },
++  "UTrack3D-MobiSys24": {
++    "source": "Cao, Dhekne & Ammar. UTrack3D. MobiSys 2024, pp. 345–358. DOI 10.1145/3643832.3661881",
++    "access": "Georgia Tech author PDF. CC BY-NC 4.0 notice on p. 1. Personal annotated copy only. Separate Zenodo data licence.",
++    "use": "Compare relative path accuracy with absolute coordinates, test phase cycle continuity and audit the three released data examples.",
++    "marks": [
++      [
++        1,
++        "table-top setup that tracks",
++        "Abstract, Fig. 1",
++        "The tested volume is 1.5 × 0.8 × 0.8 m. The paper evaluates a single phase centre."
++      ],
++      [
++        4,
++        "Integer phase-wrap cancellation",
++        "§3, Eqs. 3–4",
++        "The phase on one receiver is differenced across antennas, then across time. Short sampling intervals keep increments on one branch."
++      ],
++      [
++        5,
++        "an outlier detector and an optional",
++        "Fig. 5, §4.2",
++        "After peak candidates are exhausted, a motion prediction can replace a direct observation. A returned point need not be a fresh measurement."
++      ],
++      [
++        7,
++        "the maximum allowed moving speed",
++        "§4.3.2, location solver",
++        "The sufficient speed ceiling λR/4 presumes two consecutive useful packets. Divide by the actual number of intervals across a gap."
++      ],
++      [
++        8,
++        "ground truth (after origin shift and axis rotation)",
++        "§6.1, Figs. 12–13",
++        "The comparison permits spatial alignment. The ~9 mm P90 is given for two examples. Check alignment, timing and sample selection against the code."
++      ],
++      [
++        8,
++        "posterior checks, outliers are kept",
++        "§6.1, Fig. 13",
++        "Uncorrected intermediate outliers can propagate into later estimates. Test return jumps across a lost phase cycle."
++      ],
++      [
++        9,
++        "we simulate the GDoP in Python",
++        "§6.2.2, Fig. 15",
++        "The heat maps use simulated 4 degree phase errors and clip errors at 50 mm. They do not establish an observed room maximum."
++      ],
++      [
++        10,
++        "the worst-case errors are significantly reduced",
++        "§6.2.4, Figs. 18–19",
++        "A selected spot and the same recording with receiver subsets. The reported worst error with five receivers was still 28 mm."
++      ],
++      [
++        11,
++        "respectively, consistent with typical UWB",
++        "§6.2.6, Fig. 21",
++        "The listed PRE/JIT medians and the stated ordering conflict. Do not rank them from that sentence. The TWR median here is about 96 mm."
++      ],
++      [
++        11,
++        "bias and just compare the tracking error",
++        "§6.2.6, Fig. 22",
++        "Re-alignment removes a component of the initial error. A causal absolute tracker must retain it or estimate it from an independent reference."
++      ],
++      [
++        11,
++        "blocks, the signal peaks are still observable",
++        "§6.2.7, Table 3",
++        "Body blocking can leave a CIR but lose the track. Metal can remove the CIR. Acrylic and wood measurements are separate from a moving fabric test."
++      ],
++      [
++        12,
++        "accurate absolute localization remains",
++        "§7, Absolute localization",
++        "The reported trajectory precision applies to relative motion. Budget room registration and the tag-to-tip lever separately."
++      ]
++    ]
+   }
+ }

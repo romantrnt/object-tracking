@@ -1,0 +1,208 @@
+--- a/open.sh
++++ b/open.sh
+@@ -21,9 +21,9 @@
+   help|--help)
+     echo 'Usage: bash open.sh [--show] <target>'
+     echo 'Reading       vault  journal  research  map  simulator  results'
+-    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-24'
++    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-25'
+     echo 'MuJoCo        pivot  rail  cradle  balance'
+-    echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins  flight'
++    echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins  flight  block'
+     echo 'Integrity     verify'
+     echo 'map restores only this vault’s graph preset. Close its own window before using map.'
+     echo 'Default numerical archive OT-001. Override with OT_RUN for another local run.'
+@@ -65,8 +65,8 @@
+     test -s "$scene"
+     cd "$ROOT/.runtime"
+     launch "$BIN/mujoco-studio" --gfx web --private --port 0 --model "$scene" ;;
+-  fusion|blackout|pivot-log|rig|pixels|twins|flight)
+-    case "$key" in fusion) log=four-streams;; blackout) log=fixed-gain;; pivot-log) log=pivot;; rig) log=cradle;; pixels) log=centroids;; twins) log=twins;; flight) log=flight;; esac
++  fusion|blackout|pivot-log|rig|pixels|twins|flight|block)
++    case "$key" in fusion) log=four-streams;; blackout) log=fixed-gain;; pivot-log) log=pivot;; rig) log=cradle;; pixels) log=centroids;; twins) log=twins;; flight) log=flight;; block) log=block;; esac
+     file="$OUT/rerun/$log.rrd"
+     test -s "$file"
+     export XDG_CONFIG_HOME="$LAB/.toolchains/rerun-config" RERUN_ANALYTICS_ENABLED=false
+--- a/src/block_plot.py
++++ b/src/block_plot.py
+@@ -13,10 +13,10 @@
+             ax.plot([x+.6,x+9.4],[8.2,8.2],color=INK,lw=1.1,zorder=1)
+             ax.text(x+5.8,8.62,'Wall',color=MUTED,ha='center')
+             ax.scatter(*w,s=84,marker='s',color=IR,zorder=7)
+-            ax.text(w[0]+.56,7.45,'W',ha='center',color=IR)
++            ax.text(w[0]+(-.22 if x==0 else .56),7.45,'W',ha='center',color=IR)
+             ax.scatter(*u,facecolors='#ffffff',edgecolors=INK,s=62,zorder=6,lw=1.5)
+             ray(ax,h,u,INK,width=1.05)
+-            if x==0:ray(ax,w+.22,h-.23,IR)
++            if x==0:ray(ax,w+[.25,-.25],h+[-.25,.25],IR)
+             else:ray(ax,w-[0,.3],b+[0,.35],IR)
+         if x!=0:
+             ax.scatter(*b,s=110,color=IMU,marker='D',zorder=8)
+--- /dev/null
++++ b/src/block_view.py
+@@ -0,0 +1,49 @@
++"""Compare two ways of using exactly the same block pose by following a recorded draw."""
++from recordings import *
++from common import norm,tr
++
++def main():
++    rr.set_strict_mode(True)
++    data=np.load(RUN/'block'/'first.npz')
++    ref=np.load(RUN/'block'/'truth.npz')
++    keys=[('room',PURPLE,'Room + UWB'),('registered_pose',AQUA,'Block pose'),('axis_slip',RED,'Slipped attitude')]
++    scene=bp.Spatial3DView(origin='/world',name='Room   /   object, block and wall',background=[18,25,35],
++        line_grid=bp.LineGrid3D(visible=False),eye_controls=bp.EyeControls3D(position=[7.3,1.2,5.4],look_target=[5,7.3,1.5],eye_up=[0,0,1]))
++    charts=[('wall_mm','Wall distance   /   mm'),('direction_deg','Direction error   /   °'),('bias_dps','Gyro bias error   /   °/s')]
++    plots=[bp.TimeSeriesView(origin='/'+k,name=title) for k,title in charts]
++    blue=bp.Blueprint(bp.Horizontal(scene,bp.Vertical(*plots),column_shares=[1,1.02]),
++        bp.TimePanel(state='expanded',timeline='motion',playback_speed=.35),
++        bp.BlueprintPanel(state='collapsed'),bp.SelectionPanel(state='collapsed'),auto_views=False)
++    rec,path=begin('block',blue)
++    t=data['room_index_ms']*.001
++    true=ref['p'][1:len(t)+1]
++    tip=true+ref['r'][1:len(t)+1]@TIP
++    block=ref['block_p'][1:len(t)+1]
++    target=data['room_true_wall']
++    surface=lambda a:np.c_[a[:,0],np.repeat(10.,len(a)),a[:,1]]
++    line(rec,'plane',[[2,10,0],[8,10,0],[8,10,3],[2,10,3],[2,10,0]],WHITE,.012)
++    for i in range(3,8):line(rec,'x'+str(i),[[i,10,0],[i,10,3]],[61,76,91],.004)
++    for i in [1,2]:line(rec,'z'+str(i),[[2,10,i],[8,10,i]],[61,76,91],.004)
++    line(rec,'reference',surface(target),GREY,.009)
++    line(rec,'block path',block,GOLD,.009)
++    line(rec,'hand path',true,BLUE,.009)
++    for k,c,label in keys:
++        for m,_ in charts:plot(rec,m+'/'+k,data[k+'_'+m],t,c,label)
++        np.testing.assert_allclose(norm(target-data[k+'_wall'])*1000,data[k+'_wall_mm'],atol=1e-8)
++    for kind,name in charts:
++        for tag,when in [('cover',1.50),('open',3.50)]:
++            rec.log(kind+'/'+tag,rr.SeriesPoints(colors=[GOLD],marker_sizes=[3],names=[tag]),static=True)
++            rec.send_columns(kind+'/'+tag,indexes=[rr.TimeColumn('motion',duration=[when])],columns=rr.Scalars.columns(scalars=[0.]))
++    direct=surface(target)
++    for j,when in enumerate(t):
++        rec.set_time('motion',duration=float(when))
++        rec.log('world/link',rr.LineStrips3D([[block[j],true[j]]],colors=[AQUA if 1.5<=when<3.5 else GREY],radii=.014))
++        rec.log('world/arm',rr.LineStrips3D([[true[j],tip[j]]],colors=[BLUE],radii=.023))
++        rec.log('world/reference ray',rr.LineStrips3D([[tip[j],direct[j]]],colors=[WHITE],radii=.004))
++        rec.log('world/targets',rr.Points3D([block[j],true[j],direct[j]],radii=[.065,.05,.022],colors=[GOLD,BLUE,WHITE],
++            labels=['B','H','Optics hidden' if 1.5<=when<3.5 else 'Direct view'],show_labels=True))
++        for name,c,label in keys:
++            x,y=data[name+'_wall'][j]
++            rec.log('world/'+name,rr.Points3D([[x,10,y]],colors=[c],radii=.014))
++    finish(rec,path)
++if __name__=='__main__':main()
+--- /dev/null
++++ b/tools/book_block.py
+@@ -0,0 +1,78 @@
++from workbooks import chapter,md,py
++def chapters():
++    yield chapter(25,'Block','One more reference',
++        'Does a moving reference help a room-tracked object during two seconds without direct optical updates? All component noise levels and timings are synthetic. The primary design keeps the room reference.',
++        py("""
++        where = run/'block'
++        v = pd.read_csv(where/'summary.csv').set_index('case')
++        t = pd.read_csv(where/'trials.csv')
++        keys = ['room','registered_axis','registered_pose','position_only','axis_slip','direct_pose']
++        assert (v.invalid==0).all()
++        assert (t.groupby('case').size()==64).all()
++        print('Paired blackout trials', len(t), ' / 64 draws per design')
++        figure('block-effect')
++        display(v.loc[keys,['peak_direction_deg','end_bias_dps','rate_rms_dps','peak_tip_mm','peak_wall_mm','pass_tip_mm']].round(4))
++        """),
++        md(r"""### Which measurements belong to the room?
++        Reconstruct a joint observation from the two captured factors. Positions are in metres. The block attitude error rotates the relative position as well as the direction. Estimate the resulting covariance from a separate perturbation cloud."""),
++        py("""
++        from scipy.spatial.transform import Rotation as R
++        obs = np.load(where/'registered_pose-log.npz')
++        b,a = obs['block_r'],obs['local_r']
++        u,z = obs['block_p'],obs['local_p']
++        np.testing.assert_allclose(obs['observed_p'],u+np.einsum('...ij,...j->...i',b,z),atol=1e-12)
++        np.testing.assert_allclose(obs['observed_r'],b@a,atol=1e-12)
++        ix = (19,3)
++        delta = np.random.default_rng(19511).normal(size=(100000,12))*obs['noise_sd']
++        B = R.from_matrix(b[ix])*R.from_rotvec(delta[:,3:6])
++        H = R.from_matrix(a[ix])*R.from_rotvec(delta[:,9:12])
++        dq = R.from_matrix(obs['observed_r'][ix]).inv() * B * H
++        dp = u[ix]+delta[:,:3]+B.apply(z[ix]+delta[:,6:9])-obs['observed_p'][ix]
++        C = np.cov(np.c_[dp,dq.as_rotvec()].T)
++        A = obs['R'][ix]
++        scale = np.sqrt(np.diag(A))
++        e = np.max(abs(C-A)/np.outer(scale,scale))
++        assert e < .02 and np.max(abs(A[:3,3:])) > 0
++        print(f'Maximum normalized covariance discrepancy = {e:.5f}')
++        figure('moving-reference')
++        """),
++        md(r"""### A second coordinate system does not fix the first one
++        Apply the same rigid translation to the block and the hand. Preserve every local measurement and recompute the wall from the pose. The target remains on the fixed wall. This counterexample deliberately excludes room ranges and all absolute priors."""),
++        py("""
++        y = np.load(where/'truth.npz')
++        idx = obs['tick']
++        block,hand = y['block_p'][idx],y['p'][idx]
++        shift = np.array([.150,0.,0.])
++        def rel(x,z):
++            return np.einsum('tji,tj->ti',y['block_r'][idx],x-z)
++        np.testing.assert_allclose(rel(hand,block),rel(hand+shift,block+shift),atol=1e-12)
++        axis = y['r'][idx,:,1]
++        def intercept(x):
++            tip = x+.18*axis
++            return tip+axis*((10-tip[:,1])/axis[:,1])[:,None]
++        q0,q1 = intercept(hand),intercept(hand+shift)
++        assert (q0>0).all() and (q1[:,0]<10).all() and (q1[:,2]<3).all()
++        np.testing.assert_allclose(np.linalg.norm(q1-q0,axis=1),.150,atol=1e-12)
++        print('All 50 relative poses unchanged. Wall-hit separation = 150 mm.')
++        """),
++        md('### Losing both room views\n\nThe last pre-gap attitudes are priors. Both gyroscopes now drift. Compare 21-state propagation against the original filter before studying the precision assigned to the block.'),
++        py("""
++        c = np.load(where/'coast.npz')
++        logs = np.load(where/'errors.npz')
++        for key,ref in [('no_link','room'),('known_pose','registered_axis')]:
++            for j,field in enumerate(['direction_deg','wall_mm','tip_mm','bias_dps','angle_deg']):
++                np.testing.assert_allclose(c[key][...,j],logs[ref+'_'+field],atol=1e-8,rtol=0)
++        contrasts = pd.read_csv(where/'coast-contrasts.csv')
++        display(contrasts.query('case in ["coast","loose","optimistic"] and metric=="peak_wall_mm"').round(4))
++        figure('coast')
++        """),
++        md('### Paired inference\n\nResample independent noise sequences. Within a trial, all 200 requested instants share an evolving state.'),
++        py("""
++        x = t.pivot(index='draw',columns='case',values='peak_wall_mm')
++        delta = x.registered_axis-x.room
++        ix = np.random.default_rng(192746).integers(0,len(x),size=(20000,len(x)))
++        ci = np.percentile(np.median(delta.values[ix],axis=1),[2.5,97.5])
++        print(f'Paired difference {delta.median():.2f} mm, interval {ci.round(2)}, improved {sum(delta<0)} of 64')
++        assert np.array_equal(x.room,x.pose_common)
++        assert np.median(x.direct_pose) < np.median(x.registered_pose)
++        """))
+--- a/tools/jupyter.cjs
++++ b/tools/jupyter.cjs
+@@ -41,7 +41,7 @@
+     await button.click({timeout:7000});
+     await page.locator('.lm-Menu-item').filter({hasText:/^Run All Cells$/}).first().click({timeout:5000});
+     await page.waitForTimeout(1000);
+-    const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':name.startsWith('14')?'Candidate crossings':name.startsWith('15')?'Verified 404':name.startsWith('18')?'Best enclosing radius':'';
++    const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':name.startsWith('14')?'Candidate crossings':name.startsWith('15')?'Verified 404':name.startsWith('18')?'Best enclosing radius':name.startsWith('25')?'Paired blackout trials':'';
+     if(target)await nb.locator('.jp-OutputArea-output').filter({hasText:target}).first().waitFor({timeout:25000});
+     await page.waitForTimeout(3600);
+     if(await nb.locator('.jp-OutputArea-error').count())throw Error('Error output');
+--- a/tools/rerun-view.sh
++++ b/tools/rerun-view.sh
+@@ -10,8 +10,8 @@
+ export RUST_LOG=error
+ export LP_NUM_THREADS=2
+ name="$1"
+-[[ "$name" =~ ^(four-streams|fixed-gain|pivot|cradle|centroids|twins|flight)$ ]]
+-case "$name" in four-streams) key=fusion;; fixed-gain) key=blackout;; pivot) key=pivot-log;; cradle) key=rig;; centroids) key=pixels;; twins) key=twins;; flight) key=flight;; esac
++[[ "$name" =~ ^(four-streams|fixed-gain|pivot|cradle|centroids|twins|flight|block)$ ]]
++case "$name" in four-streams) key=fusion;; fixed-gain) key=blackout;; pivot) key=pivot-log;; cradle) key=rig;; centroids) key=pixels;; twins) key=twins;; flight) key=flight;; block) key=block;; esac
+ export OT_RERUN_CAPTURE=yes
+ timeout 45s /usr/bin/bash "$PWD/open.sh" "$key"
+ test -s "$OUT/views/rerun-$name.png"
+--- a/tools/view-rerun.sh
++++ b/tools/view-rerun.sh
+@@ -3,7 +3,7 @@
+ set -euo pipefail
+ cd "$(dirname "$0")/.."
+ . tools/env.sh
+-if [ "$#" -eq 0 ]; then set -- four-streams fixed-gain pivot cradle centroids twins flight; fi
++if [ "$#" -eq 0 ]; then set -- four-streams fixed-gain pivot cradle centroids twins flight block; fi
+ for name in "$@"; do
+   weston --backend=headless --renderer=pixman --width=1700 --height=1100 --fake-seat --no-config --socket="ot-rd-$$" --log="$PWD/.runtime/weston.log" -- /usr/bin/bash "$PWD/tools/rerun-view.sh" "$name"
+   test -s "runs/$OT_RUN/views/rerun-$name.png"

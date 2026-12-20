@@ -1,0 +1,12 @@
+{'train_points': 96, 'ids': array([5, 6, 8, 9]), 'rule': 'checkerboard on 8x8 XY cells, three heights, P95 bound tie at 9 decimals then index order', 'balanced': {'train_p95_mm': np.float64(11.121238344880082), 'test_p95_mm': np.float64(11.388624852142366), 'test_max_mm': np.float64(27.25234683216645), 'test_over20': 9}, 'west_only': {'train_p95_mm': np.float64(14.917997591136416), 'test_p95_mm': np.float64(15.107522758449505), 'test_max_mm': np.float64(35.49261813676179), 'test_over20': 47}, 'upper': {'train_p95_mm': np.float64(12.064576185749036), 'test_p95_mm': np.float64(12.071052412372632), 'test_max_mm': np.float64(21.664478498125856), 'test_over20': 4}, 'pick': {'train_p95_mm': np.float64(7.953134616364469), 'test_p95_mm': np.float64(7.985065750751382), 'test_max_mm': np.float64(15.666523923885986), 'test_over20': 0}, 'all': {'train_p95_mm': np.float64(6.465142458244026), 'test_p95_mm': np.float64(6.472745522811761), 'test_max_mm': np.float64(10.505074209606466), 'test_over20': 0}}
+              fail      worst     median
+intervention                            
+both             0   5.042225   4.937121
+position        58  27.824696  22.168161
+unchanged       54  27.799666  22.137651
+velocity         0  16.735454  13.623623
+intervention  start_ms  restart_ms    tip_mm  peak100_mm  wall100_mm  speed_error_mps
+   unchanged      4322        6842 13.179549   27.799666   26.125924         1.582577
+    position      4322        6842  0.000000   27.824696   23.595466         1.582577
+    velocity      4322        6842 13.179549   13.182409   26.413049         0.000000
+        both      4322        6842  0.000000    4.941413   13.813083         0.000000

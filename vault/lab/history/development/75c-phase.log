@@ -1,0 +1,21 @@
+test_ages (__main__.Contract.test_ages) ... ok
+test_bad_frames (__main__.Contract.test_bad_frames) ... ok
+test_crossings_permutations (__main__.Contract.test_crossings_permutations) ... ok
+test_disruption (__main__.Contract.test_disruption) ... ok
+test_episodes (__main__.Contract.test_episodes) ... ok
+test_late_or_closed (__main__.Contract.test_late_or_closed) ... ok
+test_no_hit (__main__.Contract.test_no_hit) ... ok
+test_route_errors_do_not_steal_a_track (__main__.Contract.test_route_errors_do_not_steal_a_track) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.093s
+
+OK
+reserved clear OT-17 200 200 400 198 Counter({np.str_('current'): 594, np.str_('predicted'): 197, np.str_('unavailable'): 9})
+reserved clear OT-42 200 200 400 1 Counter({np.str_('current'): 790, np.str_('unavailable'): 10})
+reserved mixed OT-17 108 108 400 106 Counter({np.str_('unavailable'): 365, np.str_('current'): 318, np.str_('predicted'): 117})
+reserved mixed OT-42 136 135 400 3 Counter({np.str_('current'): 533, np.str_('unavailable'): 257, np.str_('predicted'): 10})
+phase clear OT-17 200 200 400 1 Counter({np.str_('current'): 790, np.str_('unavailable'): 10})
+phase clear OT-42 200 200 400 1 Counter({np.str_('current'): 790, np.str_('unavailable'): 10})
+phase mixed OT-17 108 108 400 4 Counter({np.str_('current'): 423, np.str_('unavailable'): 362, np.str_('predicted'): 15})
+phase mixed OT-42 136 135 400 3 Counter({np.str_('current'): 534, np.str_('unavailable'): 256, np.str_('predicted'): 10})

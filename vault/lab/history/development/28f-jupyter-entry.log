@@ -1,0 +1,8 @@
+Server root led to /lab/tree/Object%20Tracking%20R%26D/00-Index.ipynb
+Rendered index headings [ 'Object Tracking  /  Numerical laboratory¶' ] linked experiments 16
+TimeoutError: locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('.jp-NotebookPanel .jp-RenderedHTMLCommon').filter({ hasText: 'Numerical laboratory' }).first().locator('a').first()
+    - locator resolved to <a target="_self" rel="noopener" class="jp-InternalAnchorLink" href="#Object-Tracking--/--Numerical-laboratory">¶</a>
+  - attempting click action
+    2 × waiting for element to b

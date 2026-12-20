@@ -1,0 +1,334 @@
+{
+  "id": 5996710,
+  "doi": "10.5281/zenodo.5996710",
+  "doi_url": "https://doi.org/10.5281/zenodo.5996710",
+  "title": "Datasets of Indoor UWB Measurements for Ranging and Positioning in Good and Challenging Scenarios",
+  "metadata": {
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "access_right": "open"
+  },
+  "files": [
+    {
+      "key": "data_ScenarioA1_22062021_v7.rar",
+      "size": 25881,
+      "checksum": "md5:973d7a12ec4c5cf709df0466dedf65aa"
+    },
+    {
+      "key": "data_ScenarioA4_02112021_v1.rar",
+      "size": 14634,
+      "checksum": "md5:0d664adbc4931ca6df5907bb54ede314"
+    },
+    {
+      "key": "data_ScenarioA3_02112021_v7.rar",
+      "size": 18608,
+      "checksum": "md5:e1b6486b7768798f8fbbbe23c34633f4"
+    },
+    {
+      "key": "data_ScenarioA3_02112021_v6.rar",
+      "size": 18077,
+      "checksum": "md5:a42cefae63404cfbce7443712e79f6ba"
+    },
+    {
+      "key": "data_ScenarioA3_02112021_v4.rar",
+      "size": 18744,
+      "checksum": "md5:20b6f2ec62e99a2e4535dcbac0302c1a"
+    },
+    {
+      "key": "data_ScenarioA3_02112021_v2.rar",
+      "size": 17107,
+      "checksum": "md5:48a5f826f49f1cf02b836b066f45be6e"
+    },
+    {
+      "key": "data_ScenarioA4_02112021_v2.rar",
+      "size": 24862,
+      "checksum": "md5:dc6f228aea734b59c4f740df38f2b97d"
+    },
+    {
+      "key": "data_ScenarioA3_02112021_v1.rar",
+      "size": 16590,
+      "checksum": "md5:4e1ae2cce5632dae6699cc11ec3b922e"
+    },
+    {
+      "key": "data_ScenarioA2_25062021_v6.rar",
+      "size": 21013,
+      "checksum": "md5:27eb0e1697aabb1987aa0bef74a1e80e"
+    },
+    {
+      "key": "data_ScenarioA2_25062021_v4.rar",
+      "size": 32616,
+      "checksum": "md5:bc10aa4084a967edd5e644c9966a7836"
+    },
+    {
+      "key": "data_ScenarioA2_25062021_v3.rar",
+      "size": 30716,
+      "checksum": "md5:a288ac451c2619b83e406ea508aa6951"
+    },
+    {
+      "key": "data_ScenarioA2_25062021_v2.rar",
+      "size": 27974,
+      "checksum": "md5:16ee745815e98dcb0fc033bd6ed64a70"
+    },
+    {
+      "key": "data_ScenarioA2_25062021_v12.rar",
+      "size": 33985,
+      "checksum": "md5:6505874eff7b48314365054d745d717f"
+    },
+    {
+      "key": "data_ScenarioA2_25062021_v10.rar",
+      "size": 19535,
+      "checksum": "md5:4c329d22d9787909b8e5a3602dc0c9c3"
+    },
+    {
+      "key": "data_ScenarioA2_25062021_v11.rar",
+      "size": 32489,
+      "checksum": "md5:9b065b74f311b9603e530dacf9827d08"
+    },
+    {
+      "key": "data_ScenarioA1_22062021_v9.rar",
+      "size": 23266,
+      "checksum": "md5:144647f8c262070c129add45d3cbbb69"
+    },
+    {
+      "key": "data_ScenarioA1_22062021_v8.rar",
+      "size": 29212,
+      "checksum": "md5:0b8cfc5d5d9b6372fe52e55e17c804cc"
+    },
+    {
+      "key": "data_ScenarioA1_22062021_v6.rar",
+      "size": 24523,
+      "checksum": "md5:de0be31a952469f91d796cb1d2a4bf03"
+    },
+    {
+      "key": "data_ScenarioA1_22062021_v5.rar",
+      "size": 24247,
+      "checksum": "md5:f9e47c7f63d6c905453d5359fae403bd"
+    },
+    {
+      "key": "data_ScenarioB_02112021_v2.rar",
+      "size": 21346,
+      "checksum": "md5:675357bb6cac9492ec7d3509865fe0f4"
+    },
+    {
+      "key": "data_ScenarioB_08062021_v1.rar",
+      "size": 29743,
+      "checksum": "md5:d62ff46da1d243c3e074ffda8df5b6a6"
+    },
+    {
+      "key": "data_ScenarioA1_22062021_v4.rar",
+      "size": 24505,
+      "checksum": "md5:ac6ad243f3470dd75cf69963b70531ad"
+    },
+    {
+      "key": "data_ScenarioA4_02112021_v3.rar",
+      "size": 26638,
+      "checksum": "md5:0043733ebbefef0a9f00db19ef2bf6cf"
+    },
+    {
+      "key": "data_ScenarioA4_02112021_v4.rar",
+      "size": 28324,
+      "checksum": "md5:95cbfacbbd322f0ae63c3eb288e452da"
+    },
+    {
+      "key": "README.pdf",
+      "size": 424138,
+      "checksum": "md5:dca250d9709b453a55c580ba1a4d9638"
+    },
+    {
+      "key": "data_ScenarioA1_22062021_v3.rar",
+      "size": 26243,
+      "checksum": "md5:5b15daf8d69461bd842be3c9870845c4"
+    },
+    {
+      "key": "data_ScenarioA1_22062021_v2.rar",
+      "size": 24698,
+      "checksum": "md5:7e194f6a17488ee347132758d3eb71a0"
+    },
+    {
+      "key": "data_ScenarioD_10062021_v9.rar",
+      "size": 26004,
+      "checksum": "md5:1da649b68ebb76446a485e5fd74699eb"
+    },
+    {
+      "key": "data_ScenarioD_10062021_v8.rar",
+      "size": 26034,
+      "checksum": "md5:cde6f8a4b25d1684061e82f34a51c59f"
+    },
+    {
+      "key": "data_ScenarioA1_22062021_v1.rar",
+      "size": 24541,
+      "checksum": "md5:cbacc32a1621008c8ad35f080923945e"
+    },
+    {
+      "key": "data_ScenarioA1_22062021_v10.rar",
+      "size": 26595,
+      "checksum": "md5:d184002024acec06f9eb740559b4d01d"
+    },
+    {
+      "key": "Anchor and tag nodes coordinates.xlsx",
+      "size": 9639,
+      "checksum": "md5:280cece2000d52508048b4fc207a821c"
+    },
+    {
+      "key": "data_ScenarioD_10062021_v7.rar",
+      "size": 28183,
+      "checksum": "md5:3e5fbd9ed55d0609a3cb2ed2d13c5b59"
+    },
+    {
+      "key": "data_ScenarioD_10062021_v6.rar",
+      "size": 29371,
+      "checksum": "md5:906bdff96f1cf0fdf2e2f760ac10fdc0"
+    },
+    {
+      "key": "data_ScenarioD_10062021_v5.rar",
+      "size": 27804,
+      "checksum": "md5:847a517a9af9b61428b11ab73d66642c"
+    },
+    {
+      "key": "data_ScenarioB_02112021_v1.rar",
+      "size": 24835,
+      "checksum": "md5:3f0e698ad039fda9db279a1ac687a163"
+    },
+    {
+      "key": "data_ScenarioB_08062021_v2.rar",
+      "size": 30128,
+      "checksum": "md5:b788925e4d9cb9bb906ceacd065aedfa"
+    },
+    {
+      "key": "data_ScenarioB_08062021_v3.rar",
+      "size": 42283,
+      "checksum": "md5:3ce56538d9ef332f8a8ad0180f0ffa73"
+    },
+    {
+      "key": "data_ScenarioD_10062021_v3.rar",
+      "size": 27287,
+      "checksum": "md5:6f2ffa924065f277ee40c36f09d48221"
+    },
+    {
+      "key": "data_ScenarioD_10062021_v2.rar",
+      "size": 27312,
+      "checksum": "md5:7afc0ebea1d16e081c99593bc5901d74"
+    },
+    {
+      "key": "data_ScenarioD_10062021_v1.rar",
+      "size": 27590,
+      "checksum": "md5:89c37ec86545dc9d60511eca602d4d17"
+    },
+    {
+      "key": "data_ScenarioD_10062021_v10.rar",
+      "size": 24936,
+      "checksum": "md5:022c02a15dfce3461396e7fdb5b513a3"
+    },
+    {
+      "key": "data_ScenarioC2_15062021_v8.rar",
+      "size": 24918,
+      "checksum": "md5:f71e22463f0dd28bd708d3d4f4ec6896"
+    },
+    {
+      "key": "data_ScenarioC2_15062021_v7.rar",
+      "size": 28972,
+      "checksum": "md5:0babfcdac0a149061a0a8b452212be50"
+    },
+    {
+      "key": "data_ScenarioB_22062021_v1.rar",
+      "size": 30003,
+      "checksum": "md5:1683dc2e0bc65923f45153bb4915c239"
+    },
+    {
+      "key": "data_ScenarioC2_15062021_v6.rar",
+      "size": 26495,
+      "checksum": "md5:4a7a7b9fe5f2d6e7040c466b5176393b"
+    },
+    {
+      "key": "data_ScenarioC2_15062021_v5.rar",
+      "size": 25852,
+      "checksum": "md5:1469b277dde24af0a9b1dc807c7a2550"
+    },
+    {
+      "key": "data_ScenarioC2_15062021_v4.rar",
+      "size": 24320,
+      "checksum": "md5:bb91749202320afb78159165c9fd5cd8"
+    },
+    {
+      "key": "data_ScenarioC2_15062021_v2.rar",
+      "size": 27998,
+      "checksum": "md5:01b3b4e816d08b1ae743daed32a53a23"
+    },
+    {
+      "key": "data_ScenarioC2_15062021_v10.rar",
+      "size": 25849,
+      "checksum": "md5:0a0d910703d0d6c25e2288960c436299"
+    },
+    {
+      "key": "data_ScenarioC1_14062021_v9.rar",
+      "size": 27182,
+      "checksum": "md5:b70d5ca4875509a1dc5a00e459066793"
+    },
+    {
+      "key": "data_ScenarioC1_14062021_v8.rar",
+      "size": 26905,
+      "checksum": "md5:96f56a75e4944bdfb03fab4821a1bc1f"
+    },
+    {
+      "key": "data_ScenarioC1_14062021_v7.rar",
+      "size": 26665,
+      "checksum": "md5:022e452fa36fdbde28f128100aae3424"
+    },
+    {
+      "key": "data_ScenarioC1_14062021_v6.rar",
+      "size": 26292,
+      "checksum": "md5:411fbb155ed0bd7202fab21e93bf9ad1"
+    },
+    {
+      "key": "data_ScenarioB_22062021_v2.rar",
+      "size": 27931,
+      "checksum": "md5:ed47e1a8204f77a23c010be045c4aa1e"
+    },
+    {
+      "key": "data_ScenarioC1_14062021_v5.rar",
+      "size": 30636,
+      "checksum": "md5:815a816e883a0de940b55509bda6bbb4"
+    },
+    {
+      "key": "data_ScenarioC1_14062021_v4.rar",
+      "size": 30451,
+      "checksum": "md5:ccf16774ef81ed20a0710534bc908e0f"
+    },
+    {
+      "key": "data_ScenarioC1_14062021_v3.rar",
+      "size": 30281,
+      "checksum": "md5:42efad105a087fc44d21f1bcdeaa1f20"
+    },
+    {
+      "key": "data_ScenarioC1_14062021_v10.rar",
+      "size": 29279,
+      "checksum": "md5:3c8d8270fb38aa943663e84cd53905ec"
+    },
+    {
+      "key": "data_ScenarioB_25062021_v5.rar",
+      "size": 28026,
+      "checksum": "md5:f7ace15135090df384bd053e9de4a07b"
+    },
+    {
+      "key": "data_ScenarioB_25062021_v4.rar",
+      "size": 28040,
+      "checksum": "md5:c235c1a32a87902c2fc032545ae4af86"
+    },
+    {
+      "key": "data_ScenarioB_25062021_v3.rar",
+      "size": 27881,
+      "checksum": "md5:3790787de04d4201ce371f52f9e1bada"
+    },
+    {
+      "key": "data_ScenarioB_25062021_v1.rar",
+      "size": 29107,
+      "checksum": "md5:2e1a2471edbd5f2fa561666dc8875a80"
+    },
+    {
+      "key": "data_ScenarioB_22062021_v3.rar",
+      "size": 29530,
+      "checksum": "md5:8adca5aeb00a0b0b4ebe10ced4429a38"
+    }
+  ]
+}

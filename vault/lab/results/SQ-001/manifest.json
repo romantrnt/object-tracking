@@ -1,0 +1,15 @@
+{
+  "cells.csv": "06074c580a31407110097bfe6fb746767a7a1db4b3ccf4cca31d4d5b1be00490",
+  "continuation.json": "e6f23e8d097ad042070e06dc3c12f4af86a3fe39582e1bf2453784ec8cec75ef",
+  "cost.csv": "124da8514dd7bda911d1a4e43a89fc1d525d05065e22fecb419d55315c842a12",
+  "decisions.csv": "1e29f266e6fdacf3aa752f134474fadbcc045a9ddbf51efb99d45b4ebdd5cd8a",
+  "finished.json": "f984601472e1470b71750b706d0026aa8ac79b799a1d092255cf89f683e60432",
+  "pairs.csv": "ff628b5e03fe043347ad0307fda32695e1030748b69b8642d9e6410958bbacea",
+  "scores.csv": "8e6b84133b03242731da504b08e71d2bfd16babb95e77974024e459e1398bcb2",
+  "setup.json": "4b2dcece275d00d84fb7c558731e6f260c823c0753c6e35b4d5518884e8a3a2a",
+  "source/cache.py": "c511210ce0a4be597f20e49c2d7e0c31b549b97841a57000d8a3320a7ee4bef2",
+  "source/models.py": "1263e06101e732ca7f51b5717d8985f891ce8f76e511bc65d090ebf456707f84",
+  "source/plan.md": "5de7d51b8ae23717b3c0d3f06cbe2a962f1ef711a52d478b7d739682931fa1d8",
+  "source/requirements.txt": "650173c7e678aa0f2ccbc3fd41508f33aeed86d0c91fd762f10bcf79232e3c78",
+  "source/resume.py": "7d6d029519a70d4fcff80a727ab6adf5d1ca3aa1aeed8cbbb16501efa14aa0a5"
+}

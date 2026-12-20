@@ -1,0 +1,49 @@
+-- The C compiler identification is GNU 16.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: vault/lab/.runtime/markers/build
+[1/35] Building C object CMakeFiles/apriltag.dir/apriltag_pose.c.o
+[2/35] Building C object CMakeFiles/apriltag.dir/apriltag.c.o
+[3/35] Building C object CMakeFiles/apriltag.dir/common/g2d.c.o
+[4/35] Building C object CMakeFiles/apriltag.dir/common/getopt.c.o
+[5/35] Building C object CMakeFiles/apriltag.dir/apriltag_quad_thresh.c.o
+[6/35] Building C object CMakeFiles/apriltag.dir/common/homography.c.o
+[7/35] Building C object CMakeFiles/apriltag.dir/common/image_u8_parallel.c.o
+[8/35] Building C object CMakeFiles/apriltag.dir/common/image_u8.c.o
+[9/35] Building C object CMakeFiles/apriltag.dir/common/image_u8x3.c.o
+[10/35] Building C object CMakeFiles/apriltag.dir/common/image_u8x4.c.o
+[11/35] Building C object CMakeFiles/apriltag.dir/common/pam.c.o
+[12/35] Building C object CMakeFiles/apriltag.dir/common/pjpeg-idct.c.o
+[13/35] Building C object CMakeFiles/apriltag.dir/common/matd.c.o
+[14/35] Building C object CMakeFiles/apriltag.dir/common/pnm.c.o
+[15/35] Building C object CMakeFiles/apriltag.dir/common/pthreads_cross.c.o
+[16/35] Building C object CMakeFiles/apriltag.dir/common/string_util.c.o
+[17/35] Building C object CMakeFiles/apriltag.dir/common/svd22.c.o
+[18/35] Building C object CMakeFiles/apriltag.dir/common/pjpeg.c.o
+[19/35] Building C object CMakeFiles/apriltag.dir/common/unionfind.c.o
+[20/35] Building C object CMakeFiles/apriltag.dir/common/time_util.c.o
+[21/35] Building C object CMakeFiles/apriltag.dir/common/zarray.c.o
+[22/35] Building C object CMakeFiles/apriltag.dir/common/workerpool.c.o
+[23/35] Building C object CMakeFiles/apriltag.dir/common/zhash.c.o
+[24/35] Building C object CMakeFiles/apriltag.dir/common/zmaxheap.c.o
+[25/35] Building C object CMakeFiles/apriltag.dir/tag16h5.c.o
+[26/35] Building C object CMakeFiles/apriltag.dir/tag25h9.c.o
+[27/35] Building C object CMakeFiles/apriltag.dir/tag36h10.c.o
+[28/35] Building C object CMakeFiles/apriltag.dir/tag36h11.c.o
+[29/35] Building C object CMakeFiles/apriltag.dir/tagCircle21h7.c.o
+[30/35] Building C object CMakeFiles/apriltag.dir/tagCustom48h12.c.o
+[31/35] Building C object CMakeFiles/apriltag.dir/tagCircle49h12.c.o
+[32/35] Building C object CMakeFiles/apriltag.dir/tagStandard41h12.c.o
+[33/35] Building C object CMakeFiles/apriltag.dir/tagStandard52h13.c.o
+[34/35] Linking C shared library libapriltag.so.3.4.5
+[35/35] Creating library symlink libapriltag.so.3 libapriltag.so

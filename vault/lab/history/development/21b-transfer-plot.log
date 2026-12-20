@@ -1,0 +1,16 @@
+Executing 00-Index
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+00-Index [1] 4088
+Executing 09-Transfer
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+09-Transfer [1, 2, 3, 4] 209572
+Installed 00-Index.ipynb 276c7c480ed8
+Installed 01-Blackout.ipynb 77245216cedb
+Installed 02-Geometry.ipynb c6d2c023e78e
+Installed 03-Square-root.ipynb f67853711277
+Installed 04-Late-packets.ipynb dccc58094951
+Installed 05-Bias.ipynb 2830a65d6358
+Installed 06-Mechanics.ipynb 68f25431f2f6
+Installed 07-Centroids.ipynb 189fd3e4f20a
+Installed 08-Calibration.ipynb c2b1f7b781b5
+Installed 09-Transfer.ipynb d46cbe3826f5

@@ -1,0 +1,55 @@
+--- a/src/shape.py
++++ b/src/shape.py
+@@ -121,6 +121,17 @@
+         rows=dict(**uid,index=np.arange(len(t)),packet=a['packet'],elapsed_s=t,nearest_gt_frame=j+a['gt_start'],
+                   shape_mm=1000*e,reversed_shape_mm=1000*e[::-1],fit=np.arange(len(t))<n,held_out=test)
+         add('shape',e[test],'later')
++        # Keep the published spatial frame fixed. Test the two crop starts as a common time origin.
++        # This is a clock assumption, separate from the fitted offset/registration comparison below.
++        for offset,name in [(0.,'start'),(.1,'lag'),(-.1,'lead')]:
++            target=at(ty,y,t+offset)-a['ref'].mean(0)
++            for rev,f in [(False,grid['x']),(True,grid['x'][::-1])]:
++                k=name+('_back' if rev else '_forward')
++                add(k,f-target)
++                rows[k+'_mm']=1000*norm(f-target)
++            if not offset:
++                for axis,v in enumerate('xyz'):
++                    rows['grid_'+v+'_m']=grid['x'][:,axis];rows['crop_'+v+'_m']=target[:,axis]
+         for label,fraction,free in [('full',1.,True),('prefix',.40,True),('crop_start',.40,False)]:
+             fit=register(a,fraction,free)
+             fits.append(dict(**uid,method=label,**fit))
+--- /dev/null
++++ b/tests/test_shape.py
+@@ -0,0 +1,32 @@
++"""Controls for the published closest-point measure, clock mapping and fixed-frame holdout."""
++import numpy as np
++from shape import rigid,register,score_part,nearest_grid,Rotation,AXES,at
++import pytest
++
++def test_known_order():
++    t=np.arange(0,2,.02)
++    y=np.stack([.18*t,.04*np.sin(t*6),.01*t*t],axis=-1)
++    q=Rotation.from_euler('ZYX',[1,-4,3],degrees=True).as_matrix()
++    r=nearest_grid(y@q+[.8,-.14,.42],y)
++    np.testing.assert_allclose(r['degrees'],[1,-4,3])
++    assert np.max(r['e'])<1e-12 and np.percentile(np.linalg.norm(r['x'][::-1]-r['y'],axis=1),90)>.3
++    assert np.linalg.det(AXES)==-1
++
++def test_no_future_score_leak():
++    t=np.arange(0,12,.01)
++    ty=np.arange(-1,14,.004)
++    y=np.c_[np.sin(2.4*ty),np.sin(.57*ty),np.sin(ty*6.71)]*.09
++    b=np.array([.5,-.2,1.2])
++    q=Rotation.from_rotvec([.4,.2,.2]).as_matrix()
++    x=(at(ty,y,t+.0345)-b)@q.T
++    a=dict(x=x,y=y,t=t,ty=ty)
++    f=register(a,.4)
++    assert abs(f['offset_s']-.0345)<1e-6 and abs(np.linalg.det(f['R'])-1)<1e-10
++    np.testing.assert_allclose(f['R'],q,atol=1e-6)
++    n=f['train_count'];mask=score_part(t,n)
++    x[mask]+=100
++    y[ty>=t[mask].min()-.61]-=100
++    f2=register(a,.4)
++    np.testing.assert_array_equal(f2['R'],f['R'])
++    np.testing.assert_array_equal(f2['offset_s'],f['offset_s'])
++    with pytest.raises(ValueError):at(ty,y,np.array([-5.]))

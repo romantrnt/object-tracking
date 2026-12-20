@@ -1,0 +1,11 @@
+{
+ "alignment": "Controls from Fig. 8b only. One-to-one assignment of anonymous CAD seats with qualified positions. No touch measurements for assignment.",
+ "catalog": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf",
+ "data": "https://doi.org/10.17632/jxww2xj2dr.2",
+ "numpy": "2.5.5",
+ "python": "3.13.16",
+ "radius_prior_mm": 2.5,
+ "scipy": "1.18.1",
+ "start": "2026-12-20T13:04:57+00:00",
+ "units": "mm assumed from published fixture dimensions, STL has no intrinsic unit"
+}

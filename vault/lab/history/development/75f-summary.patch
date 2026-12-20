@@ -1,0 +1,51 @@
+--- /dev/null
++++ b/complete.py
+@@ -0,0 +1,31 @@
++"""Finish only the postprocessing of an unsealed run. No estimator invocation."""
++from evaluate_pair import *
++def finish(root):
++    assert root.is_dir() and not (root/'manifest.json').exists()
++    config=json.loads((root/'assumptions.json').read_text())
++    assert config['draws']==32 and len(config['cases'])==len(list(plans()))==66
++    scores=pd.read_csv(root/'per-draw.csv')
++    joint=pd.read_csv(root/'joint.csv')
++    streams=pd.read_csv(root/'streams.csv')
++    recovery=pd.read_csv(root/'recovery.csv')
++    assert not scores.duplicated(['plan','device_id','draw']).any()
++    assert not joint.duplicated(['plan','draw']).any()
++    assert set(scores.plan)==set(streams.plan)==set(recovery.plan)==set(c.key for c,_ in plans())
++    for c,enabled in plans():
++        n=1 if c.key.startswith('identity-') else config['draws']
++        assert set(streams[streams.plan==c.key].device_id)==set(enabled)
++        assert set(scores[scores.plan==c.key].device_id)==set(enabled)
++        assert len(joint[joint.plan==c.key])==(n if len(enabled)==2 else 0)
++        for d in enabled:
++            sub=scores[(scores.plan==c.key)&(scores.device_id==d)]
++            assert set(sub.draw)==set(range(n))
++            assert set(recovery[(recovery.plan==c.key)&(recovery.device_id==d)].draw)==set(range(n))
++    print('Inspected',len(scores),'rows,',len(joint),'joint scores,',len(streams),'streams,',len(recovery),'recovery rows')
++    compare(root)
++    for name in ['evaluate_pair.py','complete.py']:
++        shutil.copyfile(Path(__file__).with_name(name),root/'source'/('post-'+name))
++    dump(root/'manifest.json',{str(p.relative_to(root)):sha(p) for p in sorted(root.rglob('*')) if p.is_file()})
++    print('Sealed',root.name,sha(root/'manifest.json'))
++if __name__=='__main__':
++    key=sys.argv[1];assert re.fullmatch('DP-[A-Za-z0-9-]+',key)
++    finish(ROOT/'runs'/key)
+--- a/evaluate_pair.py
++++ b/evaluate_pair.py
+@@ -95,11 +95,13 @@
+ def compare(out):
+     a=pd.read_csv(out/'per-draw.csv')
+     x=pd.read_csv(out/'streams.csv')
++    assert not x.duplicated(['plan','device_id']).any()
++    index=x.set_index(['plan','device_id']).digest
+     dif=[]
+     for name in ('clear-enough','clear-common','mixed-enough','mixed-common','visits-first','visits-second','visits-alternate','visits-joint'):
+         for d in IDS:
+             solo=name+'-'+d
+-            get=lambda k:x.query('plan==@k and device_id==@d').digest.iloc[0]
++            get=lambda k:index.at[(k,d)]
+             dif.append(dict(pair=name,solo=solo,device_id=d,exact=get(name)==get(solo)))
+     for d in IDS:
+         dif.append(dict(pair='visits-first',solo='visits-reordered',device_id=d,exact=get('visits-first')==get('visits-reordered')))

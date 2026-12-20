@@ -1,0 +1,315 @@
+--- /dev/null
++++ b/src/sqrt_filter.py
+@@ -0,0 +1,143 @@
++"""Square-root 15-error-state navigation. All functions operate on a batch of independent trials.
++F and H act on [dp, dv, dtheta_right, dba, dbg]. A state stores L with P = L L^T.
++The estimator has no trajectory, true biases, random generator or reference measurements.
++"""
++from typing import NamedTuple
++import numpy as np
++from common import G,TAG,TIP,skew,mv,tr,norm
++
++DT=.01
++PRIOR=np.repeat([.008,.035,.018,.055,.004],3)
++SIGMA_A=.06
++SIGMA_G=.006
++RW_A=.004
++RW_G=.0005
++RADIO_SD=.060
++E3=np.eye(3)
++E15=np.eye(15)
++HPOSE=E15[[0,1,2,6,7,8]]
++
++def rot_jac(dw):
++    """Rodrigues exponential and right Jacobian. Stable at zero increment."""
++    a=norm(dw)[...,None,None]
++    x=skew(dw); xx=x@x
++    s=np.sinc(a/np.pi)
++    b=.5*np.sinc(a/(2*np.pi))**2
++    c=np.divide(1-s,a**2,out=1/6-a**2/120+a**4/5040,where=a>1e-3)
++    return E3+s*x+b*xx,E3-b*x+c*xx
++
++def log3(r):
++    """Principal local rotation vector. Use quaternion extraction near the pi branch."""
++    v=(r-tr(r))[...,[2,0,1],[1,2,0]]/2
++    s=norm(v); c=(np.trace(r,axis1=-2,axis2=-1)-1)/2
++    a=np.arctan2(s,c)
++    out=v/np.sinc(a[...,None]/np.pi)
++    bad=a>3.13
++    if np.any(bad):
++        from scipy.spatial.transform import Rotation
++        out[bad]=Rotation.from_matrix(r[bad]).as_rotvec()
++    return out
++
++def lq(a):
++    """Lower square root of A A^T by orthogonal factorization, any factor signs."""
++    return tr(np.linalg.qr(tr(a),mode='r'))
++
++class State(NamedTuple):
++    p:np.ndarray
++    v:np.ndarray
++    r:np.ndarray
++    ba:np.ndarray
++    bg:np.ndarray
++    root:np.ndarray
++
++    def plus(self,d):
++        dr,j=rot_jac(d[:,6:9])
++        updated=self.root.copy()
++        updated[:,6:9]=j@updated[:,6:9]
++        return State(self.p+d[:,:3],self.v+d[:,3:6],self.r@dr,
++                     self.ba+d[:,9:12],self.bg+d[:,12:],updated)
++
++    def tip(self):
++        return self.p+self.r@TIP
++
++    def tip_sd(self):
++        cols=self.root[:,:3]-(self.r@skew(TIP))@self.root[:,6:9]
++        return np.linalg.norm(cols,axis=(1,2))
++
++def initialize(p,v,r):
++    zero=np.zeros_like(p)
++    return State(p,v,r,zero,zero,np.broadcast_to(np.diag(PRIOR),(len(p),15,15)))
++
++def linearize(r,f,w,h=DT):
++    """Discrete transition and map from 12 unit-variance independent noise channels."""
++    dr,j=rot_jac(h*w)
++    n=len(f)
++    F=np.broadcast_to(E15,(n,15,15)).copy()
++    F[:,:3,3:6]=h*E3
++    F[:,3:6,6:9]=-h*r@skew(f)
++    F[:,3:6,9:12]=-h*r
++    F[:,:3,6:12]=h/2*F[:,3:6,6:12]
++    F[:,6:9,6:9]=tr(dr)
++    F[:,6:9,12:]=-h*j
++    D=np.zeros((n,15,12))
++    D[:,:3,:3]=-.5*h*h*SIGMA_A*r
++    D[:,3:6,:3]=-h*SIGMA_A*r
++    D[:,6:9,3:6]=-h*SIGMA_G*j
++    D[:,9:12,6:9]=np.sqrt(h)*RW_A*E3
++    D[:,12:,9:]=np.sqrt(h)*RW_G*E3
++    return dr,F,D
++
++def predict(x,force,gyro,h=DT):
++    f=force-x.ba
++    acc=mv(x.r,f)+G
++    dr,F,D=linearize(x.r,f,gyro-x.bg,h)
++    L=lq(np.concatenate((F@x.root,D),axis=-1))
++    return State(x.p+x.v*h+.5*acc*h*h,x.v+acc*h,x.r@dr,x.ba,x.bg,L)
++
++def update(x,H,residual,sigmas,gate=False,cauchy=False):
++    """Joint measurement-state factor. Gate and Cauchy weight apply to scalar ranges only."""
++    n,m=residual.shape
++    U=H@x.root
++    if m==1:
++        s0=(U*U).sum(axis=(1,2))+float(sigmas[0])**2
++        nis=residual[:,0]**2/s0
++        reject=(nis>9)&gate
++        sigma=float(sigmas[0])*np.sqrt(1+nis/4) if cauchy else float(sigmas[0])
++    else:
++        assert not (gate or cauchy)
++        reject=np.zeros(n,dtype=bool)
++    # LQ gives factors for the innovation and conditional state in one decomposition.
++    A=np.zeros((n,15+m,15+m))
++    A[:,:m,:m]=np.diag(sigmas) if m>1 else 0
++    if m==1:A[:,0,0]=sigma
++    A[:,:m,m:]=U
++    A[:,m:,m:]=x.root
++    B=lq(A)
++    white=np.linalg.solve(B[:,:m,:m],residual[...,None])[...,0]
++    if m>1:nis=np.sum(white**2,axis=1)
++    dx=mv(B[:,m:,:m],white)
++    dx[reject]=0
++    post=np.where(reject[:,None,None],x.root,B[:,m:,m:])
++    return x._replace(root=post).plus(dx),nis,reject
++
++def optical(x,p,r,std,deg):
++    y=np.column_stack([p-x.p,log3(tr(x.r)@r)])
++    return update(x,HPOSE,y,np.repeat([std,np.deg2rad(deg)],3))[0]
++
++def range_model(p,r,anchor,lever=TAG):
++    offset=p+r@lever-anchor
++    distance=norm(offset)
++    assert np.all(distance>1e-8)
++    unit=offset/distance[:,None]
++    J=np.zeros((len(p),1,15))
++    J[:,0,:3]=unit
++    J[:,0,6:9]=mv(tr(-r@skew(lever)),unit)
++    return distance,J
++
++def ranging(x,measured,anchor,sd=RADIO_SD,gate=False,cauchy=False):
++    pred,H=range_model(x.p,x.r,anchor)
++    return update(x,H,(measured-pred)[:,None],[sd],gate,cauchy)
++
++def nees(x,p,v,r,ba,bg):
++    err=np.column_stack([p-x.p,v-x.v,log3(tr(x.r)@r),ba-x.ba,bg-x.bg])
++    return norm(np.linalg.solve(x.root,err[...,None])[...,0])**2
+--- /dev/null
++++ b/src/synthetic.py
+@@ -0,0 +1,91 @@
++"""Generate discrete truth, calibrated sensor draws and nominal priors. No estimator import."""
++from dataclasses import dataclass
++import numpy as np
++from scipy.spatial.transform import Rotation
++from common import NODES,G,TAG,TIP,norm,mv,tr,folder,dump
++H=.01
++
++@dataclass
++class Truth:
++    p:np.ndarray
++    v:np.ndarray
++    r:np.ndarray
++    ba:np.ndarray
++    bg:np.ndarray
++
++@dataclass
++class Sensors:
++    p0:np.ndarray
++    v0:np.ndarray
++    r0:np.ndarray
++    imu:np.ndarray
++    ir:np.ndarray
++    lh:np.ndarray
++    range_m:np.ndarray
++
++def motion(family,steps,rate=1.,offset=0.):
++    """Trajectory defined on the discrete previous-orientation translation grid."""
++    t=H*np.arange(steps+3)*rate+offset
++    if family=='sync':
++        p0=[4.4,4.,1.5]; v0=[1.,0.,.48]
++        a=[-1.4*np.sin(1.4*t),.85*np.cos(1.8*t),-1.2*np.sin(2.5*t)]
++        euler=[.52*np.sin(2*t),.25*np.cos(3*t),.86*np.sin(3.2*t)]
++    elif family=='chain':
++        p0=[4.8,4.9,1.5]; v0=[1.2,0.,.376]
++        a=[-2.4*np.sin(2*t),.7*np.cos(1.8*t),-.94*np.sin(2.5*t)]
++        euler=[.33*np.sin(3*t),.104*np.cos(4.2*t),.54*np.sin(2*t)]
++    else:raise ValueError(family)
++    a=np.column_stack(a)*rate**2
++    r=Rotation.from_euler('ZXY',np.column_stack(euler)).as_matrix()
++    gyro=Rotation.from_matrix(tr(r[:-1])@r[1:]).as_rotvec()/H
++    force=mv(tr(r),a-G)
++    v=np.zeros_like(a)
++    v[0]=np.array(v0)*rate
++    v[1:]=v[0]+np.cumsum(a[:-1]*H,axis=0)
++    p=np.zeros_like(a)
++    p[0]=p0
++    p[1:]=p0+np.cumsum((v[:-1]+v[1:])*H/2,axis=0)
++    return p,v,r,force,gyro
++
++def create(family,n=32,root=None,rate=1.,export=False):
++    chain=family=='chain'
++    if root is None:root=6319 if chain else 271828
++    T,F=(421,33) if chain else (385,27)
++    p,v,r,f,w=motion(family,T,rate)
++    rng=np.random.SeedSequence(root).spawn(n)
++    noise=np.stack([np.random.default_rng(seed).standard_normal((T,F)) for seed in rng],axis=1)
++    err=noise[0,:,:15]*np.repeat([.008,.035,.018,.055,.004],3)
++    ba=err[:,9:12]+np.cumsum(noise[:,:,6:9]*(np.arange(T)>0)[:,None,None],axis=0)*.004*np.sqrt(H)
++    bg=err[:,12:15]+np.cumsum(noise[:,:,9:12]*(np.arange(T)>0)[:,None,None],axis=0)*.0005*np.sqrt(H)
++    imu=np.concatenate([f[:T-1,None]+ba[:-1]+.06*noise[1:,:,:3],w[:T-1,None]+bg[:-1]+.006*noise[1:,:,3:6]],axis=2)
++    def pose(col,sd,deg):
++        meas=p[:T,None]+sd*noise[:,:,col:col+3]
++        q=Rotation.from_rotvec(noise[:,:,col+3:col+6].reshape(-1,3)*np.deg2rad(deg)).as_matrix().reshape(T,n,3,3)
++        qr=Rotation.from_matrix((r[:T,None]@q).reshape(-1,3,3)).as_quat().reshape(T,n,4)
++        return np.concatenate([meas,qr],axis=2)
++    z=Sensors(p[0]-err[:,:3],v[0]-err[:,3:6],r[0]@Rotation.from_rotvec(-err[:,6:9]).as_matrix(),
++        imu,pose(12,.004,.18),pose(18,.007,.30) if chain else np.empty((0,n,7)),
++        norm((p[:T]+r[:T]@TAG)[:,None]-NODES)[:,None]+.06*noise[:,:,-9:])
++    truth=Truth(p,v,r,ba,bg)
++    if export:
++        out=folder('raw')
++        # Only write actual device epochs in the public packet file. Unmasked captures support paired scenarios.
++        compact={'p0':z.p0,'v0':z.v0,'r0':z.r0,'imu':z.imu,'imu_end_ms':np.arange(1,T)*10}
++        for name,k in [('ir',2),('lh',4),('range_m',10)]:
++            values=getattr(z,name)
++            if not len(values):continue
++            compact[name]=values[k::k]
++            compact[name+'_capture_ms']=np.arange(k,T,k)*10
++        np.savez_compressed(out/(family+'_sensors.npz'),**compact)
++        np.savez_compressed(out/(family+'_truth.npz'),**vars(truth))
++        dump(out/(family+'_schema.json'),dict(source='synthetic, before masks and bias interventions',root=root,draws=n,
++            rng='NumPy default_rng for each SeedSequence.spawn child',draw_shape=[T,F],duration_ms=(T-1)*10,
++            layout='time first and draw second on noisy streams, draw first on priors. Nominal truth shared. Time in ms.',
++            truth='p[m], v[m/s], r[body to world matrix] start at t=0 and extend 30 ms for forecast. ba[m/s²], bg[rad/s] start at t=0 and stop at final sample.',
++            imu='Fx Fy Fz [m/s²] and wx wy wz [rad/s] averaged as piecewise-constant inputs over previous 10 ms interval',
++            ir='x y z [m] followed by qx qy qz qw. std 0.004 m and 0.18 deg',
++            lh='x y z [m] followed by qx qy qz qw. std 0.007 m and 0.30 deg. chain only',
++            range_m='9 simultaneous ranges from N1 to N9. std 0.06 m. Before +0.45 m interference on N1 and N5 in relevant modes.',
++            anchors_m=NODES,gravity_mps2=G,tip_m=TIP,tag_m=TAG,
++            initial_std=[.008,.035,.018,.055,.004],imu_sample_std=[.060,.006],bias_rw=[.004,.0005]))
++    return truth,z
+--- /dev/null
++++ b/tests/test_square_root.py
+@@ -0,0 +1,72 @@
++"""Independent local checks for the square-root implementation."""
++from scipy.spatial.transform import Rotation
++import numpy as np
++from numpy.testing import assert_allclose as close
++from common import NODES,TAG,TIP,tr,skew,mv
++from sqrt_filter import rot_jac,log3,initialize,range_model,linearize,predict,update,DT
++from synthetic import create,motion
++
++def test_lie():
++    rng=np.random.default_rng(417)
++    w=rng.normal(size=(64,3))*.3
++    w[0]=0
++    w[1]*=1e-8
++    w[2]=[np.pi-1e-5,0,0]
++    r,j=rot_jac(w)
++    close(r,Rotation.from_rotvec(w).as_matrix(),atol=1e-14)
++    close(log3(r),w,atol=1e-12)
++    for s,axis in enumerate(np.eye(3)):
++        f=lambda delta:Rotation.from_matrix(tr(r)@Rotation.from_rotvec(w+delta).as_matrix()).as_rotvec()
++        close((f(1e-6*axis)-f(-1e-6*axis))/2e-6,j[:,:,s],atol=3e-9)
++
++def test_differentials():
++    p,v,r,f,w=motion('chain',421)
++    k=184; eps=1e-6
++    _,F,D=linearize(r[k:k+1],f[k:k+1],w[k:k+1])
++    def one(delta):
++        x=initialize(p[k:k+1],v[k:k+1],r[k:k+1]).plus(delta[None])
++        y=predict(x,f[k:k+1],w[k:k+1])
++        return np.concatenate([y.p[0]-p[k+1],y.v[0]-v[k+1],log3(r[k+1].T@y.r[0]),y.ba[0],y.bg[0]])
++    diff=np.stack([(one(a)-one(-a))/(2*eps) for a in np.eye(15)*eps],axis=1)
++    close(diff,F[0],atol=1e-9)
++    close(one(np.zeros(15)),0,atol=1e-12)
++    Q=D[0]@D[0].T
++    close(Q[:3,3:6],.06**2*DT**3/2*np.eye(3),atol=1e-20)
++    for lever in [TAG,TIP]:
++        for anchor in NODES:
++            _,J=range_model(p[k:k+1],r[k:k+1],anchor,lever)
++            def value(delta):
++                rot=r[k]@Rotation.from_rotvec(delta[6:9]).as_matrix()
++                return np.linalg.norm(p[k]+delta[:3]+rot@lever-anchor)
++            result=np.array([(value(a)-value(-a))/(2*eps) for a in np.eye(15)*eps])
++            close(J[0,0],result,atol=2e-9)
++
++def test_joseph():
++    rng=np.random.default_rng(83)
++    _,z=create('chain',n=4)
++    x=initialize(z.p0,z.v0,z.r0)
++    x=predict(x,z.imu[0,:,:3],z.imu[0,:,3:])
++    P=x.root@tr(x.root)
++    for m in (1,6):
++        H=rng.normal(size=(m,15)); y=rng.normal(size=(4,m))*.02
++        sd=np.full(m,.1)
++        updated,nis,_=update(x,H,y,sd)
++        R=np.diag(sd**2)
++        S=H@P@H.T+R
++        K=P@H.T@np.linalg.inv(S)
++        dx=mv(K,y)
++        close(updated.p,x.p+dx[:,:3],atol=1e-13)
++        close(nis,np.sum(y*mv(np.linalg.inv(S),y),axis=1),atol=1e-12)
++        A=np.eye(15)-K@H
++        B=np.broadcast_to(np.eye(15),(4,15,15)).copy()
++        B[:,6:9,6:9]=rot_jac(dx[:,6:9])[1]
++        truth=B@(A@P@tr(A)+K@R@tr(K))@tr(B)
++        close(updated.root@tr(updated.root),truth,atol=1e-13)
++        assert np.linalg.eigvalsh(truth).min()>0
++
++def test_gate_neutral():
++    _,z=create('sync',n=9)
++    s=initialize(z.p0,z.v0,z.r0)
++    post,_,rejected=update(s,np.eye(15)[:1],np.ones((9,1)),[.06],gate=True)
++    assert rejected.all()
++    for k,f in zip(s,post):close(k,f,atol=1e-14)

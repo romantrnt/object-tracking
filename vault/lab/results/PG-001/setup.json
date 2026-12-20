@@ -1,0 +1,22 @@
+{
+  "source": "DX-001",
+  "draws": 32,
+  "seed": {
+    "OT-17": 308221,
+    "OT-42": 935371
+  },
+  "cases": [
+    "mixed-select",
+    "first-select",
+    "alternate-select",
+    "mixed-fast",
+    "bias-select",
+    "clear-select"
+  ],
+  "display_ms": 10,
+  "forecast_ms": 10,
+  "anchor": "bb254dc26c8a893929acf73bcec1210d12a2bb9cc2d73e75929a2938af660e48",
+  "indexing": "k is the request tick. All scores compare with k + 1. Final request censored. Display time is scheduled, prior to CPU losses. The last sample cannot be used. The variable cue counts blocked AND present instruments at the display tick. The flag blind refers to this instrument. Neither flag is provided to the estimator.",
+  "score": "A current pose fresh at presentation with centre and tip each <=20 mm and wall hit <=50 mm. Errors are scored only where the generation stays live. The other errors are internal diagnostics.",
+  "interventions": "Keep current gating. Veto if this line or any occupied line is blocked, available at presentation or delayed by 10 or 100 ms. No early feedback. Sweep one to ten extra eligible ticks after each gap using local state only. Use all nonidentity circular shifts as the temporal null. Compare conditional risk at exactly matched rejection counts within each device and draw using uncertainty or time after each gap. The matched rank control is retrospective, not a controller. No measured CSI synchronization."
+}

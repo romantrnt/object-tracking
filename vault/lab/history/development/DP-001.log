@@ -1,0 +1,160 @@
+1 66 clear-enough elapsed 13.0 wrong input 0
+2 66 clear-enough-OT-17 elapsed 19.2 wrong input 0
+3 66 clear-enough-OT-42 elapsed 25.2 wrong input 0
+4 66 clear-reserved elapsed 32.6 wrong input 0
+5 66 clear-priority elapsed 39.9 wrong input 0
+6 66 clear-phase elapsed 47.4 wrong input 0
+7 66 clear-common elapsed 55.1 wrong input 0
+8 66 clear-common-OT-17 elapsed 58.9 wrong input 0
+9 66 clear-common-OT-42 elapsed 62.4 wrong input 0
+10 66 mixed-enough elapsed 72.3 wrong input 0
+11 66 mixed-enough-OT-17 elapsed 77.3 wrong input 0
+12 66 mixed-enough-OT-42 elapsed 82.4 wrong input 0
+13 66 mixed-reserved elapsed 88.7 wrong input 0
+14 66 mixed-priority elapsed 95.1 wrong input 0
+15 66 mixed-phase elapsed 101.8 wrong input 0
+16 66 mixed-common elapsed 108.8 wrong input 0
+17 66 mixed-common-OT-17 elapsed 112.3 wrong input 0
+18 66 mixed-common-OT-42 elapsed 116.0 wrong input 0
+19 66 visits-first elapsed 122.1 wrong input 0
+20 66 visits-first-OT-17 elapsed 125.2 wrong input 0
+21 66 visits-first-OT-42 elapsed 127.7 wrong input 0
+22 66 visits-second elapsed 133.2 wrong input 0
+23 66 visits-second-OT-17 elapsed 135.6 wrong input 0
+24 66 visits-second-OT-42 elapsed 139.0 wrong input 0
+25 66 visits-alternate elapsed 143.2 wrong input 0
+26 66 visits-alternate-OT-17 elapsed 145.2 wrong input 0
+27 66 visits-alternate-OT-42 elapsed 147.4 wrong input 0
+28 66 visits-joint elapsed 152.7 wrong input 0
+29 66 visits-joint-OT-17 elapsed 155.0 wrong input 0
+30 66 visits-joint-OT-42 elapsed 157.8 wrong input 0
+31 66 visits-reordered elapsed 163.6 wrong input 0
+32 66 visits-elastic elapsed 169.7 wrong input 0
+33 66 roles-reversed elapsed 175.4 wrong input 0
+34 66 mixed-bias_open elapsed 181.3 wrong input 0
+35 66 mixed-bias elapsed 187.1 wrong input 0
+36 66 mixed-off elapsed 189.7 wrong input 0
+37 66 identity-order elapsed 191.4 wrong input 322
+38 66 identity-coded elapsed 193.1 wrong input 0
+39 66 identity-erased elapsed 195.0 wrong input 0
+40 66 identity-degraded elapsed 196.9 wrong input 0
+41 66 identity-swap elapsed 198.7 wrong input 134
+42 66 identity-overlap elapsed 202.7 wrong input 0
+43 66 transfer-one-0 elapsed 207.3 wrong input 0
+44 66 transfer-one-1 elapsed 211.9 wrong input 0
+45 66 transfer-one-2 elapsed 217.2 wrong input 0
+46 66 transfer-one-3 elapsed 221.9 wrong input 0
+47 66 transfer-one-4 elapsed 226.6 wrong input 0
+48 66 transfer-one-5 elapsed 231.1 wrong input 0
+49 66 transfer-one-6 elapsed 235.9 wrong input 0
+50 66 transfer-one-7 elapsed 240.3 wrong input 0
+51 66 transfer-two-0 elapsed 244.3 wrong input 0
+52 66 transfer-two-1 elapsed 248.9 wrong input 0
+53 66 transfer-two-2 elapsed 252.8 wrong input 0
+54 66 transfer-two-3 elapsed 256.8 wrong input 0
+55 66 transfer-two-4 elapsed 260.7 wrong input 0
+56 66 transfer-two-5 elapsed 264.5 wrong input 0
+57 66 transfer-two-6 elapsed 268.8 wrong input 0
+58 66 transfer-two-7 elapsed 272.5 wrong input 0
+59 66 transfer-cir-0 elapsed 275.3 wrong input 0
+60 66 transfer-cir-1 elapsed 278.3 wrong input 0
+61 66 transfer-cir-2 elapsed 281.1 wrong input 0
+62 66 transfer-cir-3 elapsed 283.9 wrong input 0
+63 66 transfer-cir-4 elapsed 287.1 wrong input 0
+64 66 transfer-cir-5 elapsed 289.9 wrong input 0
+65 66 transfer-cir-6 elapsed 292.7 wrong input 0
+66 66 transfer-cir-7 elapsed 295.8 wrong input 0
+Traceback (most recent call last):
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/scope.py", line 231, in resolve
+    return self.scope[key]
+           ~~~~~~~~~~^^^^^
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/collections/__init__.py", line 1022, in __getitem__
+    return self.__missing__(key)            # support subclasses that define __missing__
+           ~~~~~~~~~~~~~~~~^^^^^
+  File "lab-environment/.toolchains/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/collections/__init__.py", line 1014, in __missing__
+    raise KeyError(key)
+KeyError: 'd'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/scope.py", line 246, in resolve
+    return self.temps[key]
+           ~~~~~~~~~~^^^^^
+KeyError: 'd'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "vault/lab/development/paired/evaluate_pair.py", line 152, in <module>
+    main(dest)
+    ~~~~^^^^^^
+  File "vault/lab/development/paired/evaluate_pair.py", line 145, in main
+    compare(dest)
+    ~~~~~~~^^^^^^
+  File "vault/lab/development/paired/evaluate_pair.py", line 103, in compare
+    dif.append(dict(pair=name,solo=solo,device_id=d,exact=get(name)==get(solo)))
+                                                          ~~~^^^^^^
+  File "vault/lab/development/paired/evaluate_pair.py", line 102, in <lambda>
+    get=lambda k:x.query('plan==@k and device_id==@d').digest.iloc[0]
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/frame.py", line 5227, in query
+    res = self.eval(
+        expr,
+    ...<6 lines>...
+        resolvers=query_resolvers,
+    )
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/frame.py", line 5437, in eval
+    return _eval(expr, inplace=inplace, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/eval.py", line 416, in eval
+    parsed_expr = Expr(expr, engine=engine, parser=parser, env=env)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 848, in __init__
+    self.terms = self.parse()
+                 ~~~~~~~~~~^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 867, in parse
+    return self._visitor.visit(self.expr)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 426, in visit_Module
+    return self.visit(expr, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 429, in visit_Expr
+    return self.visit(node.value, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 785, in visit_BoolOp
+    return reduce(visitor, operands)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 779, in visitor
+    rhs = self._try_visit_binop(y)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 774, in _try_visit_binop
+    return self.visit(bop)
+           ~~~~~~~~~~^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 758, in visit_Compare
+    return self.visit(binop)
+           ~~~~~~~~~~^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 541, in visit_BinOp
+    op, op_class, left, right = self._maybe_transform_eq_ne(node)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 462, in _maybe_transform_eq_ne
+    right = self.visit(node.right, side="right")
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/expr.py", line 551, in visit_Name
+    return self.term_type(node.id, self.env, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/ops.py", line 95, in __init__
+    self._value = self._resolve_name()
+                  ~~~~~~~~~~~~~~~~~~^^
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/ops.py", line 121, in _resolve_name
+    res = self.env.resolve(local_name, is_local=is_local)
+  File "lab-environment/.research/lib/python3.13/site-packages/pandas/core/computation/scope.py", line 248, in resolve
+    raise UndefinedVariableError(key, is_local) from err
+pandas.errors.UndefinedVariableError: local variable 'd' is not defined

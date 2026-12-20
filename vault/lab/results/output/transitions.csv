@@ -1,0 +1,9 @@
+host_us,event,tick,segment
+202000,start,20,1
+513000,duplicate,51,0
+732000,start,73,2
+773000,out_of_order,77,0
+1032000,timeout,103,0
+1092000,start,109,3
+1322000,start,132,4
+3512000,start,351,5

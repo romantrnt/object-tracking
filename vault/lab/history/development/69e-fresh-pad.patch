@@ -1,0 +1,114 @@
+--- a/README.md
++++ b/README.md
+@@ -26,7 +26,7 @@
+ 
+ ```sh
+ cd vault/lab
+-export OT_RUN=OT-001
++export OT_RUN=OT-002
+ . tools/env.sh
+ python tools/protocol.py plan
+ python tools/protocol.py check
+@@ -56,6 +56,8 @@
+ | `validation.json`, `comparison/` | Dimensions, tolerances, numerical parity, deliberate model differences and application evidence |
+ | `manifest.json` | SHA-256 digests of the run files other than the manifest itself |
+ 
++The first integrated attempt, OT-001, preserves its interrupted output at the drawing-pad test. The corrected script creates the output directory in a new workspace. Only the sealed run is a complete result.
++
+ The source checkout is pinned to [5e98fcf](https://github.com/romantrnt/object-tracking/tree/5e98fcf37e4c6dd621b0ee91a004971c18347181). A temporary Git archive builds the original 56-page version. Do not run a generator in the original checkout. The later [76-page research edition](https://github.com/romantrnt/object-tracking/tree/a1b4f0b02a072add1b7d21f3f60de26fedce2664) is a separate source of comparison data. The development working area `runs/dev` and `development/` preserve failed attempts, incremental runs, diffs, diagnostics and screenshots. They are outside the sealed archive.
+ 
+ ## Find the experiment
+--- a/open.sh
++++ b/open.sh
+@@ -6,7 +6,7 @@
+ ROOT="$PWD"
+ LAB=lab-environment
+ V="$HOME/Documents/Obsidian/Object Tracking R&D"
+-RUN_ID="${OT_RUN:-OT-001}"
++RUN_ID="${OT_RUN:-OT-002}"
+ [[ "$RUN_ID" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$ ]] || exit 2
+ OUT="$ROOT/runs/$RUN_ID"
+ BIN="$LAB/.research/bin"
+@@ -26,7 +26,7 @@
+     echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins  flight  block  order  passive'
+     echo 'Integrity     verify'
+     echo 'map restores only this vault’s graph preset. Close its own window before using map.'
+-    echo 'Default numerical archive OT-001. Override with OT_RUN for another local run.'
++    echo 'Default numerical archive OT-002. Override with OT_RUN for another local run.'
+     exit 0 ;;
+   vault|journal|research|map)
+     page="Start%20Here"
+--- a/src/common.py
++++ b/src/common.py
+@@ -8,7 +8,7 @@
+ REPO=LAB/'object-tracking'
+ BUILT=Path((LAB/'verify/reproduction-path.txt').read_text().strip())
+ COMMIT='5e98fcf37e4c6dd621b0ee91a004971c18347181'
+-RUN_ID=os.getenv('OT_RUN','OT-001')
++RUN_ID=os.getenv('OT_RUN','OT-002')
+ if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,47}',RUN_ID):raise ValueError('Invalid run ID')
+ RUN=ROOT/'runs'/RUN_ID
+ XY=np.array([[.6,.6],[9.4,.6],[9.4,9.4],[.6,9.4]])
+--- a/tools/pad.cjs
++++ b/tools/pad.cjs
+@@ -1,7 +1,10 @@
+ // Measure the drawing commands issued by the original example in an isolated offline Chromium page.
+ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+ const {chromium}=require(path.join(process.env.LAB,'.toolchains/browser/node_modules/playwright-core'));
+-const file=path.join('runs',process.env.OT_RUN,'browser/session.json');
++const name=process.env.OT_RUN;
++if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$/.test(name||''))throw Error('Invalid run ID');
++const base=path.join('runs',name),file=path.join(base,'browser/session.json');
++if(fs.existsSync(path.join(base,'manifest.json')))throw Error('Sealed run');
+ const location=JSON.parse(fs.readFileSync(file)).find(x=>x.edition==='installed').location;
+ (async()=>{
+  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-background-networking']});
+@@ -27,6 +30,8 @@
+   });
+   if(!d.width||!d.height||Object.values(d.controls).some(x=>x.length!==147))throw Error('Drawing was unavailable');
+   console.log('Pad',d.width,d.height,'default',d.default,'strokes',Object.keys(d.controls));
+-  fs.writeFileSync(path.join('runs',process.env.OT_RUN,'output/pad.json'),JSON.stringify(d));
++  const output=path.join(base,'output');
++  fs.mkdirSync(output,{recursive:true});
++  fs.writeFileSync(path.join(output,'pad.json'),JSON.stringify(d));
+  }finally{await browser.close()}
+ })().catch(e=>{console.error(e);process.exitCode=1});
+--- a/tools/protocol.py
++++ b/tools/protocol.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ from datetime import datetime,timezone
+ import os,sys,subprocess as sp,re,time,platform,shlex,shutil,json
+-from settings import BOOKS,VIEWS,STUDIOS,RELEASE,REFERENCE_BRANCH,SOURCE_TREES
++from settings import BOOKS,VIEWS,STUDIOS,RELEASE,REFERENCE_BRANCH,SOURCE_TREES,CATALOGUE
+ from common import ROOT,RUN,LAB,REPO,COMMIT,BUILT,sha,dump,get
+ 
+ def utc():return datetime.now(timezone.utc).isoformat(timespec='seconds')
+@@ -88,6 +88,8 @@
+     if sp.check_output(['git','--no-optional-locks','-C',src,'rev-parse',RELEASE+'^{commit}']).decode().strip()!=RELEASE:raise ValueError('Missing release')
+     for tree in SOURCE_TREES:
+         if not paths(ROOT/tree):raise FileNotFoundError(tree)
++    for name in CATALOGUE:
++        if not (ROOT/name).is_file():raise FileNotFoundError(name)
+     return packages()
+ def seal():
+     paths0=paths(RUN)
+@@ -118,6 +120,9 @@
+     archive_source()
+     inputs={str(p.relative_to(ROOT)):dict(bytes=p.stat().st_size,sha256=sha(p))
+             for tree in SOURCE_TREES for p in paths(ROOT/tree) if '__pycache__' not in p.parts}
++    for name in CATALOGUE:
++        p=ROOT/name
++        inputs[name]=dict(bytes=p.stat().st_size,sha256=sha(p))
+     dump(RUN/'inputs.json',dict(release=RELEASE,files=inputs,
+         note='Local data and catalogue inventory. The per-study scripts and logs identify the specific subset used in each analysis.'))
+     dump(RUN/'environment.json',v)
+--- a/tools/settings.py
++++ b/tools/settings.py
+@@ -4,4 +4,5 @@
+ STUDIOS=["pivot","rail","cradle","balance"]
+ RELEASE='a1b4f0b02a072add1b7d21f3f60de26fedce2664'
+ REFERENCE_BRANCH='5e98fcf37e4c6dd621b0ee91a004971c18347181'
+-SOURCE_TREES=['library/datasets','library/catalog','.runtime/ot-record/tensorflow']
++SOURCE_TREES=['library/datasets','.runtime/ot-record/tensorflow']
++CATALOGUE=['library/catalog/'+s+'.json' for s in ('5996710','vive-data','util-data')]

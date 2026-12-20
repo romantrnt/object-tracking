@@ -1,0 +1,3 @@
+2026-12-20T03:51:44.584389Z  INFO re_perf_telemetry::telemetry: Telemetry initialized enabled=false service=rerun-py trace_mode="off" traces=off logs=off metrics=off tracy=false
+cradle.rrd 3236984 bytes
+centroids.rrd 342291 bytes

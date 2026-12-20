@@ -1,0 +1,49 @@
+{
+  "seed": 206173,
+  "draws": 8192,
+  "dimension": 3,
+  "sigma_mm": 8.0,
+  "reports": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    60
+  ],
+  "conditions": {
+    "independent": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "serial": [
+      0.9,
+      0.0,
+      0.0
+    ],
+    "shared": [
+      0.9,
+      0.6,
+      0.0
+    ],
+    "copies": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "offset": [
+      0.9,
+      0.6,
+      30.0
+    ]
+  },
+  "nees_acceptance": [
+    2.9471885345983853,
+    3.0532739397171005
+  ],
+  "radius_sq": 7.814727903251179,
+  "clock_age_threshold_ms": 30,
+  "effect": "Static common truth, synthetic error in mm. Independent trials, same innovations paired across cases. No hardware inputs."
+}

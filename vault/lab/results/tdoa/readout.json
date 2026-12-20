@@ -1,0 +1,72 @@
+{
+  "source": "https://github.com/learnsyslab/util-uwb-dataset/releases/download/dataset-v1.0/dataset.7z",
+  "release": "dataset-v1.0",
+  "raw_manifest": "library/catalog/util-data.json",
+  "paper": "https://arxiv.org/abs/2203.14471v6",
+  "licence": "Original public dataset provided for research. No general redistribution permission inferred.",
+  "lever_m": [
+    -0.01245,
+    0.00127,
+    0.0908
+  ],
+  "printed_lever_m": [
+    -0.012,
+    0.001,
+    0.091
+  ],
+  "sites_m": [
+    [
+      -3.0101983925222484,
+      -4.058910586060332,
+      0.19628971181502824
+    ],
+    [
+      -3.2586741011048006,
+      3.6966310342207858,
+      2.9101573298708
+    ],
+    [
+      3.650786659616108,
+      3.732984329061774,
+      0.18955347520686663
+    ],
+    [
+      3.5038524799758757,
+      -3.955396056926031,
+      3.0376408838394457
+    ],
+    [
+      -2.7909463463466433,
+      -4.13542201753855,
+      2.847636358540227
+    ],
+    [
+      3.953882519480277,
+      -3.7624630950139464,
+      0.20347693202729109
+    ],
+    [
+      3.4654089074024688,
+      3.55896956542648,
+      2.9710608167433157
+    ],
+    [
+      -3.2112336178645373,
+      3.304121110232922,
+      0.17617659290117677
+    ]
+  ],
+  "reference": "Vicon poses received onboard. q xyzw. Linear interpolation after rotating the lever.",
+  "time": "Seconds from the CSV converter. Exclude observations outside reference span or crossing a >20 ms reference gap.",
+  "tdoa": "Measurement m, j distance minus i distance. Clock sensitivity shifts the query time by ±11 ms.",
+  "conditions": {
+    "1": "baseline",
+    "2": "wood",
+    "3": "metal",
+    "4": "combined",
+    "5": "moving-5",
+    "6": "moving-6",
+    "7": "manual"
+  },
+  "warning": "Residuals are individual range differences, not position errors or a validation of an optical blackout estimator."
+}

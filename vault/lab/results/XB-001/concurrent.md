@@ -1,0 +1,9 @@
+# Divide the work without changing the confidence rule
+
+A synthetic stereo pair can be due every 40 ms and still miss the first 10 ms service slot. Compare a repeated serial pass and a real two-worker pass on the same frames. Include complete image reading, code assignment, corner fits, dispatch overhead and pose solves in the stereo timer. Keep the existing downstream timing policy, 2 ms delivery, 10 ms host ticks and visit isolation. Do not time synthetic frame generation, audit records or scoring.
+
+Use one AprilTag context per lens. Keep the module objective and the 0.68 px starting model. Fit the same illumination and inverse projection in compiled code. A dense normal system with rejected or ill-conditioned pivots must revert to the original SVD solver. Require matching blank rejections, corner agreement on the original pilot and full agreement reports across all previously accepted and withheld tags. Compare pose differences independently of deadline counts. Inputs, checksums and ID handling remain the same.
+
+The serial and threaded configuration use the same code and are timed in alternating order. An unexpected data difference is a failure. Measure the share arriving in 10 ms including the transport assumption. Report overhead and coverage by instrument, include single-hand visits and mixed outages, and evaluate a separate fixed delivery slot as a deterministic policy. Hold each frame until its reserved release or discard late jobs, without letting them reset the other visit. The reservations do not repair an undetectable code or supply a physical device identity.
+
+Avoid inferring performance on a general textured scene. An implementation comparison on these images is useful even when a calibrated hardware sensor, scheduler and end-to-end optical path remain open.

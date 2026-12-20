@@ -1,0 +1,33 @@
+..                                                                       [100%]
+2 passed in 0.24s
+LB b1 59877 607.821
+LB w1 12599 129.4
+LB w2 11903 122.801
+LB w3 12567 128.36
+LB w4 12426 126.9
+LB w5 13237 135.352
+LB ww1 12411 126.35
+LB ww2 12121 123.413
+LB ww3 12699 129.55
+LB ww4 13302 136.13
+LB ww5 13324 136.3
+LP b1 59967 609.886
+LP w1 13478 136.319
+LP w2 13895 140.489
+LP w3 13089 134.309
+LP w4 12472 126.429
+LP w5 12859 130.239
+LP ww1 12676 128.559
+LP ww2 12530 126.949
+LP ww3 12601 127.969
+Traceback (most recent call last):
+  File "vault/lab/src/wifi.py", line 114, in <module>
+    if __name__=='__main__':ingest()
+                            ~~~~~~^^
+  File "vault/lab/src/wifi.py", line 98, in ingest
+    t,mag,r,m=decode(z,file)
+              ~~~~~~^^^^^^^^
+  File "vault/lab/src/wifi.py", line 40, in decode
+    assert h.size==len(packets)*256
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

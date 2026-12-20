@@ -1,0 +1,5 @@
+chain 604 Counter({'imu': 420, 'i': 109, 'l': 54, 'u': 20, 'initial': 1}) {'initial': 0, 'imu': 0, 'i': 0, 'l': 0, 'u': 0} 3.8719027983802334e-15
+rail 604 Counter({'imu': 420, 'i': 109, 'l': 54, 'u': 20, 'initial': 1}) {'initial': 0, 'imu': 0, 'i': 0, 'l': 0, 'u': 0} 2.7124136270373356e-14
+jitter 603 Counter({'imu': 420, 'i': 109, 'l': 53, 'u': 20, 'initial': 1}) {'initial': 0, 'imu': 0, 'i': 12, 'l': 0, 'u': 0} 3.95516952522712e-15
+.......                                                                  [100%]
+7 passed in 1.46s

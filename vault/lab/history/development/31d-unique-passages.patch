@@ -1,0 +1,22 @@
+--- a/tools/annotate.py
++++ b/tools/annotate.py
+@@ -18,7 +18,7 @@
+             p=d[page-1]
+             matches=p.search_for(anchor,quads=True)
+             assert matches,(label,page,anchor)
+-            if len(matches)>2:raise ValueError((label,page,anchor,len(matches)))
++            if len(matches)!=1:raise ValueError((label,page,anchor,len(matches)))
+             for q in matches:assert q.rect.intersects(p.rect)
+             a=p.add_highlight_annot(matches)
+             a.set_info(title='Object Tracking',subject=place,content=note)
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -12,7 +12,7 @@
+       ],
+       [
+         2,
+-        "CI provides a conservative fusion",
++        "but not their cross-covariances",
+         "Section II, (4)",
+         "For equal isotropic marginals and equal weights, CI keeps a single marginal covariance."
+       ],

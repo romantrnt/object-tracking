@@ -1,0 +1,80 @@
+--- a/tools/print_review.py
++++ b/tools/print_review.py
+@@ -18,12 +18,12 @@
+     name='Object-Tracking-'+lang+'.pdf'
+     with fitz.open(before/name) as ref,fitz.open(after/name) as doc:
+         assert len(ref)==56
+-        assert len(doc)==len(doc.get_toc())==69
++        assert len(doc)==len(doc.get_toc())==76
+         delta=[]
+         for k in [0]+list(range(2,56)):
+             if digest(ref[k])!=digest(doc[k]):delta.append(k+1)
+         collisions=[];out=[];link_issues=[]
+-        selected=[2]+list(range(57,70))
++        selected=[2]+list(range(57,77))
+         for n in selected:
+             p=doc[n-1]
+             if n!=2:
+@@ -49,7 +49,7 @@
+                 # MuPDF exposes explicit /Fit links with a one-based page string.
+                 targets=[r['page']+1 if r['kind']==fitz.LINK_GOTO else int(r['page'])
+                          for r in links if r['kind']==fitz.LINK_GOTO or (r['kind']==fitz.LINK_NAMED and str(r.get('page')).isdigit())]
+-                assert 57 in targets and 67 in targets
++                assert 57 in targets and {67,70,73} <= set(targets)
+             for j,link in enumerate(links):
+                 z=link['from']
+                 for l in links[:j]:
+--- a/tools/site.cjs
++++ b/tools/site.cjs
+@@ -7,7 +7,7 @@
+ const dest=path.resolve('publication/audit/'+mode);
+ fs.mkdirSync(dest,{recursive:true});
+ const url=live?'https://romantrnt.github.io/object-tracking/':pathToFileURL(path.join(base,'index.html')).href;
+-const anchors='twins incidence centroids returns runtime dependence masking closure budgets availability relative bridge coast'.split(' ');
++const anchors='twins incidence centroids returns runtime dependence masking closure budgets availability relative bridge coast order winding reentry channel schedule prism quiet'.split(' ');
+ const log={mode,browser:null,rows:[],errors:[],faults:[]};
+ async function test(){
+  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-background-networking']});
+@@ -38,7 +38,7 @@
+     assert.equal(method,'https://github.com/romantrnt/object-tracking/blob/main/docs/bounds'+({en:'',ru:'.ru',zh:'.zh-CN'})[lang]+'.md#'+anchors[i]);
+     const ref=await section.locator('[data-page]').getAttribute('href');
+     assert.equal(ref,'Object-Tracking-'+lang.toUpperCase()+'.pdf#page='+(57+i));
+-    if((mode==='first'&&(vw>500||[0,1,4,8].includes(i)))||(mode!=='first'&&[0,1,2,3,8,9,10,11,12].includes(i))){
++    if((mode==='first'&&(vw>500||[0,1,4,8].includes(i)))||(mode!=='first'&&[0,1,2,3,8,9,10,11,12,13,14,15,16,17,18,19].includes(i))){
+      await section.screenshot({path:path.join(dest,name+'-'+anchors[i]+'.png'),animations:'disabled'});
+      screenshots++
+     }
+@@ -91,7 +91,32 @@
+    await el('showB').selectOption('4');assert.match(await value('readQ12'),/0[.,]242/);
+    await el('aidQ').selectOption('1');assert.match(await value('readQ11'),/16[.,]72/);
+    await el('showQ').selectOption('1');assert.match(await value('readQ11'),/7[.,]78/);
+-   for(const [k,total] of [['aidQ',16],['priorB',3],['showQ',7],['showB',7],['scheduleQ',9],['stateQ',6],['viewsQ',8]]){
++   assert.match(initial[13],/16[.,]35/);
++   assert.match(initial[14],/525\/1866/);
++   assert.match(initial[15],/7072\/13280/);
++   assert.match(initial[16],/94 → 1 \/ 242/);
++   assert.match(initial[17],/219\/414/);
++   assert.match(initial[18],/5[.,]999/);
++   assert.match(initial[19],/0[.,]02963/);
++   await choose('orderC',1);assert.match(await value('readQ13'),/340[.,]15/);
++   await choose('clockC',0);assert.match(await value('readQ13'),/14[.,]63/);
++   await set('sampleC',1010);await choose('orderC',0);
++   assert.match(await value('readQ13'),/5[.,]02/);
++   await choose('clockC',2);assert.match(await value('readQ13'),/27[.,]12/);
++   await set('hiddenC',3);assert.match(await value('readQ14'),/0\/1856/);
++   await choose('guardC',0);await el('speedC').selectOption('0');
++   await el('caseC').selectOption('4');assert.match(await value('readQ15'),/43$/);
++   if(vw>500)await el('reentry').screenshot({path:path.join(dest,name+'-slow.png')});
++   await el('rangeC').selectOption('1');assert.match(await value('readQ15'),/0$/);
++   await el('caseC').selectOption('0');await el('rangeC').selectOption('0');
++   await el('ruleC').selectOption('7');assert.match(await value('readQ15'),/6784\/13280/);
++   await choose('metricC',1);assert.notEqual(await value('readQ16'),initial[16]);
++   await choose('foldC',1);await set('secondC',477);assert.match(await value('readQ17'),/207\/412/);
++   await choose('targetC',1);assert.match(await value('readQ18'),/0[.,]822/);
++   await set('groupC',555);assert.match(await value('readQ18'),/3\/556/);
++   await choose('waitC',1);assert.match(await value('readQ19'),/2596/);
++   await el('detectorC').selectOption('1');assert.match(await value('readQ19'),/246/);
++   for(const [k,total] of [['detectorC',3],['heightC',4],['linkC',12],['caseC',5],['rangeC',4],['ruleC',9],['speedC',3],['aidQ',16],['priorB',3],['showQ',7],['showB',7],['scheduleQ',9],['stateQ',6],['viewsQ',8]]){
+     assert.equal(await el(k).locator('option').count(),total);
+     const answers=await el(k).evaluate((e)=>Array.from(e.options).map(it=>{
+       e.value=it.value;e.dispatchEvent(new Event('input',{bubbles:true}));

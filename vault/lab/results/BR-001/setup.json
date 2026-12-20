@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-20T14:52:59.682827+00:00",
+  "seed": 610728,
+  "n": 8192,
+  "room_m": [
+    10,
+    10,
+    3
+  ],
+  "p": [
+    5.0,
+    5.0,
+    1.5
+  ],
+  "tip": [
+    0.0,
+    0.18,
+    0.0
+  ],
+  "clock": "Anonymous example includes both endpoints, dt 10 ms. Unambiguous body time. Stationary twist family has no clock error.",
+  "convention": "Body to world. Direct link sign per Chi et al. eq.20. Body direction noise is isotropic tangent SD, one Gaussian perturbation per acquisition then normalization.",
+  "faults": "Mount rotates all measured directions by 0.2 deg around body z. Linear adds 1.5 m/s^2 on world x to the accelerometer. Nominal gravity magnitude 9.80665.",
+  "phase": "Hypothetical 5.8 GHz. Local differential path phases, known directions, no integer uncertainty. 0.05 rad per path increment. Identical marginal variance for the diagonal comparison.",
+  "limitations": "Controlled equations only. Exact centre, known link pairing, no path switches or shadow loss. No CSI recordings, radios or device identification data.",
+  "max_scipy_difference": 1.4670095872368794e-15,
+  "versions": [
+    "3.13.16",
+    "2.5.5",
+    "1.18.1",
+    "3.1.2"
+  ]
+}

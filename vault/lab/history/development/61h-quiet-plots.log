@@ -1,0 +1,19 @@
+sw seconds 288 median chord mm 282.6671417757631 over 20 mm 281
+nw seconds 156 median chord mm 377.50453185433696 over 20 mm 149
+walk seconds 560 median chord mm 414.6626979785103 over 20 mm 555
+circle seconds 99 median chord mm 451.6725128745637 over 20 mm 97
+still seconds 82 median chord mm 8.726194970509962 over 20 mm 1
+robot seconds 1290 median chord mm 31.466043582484172 over 20 mm 1177
+               slots  available  marked  median_chord_m  median_score
+key   band                                                           
+walk  0-20         5          5       0        0.010959      0.021635
+      20-50        2          2       0        0.029692      0.023601
+      50-100       4          4       0        0.098166      0.025566
+      100-200     23         23       5        0.159879      0.027055
+      200-350    124        124      88        0.301711      0.031381
+      350-500    252        252     233        0.418238      0.035855
+      500+       150        150     148        0.592123      0.039970
+robot 0-20       113        113       1        0.017515      0.021496
+      20-50     1177       1175      30        0.032119      0.021492
+Robot control -1.4 coverage 1289 1290 median P95 [0.26308373 4.08487867]
+Robot control -0.5 coverage 1289 1290 median P95 [0.26385663 4.08234298]

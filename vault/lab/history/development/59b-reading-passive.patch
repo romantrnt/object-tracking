@@ -1,0 +1,136 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -840,5 +840,133 @@
+         "Original multi-task exclusion. Keep the later v12 scores under separate provenance."
+       ]
+     ]
++  },
++  "Passive-2025": {
++    "source": "Euchner, Kellner, Stephan & ten Brink. Passive Channel Charting: Locating Passive Targets using Wi-Fi Channel State Information. arXiv:2504.09924v2 (2025).",
++    "access": "Open author preprint. Local reading copies only. Data published separately at 10.18419/DARUS-4973 under CC BY 4.0.",
++    "use": "Benchmark a physical planar estimator against independent target coordinates under source, time-window and receiver ablations. Keep held-out scoring separate from training.",
++    "marks": [
++      [
++        2,
++        "otherwise static environment",
++        "§I.B",
++        "Single moving target. Extra moving cloth, people or reflectors change the scattering field. They are outside this validation."
++      ],
++      [
++        2,
++        "A robot wrapped in aluminium foil",
++        "§II, Fig. 2",
++        "The second target has an engineered scattering surface. Test it separately from a person."
++      ],
++      [
++        2,
++        "synchronized in frequency, time, and phase",
++        "§II",
++        "Receiver coherence requires a reference. Four ceiling transmitters do not share that requirement."
++      ],
++      [
++        2,
++        "height coordinate assumed to be known",
++        "§II",
++        "The localization problem is planar. No estimate of height, body attitude, object orientation or wall hit follows."
++      ],
++      [
++        2,
++        "dimensions of the measurement area",
++        "Fig. 2",
++        "Approximately 4.5 × 4.5 m in the figure. Use the released coordinates when measuring the extent of each actual route."
++      ],
++      [
++        2,
++        "with human target containing",
++        "§II",
++        "33,011 packets in the human test. Check file count and source IDs. A packet is not an independent location."
++      ],
++      [
++        3,
++        "but moving around",
++        "§III",
++        "The published clutter basis may contain moving targets. Fit separate bases on reserved data and compare against a quiet interval."
++      ],
++      [
++        3,
++        "mean position label",
++        "§III",
++        "One-second intervals. A mean reference is different from the location when the estimate becomes available."
++      ],
++      [
++        3,
++        "root-MUSIC algorithm assuming a single source",
++        "§IV, Eq. 1",
++        "Covariance over columns. The front end reports one dominant direction per receiver. Compare an independently implemented spatial scan."
++      ],
++      [
++        4,
++        "only for this final evaluation step",
++        "§VI",
++        "Fitting the map to reference locations makes the final score frame-dependent. Require a fixed physical frame for wall use."
++      ],
++      [
++        5,
++        "0.775 m",
++        "Table I",
++        "Human test, triangulation R95. The adjacent robot-trained network has 1.423 m. Neither quantity is a three-dimensional maximum."
++      ],
++      [
++        5,
++        "0.278 m",
++        "Table I",
++        "Robot test, supervised R95. The ranking reverses on a human. Report models and target separately."
++      ]
++    ]
++  },
++  "ESPARGOS-2024": {
++    "source": "Euchner & ten Brink. ESPARGOS: Phase-Coherent WiFi CSI Datasets for Wireless Sensing Research. arXiv:2408.16377v1 (2024).",
++    "access": "Open author preprint, private study and local annotations. Dataset licensing is separate.",
++    "use": "Check the hardware and coordinate assumptions underlying the 0007 passive measurement.",
++    "marks": [
++      [
++        1,
++        "Espressif ESP32-S2",
++        "§I",
++        "A low-cost chip is one element of the array. A standalone device does not have this aperture."
++      ],
++      [
++        2,
++        "same crystal oscillator",
++        "§II, Fig. 2",
++        "Shared clock plus distributed phase reference permit array processing."
++      ],
++      [
++        2,
++        "the phase reference signal (at around",
++        "Fig. 2",
++        "Separate reference distribution is a hardware cost. A synchronized timestamp alone does not align carrier phase."
++      ],
++      [
++        2,
++        "effect of variable receiver gains",
++        "§III",
++        "Weight each complex coefficient with the amplitude factor from its own channel RSSI."
++      ],
++      [
++        2,
++        "tachymeter total station",
++        "§III",
++        "Independent external tracking of a prism. Nominal instrument precision does not bound end-to-end timestamp error."
++      ],
++      [
++        3,
++        "right-handed cartesian coordinate system",
++        "§III",
++        "Preserve the supplied array positions, axes and length units. There is no implicit transformation to the wall room."
++      ],
++      [
++        3,
++        "The exemplary dataset espargos-0002",
++        "Fig. 4",
++        "Example is a different dataset with a transmitting target. Do not copy its interpretation of pos into 0007."
++      ]
++    ]
+   }
+ }

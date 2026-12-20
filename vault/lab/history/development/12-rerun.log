@@ -1,0 +1,19 @@
+2026-12-20T03:17:54.029241Z  INFO re_perf_telemetry::telemetry: Telemetry initialized enabled=false service=rerun-py trace_mode="off" traces=off logs=off metrics=off tracy=false
+2026-12-20T03:17:54.356204Z  WARN re_log_types::app_id: Application ID requires migration to an entry name; using the migrated ID: "Object Tracking / four-streams" -> "Object Tracking - four-streams9fd5"
+2026-12-20T03:17:54.387046Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/wall path": Unescaped whitespace. The path will be interpreted as /world/wall\ path
+2026-12-20T03:17:54.396535Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/biased path": Unescaped whitespace. The path will be interpreted as /world/biased\ path
+2026-12-20T03:17:54.414157Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/wall point": Unescaped whitespace. The path will be interpreted as /world/wall\ point
+2026-12-20T03:17:54.414462Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/biased tip": Unescaped whitespace. The path will be interpreted as /world/biased\ tip
+four-streams.rrd 331632 bytes
+2026-12-20T03:17:54.801799Z  WARN re_log_types::app_id: Application ID requires migration to an entry name; using the migrated ID: "Object Tracking / fixed-gain" -> "Object Tracking - fixed-gain8412"
+2026-12-20T03:17:54.820502Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/truth path": Unescaped whitespace. The path will be interpreted as /world/truth\ path
+2026-12-20T03:17:54.820993Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/target path": Unescaped whitespace. The path will be interpreted as /world/target\ path
+2026-12-20T03:17:54.821474Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/estimated during loss": Unescaped whitespace. The path will be interpreted as /world/estimated\ during\ loss
+2026-12-20T03:17:54.837449Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/no UWB": Unescaped whitespace. The path will be interpreted as /world/no\ UWB
+2026-12-20T03:17:54.852607Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/wall hit": Unescaped whitespace. The path will be interpreted as /world/wall\ hit
+fixed-gain.rrd 1296468 bytes
+2026-12-20T03:17:55.812425Z  WARN re_log_types::app_id: Application ID requires migration to an entry name; using the migrated ID: "Object Tracking / pivot" -> "Object Tracking - pivotb92c"
+2026-12-20T03:17:55.832620Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/centre path": Unescaped whitespace. The path will be interpreted as /world/centre\ path
+2026-12-20T03:17:55.832930Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/tail path": Unescaped whitespace. The path will be interpreted as /world/tail\ path
+2026-12-20T03:17:55.833239Z  WARN re_log_types::path::parse_path: When parsing the entity path "world/working tip": Unescaped whitespace. The path will be interpreted as /world/working\ tip
+pivot.rrd 876879 bytes

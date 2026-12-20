@@ -1,0 +1,13 @@
+{
+  "authors": "Niehorster, Li and Lappe",
+  "year": 2017,
+  "archive": "https://doi.org/10.5281/zenodo.569884",
+  "paper": "https://doi.org/10.1177/2041669517708205",
+  "version": "v1.0.0",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "32fd29e8e53821da64fd5f4c00d15802d3edd3e1d5a5bddcbc7d432d85cc5949",
+  "raw": "Position m, Y vertical, yaw pitch roll in degrees. PPT axes and yaw adjusted for the published chart.",
+  "changes": "Read the original MAT trials. Centre per-acquisition means, compare relative separations, compute compatibility bound and simultaneous distance differences.",
+  "figure9": "Even 1-based trial numbers only. Same stand placement as Figure 8.",
+  "caveat": "No extrinsic correction between instruments. Stand returns are not a calibrated absolute reference."
+}

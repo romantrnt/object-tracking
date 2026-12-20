@@ -1,0 +1,51 @@
+--- a/tools/book_opaque.py
++++ b/tools/book_opaque.py
+@@ -8,7 +8,7 @@
+         display(policy[['case','read_position','read_orientation','optical_age_ms','reason','independent_update']])
+         assert set(policy.loc[policy.independent_update,'case']) == {'qualified','at_limit'}
+         """),
+-        md('### Independent calculation of the variance of the average\\n\\nOne common random vector appears in every report and in the initial estimate. The remaining components of the reports have lag covariance proportional to 0.9 raised to the lag. The private part of the first estimate is independent.'),
++        md('### Independent calculation of the variance of the average\n\nOne common random vector appears in every report and in the initial estimate. The remaining components of the reports have lag covariance proportional to 0.9 raised to the lag. The private part of the first estimate is independent.'),
+         py("""
+         k, f, rho = 60, .6, .9
+         variance_ratio = f + (1-f)*(1+k+2*sum((k-i)*rho**i for i in range(1,k)))/(k+1)**2
+@@ -18,7 +18,7 @@
+         display(shared[['rmse_mm','mean_nees','within_95','independent_equiv']].round(4))
+         figure('dependent-poses')
+         """),
+-        md('### One point estimate, two uncertainties\\n\\nWith equal weights and identical marginal covariances, covariance intersection (CI) and naive averaging give the same centre. Repeat the coverage calculation on the saved draws.'),
++        md('### One point estimate, two uncertainties\n\nWith equal weights and identical marginal covariances, covariance intersection (CI) and naive averaging give the same centre. Repeat the coverage calculation on the saved draws.'),
+         py("""
+         from scipy.stats import chi2
+         z = np.load(run/'opaque/errors.npz')
+--- a/tools/book_twins.py
++++ b/tools/book_twins.py
+@@ -15,7 +15,7 @@
+         assert sp.simplify(f-f.subs(w,-w)) == sp.zeros(3,1)
+         display(f)
+         """),
+-        md('### Independent observations from the passive fixture\\n\\nRead two runs of the MuJoCo model. The raw gyro distinguishes the turns until an equal and opposite constant bias is added in software. The body is balanced about the tag, with the IMU 80 mm forward.'),
++        md('### Independent observations from the passive fixture\n\nRead two runs of the MuJoCo model. The raw gyro distinguishes the turns until an equal and opposite constant bias is added in software. The body is balanced about the tag, with the IMU 80 mm forward.'),
+         py("""
+         a = np.load(run/'ambiguity/mechanical.npz')
+         for key in ['reported_gyro','specific_force','ranges_m']:
+@@ -27,7 +27,7 @@
+         np.testing.assert_allclose(delta,10000*np.tan(np.deg2rad(1)),atol=1e-8)
+         figure('same-history')
+         """),
+-        md('### A finite window of ranges\\n\\nThese are different, discretized test trajectories. Reconstruct the rank and the strength of a one-degree yaw perturbation after other columns absorb what they can. No pose prior is appended.'),
++        md('### A finite window of ranges\n\nThese are different, discretized test trajectories. Reconstruct the rank and the strength of a one-degree yaw perturbation after other columns absorb what they can. No pose prior is appended.'),
+         py("""
+         m = np.load(run/'ambiguity/window.npz')
+         for motion in ['still','cruise','surge','turn','rich']:
+--- a/tools/validate.py
++++ b/tools/validate.py
+@@ -96,7 +96,7 @@
+         assert all(o.output_type!='error' for c in code for o in c.outputs)
+         for c in book.cells:
+             if c.cell_type=='markdown':
+-                assert '\\n\\n' not in c.source
++                assert '\\n\\n' not in c.source,path
+                 for link in re.findall(r'\]\(([^ )]+\.ipynb)\)',c.source):
+                     assert (path.parent/link).is_file(),link
+         books[path.stem]=len(code)

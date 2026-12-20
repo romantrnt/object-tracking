@@ -1,0 +1,13 @@
+--- a/docs/boundaries.py
++++ b/docs/boundaries.py
+@@ -155,7 +155,9 @@
+                 assert abs(np.mean(nees <= limit)-coverage) < .025
+                 rows.append(dict(case=key, n=n, method=method, rho=rho, shared=common, bias_mm=shift,
+                                  assumed_mm=sigma*np.sqrt(variance), actual_mm=sigma*np.sqrt(actual),
+-                                 mean_mm=systematic, p95_mm=np.percentile(err, 95), within20=np.mean(err <= 20),
++                                 mean_mm=systematic, p95_mm=np.percentile(err, 95),
++                                 root_q95_squared_mm=np.sqrt(np.quantile(err*err, .95)),
++                                 within20=np.mean(err <= 20),
+                                  empirical=np.mean(nees <= limit), analytic=coverage, nees=nees.mean()))
+     return rows
+ 

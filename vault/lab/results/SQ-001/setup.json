@@ -1,0 +1,31 @@
+{
+  "id": "SQ-001",
+  "start": "2026-12-20T12:10:43+00:00",
+  "seed": 12701,
+  "row_shuffle": 4103,
+  "wrong_label_seed": "84311+fold",
+  "inputs": {
+    "raw": "85f3df633c5b1a48ca4b1423467fce22821b21eeb3eed085a8d9f983dc156660",
+    "reference": "eb1553f60d671b52260b2c3a410870ca728bff9e55c78603a05b82035b240dfe",
+    "cache": "a7d3d803a7c71eb0de9612a0b03d4d647d596e93925051df1bbcfdb16619979c",
+    "short": "9bc84bbb131b4bb16d608186d9370e7a593688ab32a402326e99502561a820e0",
+    "shape": [
+      2236,
+      52,
+      741
+    ],
+    "type": "float32",
+    "source": "ESP-Fi HAR, Wen et al., 10.1016/j.adhoc.2026.104192, CC BY 4.0"
+  },
+  "python": "3.13.16",
+  "aeon": "1.7.0",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "activity": "numeric codes 1\u20137",
+  "folds": {
+    "joint": 32,
+    "repetition": 5
+  },
+  "notes": "See plan.md. No new physical observations."
+}

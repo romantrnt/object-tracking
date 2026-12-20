@@ -1,0 +1,12 @@
+{
+  "contrast.csv": "9b982b7fa9d4a74eb47b04d0a9e87cf1fbac87fd2df8d2eb187c64be12f0dad2",
+  "decoded.csv": "50d210581933150066d52553c6aaa3c3bb45592e4d4585c6252e7a80b274b7d3",
+  "design.json": "c582aaee3f65154aed935c694c139db73c960c164d1b552f5235cc6eea900514",
+  "exposures.csv": "a1fe23ef970ef0bdef74b6db89f7cf6614356c5544060b43432ba1da8bceca50",
+  "source/counter.py": "6ac906868688733d18c1c5f79a4f6ba5d1262cf8ca2b4cd5110c89e0e0298616",
+  "source/images.py": "e49d7542970df47c34e32966a6b1b340cd7ee0588993333a5f6bc301e3b6dc91",
+  "source/room.py": "82b15a26b823c448152479fbf2c32dc1e194412dd84c44342008bd682143f8cf",
+  "source/scan.py": "cea14be011eb32a8c16d61e2f422c4128e6e11d89d8cd77c94de4eb35df248dd",
+  "source/scanner.c": "8d43ac45e7122a305b8f5aa0cf6552a43f3172bcacb3f54c37f652c901da0e7a",
+  "source/wire.py": "7d61f38a71271f427b028ae89369fb2bd913592e9413d88dddd2ef1fc18c85c3"
+}

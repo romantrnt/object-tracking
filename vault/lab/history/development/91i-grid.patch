@@ -1,0 +1,20 @@
+--- a/grid_refine.py
++++ b/grid_refine.py
+@@ -30,7 +30,7 @@
+     raise ValueError(method)
+ def run(key,outid,reader,probe=False):
+     src=source(key);setup=get(src/'setup.json')
+-    assert reader in ('cv','gain')
++    assert reader in ('cv','gain','grid')
+     assert not setup['probe'] or probe
+     hashes={k:check(RAW/k,k) for k in files}
+     assert hashes==setup['files']
+@@ -49,7 +49,7 @@
+         with tarfile.open(RAW/('dataset-calib-'+sequence+'_512_16.tar'),'r') as z:
+             index,ticks=read_index(z)
+             for f in frames[frames.reader==reader].itertuples(index=False):
+-                if probe and f.frame%83:continue
++                if probe and not setup['probe'] and f.frame%83:continue
+                 if (f.frame,f.camera) not in jobs:continue
+                 assert ticks[f.frame]==f.stamp_ns
+                 u=raw(z,index[f.stamp_ns,f.camera]);assert hashlib.sha256(u).hexdigest()==f.sha256

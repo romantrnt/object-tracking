@@ -1,0 +1,106 @@
+--- a/docs/boundaries.py
++++ b/docs/boundaries.py
+@@ -162,6 +162,33 @@
+     return rows
+ 
+ 
++def policy():
++    """A synthetic ingestion rule. Times are absolute ms on one aligned clock.
++    Values are illustrative receiver states, never observed driver outputs.
++    """
++    examples = [
++        ('future_display', 'tracked', 'tracked', 120, None),
++        ('held_p', 'held', 'tracked', 120, None),
++        ('inertial_q_only', 'invalid', 'tracked', 120, None),
++        ('qualified', 'tracked', 'tracked', None, 95),
++        ('late', 'tracked', 'tracked', None, 79),
++        ('aggregate_pose', 'unknown', 'unknown', 120, None)]
++    out = []
++    for case, p, q, query, capture in examples:
++        qualified = capture is not None  # Raw examples alone meet all calibration and source conditions.
++        for deadline in range(95, 146):
++            delivered = deadline >= 100
++            age = deadline-capture if delivered and qualified else None
++            eligible = age is not None and 0 <= age <= 30 and p == q == 'tracked'
++            out.append(dict(case=case, requested_ms=query, capture_ms=capture, receipt_ms=100,
++                            decision_ms=deadline, delivered=int(delivered), position=p, orientation=q,
++                            calibrated_unique_independent=int(qualified), optical_age_ms=age,
++                            independent_update=int(eligible)))
++    assert sum(r['independent_update'] for r in out) == 26 + 10
++    assert [r['independent_update'] for r in out if r['decision_ms'] == 110] == [0, 0, 0, 1, 0, 0]
++    return out
++
++
+ def run():
+     pairs = [opposite(w, i/10, l) for l in (0, 80) for w in (.1, .5, 1.) for i in range(21)]
+     twin = opposite(.5, 2., 80)
+@@ -177,14 +204,15 @@
+     assert masking(420)['clean_lost'] == 4
+     cycles = [difference(p) for p in range(-500, 501, 10)]
+     correlations = dependence()
+-    for name, data in [('opposite', pairs), ('incidence', angles), ('dependence', correlations)]:
++    states = policy()
++    for name, data in [('pose-policy', states), ('opposite', pairs), ('incidence', angles), ('dependence', correlations)]:
+         with (DOC/(name+'.csv')).open('w', newline='') as file:
+             w = csv.DictWriter(file, fieldnames=data[0], lineterminator='\n')
+             w.writeheader()
+             for row in data:
+                 w.writerow({k: round(float(v), 9) if isinstance(v, (float, np.floating)) else v
+                             for k, v in row.items()})
+-    doc = dict(twin=twin, angles=angles, gates=gates, cycles=cycles, dependence=correlations)
++    doc = dict(policy=states, twin=twin, angles=angles, gates=gates, cycles=cycles, dependence=correlations)
+     (DOC/'boundaries.json').write_text(json.dumps(doc, separators=(',', ':'), allow_nan=False)+'\n')
+     print(twin, incidence(0, .2, 0., 0.))
+     print('Accepted biased paths at a 420 mm prior error', masking(420)['biased_kept'])
+--- a/evidence.py
++++ b/evidence.py
+@@ -9,7 +9,7 @@
+ assert len(chapters) == len(anchors)
+ assert all(len(c) == 6 and all(line.count('|') == 2 for line in c) for c in chapters)
+ root = 'https://github.com/romantrnt/object-tracking/blob/main/docs/'
+-files = ['opposite.csv', 'incidence.csv', 'sight.csv', 'returns.csv', 'boundaries.py', 'dependence.csv',
++files = ['opposite.csv', 'incidence.csv', 'sight.csv', 'returns.csv', 'pose-policy.csv', 'dependence.csv',
+          'boundaries.py', 'boundaries.py', 'budget-trials.csv', 'budgets.csv']
+ papers = [
+     [('Solà', 'https://arxiv.org/abs/1711.02508')],
+--- a/web/evidence.js
++++ b/web/evidence.js
+@@ -140,8 +140,8 @@
+  }
+  function poseQuery(){
+   const {w,h,label,line,dot,box,ring}=plate(4),id=val('stateQ'),now=val('deadlineQ');
+-  const real=id===3||id===4,stamp=real?(id===3?95:79):null;
+-  const ready=now>=100,trusted=real&&ready&&now-stamp<=30;
++  const packet=source.policy[id*51+now-95];
++  const stamp=packet.capture_ms,real=stamp!==null,ready=!!packet.delivered,trusted=!!packet.independent_update;
+   set('deadlineQ',ms(now));
+   const x=a=>19+(w-38)*(a-70)/80;
+   label(tr('One clock|Единая шкала времени|统一时间轴')+' · '+tr('ms|мс|毫秒'),w/2,17);
+@@ -156,15 +156,15 @@
+    line([[px,py],[px,top]],col,1.2,[3,4]);dot([px,top],3.8,col);
+    label(name,px,baseline,col,13,align,Math.min(110,w*.32))
+   };
+-  event(100,D,tr('Receipt|Приём|接收'),top-25,'center');
++  event(packet.receipt_ms,D,tr('Receipt|Приём|接收'),top-25,'center');
+   if(real)event(stamp,M,tr('Capture|Съёмка|采集'),top+44,'left');
+-  else event(120,G,tr('Requested|Запрос|请求时刻'),top+44,'center');
++  else event(packet.requested_ms,G,tr('Requested|Запрос|请求时刻'),top+44,'center');
+   ring(x(now),top,6.5,B);
+   label(tr('Decision|Решение|决策')+'  '+ms(now),w-8,top-25,B,13,'right',w*.35);
+   const dash='—',active=tr('Tracked|Отслеживается|跟踪中'),unknown=tr('Unknown|Неизвестно|未知');
+-  const position=id===2?tr('Invalid|Нет данных|无效'):id===1?tr('Valid, held|Последняя|保留值'):id===5?unknown:active;
+-  const rotation=id===5?unknown:active;
+-  const age=stamp===null?unknown:ms(now-stamp);
++  const status={tracked:active,unknown,invalid:tr('Invalid|Нет данных|无效'),held:tr('Valid, held|Последняя|保留值')};
++  const position=status[packet.position],rotation=status[packet.orientation];
++  const age=packet.optical_age_ms===null?unknown:ms(packet.optical_age_ms);
+   const rows=[
+    [tr('Position|Положение|位置'),position,position===active],
+    [tr('Orientation|Ориентация|姿态'),rotation,rotation===active],
+--- a/web/style.css
++++ b/web/style.css
+@@ -263,3 +263,4 @@
+ #evidence{scroll-margin-top:30px}
+ @media(max-width:850px){.proofQ canvas{height:268px}.proofQ .reading{min-height:0}}
+ @media(max-width:430px){.proofQ .chooseQ{grid-template-columns:minmax(0,1fr);gap:5px}.proofQ select{width:100%}.proofQ label{font-size:16px}}
++.proofQ .choicesR button[aria-pressed=true]{transform:scale(1.045)}

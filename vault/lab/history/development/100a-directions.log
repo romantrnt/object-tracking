@@ -1,0 +1,16 @@
+same observations at ±1 deg, tip and wall separation mm 6.28286631742192 174.55064928217644
+Wahba max matrix difference from SciPy 1.4670095872368794e-15
+   trial  fault  angle_deg  good  wall_p95_mm  attitude_p95_deg
+     two  clean          2   659      996.722            11.127
+     two  mount          2   672      999.862            11.159
+     two  clean         30  7000       66.279             0.760
+     two  mount         30  6590       74.703             0.855
+     two  clean         90  8191       30.318             0.366
+     two  mount         90  8134       41.005             0.480
+vertical  clean         90  8191       26.603             0.361
+vertical linear         90  2991      128.702             8.929
+ radius_mm  design_rank  weak_angle_sd_deg  wall_rms_mm
+      10.0            6              1.178      145.425
+      30.0            6              0.393       48.475
+      60.0            6              0.196       24.238
+Sealed BR-001 ffdd404e72aab6681ffdff2f6c80421e3c533c1078c483493a3d8bc0bf104b99

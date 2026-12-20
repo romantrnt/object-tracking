@@ -1,0 +1,51 @@
+{
+  "credit": "10.18419/DARUS-4973",
+  "source": "Euchner et al. 2025, Table I, triangulation, human. R95 in m.",
+  "published": {
+    "mean": 0.322,
+    "rms": 0.499,
+    "median": 0.227,
+    "p95": 0.775
+  },
+  "records": 33011,
+  "groups": 556,
+  "terminal_delay_s": 0.4907789783164844,
+  "explained": [
+    [
+      0.974337637424469,
+      0.002125546569004655
+    ],
+    [
+      0.9573191404342651,
+      0.004386140499264002
+    ],
+    [
+      0.9590559601783752,
+      0.0040957145392894745
+    ],
+    [
+      0.9652501344680786,
+      0.0041723232716321945
+    ]
+  ],
+  "residual": [
+    [
+      6.979489626246504e-07,
+      1.4321680282591842e-05
+    ],
+    [
+      9.194866379402811e-07,
+      2.7017131287720986e-05
+    ],
+    [
+      7.23627749721345e-07,
+      2.5999311219493393e-06
+    ],
+    [
+      7.884371484578878e-07,
+      1.0621670298860408e-05
+    ]
+  ],
+  "plane": -0.5097763806581428,
+  "convention": "All-file moving-target clutter and mean reference z for published_model. Fixed heights in alternatives. Same 1-s groups for both targets. Last is last observed packet, not render time."
+}

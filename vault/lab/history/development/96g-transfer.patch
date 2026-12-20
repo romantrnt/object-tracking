@@ -1,0 +1,53 @@
+--- a/static_source.py
++++ b/static_source.py
+@@ -26,6 +26,36 @@
+             print(start,type(exc).__name__,flush=True)
+             if trial==4:raise
+             time.sleep(2**trial)
++def cached_range(lo,n,p):
++    # Some servers deliver an occasional range a few KiB at a time. Preserve partial
++    # reads across reconnects. Only promote a complete, exactly addressed block.
++    start=HEADER+lo*64;end=start+n*64
++    part=p.with_suffix('.bytes')
++    if part.exists() and part.stat().st_size>n*64:raise ValueError('oversized input')
++    failures=0
++    while (at:=start+(part.stat().st_size if part.exists() else 0))<end:
++        request=Request(URL,headers={'Range':f'bytes={at}-{end-1}','Accept-Encoding':'identity'})
++        tick=time.monotonic()
++        try:
++            with urlopen(request,timeout=40) as r:
++                if r.status!=206 or r.headers.get('Content-Range')!=f'bytes {at}-{end-1}/{TOTAL}':raise ValueError('HTTP byte range mismatch')
++                with part.open('ab') as f:
++                    while f.tell()<n*64:
++                        piece=r.read1(min(262144,n*64-f.tell()))
++                        if not piece:raise ValueError('short response')
++                        f.write(piece)
++                        if time.monotonic()-tick>75 and start+f.tell()-at<1048576:break
++        except (OSError,ValueError) as exc:
++            print(at,type(exc).__name__,flush=True)
++            failures+=1
++            if failures>=6:raise
++            time.sleep(min(20,2**failures))
++        new_size=part.stat().st_size if part.exists() else 0
++        if start+new_size>at:failures=0
++        print(p.name,new_size,'/',n*64,'interval s',round(time.monotonic()-tick,2),flush=True)
++    b=part.read_bytes()
++    assert len(b)==n*64
++    return b
+ def decode(p,n):
+     # Transpose the byte lanes before compression. The conversion back to rows is exact.
+     raw=zlib.decompress(p.read_bytes())
+@@ -51,11 +81,12 @@
+     for lo,n,p in blocks():
+         if not p.exists():
+             if shutil.disk_usage(DATA).free<4_000_000_000:raise OSError('insufficient free space')
+-            b=fetch(HEADER+lo*64,HEADER+(lo+n)*64)
++            b=cached_range(lo,n,p)
+             u=np.frombuffer(b,'u1').reshape(n,64)
+             put(p,zlib.compress(u.T.copy(),1))
+             x=decode(p,n)
+             assert x.tobytes()==b
++            p.with_suffix(".bytes").unlink()
+             del b,u
+         else:x=decode(p,n)
+         assert np.isfinite(x).all()

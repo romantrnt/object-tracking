@@ -1,0 +1,17 @@
+condition           plan  scalars  mean_observed  sample_count  rank_deficient  missing  pass_20  p50_mm  p95_mm  p99_mm  worst_mm
+     open   two_bearings        4          4.000          6144               0        0     5141  11.051  31.818  86.318   257.877
+     open three_bearings        6          6.000          6144               0        0     6060   7.157  16.108  21.011    33.508
+     open         hybrid        6          6.000          6144               0        0     5161  11.058  30.999  75.997   228.789
+     open     six_ranges        6          6.000          6144               0      106       79  89.952 249.502 351.101   666.458
+   screen   two_bearings        4          3.104          6144            2752     2752     2809  11.456  39.847 116.627   257.877
+   screen three_bearings        6          4.562          6144             768      768     5199   7.705  18.251  24.332    44.880
+   screen         hybrid        6          5.104          6144               0       72     3290  17.692 188.217 446.617  1311.691
+   screen     six_ranges        6          6.000          6144               0      106       79  89.952 249.502 351.101   666.458
+   shadow   two_bearings        4          3.104          6144            2752     2752     2809  11.456  39.847 116.627   257.877
+   shadow three_bearings        6          4.562          6144             768      768     5199   7.705  18.251  24.332    44.880
+   shadow         hybrid        6          5.104          6144               0       53     3171  18.856 444.154 943.817  1544.153
+   shadow     six_ranges        6          6.000          6144               0      110       12 165.980 401.838 505.039   666.458
+    finer   two_bearings        4          4.000          6144               0        0     5141  11.051  31.818  86.318   257.877
+    finer three_bearings        6          6.000          6144               0        0     6060   7.157  16.108  21.011    33.508
+    finer         hybrid        6          6.000          6144               0        4     5838   7.814  19.923  30.878    86.312
+    finer     six_ranges        6          6.000          6144               0        0     5532   9.015  25.175  35.427    63.837

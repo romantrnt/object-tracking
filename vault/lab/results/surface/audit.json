@@ -1,0 +1,51 @@
+{
+  "open3d": "0.20.0",
+  "synthetic": true,
+  "seed": 24158,
+  "summary": [
+    {
+      "model": "flat",
+      "samples": 6001,
+      "p95_xz_mm": 61.306930694397145,
+      "peak_xz_mm": 73.54799048342574,
+      "p95_3d_mm": 95.64416781187379,
+      "peak_3d_mm": 111.08779918364041
+    },
+    {
+      "model": "fine",
+      "samples": 6001,
+      "p95_xz_mm": 0.011308759059918565,
+      "peak_xz_mm": 0.0202343875683921,
+      "p95_3d_mm": 0.026035581358235575,
+      "peak_3d_mm": 0.03131876346914854
+    },
+    {
+      "model": "survey",
+      "samples": 6001,
+      "p95_xz_mm": 1.3119329349494449,
+      "peak_xz_mm": 2.1084386493348473,
+      "p95_3d_mm": 2.9586375197780033,
+      "peak_3d_mm": 4.166889463597473
+    }
+  ],
+  "mesh_cells": [
+    20,
+    6
+  ],
+  "fine_cells": [
+    160,
+    48
+  ],
+  "survey_sigma_y_mm": 1.8,
+  "blocked": 905,
+  "valid_target": 5096,
+  "guard_geometry": [
+    0,
+    -1,
+    -1,
+    -1
+  ],
+  "plane_crosscheck_um": 1.0803093642278547,
+  "surface": "Y=10+0.018(X-5)-0.011(Z-1.5)+0.05sin(pi X/10)sin(pi Z/3). Units metres. Coordinate residual on XZ, not mesh arc length.",
+  "baffle": "Y=8, X in [4.25,5.2], Z in [0,1.85]. Geometry 1 should suppress wall output."
+}

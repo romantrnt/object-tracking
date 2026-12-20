@@ -1,0 +1,23 @@
+{
+  "attribution": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stueckler, D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS, 2018. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset",
+  "files": {
+    "april_6x6_80x80cm.zip": "215dd418317efb11908d60ee79dd42d27da5063d94c4ae869d9ecd5875821a53",
+    "pinhole-equi-512.zip": "75a86682894465e1bdf17d922517c559cba5b516599bca5387146a4bf6a97135",
+    "dataset-calib-cam3_512_16.tar": "80493a157243b0456fc651ea6a2b46465926b121af1f043fe6a9a1de8124a3cf",
+    "dataset-calib-imu4_512_16.tar": "1c407643091b9540c89117953dfe148f254c3ee85ba4ed3ac194506de2550d40"
+  },
+  "april": "94be783968e5091bcc9972c72c84fd63efce2935",
+  "grid_wheel": "52e3aa4de23cb5c67edd1610897be095ac46d563f282a98cd2ad7f7bf75e9181",
+  "opencv": "5.1.0",
+  "probe": false,
+  "readers": {
+    "thin": "raw",
+    "full": "raw",
+    "gain": "p90",
+    "cv": "raw",
+    "grid": "raw"
+  },
+  "processing": "16-bit stereo to mono8. Diagnostic one-cell border and four 2-cell readers. Full-frame proposals, canonical corner order. Per-call cost excludes common conversion.",
+  "run_utc": "2026-12-20T13:44:33.147992+00:00"
+}

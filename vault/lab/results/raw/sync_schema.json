@@ -1,0 +1,94 @@
+{
+  "source": "synthetic, before masks and bias interventions",
+  "root": 271828,
+  "draws": 32,
+  "rng": "NumPy default_rng for each SeedSequence.spawn child",
+  "draw_shape": [
+    385,
+    27
+  ],
+  "duration_ms": 3840,
+  "layout": "time first and draw second on noisy streams, draw first on priors. Nominal truth shared. Time in ms.",
+  "truth": "p[m], v[m/s], r[body to world matrix] start at t=0 and extend 30 ms for forecast. ba[m/s²], bg[rad/s] start at t=0 and stop at final sample.",
+  "imu": "Fx Fy Fz [m/s²] and wx wy wz [rad/s] averaged as piecewise-constant inputs over previous 10 ms interval",
+  "ir": "x y z [m] followed by qx qy qz qw. std 0.004 m and 0.18 deg",
+  "lh": "x y z [m] followed by qx qy qz qw. std 0.007 m and 0.30 deg. chain only",
+  "range_m": "9 simultaneous ranges from N1 to N9. std 0.06 m. Before +0.45 m interference on N1 and N5 in relevant modes.",
+  "anchors_m": [
+    [
+      0.6,
+      0.6,
+      2.75
+    ],
+    [
+      9.4,
+      0.6,
+      2.75
+    ],
+    [
+      9.4,
+      9.4,
+      2.75
+    ],
+    [
+      0.6,
+      9.4,
+      2.75
+    ],
+    [
+      0.6,
+      0.6,
+      0.65
+    ],
+    [
+      9.4,
+      0.6,
+      0.65
+    ],
+    [
+      9.4,
+      9.4,
+      0.65
+    ],
+    [
+      0.6,
+      9.4,
+      0.65
+    ],
+    [
+      5.0,
+      5.0,
+      2.9
+    ]
+  ],
+  "gravity_mps2": [
+    0.0,
+    0.0,
+    -9.80665
+  ],
+  "tip_m": [
+    0.0,
+    0.18,
+    0.0
+  ],
+  "tag_m": [
+    0.0,
+    -0.08,
+    0.0
+  ],
+  "initial_std": [
+    0.008,
+    0.035,
+    0.018,
+    0.055,
+    0.004
+  ],
+  "imu_sample_std": [
+    0.06,
+    0.006
+  ],
+  "bias_rw": [
+    0.004,
+    0.0005
+  ]
+}

@@ -1,0 +1,20 @@
+--- a/src/wifi.py
++++ b/src/wifi.py
+@@ -35,6 +35,8 @@
+     t=elapsed(x.local_timestamp)
+     assert t[0]==0 and (np.diff(t)>0).all(),f
+     valid=(x.rx_state.eq(0)&x['len'].eq(256)).to_numpy()
++    declared=np.array([s.startswith('[') and s.endswith(']') and s.count(',')==255 for s in x.data])
++    valid &= declared
+     packets=x.data[valid]
+     h=np.fromstring(','.join(u[1:-1] for u in packets),sep=',',dtype=np.int16)
+     assert h.size==len(packets)*256
+@@ -45,7 +47,7 @@
+     y=mag[nonzero]
+     r=x.rssi.to_numpy()[valid][nonzero].astype(float)
+     meta=dict(group=group,scene=scene,antenna=antenna,source=fn,zone=zone,action=NAMES[label],category=label,
+-              frames=len(x),rollovers=int(sum(np.diff(x.local_timestamp)<0)),usable=len(t0),duration_s=t[-1],median_dt_ms=np.median(np.diff(t0))*1000,
++              frames=len(x),bad_payload=int((~declared).sum()),rollovers=int(sum(np.diff(x.local_timestamp)<0)),usable=len(t0),duration_s=t[-1],median_dt_ms=np.median(np.diff(t0))*1000,
+               gaps25ms=int(sum(np.diff(t0)>.025)),gap_max_s=np.diff(t0).max(),first_word=int(sum(x.first_word!=0)))
+     return t0,y,r,meta
+ 

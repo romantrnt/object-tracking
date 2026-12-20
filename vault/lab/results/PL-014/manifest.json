@@ -1,0 +1,8 @@
+{
+  "figures/stationary-drift.png": "4d3bfc05c14934cddd244d05ac79e82cf7a8c7a7b32c3018baee75e7765a0344",
+  "figures/stationary-drift.svg": "05fec5a8353caae37885c77ca5311c34e11521fa1ad88afda42c36e3d734e37b",
+  "figures/stationary-noise.png": "71efd0c1f64643cd0b82dfd3aea8684f3a717ed51bb455001973039d98749b96",
+  "figures/stationary-noise.svg": "55151f1e2e2633772f2d5bd93f18611b5d1da4d5ad0810a785fa53b5d3fcd339",
+  "inputs.json": "faafa2148499cc9ad6d0dc70c89219944b37bed855ff95d97c62dd3c7dced947",
+  "stationary_plot.py": "cf139e4f0d5acc11a8cbf0397b7a884d6077279c45f786c3e331a9c84c503c09"
+}

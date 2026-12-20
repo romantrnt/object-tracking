@@ -1,0 +1,12 @@
+--- a/pair_view.py
++++ b/pair_view.py
+@@ -43,7 +43,8 @@
+             rec.set_time('motion',duration=k/100.)
+             node='world/'+d
+             if not m['valid']['tip']:
+-                if seen:rec.log(node,rr.Clear(recursive=True))
++                if seen:
++                    for child in ('arm','ray','body','hit'):rec.log(node+'/'+child,rr.Clear())
+                 seen=False;continue
+             assert m['valid']['wall'] and m['visit']>0
+             measured=np.array(m['tip_m']);target=point(m['wall_xz_m'])

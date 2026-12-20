@@ -1,0 +1,33 @@
+scenario,quantity,samples,maximum_rounding_difference
+visible,tip mm,420,0.00041688667846973004
+visible,rotation deg,420,0.00035166522118657007
+visible,wall mm,420,0.0004778515192924715
+visible,arrival lag ms,420,0.0
+visible,sample to light ms,420,0.0
+noisy-radio,tip mm,420,0.000445900802009902
+noisy-radio,rotation deg,420,0.0003802445588209358
+noisy-radio,wall mm,420,0.0004778515192924715
+noisy-radio,arrival lag ms,420,0.0
+noisy-radio,sample to light ms,420,0.0
+held,tip mm,226,0.00040908195586730756
+held,rotation deg,226,0.0004194550726449586
+held,wall mm,226,0.0004778515192924715
+held,first wall after gap mm,1,0.00012121753447580375
+held,closed gaps ms,1,0.0
+held,arrival lag ms,226,0.0
+held,sample to light ms,226,0.0
+biased,tip mm,420,0.00030160027642978093
+biased,rotation deg,420,0.00036734649341529924
+biased,wall mm,420,0.0004778515192924715
+biased,arrival lag ms,420,0.0
+biased,sample to light ms,420,0.0
+terminal,tip mm,409,0.00041688667846973004
+terminal,rotation deg,409,0.00035166522118657007
+terminal,wall mm,409,0.0004778515192924715
+terminal,arrival lag ms,409,0.0
+terminal,sample to light ms,409,0.0
+missing-wall,tip mm,420,0.00041688667846973004
+missing-wall,rotation deg,420,0.00035166522118657007
+missing-wall,wall mm,336,0.0004778515192924715
+missing-wall,arrival lag ms,420,0.0
+missing-wall,sample to light ms,420,0.0

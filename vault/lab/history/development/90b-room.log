@@ -1,0 +1,6 @@
+plain 400 images 788 decoded {'edge': 788, 'native': 788, 'photo': 788} elapsed 192.76
+room 400 images 789 decoded {'edge': 788, 'native': 788, 'photo': 788} elapsed 390.99
+soft 400 images 773 decoded {'edge': 773, 'native': 773, 'photo': 773} elapsed 578.01
+jpeg 400 images 789 decoded {'edge': 788, 'native': 788, 'photo': 788} elapsed 691.53
+drag 400 images 713 decoded {'edge': 712, 'native': 712, 'photo': 710} elapsed 878.53
+late 400 images 789 decoded {'edge': 788, 'native': 788, 'photo': 788} elapsed 1074.36

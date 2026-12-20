@@ -1,0 +1,6 @@
+Pad 1188 278 default 58 strokes [ '0', '25', '58', '85', '100' ]
+Fresh output directory: same samples
+Running as unit: object-tracking-OT-002 (one-shot)
+ActiveState=active
+Result=success
+WorkingDirectory=vault/lab

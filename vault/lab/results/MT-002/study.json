@@ -1,0 +1,17 @@
+{
+  "credit": "Shalaby, Ahmed, Dahdah, Cossette, Le Ny and Forbes. MILUV v1. CC BY 4.0.",
+  "doi": "10.25452/figshare.plus.28386041.v1",
+  "devkit": "https://github.com/decargroup/miluv/tree/399ad46f4e6e88c3c98b40aae33fe8e2c6719cff",
+  "config": {
+    "devkit-anchors.yaml": "4e38cef90d8db1cc0fed2a51aa2b67fee3a637140d4bdb685c1608472b5bb4f3",
+    "devkit-tags.yaml": "6499c59ebfd498d3077d00c3fbecc3c873112641f25d1f1473b94b1a63be3215",
+    "devkit-experiments.csv": "8b66ed2185c7b68dc67ce285a1f481175b21cec7613bff8b732f841d2b79dc3c"
+  },
+  "selected": {
+    "one": "oneTagPerRobot_3_random_0",
+    "two": "default_3_random_0",
+    "cir": "cirObstacles_3_random_0"
+  },
+  "history": "strict left, inclusive right, 100Hz common logger interval",
+  "seed": null
+}

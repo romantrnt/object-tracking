@@ -1,0 +1,69 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -243,5 +243,66 @@
+         "The roughly 22 ms latency comes from a specific motion-to-display test, not a raw optical sample age."
+       ]
+     ]
++  },
++  "UTIL": {
++    "source": "W. Zhao, A. Goudar, X. Qiao and A. P. Schoellig. UTIL: An Ultra-Wideband Time-Difference-of-Arrival Indoor Localization Dataset. IJRR 43(10), 1443–1456. Preprint arXiv:2203.14471v6, 2024.",
++    "access": "Open author preprint on arXiv, private annotated reading copy. Separate public dataset release, no redistribution licence assumed.",
++    "use": "Identify signed range differences, tag lever, survey, clocks, simultaneous obstruction and coverage. Treat different flight conditions separately.",
++    "marks": [
++      [
++        3,
++        "anchor pairs synchronize",
++        "Section 3.1",
++        "Centralized and decentralized schedules have different clock dependencies. Do not treat these as independent absolute ranges."
++      ],
++      [
++        4,
++        "clock correction parameter",
++        "Section 3.2, Fig. 3 and Eqs. 1–2",
++        "For anchors i then j use distance to j minus distance to i. Positive transit delay can produce either sign after differencing."
++      ],
++      [
++        5,
++        "a higher SNR value",
++        "Section 4.2, Eq. 3",
++        "Signal metrics reflect received conditions. They are not a calibrated position confidence radius."
++      ],
++      [
++        6,
++        "1.12 mm",
++        "Section 4.3.1",
++        "Six marker registration RMSE concerns the frames, distinct from flight position error or each antenna phase centre."
++      ],
++      [
++        7,
++        "vehicle center. The translation vector",
++        "Section 4.3.3, Eq. 4",
++        "Apply the measured vehicle-to-tag lever (−12,1,91) mm. Use the flight frames."
++      ],
++      [
++        8,
++        "timestamped with the onboard",
++        "Table 3 and Section 4.3.4",
++        "The onboard sample clock can include transport time on the Vicon path. Test time alignment and CSV units."
++      ],
++      [
++        8,
++        "temporarily during the flights",
++        "Section 4.3.4",
++        "The moving metal cabinet can block two anchors. The human moving it also participates. No fabric result."
++      ],
++      [
++        9,
++        "Table 4. Root-mean-square errors",
++        "Section 6",
++        "Batch and ESKF comparisons use RMSE. A smaller average with future data cannot certify a real-time maximum."
++      ],
++      [
++        10,
++        "be completely blocked",
++        "Fig. 13 and Section 7.2",
++        "Report missing opportunities as well as the residuals of received differences."
++      ]
++    ]
+   }
+ }

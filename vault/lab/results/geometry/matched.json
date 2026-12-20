@@ -1,0 +1,16 @@
+{
+  "median_paired_p95_change_mm": -4.159845457016107,
+  "ci95_mm": [
+    -4.416814640195595,
+    -3.9427784408544246
+  ],
+  "wins": 32,
+  "trained_nodes": [
+    1,
+    4,
+    8,
+    9
+  ],
+  "training_rule": "Minimize spatial P95 of local bounds at open x < 5 only",
+  "test": "x >= 5"
+}

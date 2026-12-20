@@ -1,0 +1,14 @@
+candidate sets 4845 of 4845 SE multipliers (1.0636360175170942, (11, 12, 29, 34)) (10.623571968969465, (3, 7, 11, 20))
+HoloLens full36 directed3 rigid3 RMS change -0.476 -0.684 -0.261 42 60
+RealSense full36 directed3 rigid3 RMS change -0.789 -1.044 -0.541 44 60
+HoloLens same16 directed3 rigid3 RMS change -0.445 -0.662 -0.218 42 60
+HoloLens same16 compact4 spread4 RMS change -11.584 -15.214 -7.373 58 60
+HoloLens same16 rigid3 spread4 RMS change -0.208 -0.477 0.087 40 60
+HoloLens same16 spread4 spread8 RMS change -0.315 -0.482 -0.163 48 60
+HoloLens same16 spread8 all20 RMS change -0.13 -0.213 -0.052 48 60
+RealSense same16 directed3 rigid3 RMS change -0.759 -1.014 -0.512 42 60
+RealSense same16 compact4 spread4 RMS change -7.906 -9.713 -6.088 57 60
+RealSense same16 rigid3 spread4 RMS change -0.907 -1.195 -0.637 47 60
+RealSense same16 spread4 spread8 RMS change -0.279 -0.365 -0.2 53 60
+RealSense same16 spread8 all20 RMS change -0.106 -0.149 -0.064 45 60
+Sealed TF-001 faf496278fdc32fa3e067d4207968fa7ba1e26507b5f7ead34dd2bd35ce29e32

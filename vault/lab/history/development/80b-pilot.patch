@@ -1,0 +1,16 @@
+--- a/measure.py
++++ b/measure.py
+@@ -101,7 +101,12 @@
+     det=pd.read_csv(files/(label+'-detected.csv'))
+     ticks=setup['shots']
+     codes=setup['id_map']
+-    assert all(frames.groupby(['camera','tick']).sha256.nunique()==1)
++    if 'sha256' in frames:
++        assert all(frames.groupby(['camera','tick'])['sha256'].nunique()==1)
++        assert frames.sha256.str.fullmatch('[0-9a-f]{64}').all()
++    else:
++        # The earlier calibration probe predates per-frame hashes.
++        assert files.name=='MI-check' and ticks==[22,42,102]
+     assert len(set(codes.values()))==len(codes)==2
+     for method,events in frames.groupby('method'):
+         assert len(events)==3*len(ticks)==len(events.drop_duplicates(['camera','tick']))

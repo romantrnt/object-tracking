@@ -1,0 +1,9 @@
+D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stueckler, D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS, 2018. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+Reading https://cvg.cit.tum.de/_media/data/datasets/visual-inertial-dataset/april_6x6_80x80cm.zip
+april_6x6_80x80cm.zip 281 215dd418317efb11908d60ee79dd42d27da5063d94c4ae869d9ecd5875821a53
+Reading https://cvg.cit.tum.de/_media/data/datasets/visual-inertial-dataset/pinhole-equi-512.zip
+pinhole-equi-512.zip 5487982 75a86682894465e1bdf17d922517c559cba5b516599bca5387146a4bf6a97135
+Reading https://cvg.cit.tum.de/tumvi/exported/euroc/512_16/dataset-calib-cam3_512_16.tar
+dataset-calib-cam3_512_16.tar 236810240 80493a157243b0456fc651ea6a2b46465926b121af1f043fe6a9a1de8124a3cf
+Reading https://cvg.cit.tum.de/tumvi/exported/euroc/512_16/dataset-calib-imu4_512_16.tar
+dataset-calib-imu4_512_16.tar 512440320 1c407643091b9540c89117953dfe148f254c3ee85ba4ed3ac194506de2550d40

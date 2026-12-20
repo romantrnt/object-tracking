@@ -1,0 +1,2 @@
+cam3 {'sequence': 'cam3', 'n': 337, 'matched': 4445, 'frames': np.int64(328), 'improved': np.int64(170), 'median_mm': np.float64(-0.002162676921911016), 'block': 30, 'p025': np.float64(-0.024896109561986467), 'p975': np.float64(0.012526377358405227), 'missing': 0}
+imu4 {'sequence': 'imu4', 'n': 879, 'matched': 5166, 'frames': np.int64(628), 'improved': np.int64(623), 'median_mm': np.float64(-0.1335138490467665), 'block': 30, 'p025': np.float64(-0.14246800480083444), 'p975': np.float64(-0.12574886512813302), 'missing': 0}

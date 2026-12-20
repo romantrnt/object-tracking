@@ -1,0 +1,23 @@
+{
+ "source": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf",
+ "qualified_input": "f6b960c9fd7353084f26f64fc1dea350e753c99980d9585c08cdafa4be19fb33",
+ "open3d": "0.20.0",
+ "numpy": "2.5.5",
+ "python": "3.13.16",
+ "capsule_start_end_radius_mm": {
+  "shaft": [
+   2.5,
+   40.0,
+   1.25
+  ],
+  "grip": [
+   48.0,
+   130.0,
+   10.0
+  ]
+ },
+ "axis": "tilt from plate normal Z, azimuth from +X toward +Y",
+ "sample": "36 seats, vertical once, 10 to 80 degrees every 10, 72 equally spaced azimuths each",
+ "caveat": "Nominal holder collision envelope only. The coincident ball and socket surface is intentionally excluded. No user, force, wall or optical visibility.",
+ "date": "2026-12-20T13:08:11+00:00"
+}

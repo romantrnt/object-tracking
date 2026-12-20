@@ -1,0 +1,21 @@
+{
+  "simulation": "Ideal orthogonal sweep planes, not a commercial device implementation",
+  "seed": 262070,
+  "omega_rad_s": 314.1592653589793,
+  "sigma_s": 5e-07,
+  "frame_period_s": 0.02,
+  "phase_bias_s": 4e-06,
+  "time_basis": "s relative to rail motion. 4 upper stations. Plane 0 is horizontal angular coordinate. Plane 1 is vertical.",
+  "input_layout": "300 rows by 96 candidate hits. Zero-based station, plane and receptor. Time plus Gaussian noise. Missing events controlled by separate mask arrays. Suppressed events do not enter residuals.",
+  "prior_sds": "10 mm position, 20 mrad attitude for initialization only. Velocity 40 mm/s, angular rate 20 mrad/s per axis. Independent Gaussian perturbations to simulation reference.",
+  "convergence": "Eight clipped Gauss-Newton iterations, 180 mm angular scale, rank threshold 1e-8 relative, final proposed step below 10 micrometres.",
+  "derivative_max_by_axis": [
+    4.045908053029734e-11,
+    3.775052492827058e-11,
+    2.091285478122984e-11,
+    1.358627310047572e-10,
+    1.3021965623860599e-10,
+    1.2361996148957388e-10
+  ],
+  "root_max_s": 1.1102230246251565e-16
+}

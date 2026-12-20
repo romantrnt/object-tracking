@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/AutoSmartGroup/ESP-Fi-HAR/tree/c8bf6aa0d680fa02695c85a82b05e79b3ebb10c4",
+  "sha256": "85f3df633c5b1a48ca4b1423467fce22821b21eeb3eed085a8d9f983dc156660",
+  "licence": "CC BY 4.0",
+  "layout": [
+    950,
+    52
+  ],
+  "seed": null,
+  "derived": "Clip level and packet-normalised fluctuation features. Use the numeric class code. Site 3 folders conflict with README."
+}

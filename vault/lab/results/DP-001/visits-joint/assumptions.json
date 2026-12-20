@@ -1,0 +1,47 @@
+{
+  "plan": {
+    "key": "visits-joint",
+    "profile": "joint",
+    "mask": "mixed",
+    "budget": "common",
+    "optics": "coded",
+    "rf": "clean",
+    "blind_sweep": false,
+    "codes": "ok",
+    "physical_overlap": false,
+    "reverse": false,
+    "segment": 0
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 625,
+      "camera": 75,
+      "sweep": 75,
+      "radio": 313,
+      "expired": 8,
+      "wrong_input": 0,
+      "received": 403,
+      "ambiguous": 0,
+      "transitions": 1840,
+      "draw0_segments": 3,
+      "draw0_append": 272
+    },
+    "OT-42": {
+      "present": 625,
+      "camera": 100,
+      "sweep": 99,
+      "radio": 312,
+      "expired": 11,
+      "wrong_input": 0,
+      "received": 499,
+      "ambiguous": 0,
+      "transitions": 2243,
+      "draw0_segments": 3,
+      "draw0_append": 369
+    }
+  }
+}

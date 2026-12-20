@@ -1,0 +1,62 @@
+1 29 shift-0-see 0 32 7.86 0 {'coded': 400}
+2 29 shift-0-hide 0 32 15.56 0 {'coded': 400}
+3 29 shift-1-see 0 32 23.64 4 {'coded': 400}
+4 29 shift-1-hide 0 32 31.68 4 {'coded': 392}
+5 29 shift-2-see 0 32 40.13 4 {'coded': 400}
+6 29 shift-2-hide 0 32 48.43 4 {'coded': 392}
+7 29 shift-3-see 0 32 56.26 4 {'coded': 400}
+8 29 shift-3-hide 0 32 63.39 4 {'coded': 392}
+9 29 ok-coded 0 32 70.8 4 {'coded': 392}
+10 29 ok-confirm 0 32 78.97 4 {'corroborated': 392}
+11 29 ok-repair 0 32 87.6 4 {'corroborated': 392}
+12 29 ok-assign 0 32 96.27 4 {'corroborated': 392}
+13 29 erased-coded 0 32 104.28 4 {'coded': 392}
+14 29 erased-confirm 0 32 112.53 4 {'corroborated': 328, 'conflict': 64}
+15 29 erased-repair 0 32 120.75 4 {'corroborated': 328, 'matched': 64}
+16 29 erased-assign 0 32 128.38 4 {'corroborated': 328, 'matched': 64}
+17 29 swap-coded 0 32 136.53 4 {'coded': 392}
+18 29 swap-confirm 0 32 143.92 4 {'corroborated': 328, 'conflict': 64}
+19 29 swap-repair 0 32 150.93 4 {'corroborated': 328, 'conflict': 64}
+20 29 swap-assign 0 32 158.15 4 {'corroborated': 328, 'matched': 64}
+21 29 sweep_gap-coded 0 32 164.8 4 {'coded': 392}
+22 29 sweep_gap-confirm 0 32 171.26 4 {'corroborated': 316, 'no_reference': 76}
+23 29 local_error-coded 0 32 178.47 4 {'coded': 392}
+Splitting local_error-confirm per draw
+24 29 local_error-confirm 0 1 182.54 4 {'no_unique_match': 286, 'corroborated': 106}
+24 29 local_error-confirm 1 1 186.65 4 {'no_unique_match': 289, 'corroborated': 103}
+24 29 local_error-confirm 2 1 190.47 4 {'no_unique_match': 285, 'corroborated': 107}
+24 29 local_error-confirm 3 1 194.88 4 {'no_unique_match': 282, 'corroborated': 110}
+24 29 local_error-confirm 4 1 199.03 4 {'no_unique_match': 285, 'corroborated': 107}
+24 29 local_error-confirm 5 1 203.53 4 {'no_unique_match': 279, 'corroborated': 113}
+24 29 local_error-confirm 6 1 207.68 4 {'no_unique_match': 289, 'corroborated': 103}
+24 29 local_error-confirm 7 1 211.69 4 {'no_unique_match': 279, 'corroborated': 113}
+24 29 local_error-confirm 8 1 215.92 4 {'no_unique_match': 281, 'corroborated': 111}
+24 29 local_error-confirm 9 1 220.03 4 {'no_unique_match': 286, 'corroborated': 106}
+24 29 local_error-confirm 10 1 224.69 4 {'no_unique_match': 286, 'corroborated': 106}
+24 29 local_error-confirm 11 1 229.44 4 {'no_unique_match': 286, 'corroborated': 106}
+24 29 local_error-confirm 12 1 234.11 4 {'no_unique_match': 293, 'corroborated': 99}
+24 29 local_error-confirm 13 1 239.01 4 {'no_unique_match': 275, 'corroborated': 117}
+24 29 local_error-confirm 14 1 243.42 4 {'no_unique_match': 284, 'corroborated': 108}
+24 29 local_error-confirm 15 1 247.71 4 {'no_unique_match': 283, 'corroborated': 109}
+24 29 local_error-confirm 16 1 251.91 4 {'no_unique_match': 272, 'corroborated': 120}
+24 29 local_error-confirm 17 1 255.92 4 {'no_unique_match': 284, 'corroborated': 108}
+24 29 local_error-confirm 18 1 260.17 4 {'no_unique_match': 287, 'corroborated': 105}
+24 29 local_error-confirm 19 1 264.66 4 {'no_unique_match': 279, 'corroborated': 113}
+24 29 local_error-confirm 20 1 268.48 4 {'no_unique_match': 286, 'corroborated': 106}
+24 29 local_error-confirm 21 1 272.23 4 {'no_unique_match': 281, 'corroborated': 111}
+24 29 local_error-confirm 22 1 276.51 4 {'no_unique_match': 279, 'corroborated': 113}
+24 29 local_error-confirm 23 1 281.01 4 {'no_unique_match': 284, 'corroborated': 108}
+24 29 local_error-confirm 24 1 285.56 4 {'no_unique_match': 295, 'corroborated': 97}
+24 29 local_error-confirm 25 1 290.05 4 {'no_unique_match': 279, 'corroborated': 113}
+24 29 local_error-confirm 26 1 294.53 4 {'no_unique_match': 286, 'corroborated': 106}
+24 29 local_error-confirm 27 1 298.84 4 {'no_unique_match': 289, 'corroborated': 103}
+24 29 local_error-confirm 28 1 302.91 4 {'no_unique_match': 285, 'corroborated': 107}
+24 29 local_error-confirm 29 1 306.63 4 {'no_unique_match': 280, 'corroborated': 112}
+24 29 local_error-confirm 30 1 311.33 4 {'no_unique_match': 289, 'corroborated': 103}
+24 29 local_error-confirm 31 1 315.23 4 {'no_unique_match': 276, 'corroborated': 116}
+25 29 shared_loss-coded 0 32 322.36 4 {'coded': 241}
+26 29 shared_loss-confirm 0 32 330.68 4 {'corroborated': 239, 'no_reference': 2}
+27 29 shared_loss-repair 0 32 338.71 4 {'corroborated': 239, 'no_reference': 2}
+28 29 shared_loss-assign 0 32 346.58 4 {'corroborated': 239, 'no_reference': 2}
+29 29 both_swapped 0 32 355.88 4 {'corroborated': 390, 'conflict': 2}
+Sealed DC-002 75ea2ef197a0f5f101b59371af973983f064ae47a4eeed7286b2fee4b211ba7a

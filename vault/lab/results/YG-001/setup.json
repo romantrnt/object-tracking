@@ -1,0 +1,10 @@
+{
+  "attribution": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stueckler, D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS, 2018. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "inputs": {
+    "TV-001": "904f3a4828fbb44828354e1878f343072292fa3695c412730ea9061673022df5",
+    "GV-006": "8a3b43b6e59612df2c161cbd66455f16eb104350bcd118e5535115322b50223f"
+  },
+  "probe": false,
+  "linked": "Same two-cell AprilGrid proposals, intensity windows, stereo calibration and scoring. Reports model-specific acceptances and pairwise intersections. Bound or 24-gray RMS veto tested separately.",
+  "run_utc": "2026-12-20T14:38:47.393616+00:00"
+}

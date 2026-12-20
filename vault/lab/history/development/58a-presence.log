@@ -1,0 +1,36 @@
+payload range -1208.0 1214.0 rows outside int8 8516
+                   size  sum
+session label               
+1       empty       147  147
+        mixed        14   14
+        moving      132  132
+        present     133  133
+        unlabeled    65   65
+2       empty       147  147
+        mixed         9    9
+        moving      133  133
+        present     134  134
+        unlabeled    68   68
+3       empty        12   12
+ train       method   n  correct  macro  fp  empty  false_episodes  still_as_occupied  move_as_occupied  occupancy_ba
+     1     schedule 414      414 1.0000   0    147               0             1.0000            1.0000        1.0000
+     1 packet_count 414      165 0.4047 112    147              21             0.8881            0.9474        0.5778
+     1         rssi 414      168 0.4106 107    147              13             0.9403            0.9549        0.6098
+     1     dynamics 414      219 0.5242  47    147              29             0.8955            0.9398        0.7989
+     1        shape 414      127 0.3132 130    147              16             0.8731            0.9098        0.5035
+     2     schedule 412      412 1.0000   0    147               0             1.0000            1.0000        1.0000
+     2 packet_count 412      131 0.3178 100    147              20             0.6015            0.5833        0.4561
+     2         rssi 412      209 0.4987  36    147               8             0.4962            0.8636        0.7172
+     2     dynamics 412      207 0.4945  40    147              15             0.5188            0.8939        0.7168
+     2        shape 412      133 0.3263 113    147              11             0.8045            0.7576        0.5062
+Empty-only third run  train       method  fp  empty
+     1     schedule   0     12
+     1 packet_count   0     12
+     1         rssi   8     12
+     1     dynamics   8     12
+     1        shape  10     12
+     2     schedule   0     12
+     2 packet_count   2     12
+     2         rssi   7     12
+     2     dynamics   9     12
+     2        shape   9     12

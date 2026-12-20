@@ -1,0 +1,206 @@
+{
+  "id": "dev",
+  "provenance": "Simulation, calculation and local application sessions only",
+  "commit": "5e98fcf37e4c6dd621b0ee91a004971c18347181",
+  "tracked_files": 166,
+  "max_reference_delta": 1.8530954548623413e-11,
+  "dimensions": {
+    "browser/installed-blackout": [
+      6001,
+      36
+    ],
+    "timing/blackout": [
+      6001,
+      36
+    ],
+    "timing/subsets": [
+      16,
+      7
+    ],
+    "timing/paired": [
+      165,
+      6
+    ],
+    "geometry/bounds": [
+      30,
+      8
+    ],
+    "timing/unseen_onsets": [
+      1536,
+      9
+    ],
+    "sync/against_source": [
+      12,
+      7
+    ],
+    "chain/against_source": [
+      8,
+      7
+    ],
+    "extensions/summary": [
+      52,
+      23
+    ],
+    "extensions/trials": [
+      3328,
+      10
+    ],
+    "transfer/summary": [
+      12,
+      18
+    ],
+    "field/observations-SYNTHETIC": [
+      2520,
+      28
+    ],
+    "field/source-parity": [
+      32,
+      4
+    ],
+    "field/planned-matrix": [
+      2268,
+      9
+    ],
+    "mujoco/cradle": [
+      10001,
+      30
+    ],
+    "mujoco/rail": [
+      6001,
+      32
+    ],
+    "mujoco/pivot": [
+      6001,
+      32
+    ],
+    "abi/grip-direct": [
+      130,
+      16
+    ],
+    "sweeps/frames": [
+      2700,
+      10
+    ],
+    "output/receiver": [
+      420,
+      13
+    ],
+    "surface/residuals": [
+      6001,
+      8
+    ]
+  },
+  "browser_abs_max": 8.787992555880919e-11,
+  "median_peak_abs_max_mm": 3.518607627484016e-11,
+  "mcap_messages": 1811,
+  "native_rrds": 5,
+  "executed_cells": 60,
+  "notebooks": {
+    "00-Index": 1,
+    "01-Blackout": 4,
+    "02-Geometry": 4,
+    "03-Square-root": 4,
+    "04-Late-packets": 4,
+    "05-Bias": 4,
+    "06-Mechanics": 3,
+    "07-Centroids": 4,
+    "08-Calibration": 4,
+    "09-Transfer": 4,
+    "10-MCAP": 4,
+    "11-Field-check": 4,
+    "12-Surface": 4,
+    "13-Grip": 4,
+    "14-Sweeps": 4,
+    "15-Display": 4
+  },
+  "screens": {
+    "browser/simulator-dark": [
+      1330,
+      880,
+      28.57
+    ],
+    "browser/simulator-light": [
+      1330,
+      880,
+      26.85
+    ],
+    "views/studio-pivot": [
+      1540,
+      950,
+      94.05
+    ],
+    "views/studio-rail": [
+      1540,
+      950,
+      97.12
+    ],
+    "views/studio-cradle": [
+      1540,
+      950,
+      106.31
+    ],
+    "views/rerun-four-streams": [
+      3100,
+      1980,
+      25.41
+    ],
+    "views/rerun-fixed-gain": [
+      3100,
+      1980,
+      52.77
+    ],
+    "views/rerun-pivot": [
+      3100,
+      1980,
+      51.1
+    ],
+    "views/rerun-cradle": [
+      3100,
+      1980,
+      52.57
+    ],
+    "views/rerun-centroids": [
+      3100,
+      1980,
+      31.84
+    ],
+    "views/jupyter-01-Blackout": [
+      1520,
+      1070,
+      33.26
+    ],
+    "views/jupyter-06-Mechanics": [
+      1520,
+      1070,
+      30.78
+    ],
+    "views/jupyter-14-Sweeps": [
+      1520,
+      1070,
+      30.7
+    ]
+  },
+  "figures": [
+    "bearing-trials",
+    "centroids",
+    "cold-start",
+    "device-time",
+    "endpoint",
+    "first-crossing",
+    "grip",
+    "mechanical-lever",
+    "packet-clocks",
+    "paired-fusion",
+    "panel",
+    "pivot-fit",
+    "pixel-fit",
+    "rail-study",
+    "return-test",
+    "room-frame",
+    "room-slice",
+    "stroke",
+    "sweeps",
+    "wand",
+    "weak-bias"
+  ]
+}

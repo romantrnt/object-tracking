@@ -1,0 +1,16 @@
+{
+  "low_m": [
+    -3.7586741011048006,
+    -4.63542201753855,
+    -0.32382340709882323
+  ],
+  "high_m": [
+    4.453882519480278,
+    4.2329843290617735,
+    3.5376408838394457
+  ],
+  "rule": "Axis-aligned bounds of eight surveyed anchors padded 0.5 m on every side.",
+  "extreme": "const4-trial3-tdoa3-traj1",
+  "seconds": 99.8,
+  "posthoc": "The guard and multi-start checks were prompted by the largest refined miss. No generalization claim."
+}

@@ -1,0 +1,10 @@
+--- a/bearing_plate.py
++++ b/bearing_plate.py
+@@ -72,6 +72,6 @@
+     control(RUN);render(src)
+     dump(RUN/'inputs.json',{key:sha(src/'manifest.json')})
+     for p in [__file__,str(__file__).replace('bearing_plate.py','directions.py')]:
+-        shutil.copyfile(p,RUN)
++        shutil.copy(p,RUN)
+     dump(RUN/'manifest.json',{str(f.relative_to(RUN)):sha(f) for f in sorted(RUN.rglob('*')) if f.is_file()})
+ if __name__=='__main__':main_plate(sys.argv[1])

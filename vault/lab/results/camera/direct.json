@@ -1,0 +1,14 @@
+{
+  "scheme": "6 Gauss-Newton steps in [world translation, right-local rotation] from Kabsch, using every observed label even if only one camera sees it",
+  "lens": "OpenCV raw projection and translation partials",
+  "finite_difference_step": 1e-06,
+  "max_abs_diff": [
+    2.5758129140740493e-07,
+    1.8313176042283885e-07,
+    1.4422448657569475e-07,
+    4.2994598814516394e-07,
+    4.1131132988425634e-07,
+    3.8916815603418087e-07
+  ],
+  "order": "x y z rx ry rz"
+}

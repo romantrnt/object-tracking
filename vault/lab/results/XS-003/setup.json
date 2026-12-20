@@ -1,0 +1,12 @@
+{
+  "input_id": "XR-001",
+  "input_sha256": "1a91b2183348a8c59e6401327a2889d43105417c600f0e960a121f0c2358b566",
+  "methods": [
+    "native",
+    "photo"
+  ],
+  "phase": 17,
+  "definition": "Left capture time. All requests in numerator counts, quantiles on emitted poses or finite rays. Right offset ignored by the solver.",
+  "service": "Stereo pair in ms. Timings exclude generation, I/O, transfer, estimator and rendering. Parallel is max of two per-view totals plus serial stereo. FIFO sampled every 40 ms.",
+  "run_utc": "2026-12-20T14:03:21.190757+00:00"
+}

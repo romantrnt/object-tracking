@@ -1,0 +1,14 @@
+{
+  "tables": {
+    "YG-001/matched.csv": "97b0c19ad6b65367f8171ad263d50bfac01413e73969ed22fd8b5be3d07a086e",
+    "GV-006/cam3-fits.csv.gz": "18a4c7690f45955f05c66f0fa7fb9b17d6472f8b4e887a14ec1434e8cf018a33",
+    "YG-001/cam3-fits.csv.gz": "2d16edc6fa40e78cb4df7ebca8b22393d5b3ebf81df58bc861afedce8f19738e",
+    "GV-006/imu4-fits.csv.gz": "614d50d43ba5ecf9f58c2e039d53fea000c0d74d6b10d53abba2477cb8ac0bf5",
+    "YG-001/imu4-fits.csv.gz": "80beaae0e8931c5300f29496218f6676b99a48b25fe1ff8877fcf30ad3627dd2",
+    "XE-003/counts.csv": "b4e4e54c4d4bf18e43f6ab3d70b7f2e83e442953a3db98153bc8799825371b32",
+    "XE-004/counts.csv": "22ed442d481d343726047af4e2bc16e77057dba7efc6114caecec8c1562a112a"
+  },
+  "seed": 562931,
+  "replicates": 2048,
+  "scope": "Circular blocks of 10, 30 or 60 consecutive frames. One recording per condition."
+}

@@ -1,0 +1,29 @@
+--- a/web/evidence.js
++++ b/web/evidence.js
+@@ -326,6 +326,16 @@
+    line([[10,top],[w-10,top]],D,1.3);
+    dot([13,h*.46],4,M);label('W',14,h*.46-10,M,14)
+   }else label(tr('No room origin|Начало отсчёта неизвестно|房间原点未知'),w*.5,18);
++  if(mode===1){
++   const u=Math.min(x,x+dx),v=Math.max(x,x+dx);
++   label(tr('Two possible origins|Два возможных начала|两个可能的原点'),w/2,48,D,14);
++   line([[x,90],[x+dx,90]],D,1.3);
++   for(const p of [u,v]){
++    line([[p,85],[p,95]],D,1.1);
++    line([[p,95],[p,top+(bottom-top)*.68-6]],grid,1,[3,4])
++   }
++   label('ΔX '+mm(Math.abs(q),0),(u+v)/2,79,W,14)
++  }
+   if(q!==0)move(0,true);
+   move(dx,false);
+   label(tr('Schematic, top view|Схема, вид сверху|俯视示意图'),w/2,h-7,D,13);
+--- a/web/style.css
++++ b/web/style.css
+@@ -256,6 +256,7 @@
+ .proofQ .chooseQ{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;border-block:1px solid var(--l);padding:9px 0;margin:12px 0}
+ .proofQ .chooseQ label{display:block;margin:0}
+ .proofQ select{font:inherit;padding:4px 8px;min-width:0;background:var(--bg);color:var(--m);border:1px solid var(--l);border-radius:5px}
++.proofQ .choicesR{padding-inline:9px}
+ .proofQ .choicesR button{flex:1;white-space:normal}
+ .proofQ canvas{height:294px}
+ .proofQ .reading{min-height:4.3em}

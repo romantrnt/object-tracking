@@ -1,0 +1,12 @@
+{
+  "source": "PG-001",
+  "manifest": "aca16afef87a51289ab081bc492131d8cfc3fcff70114a2a37da491824fa0c47",
+  "status": "Synthetic upper bound on timing and specificity for a direct blackout veto. No RF input used to detect occlusion.",
+  "blind": "Any LOS loss in room = at least one present instrument has both optical proxies blocked at the display tick.",
+  "fresh": "DX-001, 10 ms forecast and display, current only with 30 ms max age at use. Same visit. No processor losses.",
+  "age": "The matched age rule sorts by time since a new eligible run began. Retrospective within each device, draw and schedule.",
+  "sd": "Pre-forecast sqrt(trace(P_tip)), mm. A ranking diagnostic, not a bound. Match-sd is retrospective.",
+  "acquire": "Additional ms withheld from the first eligible output after any gap. No clock reset of the other device.",
+  "saved": "Previously wrong draws suppressed. Lost good excludes them. Foreign is all vetoed visible outputs coinciding with a loss of the other device.",
+  "shifts": "All 799 non-zero circular shifts plus unshifted signal. The same shifts are applied to all draws. Timing diagnostic, unmatched coverage."
+}

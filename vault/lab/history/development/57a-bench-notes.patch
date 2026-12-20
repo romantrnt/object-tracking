@@ -1,0 +1,81 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -767,5 +767,78 @@
+         "A 24.6 km network path tests message transfer. It is not a sensing distance. End-to-end here refers to edge compute and RTT."
+       ]
+     ]
++  },
++  "CSI-Bench-2025": {
++    "source": "Zhu, Hu, Gao, Wang, Wang and Liu. CSI-Bench. NeurIPS 2025 Datasets and Benchmarks.",
++    "access": "Public conference PDF, local study and highlights only. The separately hosted data release v12 is listed CC BY-NC-ND 4.0. No participant files downloaded.",
++    "use": "Define allowable comparisons for motion sources, precision, room labels, device shift and hardware availability. Keep the conference and updated source results distinct.",
++    "marks": [
++      [
++        2,
++        "spans over 461 hours of CSI data from 35 users",
++        "Section 1, Fig. 1",
++        "Overall corpus counts span multiple tasks. They are not the denominator for a specific hardware transfer."
++      ],
++      [
++        4,
++        "proprietary CSI capture utilities",
++        "Section 3.3",
++        "Commercial deployments used vendor-assisted firmware and drivers. An off-the-shelf router need not expose comparable host [local]"
++      ],
++      [
++        6,
++        "filter out samples with timestamp irregularities",
++        "Fig. 3, Section 4.1",
++        "Retain missing windows and report clock checks when building a coverage estimate."
++      ],
++      [
++        6,
++        "we segment CSI data into 5-second intervals",
++        "Section 4.2",
++        "This preprocessing waits on a multi-second input. It does not establish a point-by-point display rate."
++      ],
++      [
++        7,
++        "four-class classification of human, pet, robot, and fan motion",
++        "Section 5.1",
++        "No empty-room negative class for this task. A motion-source score is not a false-positive rate."
++      ],
++      [
++        7,
++        "six-way classification of the user location",
++        "Section 5.1",
++        "The room-level task is categorical. Even a perfect class prediction supplies no metric XYZ."
++      ],
++      [
++        9,
++        "CSI-Bench is designed around classification tasks",
++        "Section 6, Table 5",
++        "Published out-of-domain metrics are specific to the 2025 edition. Check the separate corrected data and code release before transferring results."
++      ],
++      [
++        19,
++        "Users annotate their room presence and co-occupancy manually",
++        "Appendix A.7",
++        "Room labels are not motion-capture positions."
++      ],
++      [
++        20,
++        "at 100 Hz over 58 subcarriers",
++        "Appendix A.8",
++        "The motion-source task uses one reported NXP setup. It does not sample every chip in Table 7."
++      ],
++      [
++        21,
++        "distances: 0.5, 1.5, 2.5, 3.5 m",
++        "Appendix A.9",
++        "Four distance bins for proximity. The protocol does not provide centimetre-scale continuous regression."
++      ],
++      [
++        21,
++        "Cross-Device: Amazon Plug, Echo Spot",
++        "Appendix A.9",
++        "Original multi-task exclusion. Keep the later v12 scores under separate provenance."
++      ]
++    ]
+   }
+ }

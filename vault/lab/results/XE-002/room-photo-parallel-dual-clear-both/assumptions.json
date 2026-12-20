@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "key": "room-photo-parallel-dual-clear-both",
+    "profile": "both",
+    "mask": "clear",
+    "budget": "common",
+    "optics": "coded",
+    "rf": "clean",
+    "blind_sweep": false,
+    "codes": "ok",
+    "physical_overlap": false,
+    "reverse": false,
+    "segment": 0,
+    "fast_optics": true,
+    "on_demand": true
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 800,
+      "camera": 200,
+      "sweep": 200,
+      "radio": 400,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 401,
+      "ambiguous": 0,
+      "transitions": 1201,
+      "draw0_segments": 2,
+      "draw0_append": 788
+    },
+    "OT-42": {
+      "present": 800,
+      "camera": 200,
+      "sweep": 200,
+      "radio": 400,
+      "expired": 0,
+      "wrong_input": 0,
+      "received": 391,
+      "ambiguous": 0,
+      "transitions": 1204,
+      "draw0_segments": 14,
+      "draw0_append": 764
+    }
+  }
+}

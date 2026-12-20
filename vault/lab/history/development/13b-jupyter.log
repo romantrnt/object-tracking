@@ -1,0 +1,6 @@
+01-Blackout visible cells 9 outputs 5 [
+  "print(f'{web.size:,} fields checked. First breach at {web.time_ms[tip_mm > 20].min()} ms.')",
+  '216,036 fields checked. First breach at 4198 ms.',
+  "print(f'Release +{release} ms  ·  {window.iloc[0]:.2f} mm     Peak +{window.idxmax()} ms  ·  {window.max():.2f} mm')",
+  'Release +20 ms  ·  13.18 mm     Peak +48 ms  ·  27.80 mm'
+]

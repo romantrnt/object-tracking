@@ -1,0 +1,63 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -645,5 +645,60 @@
+         "The reported trajectory precision applies to relative motion. Budget room registration and the tag-to-tip lever separately."
+       ]
+     ]
++  },
++  "Directional-2024": {
++    "source": "Strohmayer & Kampel. Directional Antenna Systems for Long-Range Through-Wall Human Activity Recognition. arXiv:2401.01388v1, 2024.",
++    "access": "Public author preprint on arXiv. Personal reading and annotations, no public PDF copy. Data record 10.5281/zenodo.13950918 has its own CC BY 4.0 terms.",
++    "use": "Separate device-free motion from instrumented position. Hold out antenna, path and activity zones. Count false alarms on recorded empty intervals.",
++    "marks": [
++      [
++        2,
++        "packets at a fixed frequency of 100Hz",
++        "§III.A, hardware",
++        "Nominal transmission interval is 10 ms. Use receiver timestamps to check jitter and gaps. Both ends are ESP32-S3."
++      ],
++      [
++        3,
++        "18m-long hallway connected to five adjacent rooms",
++        "§III.B, Fig. 3",
++        "A single office with two placement scenarios. The five zones represent places within this setting. There is no independent building trial."
++      ],
++      [
++        4,
++        "quad and PIFA with plane reflector systems",
++        "§III.D, Table I",
++        "PIFA in these files includes a reflector. A change of antenna is a hardware change within one chip family."
++      ],
++      [
++        4,
++        "five minutes of no presence",
++        "§III.D",
++        "The stated duration must be checked against the packet files. Empty is a separate recording. A stationary person was not labelled."
++      ],
++      [
++        4,
++        "is divided into segments of 400 CSI packets",
++        "§III.D, Fig. 5",
++        "The original transform groups packets after trimming and filtering. Re-index our non-overlapping windows by seconds to account for packet loss."
++      ],
++      [
++        5,
++        "no presence, walking, and walking + arm-waving",
++        "§III.D",
++        "The third class includes walking. Do not interpret it as an isolated brush stroke or an optical obstruction."
++      ],
++      [
++        5,
++        "using an 8:1:1",
++        "§IV.A, Table II",
++        "The baseline splits each condition. Across-antenna and across-path predictions are different tests. Do not compare their headline scores as the same metric."
++      ],
++      [
++        6,
++        "5.2 percentage points (92.0",
++        "§IV.B",
++        "Within-condition NLOS performance favours the biquad. The evidence does not establish which source transfers better."
++      ]
++    ]
+   }
+ }

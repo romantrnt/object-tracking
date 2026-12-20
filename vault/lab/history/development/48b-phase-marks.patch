@@ -1,0 +1,18 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -616,13 +616,13 @@
+       ],
+       [
+         10,
+-        "the worst-case errors are significantly reduced",
++        "are significantly reduced from",
+         "§6.2.4, Figs. 18–19",
+         "A selected spot and the same recording with receiver subsets. The reported worst error with five receivers was still 28 mm."
+       ],
+       [
+         11,
+-        "respectively, consistent with typical UWB",
++        "bration is 8.2𝑐𝑚and 10.6𝑐𝑚",
+         "§6.2.6, Fig. 21",
+         "The listed PRE/JIT medians and the stated ordering conflict. Do not rank them from that sentence. The TWR median here is about 96 mm."
+       ],

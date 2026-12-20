@@ -1,0 +1,4 @@
+2026-12-20T03:18:25.133968Z  INFO re_perf_telemetry::telemetry: Telemetry initialized enabled=false service=rerun-py trace_mode="off" traces=off logs=off metrics=off tracy=false
+four-streams.rrd 339766 bytes
+fixed-gain.rrd 1289754 bytes
+pivot.rrd 875602 bytes

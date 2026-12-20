@@ -1,0 +1,26 @@
+        found  match  winding  mean_corner_px
+reader                                       
+cv        144    144      144        0.707107
+full      144    144      144        0.000001
+gain      144    144      144        0.000001
+grid      144    144      144       12.020815
+thin        0      0        0             NaN
+cam3 0 / 337 0.2
+cam3         unique  found
+reader               
+cv         110    110
+full         9      9
+gain        67     67
+grid        95     95
+thin         0      0
+imu4 0 / 879 0.9
+imu4         unique  found
+reader               
+cv         222    222
+full        48     48
+gain       607    607
+grid       241    241
+thin         0      0
+Sealed TV-check 3cfe9c0f291e3799d18a4ad7d5064f0d9e2e9986c27f83f23c1dd6141762e7c0
+cam3 30 {'edge': 10, 'photo': 1, 'subpix': 0}
+Sealed GV-check 54fec2f7d88a3ccd3a34cce37fff7dcc8c34c0bf9feebbaf02a77615fb23cda1

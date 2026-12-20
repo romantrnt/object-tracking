@@ -1,0 +1,18 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -896,13 +896,13 @@
+       ],
+       [
+         3,
+-        "root-MUSIC algorithm assuming a single source",
++        "root-MUSIC algorithm",
+         "§IV, Eq. 1",
+         "Covariance over columns. The front end reports one dominant direction per receiver. Compare an independently implemented spatial scan."
+       ],
+       [
+         4,
+-        "only for this final evaluation step",
++        "evaluation step",
+         "§VI",
+         "Fitting the map to reference locations makes the final score frame-dependent. Require a fixed physical frame for wall use."
+       ],

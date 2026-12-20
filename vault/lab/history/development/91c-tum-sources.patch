@@ -1,0 +1,75 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1543,5 +1543,72 @@
+         "There are 2,159 total degrees of freedom per setup. The separate dataset DOI identifies version 2 of the raw inputs and code."
+       ]
+     ]
++  },
++  "TUM-VI-2018": {
++    "source": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stückler and D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS 2018, arXiv:1804.06120v3.",
++    "access": "Public author preprint. Local reading copy with annotations. The separate TUM VI dataset is CC BY 4.0.",
++    "use": "Independent stereo consistency checks, hand-eye and timestamp conventions, interpretation of calibrated rather than raw inertial data.",
++    "marks": [
++      [
++        2,
++        "static case",
++        "Table I · reference quality",
++        "The static marker figure does not bound the dynamic pose of an object, the tip lever arm or a wall hit."
++      ],
++      [
++        3,
++        "a grid of AprilTags",
++        "III · external reference",
++        "This is a moving stereo rig looking at a fixed target. Its relative transform can challenge the image model."
++      ],
++      [
++        3,
++        "same center",
++        "III B · stereo exposure",
++        "Use equal capture timestamps for both lenses. The centre of an exposure is distinct from the time of delivery."
++      ],
++      [
++        3,
++        "5.3 ms",
++        "III C · inertial time",
++        "The published offset was already applied. A second correction would introduce a new error."
++      ],
++      [
++        4,
++        "grid search with",
++        "IV B and Fig. 4 · time registration",
++        "A gyroscope and rotational reference qualify a time offset independently of acceleration magnitude."
++      ],
++      [
++        5,
++        "vignetting factor",
++        "IV D · Eq. 5",
++        "The linear data still carry exposure and vignette effects. Converting to eight bits for tag detection changes the image."
++      ],
++      [
++        6,
++        "temperature dependence",
++        "Fig. 5 · Allan fits",
++        "Read the stated fitting windows and excluded gyro axis before transporting this noise model."
++      ],
++      [
++        6,
++        "downsampled version",
++        "V B · format",
++        "We process the 512 × 512 export. Greater pixel density would be a separate experiment."
++      ],
++      [
++        7,
++        "without enforcing",
++        "Fig. 6 · estimator timing",
++        "Synchronous evaluation of a trajectory does not establish that its computation met each deadline."
++      ],
++      [
++        7,
++        "optimal SE(3)",
++        "VI A · Eq. 6",
++        "An aligned trajectory score can hide absolute registration error. Preserve raw room coordinates for the wall task."
++      ]
++    ]
+   }
+ }

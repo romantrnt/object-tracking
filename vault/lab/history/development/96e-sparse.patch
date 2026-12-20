@@ -1,0 +1,20 @@
+--- a/image_chain.py
++++ b/image_chain.py
+@@ -72,6 +72,7 @@
+     def __init__(self,key):
+         q=find_run(key);u=get(q/'setup.json')
+         assert u['phase']==17
++        self.sparse=bool(u.get('probe',False))
+         self.data={};self.cost={}
+         self.sig=sha(q/'manifest.json')
+         # This is the only table access. Do not even load reference geometry or errors.
+@@ -100,6 +101,9 @@
+         else:
+             mode='serial' if p.cost=='uncropped' else p.cost
+             if mode.startswith('slot'):mode='parallel'
++            if self.input.sparse and (case,p.method,k) not in self.input.cost:
++                # Sparse test frames contain no camera call at omitted ticks.
++                return [r for r in items if r.sensor!='camera']
+             work=self.input.cost[case,p.method,k][mode]
+             wait=max(0.,self.next_free-k*10.);self.next_free=k*10.+wait+work
+             lag=int(math.ceil((wait+work+2.)/10.))

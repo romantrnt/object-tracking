@@ -1,0 +1,16 @@
+1 file reformatted
+original [6848, 48, 51, 81, 88, 0, 0, 88, 10, 10, 30, 32, np.float64(70.0), np.float64(110.0)] [6784, 0, 0, 0, 0, 0, 0, 0, 100, 100, 0, 32, np.float64(140.0), np.float64(140.0)]
+short [10848, 2, 2, 0, 2, 0, 0, 2, 10, 10, 1, 32, np.float64(50.0), np.float64(50.0)] [10816, 0, 0, 0, 0, 0, 0, 0, 100, 100, 0, 32, np.float64(140.0), np.float64(140.0)]
+late [6720, 26, 26, 94, 94, 0, 0, 94, 50, 50, 32, 32, np.float64(130.0), np.float64(130.0)] [6688, 0, 0, 0, 0, 0, 0, 0, 140, 140, 0, 32, np.float64(180.0), np.float64(180.0)]
+fast [5088, 9, 10, 349, 349, 0, 0, 349, 50, 50, 32, 32, np.float64(180.0), np.float64(270.0)] [5056, 0, 0, 76, 76, 0, 0, 76, 140, 140, 14, 32, np.float64(180.0), np.float64(270.0)]
+slow [3584, 31, 43, 184, 227, 0, 0, 227, 30, 30, 32, 32, np.float64(130.0), np.float64(160.0)] [3520, 31, 43, 0, 43, 0, 0, 43, 120, 120, 16, 32, np.float64(160.0), np.float64(160.0)]
+case,mode,rule,requested,sent,centre,tip,forecast,any,before,during,after,first_min_ms,first_max_ms,affected_draws,confirmed_draws,confirmed50_ms,confirmed95_ms
+original,biased,confidence,13280,10464,1965,1970,1097,2007,0,1919,88,10,10,32,32,70.0,110.0
+original,biased,confidence_hint,13280,6848,48,51,81,88,0,0,88,10,10,30,32,70.0,110.0
+original,biased,fresh80,13280,7072,48,51,81,88,0,0,88,10,10,30,32,70.0,110.0
+original,biased,exact,13280,6848,48,51,81,88,0,0,88,10,10,30,32,70.0,110.0
+original,biased,equal,13280,6848,0,0,1,1,0,0,1,80,80,1,32,120.0,120.0
+original,biased,hold20,13280,7008,0,0,28,28,0,0,28,30,30,13,32,70.0,110.0
+original,biased,hold70,13280,6848,0,0,1,1,0,0,1,80,80,1,32,120.0,120.0
+original,biased,hold90,13280,6784,0,0,0,0,0,0,0,100,100,0,32,140.0,140.0
+original,biased,hold150,13280,6592,0,0,0,0,0,0,0,160,160,0,32,200.0,200.0

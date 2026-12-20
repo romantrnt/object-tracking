@@ -1,0 +1,8 @@
+{
+  "source": "GH-001",
+  "manifest": "36a9becfb80193ea84fbdf59748fad4b8572515db25fc2cb3b0908ef38f1696a",
+  "equation": "Fitzpatrick, West & Maurer 1998, DOI 10.1109/42.736021, Eq. 46, 3D RMS from isotropic point localization. 3D localization RMS = sqrt(3)*2 mm. 4096 fresh transforms only, seed 40699. Synthetic observations of four controls. Linearized covariance from the registration Jacobian is a separate route.",
+  "bootstrap": "5000 draws of 64 indices with replacement from 64 complete noise realizations. Same indices for each device and method. Percentile interval on totals for an equivalent set of 64 paired sessions, seed 601751. Condition on the fixed path. A degenerate interval at zero does not exclude rare faults. No independent treatment of timestamps.",
+  "recovery": "Wait to first output and first scored-correct output after the start of a visible live window. First window begins at 10 ms. Censored windows omitted from good_wait_p95_ms. Display opportunities are per device. Joint counts are per time instant.",
+  "acceptance": "A 20 mm centre and 20 mm tip threshold with a separate 50 mm wall budget. Missing counts, worst errors and maxima are independent checks."
+}

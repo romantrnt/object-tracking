@@ -1,0 +1,13 @@
+mixed-select OT-17 13504 4
+mixed-select OT-42 17024 5
+first-select OT-17 13504 4
+first-select OT-42 11072 10
+alternate-select OT-17 5120 17
+alternate-select OT-42 12160 8
+mixed-fast OT-17 13504 4
+mixed-fast OT-42 17024 5
+bias-select OT-17 13504 4
+bias-select OT-42 17024 5
+clear-select OT-17 25280 4
+clear-select OT-42 25280 3
+Sealed PG-001 aca16afef87a51289ab081bc492131d8cfc3fcff70114a2a37da491824fa0c47

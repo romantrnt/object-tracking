@@ -1,0 +1,350 @@
+[
+  {
+    "run_id": "SYN-DRY-01",
+    "object_id": "wand-1",
+    "scenario": "visible",
+    "calibration_id": "SYN-K0",
+    "expected": 420,
+    "rows": 420,
+    "valid": 420,
+    "missing": 0,
+    "invalid": 0,
+    "tip_over20": 0,
+    "tip_mm": {
+      "n": 420,
+      "max": 17.175013744807437,
+      "p50": 2.286184127443645,
+      "p95": 4.4690508752639495,
+      "p99": 6.63441688667847
+    },
+    "wall_mm": {
+      "n": 420,
+      "max": 311.8825221484807,
+      "p50": 8.879749221682454,
+      "p95": 18.729292983219715,
+      "p99": 21.020130582568257
+    },
+    "first_wall_mm": null,
+    "rotation_deg": {
+      "n": 420,
+      "max": 3.4627739052571114,
+      "p50": 0.05511493528506159,
+      "p95": 0.1241011521736519,
+      "p99": 0.19335166522118657
+    },
+    "receipt_lag_ms": {
+      "n": 420,
+      "max": 2.0,
+      "p50": 2.0,
+      "p95": 2.0,
+      "p99": 2.0
+    },
+    "light_lag_ms": {
+      "n": 420,
+      "max": 30.0,
+      "p50": 30.0,
+      "p95": 30.0,
+      "p99": 30.0
+    },
+    "closed_gaps_ms": null,
+    "closed_gaps": 0,
+    "terminal_ms_lower": null,
+    "absent_light": 0,
+    "unmatched_wall": 0,
+    "stroke_continued_over_gap": 0,
+    "allowance_mm": 2.0,
+    "continuous_tip": "pass"
+  },
+  {
+    "run_id": "SYN-DRY-01",
+    "object_id": "wand-1",
+    "scenario": "noisy-radio",
+    "calibration_id": "SYN-K0",
+    "expected": 420,
+    "rows": 420,
+    "valid": 420,
+    "missing": 0,
+    "invalid": 0,
+    "tip_over20": 24,
+    "tip_mm": {
+      "n": 420,
+      "max": 26.46132343791698,
+      "p50": 4.4690508752639495,
+      "p95": 20.39209991844843,
+      "p99": 24.82055409919799
+    },
+    "wall_mm": {
+      "n": 420,
+      "max": 311.8825221484807,
+      "p50": 10.002322762766015,
+      "p95": 19.105127767882138,
+      "p99": 21.578615716652486
+    },
+    "first_wall_mm": null,
+    "rotation_deg": {
+      "n": 420,
+      "max": 3.4627739052571114,
+      "p50": 0.10335900044896186,
+      "p95": 0.16538024455882094,
+      "p99": 0.19335166522118657
+    },
+    "receipt_lag_ms": {
+      "n": 420,
+      "max": 2.0,
+      "p50": 2.0,
+      "p95": 2.0,
+      "p99": 2.0
+    },
+    "light_lag_ms": {
+      "n": 420,
+      "max": 30.0,
+      "p50": 30.0,
+      "p95": 30.0,
+      "p99": 30.0
+    },
+    "closed_gaps_ms": null,
+    "closed_gaps": 0,
+    "terminal_ms_lower": null,
+    "absent_light": 0,
+    "unmatched_wall": 0,
+    "stroke_continued_over_gap": 0,
+    "allowance_mm": 2.0,
+    "continuous_tip": "fail"
+  },
+  {
+    "run_id": "SYN-DRY-01",
+    "object_id": "wand-1",
+    "scenario": "held",
+    "calibration_id": "SYN-K0",
+    "expected": 420,
+    "rows": 420,
+    "valid": 226,
+    "missing": 0,
+    "invalid": 194,
+    "tip_over20": 0,
+    "tip_mm": {
+      "n": 226,
+      "max": 17.175013744807437,
+      "p50": 3.203127505943396,
+      "p95": 5.7487660374871625,
+      "p99": 9.492590918044133
+    },
+    "wall_mm": {
+      "n": 226,
+      "max": 311.8825221484807,
+      "p50": 9.976874981220941,
+      "p95": 20.020580897727033,
+      "p99": 21.578615716652486
+    },
+    "first_wall_mm": {
+      "n": 1,
+      "max": 11.680121217534476,
+      "p50": 11.680121217534476,
+      "p95": 11.680121217534476,
+      "p99": 11.680121217534476
+    },
+    "rotation_deg": {
+      "n": 226,
+      "max": 3.4627739052571114,
+      "p50": 0.08358054492735505,
+      "p95": 0.14682763064394064,
+      "p99": 0.363619973551981
+    },
+    "receipt_lag_ms": {
+      "n": 226,
+      "max": 2.0,
+      "p50": 2.0,
+      "p95": 2.0,
+      "p99": 2.0
+    },
+    "light_lag_ms": {
+      "n": 226,
+      "max": 30.0,
+      "p50": 30.0,
+      "p95": 30.0,
+      "p99": 30.0
+    },
+    "closed_gaps_ms": {
+      "n": 1,
+      "max": 1940.0,
+      "p50": 1940.0,
+      "p95": 1940.0,
+      "p99": 1940.0
+    },
+    "closed_gaps": 1,
+    "terminal_ms_lower": null,
+    "absent_light": 0,
+    "unmatched_wall": 0,
+    "stroke_continued_over_gap": 0,
+    "allowance_mm": 2.0,
+    "continuous_tip": "fail"
+  },
+  {
+    "run_id": "SYN-DRY-01",
+    "object_id": "wand-1",
+    "scenario": "biased",
+    "calibration_id": "SYN-K0",
+    "expected": 420,
+    "rows": 420,
+    "valid": 420,
+    "missing": 0,
+    "invalid": 0,
+    "tip_over20": 143,
+    "tip_mm": {
+      "n": 420,
+      "max": 338.25813189237596,
+      "p50": 5.100062675286742,
+      "p95": 304.34630160027643,
+      "p99": 329.1967295266437
+    },
+    "wall_mm": {
+      "n": 420,
+      "max": 311.8825221484807,
+      "p50": 14.85068131525123,
+      "p95": 221.72398576728452,
+      "p99": 232.8596047922251
+    },
+    "first_wall_mm": null,
+    "rotation_deg": {
+      "n": 420,
+      "max": 3.4627739052571114,
+      "p50": 0.12278633218675382,
+      "p95": 0.6771075715072812,
+      "p99": 0.7136326535065847
+    },
+    "receipt_lag_ms": {
+      "n": 420,
+      "max": 2.0,
+      "p50": 2.0,
+      "p95": 2.0,
+      "p99": 2.0
+    },
+    "light_lag_ms": {
+      "n": 420,
+      "max": 30.0,
+      "p50": 30.0,
+      "p95": 30.0,
+      "p99": 30.0
+    },
+    "closed_gaps_ms": null,
+    "closed_gaps": 0,
+    "terminal_ms_lower": null,
+    "absent_light": 0,
+    "unmatched_wall": 0,
+    "stroke_continued_over_gap": 0,
+    "allowance_mm": 2.0,
+    "continuous_tip": "fail"
+  },
+  {
+    "run_id": "SYN-DRY-01",
+    "object_id": "wand-1",
+    "scenario": "terminal",
+    "calibration_id": "SYN-K0",
+    "expected": 420,
+    "rows": 420,
+    "valid": 409,
+    "missing": 0,
+    "invalid": 11,
+    "tip_over20": 0,
+    "tip_mm": {
+      "n": 409,
+      "max": 17.175013744807437,
+      "p50": 2.2600796595916113,
+      "p95": 4.471333935466159,
+      "p99": 6.63441688667847
+    },
+    "wall_mm": {
+      "n": 409,
+      "max": 311.8825221484807,
+      "p50": 8.866134353801044,
+      "p95": 18.75683828015214,
+      "p99": 21.020130582568257
+    },
+    "first_wall_mm": null,
+    "rotation_deg": {
+      "n": 409,
+      "max": 3.4627739052571114,
+      "p50": 0.05429321571393508,
+      "p95": 0.12427930470508981,
+      "p99": 0.19335166522118657
+    },
+    "receipt_lag_ms": {
+      "n": 409,
+      "max": 2.0,
+      "p50": 2.0,
+      "p95": 2.0,
+      "p99": 2.0
+    },
+    "light_lag_ms": {
+      "n": 409,
+      "max": 30.0,
+      "p50": 30.0,
+      "p95": 30.0,
+      "p99": 30.0
+    },
+    "closed_gaps_ms": null,
+    "closed_gaps": 0,
+    "terminal_ms_lower": 100.0,
+    "absent_light": 0,
+    "unmatched_wall": 0,
+    "stroke_continued_over_gap": 0,
+    "allowance_mm": 2.0,
+    "continuous_tip": "fail"
+  },
+  {
+    "run_id": "SYN-DRY-01",
+    "object_id": "wand-1",
+    "scenario": "missing-wall",
+    "calibration_id": "SYN-K0",
+    "expected": 420,
+    "rows": 420,
+    "valid": 420,
+    "missing": 0,
+    "invalid": 0,
+    "tip_over20": 0,
+    "tip_mm": {
+      "n": 420,
+      "max": 17.175013744807437,
+      "p50": 2.286184127443645,
+      "p95": 4.4690508752639495,
+      "p99": 6.63441688667847
+    },
+    "wall_mm": {
+      "n": 336,
+      "max": 311.8825221484807,
+      "p50": 8.87820598390311,
+      "p95": 18.729292983219715,
+      "p99": 21.020130582568257
+    },
+    "first_wall_mm": null,
+    "rotation_deg": {
+      "n": 420,
+      "max": 3.4627739052571114,
+      "p50": 0.05511493528506159,
+      "p95": 0.1241011521736519,
+      "p99": 0.19335166522118657
+    },
+    "receipt_lag_ms": {
+      "n": 420,
+      "max": 2.0,
+      "p50": 2.0,
+      "p95": 2.0,
+      "p99": 2.0
+    },
+    "light_lag_ms": {
+      "n": 420,
+      "max": 30.0,
+      "p50": 30.0,
+      "p95": 30.0,
+      "p99": 30.0
+    },
+    "closed_gaps_ms": null,
+    "closed_gaps": 0,
+    "terminal_ms_lower": null,
+    "absent_light": 0,
+    "unmatched_wall": 84,
+    "stroke_continued_over_gap": 0,
+    "allowance_mm": 2.0,
+    "continuous_tip": "pass"
+  }
+]

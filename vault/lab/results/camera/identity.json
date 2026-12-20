@@ -1,0 +1,9 @@
+{
+  "seed": 80361,
+  "draws": 8,
+  "mask": "screen",
+  "labels": "1..8, 0 means no swap",
+  "fixed": "Original 601 poses, t in [2,3) swaps longest visible pair",
+  "test": "New centroid noise. At each tick independently swap zero, one or two disjoint pairs, uniform among triangulated LEDs.",
+  "rule": "Identity or one swap. RMS strictly <5 mm and <0.6 times runner up. No truth or prior in search."
+}

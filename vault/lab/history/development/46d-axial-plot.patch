@@ -1,0 +1,83 @@
+--- a/open.sh
++++ b/open.sh
+@@ -21,7 +21,7 @@
+   help|--help)
+     echo 'Usage: bash open.sh [--show] <target>'
+     echo 'Reading       vault  journal  research  map  simulator  results'
+-    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-25'
++    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-26'
+     echo 'MuJoCo        pivot  rail  cradle  balance'
+     echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins  flight  block'
+     echo 'Integrity     verify'
+--- /dev/null
++++ b/src/axial_plot.py
+@@ -0,0 +1,31 @@
++"""Cross-sections and roll disagreement in the calibrated room frame."""
++from plates import *
++
++def draw():
++    s=csv('axis/roll')
++    central=s.query('incidence_deg==0 and depth_m==5')
++    fig,(a,b)=two((1.,1.28),4.28)
++    head(a,'A.  End view at the wall')
++    head(b,'B.  Error if roll is set to zero')
++    rows=[('both',BAD,'12 mm and 0.30°'),('tilted',UWB,'0.30° cant'),('radial',IMU,'12 mm offset'),('coaxial',IR,'On the axis')]
++    for name,col,desc in rows:
++        d=central[central['case']==name]
++        x=1000*(d.hit_x_m-5);z=1000*(d.hit_z_m-1.5)
++        if name!='coaxial':
++            a.plot(x,z,color=col,lw=1.55)
++            a.scatter(x.iloc[0],z.iloc[0],edgecolor=col,facecolor='white',s=54,zorder=4,lw=1.6)
++            a.scatter(x.iloc[360],z.iloc[360],color=col,s=40,zorder=4)
++        else:a.scatter(0,0,color=IR,s=45,zorder=5)
++        b.plot(d.roll_deg,d.wall_mm,color=col,label=desc,lw=1.85)
++    a.set(xlabel='Wall X relative to centre (mm)',ylabel='Height from centre (mm)',
++          xticks=np.arange(-40,41,20),yticks=np.arange(-40,41,20),xlim=(-44,44),ylim=(-44,44))
++    a.grid(True,axis='x');a.set_aspect('equal',adjustable='box')
++    for x,text in [(-34,'180°'),(34,'0°')]:
++        a.text(x,6,text,fontsize=11,color=INK,ha='center',bbox=dict(facecolor='white',edgecolor='none',pad=.5))
++    b.axhline(50,color=MUTED,lw=1,ls='--')
++    b.text(4,52.5,'50 mm',color=MUTED,fontsize=10.8)
++    b.set(xlim=(-2,362),ylim=(-3,82),xticks=[0,90,180,270,360],yticks=[0,20,40,60,80],
++          xlabel='Axial rotation (°)',ylabel='Wall discrepancy (mm)')
++    b.legend(loc='upper center',bbox_to_anchor=(.5,-.19),ncol=2,columnspacing=1.4,fontsize=10.7)
++    save(fig,'axial-roll')
++if __name__=='__main__':draw()
+--- /dev/null
++++ b/tools/book_axis.py
+@@ -0,0 +1,35 @@
++from workbooks import chapter,md,py
++
++def chapters():
++    yield chapter(26,'Axis','Does a ray need axial roll?',
++        'Compare a centred beam with a displaced tip or tilted emitter. The entire study is synthetic. The magnet is an ideal dipole and the wrist reference does not enter the room transform.',
++        py("""
++        where = run/'axis'
++        table = pd.read_csv(where/'roll.csv')
++        print(len(table), 'candidate intersections, including invalid directions')
++        display(pd.crosstab(table.zero_roll,table.status))
++        figure('axial-roll')
++        """),
++        md(r"""### Check the front view independently
++        Spin a tool around its +Y axis. Let $e$ denote the transverse tip offset, $\beta$ the fixed angle from the body axis, and $d$ the distance from the pivot to the plane. At normal incidence the wall impact describes a circle of signed radius $e + (d - 180)\tan\beta$ in millimetres. A half turn exchanges antipodes. The tip has radius $e$ even when the beam is tilted."""),
++        py("""
++        q = table[table.incidence_deg==0].copy()
++        chord = 2*np.sin(np.deg2rad(q.roll_deg)/2)
++        r = q.tip_offset_mm + (1000*q.depth_m-180)*np.tan(np.deg2rad(q.axis_tilt_deg))
++        np.testing.assert_allclose(q.tip_mm,abs(chord*q.tip_offset_mm),atol=1e-7)
++        np.testing.assert_allclose(q.wall_mm,abs(chord*r),atol=1e-7)
++        display(q.query('roll_deg==180 and depth_m==5').set_index('case')[['tip_mm','beam_deg','wall_mm']].round(3))
++        threshold_deg = np.rad2deg(np.arctan(25/4820))
++        print(f'Maximum cant to keep the diameter at or below 50 mm, zero offset  {threshold_deg:.4f}°')
++        """),
++        md(r"""### Does another channel identify the correct end?
++        A single signed magnetic axis leaves one rotation unseen. For an unsigned sensor, reversing the axis also leaves the channel magnitudes unchanged. Additional distinguishable axes can improve the rank of the local derivative while admitting a separate, distant solution."""),
++        py("""
++        data = pd.read_csv(where/'channels.csv')
++        assert (data.query('axes==1')['rank']==5).all()
++        two = data.query('axes==2 and rectified')
++        assert (two['rank']==6).all() and (two.reversal_distance==0).all()
++        display(data.query('range_mm==123')[['axes','rectified','rank','roll_column_norm','half_turn_distance','reversal_distance']].round(5))
++        """),
++        md("""### Choose the consumed output
++        A signed direction and known origin suffice for an on-axis ray. Require full rotation for a directional brush and externally resolve the front and back. Never infer a direction sign from a local rank test. The selected 50 mm threshold is a sensitivity diagnostic, separate from the 20 mm tip target."""))

@@ -1,0 +1,21 @@
+plan    baseline  center  free_arm  single  single_quiet  single_sparse  triangle
+motion                                                                           
+cruise        14      11        11      11            11             11        15
+rich          15      15        18      15            15             15        15
+still         14      11        11      11            11             11        15
+surge         15      14        14      14            14             14        15
+turn          15      13        16      15            15             15        15
+plan    baseline  center  free_arm  single  single_quiet  single_sparse  triangle
+motion                                                                           
+cruise         6       6         6       6            11              5         6
+rich           6       6         6       6            11              5         6
+still          5       5         6       5            11              5         5
+surge          6       6         6       6            11              5         6
+turn           6       6         6       6            11              5         6
+motion   plan  seconds  rows  states  rank  rank_1e6  rank_1e10  above_noise   largest  smallest    condition  conditional_yaw  conditional_bg_z  jacobian_check
+ still single      2.0   369      15    11        11         11            5 34.758777  0.000000          NaN         0.000000          0.000000             0.0
+cruise single      2.0   369      15    11        11         11            6 34.048325  0.000000          NaN         0.000000          0.000000             0.0
+ surge single      2.0   369      15    14        14         14            6 33.948676  0.000000          NaN         0.019983          0.004123             0.0
+  turn single      2.0   369      15    15        15         15            6 34.026837  0.002577 13203.274352         0.004075          0.002589             0.0
+  rich single      2.0   369      15    15        15         15            6 34.048220  0.012866  2646.461748         0.099611          0.015731             0.0
+Maximum scaled central difference error 7.932713430580662e-09

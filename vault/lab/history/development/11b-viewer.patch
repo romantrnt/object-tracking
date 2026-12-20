@@ -1,0 +1,43 @@
+--- /dev/null
++++ b/tools/studio.cjs
+@@ -0,0 +1,40 @@
++// Launch only our MJCF files in the installed private Studio Web Viewer.
++const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process');
++const {chromium}=require(path.join(process.env.LAB,'.toolchains/browser/node_modules/playwright-core'));
++const root=path.resolve('runs',process.env.OT_RUN),out=path.join(root,'views');
++fs.mkdirSync(out,{recursive:true});
++const main=async()=>{
++ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-background-networking','--use-angle=swiftshader']});
++ try{
++  for(const name of process.argv.slice(2).length?process.argv.slice(2):['pivot','rail']){
++   const page=await browser.newPage({viewport:{width:1540,height:950}});
++   const local=url=>['localhost','127.0.0.1'].includes(new URL(url).hostname);
++   await page.route('**/*',route=>local(route.request().url())?route.continue():route.abort());
++   const model=path.join(root,'mujoco',name+'.xml');
++   const env={...process.env,DISPLAY:'',WAYLAND_DISPLAY:'',BROWSER:'/bin/true'};
++   const s=cp.spawn(path.join(env.LAB,'.research/bin/mujoco-studio'),['--gfx','web','--private','--port','0','--model',model],{env,cwd:path.resolve('.runtime')});
++   let log='';
++   s.stdout.on('data',buf=>log+=buf);s.stderr.on('data',buf=>log+=buf);
++   const warnings=[];
++   page.on('pageerror',e=>warnings.push(e.message));
++   page.on('console',m=>{if(['error','warning'].includes(m.type()))warnings.push(m.text().slice(0,260))});
++   try{
++    for(let i=0;i<100&&!/http:\/\/(?:localhost|127\.0\.0\.1):\d+/.test(log)&&s.exitCode==null;i++)await new Promise(r=>setTimeout(r,100));
++    const url=log.match(/http:\/\/(?:localhost|127\.0\.0\.1):\d+/)?.[0];
++    if(!url)throw Error(log);
++    console.log('Local Studio',name,url);
++    await page.goto(url,{waitUntil:'domcontentloaded'});
++    await page.waitForSelector('canvas',{timeout:15000});
++    await page.waitForTimeout(4200);
++    console.log('Scene',name,await page.locator('body').innerText().then(x=>x.slice(0,450)),await page.locator('canvas').evaluateAll(a=>a.map(c=>[c.width,c.height])));
++    await page.screenshot({path:path.join(out,'studio-'+name+'.png')});
++    console.log('Warnings',warnings);
++   }finally{
++    await page.close();
++    if(s.exitCode==null)s.kill('SIGTERM');
++    fs.writeFileSync(path.join(out,'studio-'+name+'.log'),log+'\n'+JSON.stringify(warnings,null,2)+'\n');
++   }
++  }
++ }finally{await browser.close()}
++};
++main().catch(e=>{console.error(e);process.exitCode=1});

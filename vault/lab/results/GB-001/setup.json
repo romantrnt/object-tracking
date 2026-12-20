@@ -1,0 +1,12 @@
+{
+  "attribution": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stueckler, D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS, 2018. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "inputs": {
+    "TV-001": "904f3a4828fbb44828354e1878f343072292fa3695c412730ea9061673022df5",
+    "GV-004": "e015c7a1d486aa6aab8418301b0b847aa8be06deb83c98b4df9c83a1b20a2b2d",
+    "GV-005": "124109005a516d7c36ef45bb203840d09e5bc0f9af61889c457d5f285224898d",
+    "GV-006": "8a3b43b6e59612df2c161cbd66455f16eb104350bcd118e5535115322b50223f"
+  },
+  "convention": "Nearest points on the two oriented rays, midpoint in camera 1. Each edge length compared to 88 mm. Pitch between averaged 3D corners on adjacent tags compared to 114.4 mm.",
+  "support": "One sample per unique stereo tag. Discard a square with any nonpositive range. Detector fallback replaces both views for a failed complete pair. No surveyed wall or tool pose.",
+  "run_utc": "2026-12-20T14:09:20.321666+00:00"
+}

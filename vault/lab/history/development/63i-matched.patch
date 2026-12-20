@@ -1,0 +1,41 @@
+--- a/tools/compare_measurements.py
++++ b/tools/compare_measurements.py
+@@ -41,6 +41,8 @@
+     print('Re-extracted phases differing by >0.1 mrad',n_diff,'unique-count deltas by gap',delta[delta!=0])
+     assert delta.abs().max()<=1 and abs(delta).sum()==2
+     audit=[]
++    altered=[]
++    replay=readings(record(2)['raw'])
+     for L,v,guard in b.index:
+         i=np.arange(4,len(t)-L-1)
+         i=i[np.logical_and.reduce([np.isfinite(z[i+j]).all(1) for j in range(-4,L+2)])]
+@@ -49,6 +51,13 @@
+         ok=(n==1).all(1)
+         impossible=(n==0).any(1)
+         bad=np.max(abs(chosen-(m[j]-m[i])*MM),axis=1)>LAMBDA*500
++        other,_=candidates(wrap(replay[j]-replay[i])*MM,t[j]-t[i],v,guard)
++        for k in np.flatnonzero(ok!=(other==1).all(1)):
++            altered.append(dict(last_packet=int(i[k]+1),return_packet=int(j[k]+1),speed_m_s=v,allowance_mm=guard,
++                     archive_unique=bool(ok[k]),replay_unique=bool((other[k]==1).all()),
++                     bound_mm=float(2*v*(t[j[k]]-t[i[k]])*1000+guard),
++                     archive_step_mm=(wrap(z[j[k]]-z[i[k]])*MM).tolist(),
++                     replay_step_mm=(wrap(replay[j[k]]-replay[i[k]])*MM).tolist()))
+         audit.append([len(i),impossible.sum(),(~(ok|impossible)).sum(),ok.sum(),(bad&ok).sum()])
+     test('phase alternatives',audit,b[['windows','impossible','ambiguous','unique','wrong_unique']])
+     for file,suffix,n,one,two in [
+@@ -63,7 +72,7 @@
+         a,b=match(local('wifi/presence-decisions').query("method==@field").rename(columns={'session':'target'}),pub('schedule'),'train target second',850)
+         test('session '+field,a[['label','pred']].apply(lambda x:x.map({'empty':0,'present':1,'moving':2})),b[['label',col]])
+     a,b=local('passive/paper-track'),pub('bearings')
+-    test('paper trajectory',a.iloc[:,:9],b.iloc[:,:9])
++    test('paper trajectory',a.iloc[:,:9],b.iloc[:,:9],2e-9)
+     test('bearing and concentration',a[b.columns[10:]],b.iloc[:,10:],1e-10)
+     q=get(docs/'radio_checks.json')['prism']
+     fitted=np.array(q['rows'])[:,6:]
+@@ -76,5 +85,5 @@
+     test('trigger counts',a[['seconds','eligible','positive','episodes']],b[['seconds','eligible','marked','starts']])
+     print(pd.DataFrame(checks).T)
+     inputs=['phase.csv','order.csv','order.json','winding.csv','reentry.csv','reentry-trials.csv','reentry.json','links-csi.csv','schedule.csv','bearings.csv','receivers.csv','quiet.csv','trigger.csv','prism.csv','radio_checks.json']
+-    dump(folder('comparison')/'measurements.json',dict(results=checks,phase_input_change=dict(entries=n_diff,unique_count_deltas={str(k):int(v) for k,v in delta[delta!=0].items()}),inputs={k:sha(docs/k) for k in inputs}))
++    dump(folder('comparison')/'measurements.json',dict(results=checks,phase_input_change=dict(entries=n_diff,altered=altered,unique_count_deltas={str(k):int(v) for k,v in delta[delta!=0].items()}),inputs={k:sha(docs/k) for k in inputs}))
+ if __name__=='__main__':review()

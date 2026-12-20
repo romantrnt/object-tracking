@@ -1,0 +1,54 @@
+--- a/src/wifi.py
++++ b/src/wifi.py
+@@ -14,6 +14,13 @@
+ NAMES={0:'empty',1:'walk',2:'walk_wave'}
+ GROUPS=['LB','LP','NB','NP']
+ 
++def elapsed(ticks):
++    ticks=np.asarray(ticks,dtype=np.int64)
++    d=np.diff(ticks)
++    d=np.where(d<-(2**31),d+2**32,d)
++    if not ((d>0)&(d<10**6)).all():raise ValueError('unexplained receiver discontinuity')
++    return np.r_[0,d.cumsum()]*1.e-6
++
+ def decode(z,f):
+     parts=f.split('/')
+     scene,antenna=parts[1:3]
+@@ -25,7 +32,7 @@
+     x=pd.read_csv(z.open(f),usecols=keep)
+     assert x['class'].eq(label).all() and x[['x','y','z']].eq(0).all().all()
+     # Only the 52 legacy subcarriers in the dataset specification. Ignore the first four bytes.
+-    t=(x.local_timestamp.to_numpy(dtype=np.int64)-int(x.local_timestamp.iloc[0]))*1.e-6
++    t=elapsed(x.local_timestamp)
+     assert t[0]==0 and (np.diff(t)>0).all(),f
+     valid=(x.rx_state.eq(0)&x['len'].eq(256)).to_numpy()
+     packets=x.data[valid]
+@@ -38,7 +45,7 @@
+     y=mag[nonzero]
+     r=x.rssi.to_numpy()[valid][nonzero].astype(float)
+     meta=dict(group=group,scene=scene,antenna=antenna,source=fn,zone=zone,action=NAMES[label],category=label,
+-              frames=len(x),usable=len(t0),duration_s=t[-1],median_dt_ms=np.median(np.diff(t0))*1000,
++              frames=len(x),rollovers=int(sum(np.diff(x.local_timestamp)<0)),usable=len(t0),duration_s=t[-1],median_dt_ms=np.median(np.diff(t0))*1000,
+               gaps25ms=int(sum(np.diff(t0)>.025)),gap_max_s=np.diff(t0).max(),first_word=int(sum(x.first_word!=0)))
+     return t0,y,r,meta
+ 
+--- /dev/null
++++ b/tests/test_wifi.py
+@@ -0,0 +1,17 @@
++from wifi import *
++import pytest
++
++def test_signed_counter():
++    ticks=[2147482994,-2147474307,-2147464307]
++    np.testing.assert_allclose(elapsed(ticks),[0,.009995,.019995])
++    with pytest.raises(ValueError):elapsed([4,2,7])
++    with pytest.raises(ValueError):elapsed([4,4,7])
++
++def test_gain_and_disjoint():
++    t=np.arange(1000)/100.
++    a=4+np.sin(np.arange(52)[None,:]*.03+np.arange(1000)[:,None]*.01)
++    p,q=cuts(t,1.)
++    assert q[-1]==1000 and np.all(q[:-1]==p[1:]) and len(q)==10
++    v=packet_features(a,t)
++    w=packet_features(a*(1.5+.2*np.sin(t))[:,None],t+7)
++    np.testing.assert_allclose(np.array(v)[3:],np.array(w)[3:],atol=1.e-10)

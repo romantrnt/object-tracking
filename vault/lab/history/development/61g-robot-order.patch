@@ -1,0 +1,25 @@
+--- a/src/passive.py
++++ b/src/passive.py
+@@ -21,11 +21,20 @@
+ HI=A[:,:2].max(0)+1
+ def table_for(key):
+     f=pd.read_csv(OUT/f'{key}-packets.csv')
+-    assert (np.diff(f.t)>0).all() and (f.used==(f.valid&(f.zero==0)&(f.tx>=0))).all()
+-    return f.loc[f.used].reset_index(drop=True)
++    assert f.t.is_unique and (f.used==(f.valid&(f.zero==0)&(f.tx>=0))).all()
++    return f.loc[f.used].sort_values('t',kind='stable').reset_index(drop=True)
+ def usable_blocks(key):
+     # Match the packet ledger. Preserve the original time base across rejected packets.
++    last=-np.inf
+     for t,tx,p,r,h in blocks(key):
++        if np.any(np.diff(t)<=0):
++            j=np.argsort(t,kind="stable")
++            # One packet reordered by 39 ms inside the same one-second robot slot.
++            assert key=="robot" and np.all(np.floor(t-origin)==np.floor(t[j]-origin))
++            t,tx,p,r,h=t[j],tx[j],p[j],r[j],h[j]
++        if last==-np.inf:origin=t[0]
++        assert t[0]>last and (np.diff(t)>0).all()
++        last=t[-1]
+         ok=(tx>=0)&np.isfinite(r).all((1,2,3))&np.isfinite(h).all((1,2,3,4))&(np.abs(h).max(-1)>0).all((1,2,3))
+         if not ok.any():continue
+         if ok.all():yield t,tx,p,r,h

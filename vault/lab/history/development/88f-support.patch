@@ -1,0 +1,48 @@
+--- a/cones.py
++++ b/cones.py
+@@ -6,7 +6,7 @@
+ of P-O. The widest half-angle occurs at s=clip(sqrt(d^2-r^2),a,b).
+ The smallest tilt from +Z is the polar angle less this half-angle, clipped
+ at zero. For each triangle a ball around its centroid encloses it. Expand
+-the capsule radius by the ball radius for a lower bound. The centroid
++the capsule radius by the ball radius for a lower bound. Also bound the polar angle from the highest vertex and a support line in XY and the half angle from a support plane in XYZ. The centroid
+ itself gives an upper bound. Refine triangles with a competitive lower
+ bound. Infinite values mean no intersection with this surface point at
+ any tilt. This computes a geometric limit on nominal triangulated surfaces.
+@@ -27,6 +27,22 @@
+     x,y,z=tri[:,0],tri[:,1],tri[:,2]
+     xy,xz,yz=(x+y)*.5,(x+z)*.5,(y+z)*.5
+     return np.concatenate([np.stack(s,axis=1) for s in [(x,xy,xz),(xy,y,yz),(xz,yz,z),(xy,yz,xz)]])
++def sector_lb(points,c,a,b,r):
++    # A linear functional on a triangle attains its extrema at the vertices.
++    # The radial and angular bounds can use different support planes.
++    D=norm(c,axis=1)
++    dxy=norm(c[:,:2],axis=1)
++    mind=np.maximum(0,np.einsum('nki,ni->nk',points,c).min(1)/np.maximum(D,1e-14))
++    low=np.maximum(0,np.einsum('nki,ni->nk',points[:,:,:2],c[:,:2]).min(1)/np.maximum(dxy,1e-14))
++    high=norm(points[:,:,:2],axis=2).max(1)
++    z=points[:,:,2].max(1)
++    angle=np.arctan2(np.where(z>=0,low,high),z)
++    # Widest possible half-angle over all d >= mind, attained at or beyond
++    # tangency to the near spherical cap. Beyond tangency half-angle decreases.
++    d=np.maximum(mind,np.sqrt(a*a-r*r))
++    s=np.clip(np.sqrt(np.maximum(0,d*d-r*r)),a,b)
++    alpha=np.arccos(np.clip((d*d+s*s-r*r)/(2*d*s),-1,1))
++    return np.where(mind<=b+r,np.rad2deg(np.maximum(0,angle-alpha)),np.inf)
+ def contact(tri,centre,rad,origin,a,b,r):
+     # Discard balls outside the global swept radial band.
+     ds=norm(centre-origin,axis=1)
+@@ -49,7 +65,12 @@
+         keep=lo<upper
+         if not keep.any():return upper,upper,k
+         cand=(tri[ids[keep]]-origin) if k==0 else active[keep]
+-        assert len(cand)<180000
++        lb=np.maximum(lo[keep],sector_lb(cand,center[keep],a,b,r+EPS))
++        minval=min(float(lb.min()),upper)
++        if upper-minval<=TARGET:return minval,upper,k
++        cand=cand[lb<upper]
++        if not len(cand):return upper,upper,k
++        assert len(cand)<190000,(a,k,len(cand),minval,upper)
+         active=subdivide(cand)
+     raise ValueError(('did not converge',l,upper))
+ def source(ref):

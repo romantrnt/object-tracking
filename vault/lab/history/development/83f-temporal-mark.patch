@@ -1,0 +1,11 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1318,7 +1318,7 @@
+       ],
+       [
+         8,
+-        "multivariate time series",
++        "facility for applying MiniRocket",
+         "Conclusion",
+         "Channel subsets introduce additional variation in the multivariate implementation. Pin the package, thread count and transform seed."
+       ]

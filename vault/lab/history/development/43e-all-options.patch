@@ -1,0 +1,55 @@
+--- a/tools/site.cjs
++++ b/tools/site.cjs
+@@ -7,7 +7,7 @@
+ const dest=path.resolve('publication/audit/'+mode);
+ fs.mkdirSync(dest,{recursive:true});
+ const url=live?'https://romantrnt.github.io/object-tracking/':pathToFileURL(path.join(base,'index.html')).href;
+-const anchors='twins incidence centroids returns runtime dependence masking closure budgets availability'.split(' ');
++const anchors='twins incidence centroids returns runtime dependence masking closure budgets availability relative bridge coast'.split(' ');
+ const log={mode,browser:null,rows:[],errors:[],faults:[]};
+ async function test(){
+  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-background-networking']});
+@@ -27,7 +27,7 @@
+    const time=await value('time');
+    assert.match(time,/4[.,]098/);
+    await el('step').click();assert.match(await value('time'),/4[.,]118/);
+-   assert.equal(await page.locator('.proofQ').count(),10);
++   assert.equal(await page.locator('.proofQ').count(),anchors.length);
+    let screenshots=0;
+    const name=lang+'-'+vw;
+    for(let i=0;i<anchors.length;i++){
+@@ -36,7 +36,7 @@
+     if(!c||/undefined|NaN|Infinity|\|/.test(c))throw Error(anchors[i]+' '+c);
+     const ref=await section.locator('[data-page]').getAttribute('href');
+     assert.equal(ref,'Object-Tracking-'+lang.toUpperCase()+'.pdf#page='+(57+i));
+-    if((mode==='first'&&(vw>500||[0,1,4,8].includes(i)))||(mode!=='first'&&[0,1,2,3,8,9].includes(i))){
++    if((mode==='first'&&(vw>500||[0,1,4,8].includes(i)))||(mode!=='first'&&[0,1,2,3,8,9,10,11,12].includes(i))){
+      await section.screenshot({path:path.join(dest,name+'-'+anchors[i]+'.png'),animations:'disabled'});
+      screenshots++
+     }
+@@ -73,6 +73,25 @@
+    await set('fakeQ',-200);assert.match(await value('readQ7'),/200/);
+    await el('scheduleQ').selectOption('1');assert.match(await value('readQ8'),/64\/64/);
+    await choose('ageQ',0);assert.match(await value('readQ9'),/37\/64/);
++   assert.match(initial[10],/150/);assert.match(initial[11],/32[.,]57/);assert.match(initial[12],/32[.,]76/);
++   await choose('frameQ',2);await set('shiftQ',-95);assert.match(await value('readQ10'),/95/);
++   await el('priorB').selectOption('2');assert.match(await value('readQ12'),/64[.,]58/);
++   await el('showB').selectOption('4');assert.match(await value('readQ12'),/0[.,]242/);
++   await el('aidQ').selectOption('1');assert.match(await value('readQ11'),/16[.,]72/);
++   await el('showQ').selectOption('1');assert.match(await value('readQ11'),/7[.,]78/);
++   for(const [k,total] of [['aidQ',16],['priorB',3],['showQ',7],['showB',7],['scheduleQ',9],['stateQ',6],['viewsQ',8]]){
++    assert.equal(await el(k).locator('option').count(),total);
++    const answers=await el(k).evaluate((e)=>Array.from(e.options).map(it=>{
++      e.value=it.value;e.dispatchEvent(new Event('input',{bubbles:true}));
++      return e.closest('section').querySelector('.reading').innerText
++    }));
++    assert.equal(answers.filter(s=>/NaN|undefined|Infinity|\|/.test(s)).length,0)
++   }
++   await el('scheduleQ').selectOption('1');
++   await page.evaluate(()=>document.querySelectorAll('.proofQ details').forEach(e=>e.open=true));
++   const overflow=await page.evaluate(()=>[...document.querySelectorAll('.proofQ,.proofQ p,.proofQ summary,.proofQ .choicesR,.proofQ h2,.proofQ label,.proofQ .reading')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>[e.closest('section').id,e.className,e.scrollWidth,e.clientWidth]));
++   log.faults.push(...overflow.map(x=>[name,...x]));
++   if(vw>500&&lang==='ru')await el('coast').screenshot({path:path.join(dest,name+'-open.png')});
+    if(vw>500){
+     for(const id of ['compare','rays','eskf','chain','replay','fusion','study','room']){
+      assert.equal(await el(id).count(),1);

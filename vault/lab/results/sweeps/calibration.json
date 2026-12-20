@@ -1,0 +1,11 @@
+{
+  "seed": 26135,
+  "control_sd_mm": 0.5,
+  "known_offset_us": 4,
+  "estimate_us": 3.9468655145968707,
+  "fitted_points": 48,
+  "heldout_points": 16,
+  "heldout_rms_us": 0.47699732115969795,
+  "diagnostic": "Worst local scaled coordinate deviation from timestamp noise alone. 180 mm scales right attitude increments. Post hoc cutoff at 10 mm.",
+  "one_equals_two": true
+}

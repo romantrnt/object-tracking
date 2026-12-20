@@ -1,0 +1,10 @@
+{
+  "blocks.csv": "47fb163dcac8197d13be568a9577d7fad0843a3dbbed0d71b50119175482da71",
+  "figures/square-change.png": "be63b82bef9e9ae0161c6541cb572ec98a65bf407bd22876f3eb9a25db339d37",
+  "figures/square-change.svg": "6382118221bd0f175b8740c6ea604e3b30c0902bef265a67067689c9d37c9ede",
+  "figures/width-transfer.png": "1ef37b8f1a9cc7a69777d90bc4bf81c994e0a75ebeae170c4d03876cc9918635",
+  "figures/width-transfer.svg": "76e30a7f38d977f22bd9471cf0b9281164ff139af0787eb6a9e5a1bd1d83b54d",
+  "frames.csv": "89cf0aa0a5db50a1eb569d7dba9ad5fdb7f4bbbec45d2e68d39f9f538824aedc",
+  "inputs.json": "ac7dfcc60d37b44f7327baf247d42104092dbd03a49045ae1a08b74bd04d294b",
+  "width_transfer.py": "5e381ca911dd9f5dfe82f92c90e35c84aa57adcf3ccd53e591631843854ff114"
+}

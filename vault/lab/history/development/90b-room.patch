@@ -1,0 +1,27 @@
+--- a/independent.py
++++ b/independent.py
+@@ -26,7 +26,6 @@
+     times=delta+exp*((np.arange(5)+.5)/5-.5)
+     M={d:pattern(FAM,TAG[d]) for d in ids}
+     frames=[{d:projection(g[d],k,c,t) for d in ids} for t in times]
+-    quad=np.vstack([f[d][0] for f in frames for d in ids])
+     # Separate patches avoid a large bounding rectangle between the two hands.
+     boxes=[]
+     for d in ids:
+@@ -60,14 +59,14 @@
+     x=np.arange(W,dtype='f4')
+     gain=(.72+.24*np.cos(x*.006+k*.009)+.11*np.sin(.086*x+c)) if room else np.ones_like(x)
+     gain=np.clip(gain,.32,1.)
+-    y0=np.rint(255*(171*gain/255.)**.82).astype(np.uint8) if room else np.full(W,171,np.uint8)
++    y0=np.rint(255*(171*cv.GaussianBlur(gain[None,:],(9,1),blur,borderType=cv.BORDER_REFLECT_101)[0]/255.)**.82).astype(np.uint8) if room else np.full(W,171,np.uint8)
+     img=np.tile(y0,(H,1))
+     for lo,hi,patch in tile(g,c,k,ids,exp,cut):
+         xs=slice(lo[0],hi[0]);ys=slice(lo[1],hi[1])
+         t=patch*gain[None,xs]
+         val=cv.GaussianBlur(t,(9,9),blur,borderType=cv.BORDER_REFLECT_101)
+         if room:val=255.*np.maximum(val/255.,0.)**.82
+-        img[ys,xs]=np.clip(np.rint(val),0,255)
++        img[lo[1]+4:hi[1]-4,lo[0]+4:hi[0]-4]=np.clip(np.rint(val[4:-4,4:-4]),0,255)
+     n=np.empty_like(img,dtype=np.int16)
+     cv.setRNGSeed(SEED+c*10000+k)
+     cv.randn(n,0.,6. if room else 3.)

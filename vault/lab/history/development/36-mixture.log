@@ -1,0 +1,72 @@
+.....                                                                    [100%]
+5 passed in 2.30s
+clear none 51.171 147.138 15.365
+clear plain 32.68 80.186 15.418
+clear hard 32.938 84.306 15.495
+clear soft 32.188 83.965 15.502
+clear burst 32.846 80.186 15.427
+clear side 32.947 84.296 15.54
+clear flat 32.118 80.14 15.492
+clear no_face 32.335 80.576 15.303
+clear mixture 32.378 80.119 15.315
+clear oracle 32.68 80.186 15.418
+sweeping none 51.171 147.138 15.365
+sweeping plain 91.255 140.909 27.761
+sweeping hard 51.41 121.054 19.441
+sweeping soft 46.469 105.691 17.996
+sweeping burst 53.662 138.296 18.515
+sweeping side 40.659 94.307 16.558
+sweeping flat 36.163 88.67 16.605
+sweeping no_face 90.332 144.501 26.947
+sweeping mixture 38.436 89.76 15.918
+sweeping oracle 37.188 88.059 15.463
+scattered none 51.171 147.138 15.365
+scattered plain 94.264 224.207 42.512
+scattered hard 57.891 151.251 23.472
+scattered soft 53.163 146.338 21.801
+scattered burst 46.565 126.658 16.633
+scattered side 50.763 125.511 19.63
+scattered flat 66.637 176.759 29.72
+scattered no_face 88.754 219.711 34.865
+scattered mixture 73.715 179.981 25.31
+scattered oracle 36.57 81.54 15.483
+all none 51.171 147.138 15.365
+all plain 104.492 207.016 43.746
+all hard 85.476 254.224 36.16
+all soft 58.892 162.073 21.877
+all burst 43.952 130.407 15.725
+all side 113.438 270.154 45.664
+all flat 32.879 87.79 16.068
+all no_face 33.153 81.712 15.573
+all mixture 33.484 90.469 15.563
+all oracle 43.814 135.814 15.326
+two none 51.171 147.138 15.365
+two plain 58.808 125.215 21.325
+two hard 40.344 97.772 17.337
+two soft 37.645 100.183 16.693
+two burst 46.496 102.442 17.393
+two side 40.15 92.588 16.993
+two flat 42.905 108.445 17.937
+two no_face 45.775 102.899 17.402
+two mixture 45.723 103.939 17.005
+two oracle 34.715 81.911 15.587
+mixedsign none 51.171 147.138 15.365
+mixedsign plain 103.211 164.604 39.166
+mixedsign hard 59.585 131.474 23.071
+mixedsign soft 56.3 120.074 21.626
+mixedsign burst 54.627 147.874 18.348
+mixedsign side 60.323 132.573 22.533
+mixedsign flat 88.836 146.538 37.97
+mixedsign no_face 96.034 163.226 32.952
+mixedsign mixture 93.055 149.511 30.486
+mixedsign oracle 37.188 88.059 15.463
+method     burst   flat   hard  mixture  ...  oracle   plain    side   soft
+case                                     ...                               
+all        43.95  32.88  85.48    33.48  ...   43.81  104.49  113.44  58.89
+clear      32.85  32.12  32.94    32.38  ...   32.68   32.68   32.95  32.19
+mixedsign  54.63  88.84  59.59    93.05  ...   37.19  103.21   60.32  56.30
+scattered  46.57  66.64  57.89    73.71  ...   36.57   94.26   50.76  53.16
+sweeping   53.66  36.16  51.41    38.44  ...   37.19   91.25   40.66  46.47
+two        46.50  42.90  40.34    45.72  ...   34.72   58.81   40.15  37.64
+
+[6 rows x 10 columns]

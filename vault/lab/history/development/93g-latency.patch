@@ -1,0 +1,48 @@
+--- a/room.py
++++ b/room.py
+@@ -119,6 +119,7 @@
+     value:object
+     anchor:int=-1
+     pattern:str=''
++    camera_delay_ticks:int|None=None
+ def batch(k,live,cfg,data,overlap,measured,seq):
+     """Schedule the two sources together. Ground truth appears only in simulated image visibility.
+     Source labels in the second item of the returned pair are held by the evaluator alone.
+--- /dev/null
++++ b/test_epoch.py
+@@ -0,0 +1,22 @@
++"""Changing camera delay must keep the original default stream byte for byte."""
++from render import *
++from tracker import route
++from dataclasses import replace
++def main():
++    pairs={d:samples(d,n=32) for d in IDS}
++    c=Experiment('mixed-select',mask='mixed',budget='common',fast_optics=True,on_demand=True)
++    old=ROOT/'runs/DX-001/mixed-select/poses.jsonl.gz'
++    if not old.exists():old=ROOT/'results/DX-001/mixed-select/poses.jsonl.gz'
++    before=gzip.decompress(old.read_bytes())
++    z=simulate(c,IDS,{d:pairs[d][0] for d in IDS},{d:pairs[d][1] for d in IDS},export=True)
++    assert z['details']['messages']==before
++    print('DX-001 unchanged',len(before.splitlines()),hashlib.sha256(before).hexdigest())
++    shot=Exposure('camera',6,1,None,None,pattern=SYMBOL[A])
++    assert route([shot],c,{A:1})[0][0][0]==7
++    assert route([replace(shot,camera_delay_ticks=6)],c,{A:1})[0][0][0]==12
++    for d in (-1,0,2.2,False):
++        try:route([replace(shot,camera_delay_ticks=d)],c,{A:1})
++        except ValueError:continue
++        raise AssertionError(d)
++    print('Delayed camera epoch checked.')
++if __name__=='__main__':main()
+--- a/tracker.py
++++ b/tracker.py
+@@ -54,6 +54,10 @@
+             slope=(round(b+a*1_000_000)-b)/1_000_000
+             t=round((stamp-b)/slope/10000)
+             delay=(1 if cfg.fast_optics else 2) if e.sensor=='sweep' else [7,4,9,3,5,8,5][(t+2*e.anchor)%7]
++        if e.sensor=='camera' and e.camera_delay_ticks is not None:
++            if type(e.camera_delay_ticks) is not int or e.camera_delay_ticks<1:
++                raise ValueError('camera delivery must follow exposure')
++            delay=e.camera_delay_ticks
+         rows.append((e.tick+delay,Routed(e.sensor,t,stamp,ep,d,e.key,e.value,e.anchor)))
+     return rows,drops
+ class Track:

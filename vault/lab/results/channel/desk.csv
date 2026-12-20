@@ -1,0 +1,13 @@
+test,policy,frames,within,good,outside
+1,project,267,267,190,0
+1,released,267,267,191,0
+1,short,267,267,190,0
+1,slope5,267,267,190,0
+2,project,902,902,902,0
+2,released,902,902,725,0
+2,short,902,902,902,0
+2,slope5,902,902,902,0
+3,project,587,0,0,587
+3,released,587,587,483,0
+3,short,587,587,379,0
+3,slope5,587,0,0,587

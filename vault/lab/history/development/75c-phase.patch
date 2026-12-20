@@ -1,0 +1,67 @@
+--- a/room.py
++++ b/room.py
+@@ -136,7 +136,9 @@
+         if cfg.budget=='priority':return device==live[0]
+         return device==IDS[index%2] or (len(live)==1 and cfg.budget=='elastic')
+     for device in live:
+-        if not k%2 and eligible(device,k//2):
++        # Phase plan: a two-job budget per 40 ms. Here camera jobs may start 10 ms apart.
++        camera_due=((k%4==2+IDS.index(device)) if cfg.budget=='phase' else (not k%2 and eligible(device,k//2)))
++        if camera_due:
+             cost[device,'camera_slot']+=1
+             if not blocked(k,device,cfg.mask) and not (len(live)==2 and cfg.physical_overlap and overlap[k]):
+                 deliver(device,'camera',pattern=symbol(device,cfg.codes,k))
+@@ -146,7 +148,7 @@
+         if measured is not None:
+             for m in measured[k,device]:deliver(device,'range',m)
+         elif eligible(device,k) and cfg.rf!='off':
+-            a=(k//2 if cfg.budget in ('reserved','elastic') else k)
++            a=(k//2 if cfg.budget in ('reserved','elastic','phase') else k)
+             if cfg.budget=='elastic' and device!=IDS[k%2]:a+=4
+             deliver(device,'range',a%len(NODES))
+     cap=2 if cfg.budget=='enough' else 1
+--- /dev/null
++++ b/test_phase.py
+@@ -0,0 +1,14 @@
++from paired import *
++def test():
++    data={};g={}
++    for d in IDS:data[d],g[d]=samples(d,n=1)
++    for budget in ('reserved','phase'):
++        for mask in ('clear','mixed'):
++            z=simulate(Experiment('probe',profile='both',budget=budget,mask=mask),IDS,data,g)
++            for d in IDS:
++                a=z['summary'][d]
++                events=z['trace'][d]['event']
++                print(budget,mask,d,a['camera'],a['sweep'],a['radio'],a['draw0_segments'],Counter(events))
++                if mask=='clear' and budget=='phase':
++                    assert a['draw0_segments']==1 and (events[20:]=='current').all()
++if __name__=='__main__':test()
+--- a/wire.py
++++ b/wire.py
+@@ -100,7 +100,7 @@
+         if not 0<=now-d['pose_us']<=TTL:return 'time'
+         cap=d['optical_us']
+         if cap is not None and (cap<self.start or cap<self.evidence):return 'old_evidence'
+-        if d['seq']!=self.seq+1:self.active=None
++        if d['seq']!=self.seq+1 or now-self.pose>TTL:self.active=None
+         self.seq=d['seq'];self.pose=d['pose_us'];self.last=d
+         if cap is not None:self.evidence=cap
+         if d['reason']=='absent':self.closed=True
+@@ -121,7 +121,7 @@
+     def advance(self,t):
+         require(integer(t) and t>=self.now,'time reversal')
+         self.now=t
+-        for lane in self.lanes.values():lane.tick(t)
++        # Do not expire another lane between same-time deliveries. A view is a request for that lane.
+     def begin(self,device,visit,t):
+         self.advance(t)
+         self.lanes[device].begin(visit,t)
+@@ -135,6 +135,7 @@
+     def view(self,device,t):
+         self.advance(t)
+         lane=self.lanes[device]
++        lane.tick(t)
+         d=lane.last
+         if d is None:return dict(device_id=device,visit=lane.visit,status='unavailable',reason='timeout',pose=None)
+         return dict(device_id=device,visit=lane.visit,status=d['status'],reason=d['reason'],

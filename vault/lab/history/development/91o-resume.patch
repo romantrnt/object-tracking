@@ -1,0 +1,94 @@
+--- a/grid_refine.py
++++ b/grid_refine.py
+@@ -28,7 +28,7 @@
+         result=refine(patch,lo,q,glyph(code))
+         return result[0] if result is not None else None
+     raise ValueError(method)
+-def run(key,outid,reader,probe=False):
++def run(key,outid,reader,probe=False,resume=None):
+     src=source(key);setup=get(src/'setup.json')
+     assert reader in ('cv','gain','grid')
+     assert not setup['probe'] or probe
+@@ -45,6 +45,21 @@
+         for row in props.itertuples(index=False):
+             if (row.frame,row.code,1-row.camera) not in available:continue
+             jobs.setdefault((row.frame,row.camera),[]).append(row)
++        if resume and sequence=='cam3':
++            from shutil import copyfile
++            old=src.parent/resume/(sequence+'-fits.csv.gz')
++            assert reader=='gain' and key=='TV-001' and resume=='GV-001' and not probe
++            assert sha(src/'manifest.json')=='904f3a4828fbb44828354e1878f343072292fa3695c412730ea9061673022df5'
++            assert sha(old)=='808b880818cbd4563084074fbeeb12f9c02a3b1b8cd187cff4cd87ce24ac4833'
++            saved=pd.read_csv(old)
++            needed={(k,c,i.code,m) for (k,c),group in jobs.items() for i in group for m in ('subpix','edge','photo')}
++            assert len(saved)==len(needed)==5742
++            assert set(zip(saved.frame,saved.camera,saved.code,saved.method))==needed
++            assert saved.loc[saved.solved,['u'+str(i) for i in range(8)]].notna().all().all()
++            copyfile(old,out/old.name)
++            assert sha(out/old.name)==sha(old)
++            print('Preserved',resume,old.name,sha(old),len(needed))
++            continue
+         rows=[];seen=0
+         with tarfile.open(RAW/('dataset-calib-'+sequence+'_512_16.tar'),'r') as z:
+             index,ticks=read_index(z)
+@@ -72,8 +87,8 @@
+         if rows:print(sequence,len(rows),r.groupby('method').solved.sum().to_dict(),flush=True)
+         write(out,r,sequence+'-fits.csv.gz')
+     seal(out,dict(input_id=key,input_sha=sha(src/'manifest.json'),attribution=setup['attribution'],reader=reader,probe=probe,
+-       configuration='Unique two-view proposals. Each pose needs all four corners. Fixed 0.68 px spread, correctly padded Kalibr print. No grid pose, IMU or neighbouring observations in any fit.',
++       restored_cam3=resume,configuration='Unique two-view proposals. Each pose needs all four corners. Fixed 0.68 px spread, correctly padded Kalibr print. No grid pose, IMU or neighbouring observations in any fit.',
+        subpix='Kalibr cornerSubPix half-window 2, 30 iterations, 0.1 eps, 1.5 px^2 maximum displacement, all corners required for this score.',
+        parameter_source='https://github.com/ethz-asl/kalibr/blob/1f60227442d25e36365ef5f72cd80b9666d73467/aslam_cv/aslam_cameras_april/src/GridCalibrationTargetAprilgrid.cpp#L218-L222'),
+        ['grid_refine.py','edge.py','TAS-LICENSE','photo.py'])
+-if __name__=='__main__':run(*sys.argv[1:4],'--probe' in sys.argv)
++if __name__=='__main__':run(*sys.argv[1:4],'--probe' in sys.argv,'GV-001' if '--resume-gain' in sys.argv else None)
+--- a/independent.py
++++ b/independent.py
+@@ -87,7 +87,7 @@
+         r=refine(small,lo,raw,pattern(FAM,row[0]))
+         if r is not None:return r[0]
+     return None
+-def execute(name,probe):
++def execute(name,probe,restore=False):
+     assert __debug__ and re.fullmatch('XI-[A-Za-z0-9-]+',name)
+     src=Path(__file__).resolve().parent
+     rev=ready();detector=April(1)
+@@ -102,6 +102,29 @@
+          cameras=[4,6],K=K,board_mm=60,ticks=ticks,start=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+     start=time.monotonic()
+     for nm,spec in cases.items():
++        if restore and nm not in ('solo17','solo42'):
++            from common import get
++            prior=ROOT/'runs/XI-001'
++            assert not probe and sha(prior/'source/independent.py')=='ce43cc3375db5795b03e670aed5d56110ba0eb6eab19787a3c9b97d1d5b981ff'
++            for f in (prior/'source').iterdir():
++                assert f.name=='independent.py' or sha(f)==sha(out/'source'/f.name)
++            before=get(prior/'setup.json');now=get(out/'setup.json')
++            assert {k:v for k,v in before.items() if k!='start'}=={k:v for k,v in now.items() if k!='start'}
++            exp,obs,labs=[pd.read_csv(prior/(nm+'-'+what+'.csv')) for what in ('exposures','observed','labels')]
++            pairs={(k,c) for k in ticks for c in (4,6)}
++            assert len(exp)==len(pairs)==400 and set(zip(exp.tick,exp.camera))==pairs
++            assert exp.frame_sha256.str.fullmatch(r'[a-f0-9]{64}').all()
++            assert len(labs)==800 and set(zip(labs.tick,labs.camera,labs.device_id))=={(k,c,d) for k,c in pairs for d in IDS}
++            assert len(obs)==3*exp['count'].sum()
++            assert (obs.groupby('method').size()==exp['count'].sum()).all()
++            for r in exp.itertuples(index=False):
++                assert hashlib.sha256(render(g,r.camera,r.tick,spec)).hexdigest()==r.frame_sha256
++            samples=list((prior/'samples').glob(nm+'-*'))
++            assert len(samples)==12
++            for f in list(prior.glob(nm+'-*.csv'))+samples:
++                p=out/f.relative_to(prior);shutil.copyfile(f,p);assert sha(p)==sha(f)
++            print('Preserved',nm,len(exp),'verified frames and',len(obs),'detector rows',flush=True)
++            continue
+         rows=[];events=[];refs=[]
+         for k in ticks:
+             for c in (4,6):
+@@ -129,6 +152,7 @@
+         print(nm,len(events),'images',sum(e['count'] for e in events),'decoded',
+               pd.DataFrame(rows).groupby('method').solved.sum().to_dict(),'elapsed',round(time.monotonic()-start,2),flush=True)
+     detector.close()
++    if restore:dump(out/'recovery.json',dict(from_run='XI-001',initial_start=before['start'],verified=2400,restored=list(cases)[:6],recomputed=['solo17','solo42']))
+     dump(out/'manifest.json',{str(f.relative_to(out)):sha(f) for f in sorted(out.rglob('*')) if f.is_file()})
+     print('Sealed',name,sha(out/'manifest.json'))
+-if __name__=='__main__':execute(sys.argv[1],'--probe' in sys.argv)
++if __name__=='__main__':execute(sys.argv[1],'--probe' in sys.argv,'--restore-pair' in sys.argv)

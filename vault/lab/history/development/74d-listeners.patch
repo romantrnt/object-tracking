@@ -1,0 +1,32 @@
+--- a/simultaneous.py
++++ b/simultaneous.py
+@@ -23,7 +23,7 @@
+         if path.endswith('.csv'):
+             _,folder,sensor=path.split('/')
+             robot=int(folder[-1])
+-            a=pd.read_csv(io.BytesIO(b),float_precision='round_trip')
++            a=pd.read_csv(io.BytesIO(b),converters={k:float for k in KEY[2:]+[v+'_n' for v in KEY[2:]]})
+             d[robot,sensor[:-4]]=a
+     assert len(d)==12
+     return d
+@@ -57,7 +57,9 @@
+         for i in (1,2,3):
+             raw=d[i,'uwb_range'].assign(logger=i)
+             passive=d[i,'uwb_passive'].assign(logger=i)
+-            assert (passive.my_id//10==i).all()
++            assert set(passive.my_id).issubset(tags)
++            print('Listener rows in folder',i,len(passive),'own',int((passive.my_id//10==i).sum()),
++                  'associated pairs',int(((passive.from_id//10==i)|(passive.to_id//10==i)).sum()),flush=True)
+             assert ((raw.from_id//10==i)|(raw.to_id//10==i)).all()
+             assert (raw.from_id//10!=raw.to_id//10).all()
+             assert (raw.timestamp.diff().dropna()>=0).all()
+@@ -89,7 +91,8 @@
+         row=dict(case=label,raw=len(a),transactions=len(merged),peer=len(peer),peer_double=len(twice),
+                  anchor=int((merged.to_id<6).sum()),duplicate_pct=100*(len(a)/len(merged)-1),
+                  receiver_rows_initiated_elsewhere=int((a.from_id//10!=a.logger).sum()),
+-                 passive=len(b),matched_parent=int(ok.sum()),passive_distinct=len(parent[ok].drop_duplicates()),
++                 passive=len(b),listener_other_folder=int((b.logger!=b.my_id//10).sum()),passive_by_endpoint=int(((b.from_id//10==b.logger)|(b.to_id//10==b.logger)).sum()),
++                 passive_devices=len(b.my_id.unique()),active_devices=len(a.from_id.unique()),matched_parent=int(ok.sum()),passive_distinct=len(parent[ok].drop_duplicates()),
+                  max_time_delta_ms=1000*discrepancy.timestamp.max(),max_range_delta_mm=1000*discrepancy.range.max())
+         print('Transactions',row,flush=True)
+         transactions.append(row)

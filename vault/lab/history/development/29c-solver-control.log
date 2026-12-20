@@ -1,0 +1,7 @@
+                   previous_failures  solved  pass_20  median_mm  max_calls
+case   layout                                                              
+finer  hybrid                      4       4        4     11.946         24
+open   six_ranges                106     106        4     75.056         72
+screen hybrid                     72      72        1    132.834         35
+shadow hybrid                     53      53        0    112.598         47
+       six_ranges                110     110        1    109.900         55

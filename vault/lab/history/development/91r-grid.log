@@ -1,0 +1,190 @@
+Round trip max metres, mrad, gap mm 2.9489827365825006e-12 4.3632127513187753e-13 1.3558423403681477e-10
+Baseline m 0.10108726432764312
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+vault/lab/development/markers/grid_scores.py:40: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  target=src.join(left,on=['frame','id'],rsuffix='_neighbour',how='inner')
+sequence reader  pairs  calls  hits  unique  paired  both_views    ms_p50    ms_p95
+    cam3   thin    337    674     0       0       0           0 14.534261 18.010333
+    cam3   full    337    674   866     866      35          33 13.652037 16.848353
+    cam3   gain    337    674  4264    4264     957         239 14.618692 17.615304
+    cam3     cv    337    674  9940    9940    3774         332  7.297321  9.521920
+    cam3   grid    337    674 10973   10973    4772         331 18.222442 22.624300
+    imu4   thin    879   1758     0       0       0           0 10.772939 12.856350
+    imu4   full    879   1758  3989    3989     190         164 10.499582 12.656601
+    imu4   gain    879   1758 51214   51214   23870         879 17.550919 20.807562
+    imu4     cv    879   1758 22232   22232    6488         800  7.661587 10.486974
+    imu4   grid    879   1758 21443   21443    7231         707 21.056661 24.823857
+Sealed GB-001 ae437e1135837b5b443f2c4bc0f50bfdf743a2916ad5854cac73006d0f463820

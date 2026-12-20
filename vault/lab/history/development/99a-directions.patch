@@ -1,0 +1,341 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1610,5 +1610,338 @@
+         "An aligned trajectory score can hide absolute registration error. Preserve raw room coordinates for the wall task."
+       ]
+     ]
++  },
++  "Widar2-2018": {
++    "source": "K. Qian, C. Wu, Y. Zhang, G. Zhang, Z. Yang and Y. Liu. Widar2.0: Passive Human Tracking with a Single Wi-Fi Link. MobiSys 2018. DOI 10.1145/3210240.3210314.",
++    "access": "Public author-hosted paper. Copyright ACM. Retain original and marked copy privately. Link the paper and use original claim notes in the public archive.",
++    "use": "Passive human localization with an existing direct path, 2D external reference, latency and multiple-target limitations.",
++    "marks": [
++      [
++        2,
++        "median accuracy",
++        "§1 · headline statistic",
++        "The introduction calls the 0.75 m figure a median. Section 5.2 calls it an average. Do not choose a percentile for a new claim."
++      ],
++      [
++        5,
++        "same unknown phase noises",
++        "Eq. 9 · phase",
++        "Equation 9 uses collocated receivers on one NIC. It does not cancel independent clocks at different receivers."
++      ],
++      [
++        6,
++        "0.1 s",
++        "§4 · segment length",
++        "Parameters are estimated over a segment. Input packet rate and end-to-end latency are different quantities."
++      ],
++      [
++        7,
++        "first 2 seconds",
++        "§4.2 · initialization",
++        "Section 4.2 initializes smoothing with data. A whole-sequence comparison cannot establish an online delivery deadline."
++      ],
++      [
++        8,
++        "one side of the link",
++        "Eq. 20 · side constraint",
++        "Equation 20 uses a side constraint for horizontal localization. The target is a moving reflector."
++      ],
++      [
++        8,
++        "Intel 5300 NIC",
++        "§5.1 · acquisition",
++        "Section 5.1. Three-element receive array, one transmit element, one thousand packets per second. Six volunteers."
++      ],
++      [
++        9,
++        "constant height",
++        "§5.1 · ground truth",
++        "Video reference is horizontal with assumed target height. No full pose, physical tip or individual binding."
++      ],
++      [
++        9,
++        "of 0.75 m",
++        "§5.2 · statistic",
++        "Figure 13 and §5.2. Two orthogonal links yield 0.63 m by this wording. See §8 for a conflicting statistical label."
++      ],
++      [
++        10,
++        "two receivers are used",
++        "Fig. 19 · site comparison",
++        "Figure 19 changes infrastructure with environment. Avoid isolating room generalization from that figure."
++      ],
++      [
++        11,
++        "fails to yield accurate",
++        "§6 · multiple targets",
++        "Section 6 describes a two-person failure despite detecting both. Presence does not guarantee two tracks."
++      ],
++      [
++        11,
++        "Two types of LoS",
++        "§6 · line of sight",
++        "Both the direct path between radios and usable reflected paths are needed by this particular reconstruction."
++      ],
++      [
++        12,
++        "median location",
++        "§8 · conclusion",
++        "Conclusion repeats the median wording. A room-scale error claim should name the precise population and statistic."
++      ]
++    ]
++  },
++  "Widar3-2019": {
++    "source": "Y. Zheng, Y. Zhang, K. Qian, G. Zhang, Y. Liu, C. Wu and Z. Yang. Zero-Effort Cross-Domain Gesture Recognition With Wi-Fi. MobiSys 2019. DOI 10.1145/3307334.3326081.",
++    "access": "Public author-hosted paper. Copyright ACM. Retain original and marked copy privately. Link the paper and use original claim notes in the public archive.",
++    "use": "Contrast gesture classification with pose and test whether more anonymous Doppler peaks can establish a device ID.",
++    "marks": [
++      [
++        5,
++        "of the ellipse",
++        "Eq. 4 · projection",
++        "The range rate projects a motion vector onto link geometry. Its sign depends on convention."
++      ],
++      [
++        5,
++        "more links cannot resolve",
++        "§4.3 · ambiguity",
++        "Two links can recover a single 2D velocity given rank and location. Pairing unknown peaks introduces ambiguity."
++      ],
++      [
++        6,
++        "Location and Orientation Prerequisites",
++        "§4.4 · required inputs",
++        "Section 4.4 requires geometry to express velocity in the body frame."
++      ],
++      [
++        6,
++        "power variation",
++        "§5.1 · normalization",
++        "Normalizing a gesture in time can require a complete segment. A classifier is not a per-tick pose stream."
++      ],
++      [
++        7,
++        "Intel 5300",
++        "§6.1 · acquisition",
++        "One transmitter at 1 kHz, six receiving PCs in experiments, Linux CSI Tool. Section 6.1."
++      ],
++      [
++        7,
++        "only the gesture performer",
++        "§6.1 · population",
++        "2 m square, one person. Additional moving bodies are excluded."
++      ],
++      [
++        8,
++        "record the ground truth",
++        "§6.1 · supplied pose",
++        "Most experiments supply true location and orientation. Errors are introduced separately."
++      ],
++      [
++        8,
++        "other domain factors unchanged",
++        "§6.3 · cross validation",
++        "Section 6.3 varies one domain at a time. Do not read this as joint transfer to a new site and a new user."
++      ],
++      [
++        9,
++        "Cross Environment",
++        "Fig. 13 · task metrics",
++        "Figure 13. Six gestures, 92.4% across environments. Compare 82.6% across orientation, 88.9% across users."
++      ],
++      [
++        10,
++        "training varies",
++        "§6.5 · training set",
++        "Figure 24. The decrease with fewer training volunteers is relevant for small sample evaluations."
++      ],
++      [
++        11,
++        "down-sample",
++        "Fig. 25 · decimation",
++        "The 250 Hz result uses decimation of a 1 kHz stream. Native packet loss can differ."
++      ],
++      [
++        11,
++        "further generalized",
++        "§7 · vertical motion",
++        "Section 7 describes extending velocity profiles to three dimensions as future work."
++      ]
++    ]
++  },
++  "Wi-Drone-2022": {
++    "source": "G. Chi, Z. Yang, J. Xu, C. Wu, J. Zhang, J. Liang and Y. Liu. Wi-Drone: Wi-Fi-based 6-DoF Tracking for Indoor Drone Flight Control. MobiSys 2022. DOI 10.1145/3498361.3538936.",
++    "access": "Public author-hosted paper. Copyright ACM. Retain original and marked copy privately. Link the paper and use original claim notes in the public archive.",
++    "use": "Instrumented active receiver. Separate a rank-deficient direction constraint at one instant from multi-antenna phase increments and a trajectory prior.",
++    "marks": [
++      [
++        2,
++        "from every received",
++        "§2.2 · common CSI",
++        "Section 2.2. Both terms originate from CSI packets. Two feature families do not establish independent errors."
++      ],
++      [
++        4,
++        "on both sides",
++        "Eq. 5 · directions",
++        "Equation 5 uses a direction pair and range. A rotation about that line leaves the direction equation unchanged."
++      ],
++      [
++        4,
++        "singular value decomposition",
++        "Eq. 7 · rank",
++        "Equation 7. The cross-product matrix from a single vector pair has rank one. A chosen SVD completion cannot measure twist."
++      ],
++      [
++        5,
++        "rigid-body constraint",
++        "Fig. 3 · motion",
++        "Figure 3. Relative motion comes from additional path directions and spatially separated phase centres."
++      ],
++      [
++        6,
++        "preknown antenna",
++        "Eq. 16 · lever arms",
++        "Equations 15 to 17. Direction differences and known baselines determine local rank. Phase is cyclic."
++      ],
++      [
++        7,
++        "Gaussian noise",
++        "Eq. 20 · pose likelihood",
++        "Equation 20 gives a convenient direct-path forward model. Equation 24 also uses the prior and phase term."
++      ],
++      [
++        7,
++        "closed loop",
++        "§5.3 · global optimization",
++        "Retrospective global adjustment is distinct from an instant control output."
++      ],
++      [
++        8,
++        "12 antennas",
++        "Fig. 7 · receiver",
++        "Figure 7. Four AR9580 cards. The radio electronics are on the tracked object."
++      ],
++      [
++        8,
++        "coaxial cable in turn",
++        "§6.2 · calibration",
++        "Calibration of RF-chain phase and nonlinearity precedes angle estimation."
++      ],
++      [
++        9,
++        "240 FPS",
++        "§7.1 · reference",
++        "OptiTrack reference, controlled flights over 5 to 30 m. The paper calls the error an average."
++      ],
++      [
++        9,
++        "exceeds VINS-Mono-LL",
++        "§7.2 · error",
++        "Section 7.2.1 reports mean location error and 3.8 degrees rotation. The 2.1 degree number on the next page is azimuth only."
++      ],
++      [
++        11,
++        "Deployment Density",
++        "Fig. 13c · one AP",
++        "Section 7.3.3. Their one AP result includes their entire method. It does not isolate the direct ray."
++      ],
++      [
++        11,
++        "the average end-to-end",
++        "Fig. 16 · latency",
++        "Figure 16. End-to-end mean. Distinguish packet cadence, control output and tail latency."
++      ],
++      [
++        12,
++        "long-term NLoS",
++        "§8 · NLOS",
++        "Section 8 identifies a remaining limitation under prolonged blockage."
++      ]
++    ]
++  },
++  "Markley-1999": {
++    "source": "F. Landis Markley. Attitude Determination Using Two Vector Measurements. NASA Goddard, NTRS 19990052720 (1999).",
++    "access": "NASA NTRS marks this as a US Government work, public use permitted. This copy is an OCR scan. Inspect the page images for mathematical symbols.",
++    "use": "Analytic ambiguity of a single direction, sensitivity of a second direction and correct weighting under unequal precision.",
++    "marks": [
++      [
++        1,
++        [
++          49,
++          620,
++          259,
++          631
++        ],
++        "Introduction · unmeasured twist",
++        "A unit vector has two degrees of freedom. Twisting around the matched axis does not change its image."
++      ],
++      [
++        2,
++        [
++          274,
++          345,
++          420,
++          356
++        ],
++        "Eq. 5 · degeneracy",
++        "Equations 5a and 5b. The normal fails to exist for a parallel or antiparallel pair."
++      ],
++      [
++        3,
++        [
++          136,
++          319,
++          256,
++          330
++        ],
++        "Eq. 15 · least squares",
++        "Equation 15. Proper-rotation least squares. The paper transforms reference to body. Our R is its transpose."
++      ],
++      [
++        4,
++        [
++          103,
++          201,
++          341,
++          213
++        ],
++        "Eq. 26 · uniqueness",
++        "When the second singular value vanishes, the optimizing rotation is not unique."
++      ],
++      [
++        5,
++        [
++          114,
++          625,
++          295,
++          637
++        ],
++        "Eq. 43 · rotation convention",
++        "The sign convention for quaternion multiplication matters when porting formulas."
++      ],
++      [
++        11,
++        [
++          185,
++          222,
++          419,
++          234
++        ],
++        "Table 2 · reference frame",
++        "The timing comparison reports an oracle choice of reference frame. Reuse the mathematics without transplanting the benchmark."
++      ],
++      [
++        12,
++        [
++          50,
++          238,
++          303,
++          250
++        ],
++        "Table 3 · unequal weights",
++        "Table 3. Highly unequal directional accuracy changes the preferred estimator. Use inverse per-axis variance with known independent errors."
++      ]
++    ]
+   }
+ }

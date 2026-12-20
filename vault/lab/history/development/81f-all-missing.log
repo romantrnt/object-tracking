@@ -1,0 +1,8 @@
+    method device_id   n  pose  xyz20  tip20  wall50  joint  corner_px_p50  axis_deg_p50  wall_mm_p50  wall_mm_p95
+april-full     OT-17 200   121    121    121       0      0          0.166         2.178      202.157      288.087
+april-full     OT-42 200     0      0      0       0      0            NaN           NaN          NaN          NaN
+      edge     OT-17 200   112    112     43       1      1          1.499         8.912      660.508     1853.411
+      edge     OT-42 200     0      0      0       0      0            NaN           NaN          NaN          NaN
+photometry     OT-17 200     0      0      0       0      0            NaN           NaN          NaN          NaN
+photometry     OT-42 200     0      0      0       0      0            NaN           NaN          NaN          NaN
+Sealed MF-003 7673aa5e24ad711faf847427a4fc7470630541f5f583a1ea312d723b1402b3d6 3600 requests 36 summary rows

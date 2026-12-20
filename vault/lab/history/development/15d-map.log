@@ -1,0 +1,7 @@
+Profile Graph view - Object Tracking R&D - Obsidian 1.15.1 window count 1 palette dark
+UI sample Graph view
+Graph view
+Check graph {"theme":"dark","title":"Graph view","canvas":[[1356,882]],"headings":[],"images":[],"mathErrors":0,"unresolved":[],"family":"\"??\", \"??\", \"??\", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, \"Segoe UI\", \"Google Sans Flex\", Roboto, \"Inter Variable\", Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", sans-serif"}
+Check Lab Notebook {"theme":"dark","title":"Lab Notebook","canvas":[],"headings":["Lab Notebook"],"images":[],"mathErrors":0,"unresolved":[],"family":"\"OT Roman\", Georgia, serif"}
+Check Packet clocks {"theme":"dark","title":"Packet clocks","canvas":[],"headings":["Three instants for one observation"],"images":[[1026,338]],"mathErrors":0,"unresolved":[],"family":"\"OT Roman\", Georgia, serif"}
+Check Square root ESKF {"theme":"dark","title":"Square root ESKF","canvas":[],"headings":["Fifteen small errors around a moving body"],"images":[],"mathErrors":0,"unresolved":[],"family":"\"OT Roman\", Georgia, serif"}

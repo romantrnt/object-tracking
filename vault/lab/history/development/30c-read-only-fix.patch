@@ -1,0 +1,11 @@
+--- a/src/stylus_plot.py
++++ b/src/stylus_plot.py
+@@ -31,7 +31,7 @@
+     q=csv('stylus/captures')
+     for j,s in enumerate(data.setup):
+         vals=q[q.setup==s].lag1.to_numpy()
+-        vals.sort()
++        vals=np.sort(vals)
+         a.step(vals,(1+np.arange(len(vals)))/len(vals),where='post',lw=1.7,label=s,color=[IMU,UWB,LH,IR][j])
+     a.set(xlim=(-.5,1.01),ylim=(0,1.02),xlabel='Adjacent-frame correlation',ylabel='Fraction of captures at or below')
+     a.legend(loc='upper left',fontsize=10.7)

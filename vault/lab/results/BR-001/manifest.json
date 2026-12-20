@@ -1,0 +1,10 @@
+{
+  "anonymous-traces.csv.gz": "1012911ce6d7a7a9cc0713c21e3ccb6343abaca037a1f48196e9cf9d018f9eeb",
+  "anonymous.csv": "b6191e06294c4452ece2e02c38091d3f831b44db1e068eef6538580703457a52",
+  "bearings.csv": "69c45af66164890b31c9058e6eaf1234cb7fe20bf2055e8817f6eeca0254dd4e",
+  "directions.py": "a19f06ad41f41f20da60c21111750e46dc8c289913bde66f69f9cf708bc5d7fb",
+  "draws.csv.gz": "28540ab2557bdad45a5810ee8157ad434a13cf6327e13cc89ec6160841ac2286",
+  "family.csv": "c312d59d0d79304a9e435b2cc7b4519fbfc028a180573fabad2571dee618d7a4",
+  "phase.csv": "9b02a06fe0881d74799a96a43cd621f7b069df8bda557e07cafb7492102a3b1c",
+  "setup.json": "788bde74fcb5cd12c4454f005a4d7f0bc5bf5a2cf555ab9a4d4e56463b7951b4"
+}

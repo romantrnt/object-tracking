@@ -1,0 +1,92 @@
+const4-trial1-tdoa2-traj1 linear 1265 1265 335.64
+const4-trial1-tdoa2-traj1 cauchy 1265 1265 331.68
+const4-trial1-tdoa2-traj2 linear 1302 1302 308.8
+const4-trial1-tdoa2-traj2 cauchy 1302 1302 315.53
+const4-trial1-tdoa2-traj3 linear 1272 1272 302.42
+const4-trial1-tdoa2-traj3 cauchy 1272 1271 298.17
+const4-trial1-tdoa3-traj1 linear 1282 1150 571.32
+const4-trial1-tdoa3-traj1 cauchy 1282 1282 315.5
+const4-trial1-tdoa3-traj2 linear 1261 1142 572.88
+const4-trial1-tdoa3-traj2 cauchy 1261 1261 296.65
+const4-trial1-tdoa3-traj3 linear 1288 1160 2362.66
+const4-trial1-tdoa3-traj3 cauchy 1288 1288 317.2
+const4-trial2-tdoa2-traj1 linear 1276 1276 391.7
+const4-trial2-tdoa2-traj1 cauchy 1276 1276 390.48
+const4-trial2-tdoa2-traj2 linear 1264 1264 341.13
+const4-trial2-tdoa2-traj2 cauchy 1264 1264 361.4
+const4-trial2-tdoa2-traj3 linear 1264 1264 357.36
+const4-trial2-tdoa2-traj3 cauchy 1264 1264 356.93
+const4-trial2-tdoa3-traj1 linear 1276 1136 599.85
+const4-trial2-tdoa3-traj1 cauchy 1276 1276 349.69
+const4-trial2-tdoa3-traj2 linear 1258 1142 579.86
+const4-trial2-tdoa3-traj2 cauchy 1258 1258 362.51
+const4-trial2-tdoa3-traj3 linear 1270 1148 1765.0
+const4-trial2-tdoa3-traj3 cauchy 1270 1269 347.84
+const4-trial3-tdoa2-traj1 linear 1262 1262 1577.61
+const4-trial3-tdoa2-traj1 cauchy 1262 1261 1728.85
+const4-trial3-tdoa2-traj2 linear 1268 1268 1386.57
+const4-trial3-tdoa2-traj2 cauchy 1268 1266 1486.6
+const4-trial3-tdoa2-traj3 linear 1286 1286 1349.35
+const4-trial3-tdoa2-traj3 cauchy 1286 1285 1486.0
+const4-trial3-tdoa3-traj1 linear 1259 1148 2089.09
+const4-trial3-tdoa3-traj1 cauchy 1259 1258 759.16
+const4-trial3-tdoa3-traj2 linear 1263 1152 1707.4
+const4-trial3-tdoa3-traj2 cauchy 1263 1262 540.9
+const4-trial3-tdoa3-traj3 linear 1274 1154 1670.09
+const4-trial3-tdoa3-traj3 cauchy 1274 1271 611.54
+const4-trial4-tdoa2-traj1 linear 1269 1269 1721.49
+const4-trial4-tdoa2-traj1 cauchy 1269 1268 1725.24
+const4-trial4-tdoa2-traj2 linear 1260 1253 1714.58
+const4-trial4-tdoa2-traj2 cauchy 1260 1251 1760.24
+const4-trial4-tdoa2-traj3 linear 1283 1283 1588.88
+const4-trial4-tdoa2-traj3 cauchy 1283 1279 1666.03
+const4-trial4-tdoa3-traj1 linear 1260 1155 1785.54
+const4-trial4-tdoa3-traj1 cauchy 1260 1260 1031.85
+const4-trial4-tdoa3-traj2 linear 1263 1156 2071.31
+const4-trial4-tdoa3-traj2 cauchy 1263 1261 1597.51
+const4-trial4-tdoa3-traj3 linear 1261 1155 1947.11
+const4-trial4-tdoa3-traj3 cauchy 1261 1256 1244.43
+const4-trial5-tdoa2-traj1 linear 1274 1274 945.1
+const4-trial5-tdoa2-traj1 cauchy 1274 1274 781.0
+const4-trial5-tdoa2-traj2 linear 1264 1262 1109.1
+const4-trial5-tdoa2-traj2 cauchy 1264 1260 1084.5
+const4-trial5-tdoa2-traj3 linear 1259 1257 796.86
+const4-trial5-tdoa2-traj3 cauchy 1259 1256 584.12
+const4-trial5-tdoa3-traj1 linear 1270 1144 1200.44
+const4-trial5-tdoa3-traj1 cauchy 1270 1259 720.61
+const4-trial5-tdoa3-traj2 linear 1268 1150 1182.61
+const4-trial5-tdoa3-traj2 cauchy 1268 1267 593.01
+const4-trial5-tdoa3-traj3 linear 1266 1138 1673.34
+const4-trial5-tdoa3-traj3 cauchy 1266 1265 567.39
+const4-trial6-tdoa2-traj1 linear 1258 1251 905.61
+const4-trial6-tdoa2-traj1 cauchy 1258 1251 656.08
+const4-trial6-tdoa2-traj2 linear 1263 1263 860.9
+const4-trial6-tdoa2-traj2 cauchy 1263 1262 642.97
+const4-trial6-tdoa2-traj3 linear 1259 1259 957.26
+const4-trial6-tdoa2-traj3 cauchy 1259 1259 723.5
+const4-trial6-tdoa3-traj1 linear 1273 1162 1446.29
+const4-trial6-tdoa3-traj1 cauchy 1273 1272 818.7
+const4-trial6-tdoa3-traj2 linear 1262 1135 1920.31
+const4-trial6-tdoa3-traj2 cauchy 1262 1256 847.72
+const4-trial6-tdoa3-traj3 linear 1273 1187 1645.24
+const4-trial6-tdoa3-traj3 cauchy 1273 1269 929.95
+const4-trial7-tdoa2-manual1 linear 1307 1307 1470.48
+const4-trial7-tdoa2-manual1 cauchy 1307 1307 388.59
+const4-trial7-tdoa2-manual2 linear 1177 1177 2107.32
+const4-trial7-tdoa2-manual2 cauchy 1177 1176 412.34
+const4-trial7-tdoa2-manual3 linear 1395 1395 868.1
+const4-trial7-tdoa2-manual3 cauchy 1395 1394 378.03
+method      
+cauchy  0.50    0.02687
+        0.95    0.15613
+        1.00    0.78190
+linear  0.50    0.00022
+        0.95    0.00467
+        1.00    0.02931
+Name: remaining_mm, dtype: float64
+cauchy {'requested': 49554, 'issued': 49481, 'ref': 49170, 'scored': 49122, 'missing_ref': 359, 'median_mm': np.float64(236.90184114977757), 'p95_mm': np.float64(722.9068954213136), 'peak_mm': np.float64(15444.084052258064), 'ok20': 55, 'ok100': 5260, 'over100': 43862, 'fraction20_all': np.float64(0.001109900310772087), 'fraction100_all': np.float64(0.10614682972111232), 'max_last_step_mm': np.float64(0.0999977032844824), 'last_gt_1mm': 0} {'small step': 49481, 'iteration': 45, 'missing': 28}
+linear {'requested': 49554, 'issued': 47423, 'ref': 49170, 'scored': 47076, 'missing_ref': 347, 'median_mm': np.float64(271.6501433436256), 'p95_mm': np.float64(1402.0371059607178), 'peak_mm': np.float64(17967.628079430855), 'ok20': 43, 'ok100': 4174, 'over100': 42902, 'fraction20_all': np.float64(0.000867740242967268), 'fraction100_all': np.float64(0.0842313435847762), 'max_last_step_mm': np.float64(0.09999717239910645), 'last_gt_1mm': 0} {'small step': 47423, 'line search': 803, 'diverged': 659, 'iteration': 641, 'missing': 28}
+trial   policy  requests  issued   ref  pass20  miss100  median_mm  p95_mm  peak_mm
+  all   issued     25462   25426 25257      30    22643     243.52  796.44  3086.07
+  all complete     25462   23400 23259      29    20730     235.01  815.61  3086.07
+  all    gated     25462   19128 19020      26    16872     230.31  859.09  3086.07

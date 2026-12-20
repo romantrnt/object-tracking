@@ -1,0 +1,12 @@
+--- /dev/null
++++ b/guard.md
+@@ -0,0 +1,9 @@
++# Before the held-out paired test
++
++PC-001 tested a post-estimation veto on previously scored observations. Its mixed-select trace had nine errors, all 0–50 ms after a fresh segment began. A perfect room blackout indicator rejected none of them. A 20 ms local acquisition hold removed seven. A 7 mm pre-prediction square root of the tip covariance trace removed all nine at a cost of 503 correct samples. This is threshold selection on a development trajectory.
++
++Freeze 20 ms and 7 mm. Compare neither, either alone and the perfect room or instrument veto with the same forecast and timing. Evaluate new random draws on a phase-shifted crossing and reversed visits. Use one profile where both devices stay present and one where OT-17 enters repeatedly. For each device spawn 64 draws from a new seed. Score paired changes at draw level. Absolute thresholds remain 20 mm for centre and tip and the exploratory 50 mm for wall. No independent frame interpretation. Joint availability is counted separately.
++
++Keep the raw range reference on the true room frame. Check how often a 30 mm common translation at room centre plus a small frame yaw can produce precise but wrong answers. A calibrated shared frame is an assumption that an optical agreement check cannot establish. Compare the same transformed optical inputs corrected with four 3D correspondences near one another or spread around the room. Take the coordinates of the surveyed points as exact in the fit and perturb the optical observations by 2 mm per axis. Evaluate on separate points as well as on the moving tools. Deliberately shift the survey coordinates in a second control. The independent test points remain in the true room frame. This case tests wrong reference data. The solver cannot discover a common translation from correspondences in the same incorrect frame.
++
++Nothing here simulates a real-time Wi-Fi or fabric sensor. None of these checks models the physical reliability of control points or measures processor deadlines.

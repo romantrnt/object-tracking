@@ -1,0 +1,25 @@
+Re-extracted phases differing by >0.1 mrad 162 unique-count deltas by gap hidden  speed_m_s  guard_mm
+3       0.65       4           1
+4       0.35       4          -1
+Name: unique, dtype: int64
+                              max_delta         limit        n
+elapsed s                  4.000000e-11  1.000000e-07   1664.0
+nearest reference s        0.000000e+00  1.000000e-07   1664.0
+registered path mm         5.000231e-10  1.000000e-06   4992.0
+nearest mm                 1.396927e-10  1.000000e-06   1664.0
+paired mm                  1.379110e-10  1.000000e-06   1664.0
+reversed mm                5.905463e-10  1.000000e-06   1664.0
+archive phases             4.973799e-14  1.000000e-12   8175.0
+phase alternatives         0.000000e+00  0.000000e+00    315.0
+return                     0.000000e+00  0.000000e+00   1680.0
+return-trials              0.000000e+00  0.000000e+00  13440.0
+time to five               0.000000e+00  0.000000e+00  28800.0
+transfer counts            0.000000e+00  0.000000e+00    384.0
+transfer cut               0.000000e+00  1.000000e-09     48.0
+session dynamics           0.000000e+00  0.000000e+00   1700.0
+session schedule           0.000000e+00  0.000000e+00   1700.0
+paper trajectory           1.000046e-09  2.000000e-09   5004.0
+bearing and concentration  0.000000e+00  1.000000e-10   4448.0
+planar solver m            4.882064e-05  1.000000e-04   4448.0
+passive slots              1.972000e-08  1.000000e-07  39489.0
+trigger counts             0.000000e+00  0.000000e+00    144.0

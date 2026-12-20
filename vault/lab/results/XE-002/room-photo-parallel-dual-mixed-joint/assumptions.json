@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "key": "room-photo-parallel-dual-mixed-joint",
+    "profile": "joint",
+    "mask": "mixed",
+    "budget": "common",
+    "optics": "coded",
+    "rf": "clean",
+    "blind_sweep": false,
+    "codes": "ok",
+    "physical_overlap": false,
+    "reverse": false,
+    "segment": 0,
+    "fast_optics": true,
+    "on_demand": true
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 625,
+      "camera": 75,
+      "sweep": 75,
+      "radio": 313,
+      "expired": 7,
+      "wrong_input": 0,
+      "received": 263,
+      "ambiguous": 0,
+      "transitions": 1187,
+      "draw0_segments": 3,
+      "draw0_append": 274
+    },
+    "OT-42": {
+      "present": 625,
+      "camera": 100,
+      "sweep": 99,
+      "radio": 312,
+      "expired": 10,
+      "wrong_input": 0,
+      "received": 301,
+      "ambiguous": 0,
+      "transitions": 1309,
+      "draw0_segments": 9,
+      "draw0_append": 360
+    }
+  }
+}

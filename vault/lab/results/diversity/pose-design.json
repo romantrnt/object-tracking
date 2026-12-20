@@ -1,0 +1,17 @@
+{
+  "seed": 29643,
+  "pose_noise": 29644,
+  "bootstrap": 29645,
+  "n": 64,
+  "window_ms": [
+    1500,
+    3500
+  ],
+  "samples": 200,
+  "family": "chain. Simulated synchronous poses at zero lag, with identical isotropic SD 4 mm and 0.18 deg per component. IMU at 100 Hz. No UWB.",
+  "before": "Identical 50 Hz pose A before tick 150. Pose opportunities every four ticks from tick 150. one50 uses B at the original slot plus two ticks, preserving the paired error samples.",
+  "note": "Age gate at 80 ms affects held-time diagnostic only. Peaks include every state. NEES at tick 349 for all 15 dimensions. NIS divided by measurement dimension.",
+  "matched": "pair25 uses independent A and B at the same capture. relabeled renames B without changing observations. rho cases use 0.90 correlation in corresponding tangent coordinates. common_bias adds 30 mm in X to both streams.",
+  "loss": "same_loss drops both for the first second. staggered drops A first, then B. Each retains 50 of 100 potential captures. blind suppresses all fixes.",
+  "inputs": "Time first, then draw then coordinate. A and B contain independent standard normals. Input rows provide capture tick, noise stream 0/1 and noise row. Timing rows contain ms, pose count and age in ms."
+}

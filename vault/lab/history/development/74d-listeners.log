@@ -1,0 +1,23 @@
+Listener rows in folder 1 11135 own 1763 associated pairs 11135
+Listener rows in folder 2 13968 own 2946 associated pairs 13968
+Listener rows in folder 3 13984 own 2982 associated pairs 13984
+Transactions {'case': 'one', 'raw': 10995, 'transactions': 8793, 'peer': 2202, 'peer_double': 2202, 'anchor': 6591, 'duplicate_pct': 25.042647560559537, 'receiver_rows_initiated_elsewhere': 2202, 'passive': 39087, 'listener_other_folder': 31396, 'passive_by_endpoint': 39087, 'passive_devices': 6, 'active_devices': 3, 'matched_parent': 39087, 'passive_distinct': 8756, 'max_time_delta_ms': np.float64(0.0), 'max_range_delta_mm': np.float64(0.0)}
+Listener rows in folder 1 11536 own 2539 associated pairs 11536
+Listener rows in folder 2 11460 own 2449 associated pairs 11460
+Listener rows in folder 3 10953 own 2440 associated pairs 10953
+Transactions {'case': 'two', 'raw': 9448, 'transactions': 6751, 'peer': 2697, 'peer_double': 2697, 'anchor': 4054, 'duplicate_pct': 39.949637090801374, 'receiver_rows_initiated_elsewhere': 2697, 'passive': 33949, 'listener_other_folder': 26521, 'passive_by_endpoint': 33949, 'passive_devices': 6, 'active_devices': 6, 'matched_parent': 33949, 'passive_distinct': 6733, 'max_time_delta_ms': np.float64(0.0), 'max_range_delta_mm': np.float64(0.0)}
+Listener rows in folder 1 340 own 75 associated pairs 340
+Listener rows in folder 2 324 own 74 associated pairs 324
+Listener rows in folder 3 316 own 76 associated pairs 316
+Transactions {'case': 'cir', 'raw': 440, 'transactions': 317, 'peer': 123, 'peer_double': 123, 'anchor': 194, 'duplicate_pct': 38.801261829653, 'receiver_rows_initiated_elsewhere': 123, 'passive': 980, 'listener_other_folder': 755, 'passive_by_endpoint': 980, 'passive_devices': 6, 'active_devices': 6, 'matched_parent': 980, 'passive_distinct': 290, 'max_time_delta_ms': np.float64(0.0), 'max_range_delta_mm': np.float64(0.0)}
+case  robot  all  valid  outside  first_tag  p50_reference_mm  p95_reference_mm  p95_centre_mm  p95_wrong_lever_mm
+ one      1 2207   2207        0         10               0.0            0.0001       220.0092            440.3404
+ one      2 2200   2200        0         20               0.0            0.0000       220.8407            445.4947
+ one      3 2184   2184        0         30               0.0            0.0000       246.8081            442.1959
+ two      1 1364   1364        0         10               0.0            0.0001       229.0300            439.9835
+ two      2 1348   1348        0         20               0.0            0.0001       225.1835            447.5049
+ two      3 1342   1342        0         30               0.0            0.0000       239.0263            444.7443
+ cir      1   65     65        0         10               0.0            0.0001       229.4127            436.2988
+ cir      2   68     68        0         20               0.0            0.0001       225.7910            451.1148
+ cir      3   61     61        0         30               0.0            0.0000       232.6274            421.1434
+Sealed MT-002 f80ae0112d79ffc8000eaae8734c6744616a170061c0a206ff8f89a4baa46d75

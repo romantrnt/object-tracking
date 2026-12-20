@@ -1,0 +1,8 @@
+{'seconds': 2.0, 'rate_dps': 0.5, 'lever_mm': 80, 'initial_dv_mm_s': np.float64(1.3962634015954636), 'centre_mm': 2.7923850299647057, 'tip_mm': 9.075251347386626, 'wall_mm': 174.55064928217467, 'yaw_deg': 2.0} {'angle': 0, 'yaw_error': 0.2, 'plane_mm': 0.0, 'tilt_deg': 0.0, 'depth_m': 5.0, 'true': 'inside', 'reported': 'inside', 'wall_mm': np.float64(17.453363407981648), 'tip_mm': np.float64(0.6283182117233912)}
+Accepted biased paths at a 420 mm prior error 4
+shared naive 0.019775390625 0.019581184143230856
+shared ci 0.9888916015625 0.9888588154331285
+shared joint 0.9466552734375 0.9500000000000001
+offset naive 0.0 1.7220633151970908e-06
+offset ci 0.09326171875 0.09201820993506483
+offset joint 0.1219482421875 0.11840664328266533

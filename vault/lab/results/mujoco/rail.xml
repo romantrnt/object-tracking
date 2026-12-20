@@ -1,0 +1,72 @@
+<mujoco model="Object Tracking • Moving carriage">
+  <compiler angle="radian" inertiafromgeom="false"/>
+  <option timestep=".001" integrator="RK4" gravity="0 0 -9.80665"/>
+  <statistic center="5 5 1.46" extent="3.15"/>
+  <visual>
+    <global azimuth="126" elevation="-30" offwidth="1280" offheight="720"/>
+    <map znear=".005" zfar="50"/>
+    <quality shadowsize="2048"/>
+    <headlight ambient=".45 .45 .45" diffuse=".62 .62 .62" specular=".35 .35 .35"/>
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".14 .18 .20" rgb2=".175 .22 .24" mark="edge" markrgb=".28 .33 .36"/>
+    <material name="floor" texture="grid" texrepeat="5 5" reflectance=".07"/>
+    <material name="graphite" rgba=".09 .14 .19 1" shininess=".45" specular=".6"/>
+    <material name="slate" rgba=".22 .3 .34 1"/>
+    <material name="nickel" rgba=".59 .68 .74 1" specular=".9"/>
+    <material name="cobalt" rgba=".11 .46 .79 1"/>
+    <material name="gold" rgba="1 .64 .13 1"/>
+    <material name="radio" rgba=".55 .35 .88 1"/>
+    <material name="jade" rgba=".18 .70 .41 1"/>
+  </asset>
+  <default><geom contype="0" conaffinity="0"/><site size=".004"/></default>
+  <worldbody>
+    <light pos="4 4 3" dir=".3 .35 -1" diffuse=".72 .72 .72"/>
+    <geom name="floor_plane" type="plane" size="5 5 .1" pos="5 5 0" material="floor"/>
+    <geom name="wall" type="box" pos="5 10.025 1.5" size="5 .025 1.5" material="slate"/>
+    <geom name="screen" type="box" pos="5 3.4 1.2" size="3 .035 1.2" rgba=".24 .34 .46 .16"/>
+    <site name="N1" pos="0.6 0.6 2.75" size=".028" rgba=".55 .33 .88 1"/> <geom name="mount_1" pos="0.6 0.6 2.798" type="box" size=".044 .036 .024" material="cobalt"/> <site name="N2" pos="9.4 0.6 2.75" size=".028" rgba=".55 .33 .88 1"/> <geom name="mount_2" pos="9.4 0.6 2.798" type="box" size=".044 .036 .024" material="cobalt"/> <site name="N3" pos="9.4 9.4 2.75" size=".028" rgba=".55 .33 .88 1"/> <geom name="mount_3" pos="9.4 9.4 2.798" type="box" size=".044 .036 .024" material="cobalt"/> <site name="N4" pos="0.6 9.4 2.75" size=".028" rgba=".55 .33 .88 1"/> <geom name="mount_4" pos="0.6 9.4 2.798" type="box" size=".044 .036 .024" material="cobalt"/> <site name="N5" pos="0.6 0.6 0.65" size=".028" rgba=".55 .33 .88 1"/> <geom name="mount_5" pos="0.6 0.6 0.698" type="box" size=".044 .036 .024" material="cobalt"/> <site name="N6" pos="9.4 0.6 0.65" size=".028" rgba=".55 .33 .88 1"/> <geom name="mount_6" pos="9.4 0.6 0.698" type="box" size=".044 .036 .024" material="cobalt"/> <site name="N7" pos="9.4 9.4 0.65" size=".028" rgba=".55 .33 .88 1"/> <geom name="mount_7" pos="9.4 9.4 0.698" type="box" size=".044 .036 .024" material="cobalt"/> <site name="N8" pos="0.6 9.4 0.65" size=".028" rgba=".55 .33 .88 1"/> <geom name="mount_8" pos="0.6 9.4 0.698" type="box" size=".044 .036 .024" material="cobalt"/> <site name="N9" pos="5 5 2.9" size=".028" rgba=".55 .33 .88 1"/> <geom name="mount_9" pos="5 5 2.948" type="box" size=".044 .036 .024" material="cobalt"/>
+    <geom pos="4.10 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="4.20 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="4.30 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="4.40 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="4.50 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="4.60 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="4.70 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="4.80 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="4.90 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.00 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.10 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.20 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.30 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.40 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.50 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.60 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.70 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.80 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/> <geom pos="5.90 4.956 1.307" type="box" size=".002 .002 .014" material="gold"/>
+    
+    
+    <geom name="rail" type="box" pos="5.02 5 1.307" size="1.02 .042 .018" material="nickel"/>
+    <geom name="bracket_left" type="box" pos="4.05 5 .65" size=".036 .036 .65" material="graphite"/>
+    <geom name="bracket_right" type="box" pos="5.99 5 .65" size=".036 .036 .65" material="graphite"/>
+    <body name="carriage" pos="4.35 5 1.5">
+      <inertial pos="0 0 -.10" mass=".28" diaginertia=".001 .001 .001"/>
+      <joint name="slide" type="slide" axis="1 0 0" stiffness="2.0" springref=".65" damping=".025"/>
+      <geom type="box" pos="0 0 -.154" size=".075 .06 .021" material="cobalt"/>
+      <geom type="cylinder" pos="0 0 -.080" size=".017 .063" material="nickel"/>
+    
+    <body name="wand" pos="0 0 0">
+      <inertial pos="0 0 0" mass="0.22" diaginertia="0.002398 4.4e-05 0.002398"/>
+      <joint name="yaw" type="hinge" axis="0 0 1" pos="0 0 0" stiffness="0.046" damping="0.00055" springref="-0.12"/>
+      <geom name="core" type="cylinder" fromto="0 -.18 0 0 .18 0" size=".020" material="graphite"/>
+      <geom name="handle" type="cylinder" fromto="0 -.166 0 0 -.105 0" size=".0204" material="nickel"/>
+      <geom name="tag_band" type="cylinder" fromto="0 -.088 0 0 -.072 0" size=".0207" material="radio"/>
+      <geom name="imu_band" type="cylinder" fromto="0 -.012 0 0 .012 0" size=".0209" material="gold"/>
+      <geom name="receiver" type="box" pos="0 .041 .025" size=".018 .021 .007" material="jade"/>
+      <geom name="emitter" type="cylinder" fromto="0 .119 0 0 .155 0" size=".0208" material="cobalt"/>
+      <geom name="cap" type="cylinder" fromto="0 .17 0 0 .180 0" size=".0207" material="gold"/>
+      <site name="imu" pos="0 0 0" rgba="1 .72 .2 1"/>
+      <site name="tip" pos="0 .18 0" rgba="1 .70 .12 1" size=".006"/>
+      <site name="beam" pos="0 .18 0" zaxis="0 1 0" rgba="1 .70 .12 1"/>
+      <site name="tag" pos="0 -.08 0" rgba=".63 .33 .9 1"/>
+      <site name="led1" pos="0.01973354504 -0.1476 0.00718242301" size=".0048" rgba=".26 .83 1 1"/> <site name="led2" pos="-0.01800051331 -0.0684 0.01081579957" size=".0048" rgba=".26 .83 1 1"/> <site name="led3" pos="0.002195097729 0.0216 -0.0208849598" size=".0048" rgba=".26 .83 1 1"/> <site name="led4" pos="0.001099055081 0.1332 0.02097122023" size=".0048" rgba=".26 .83 1 1"/> <site name="led5" pos="-0.01677134571 -0.1152 -0.01263811549" size=".0048" rgba=".26 .83 1 1"/> <site name="led6" pos="0.02028444235 -0.0432 -0.005435199947" size=".0048" rgba=".26 .83 1 1"/> <site name="led7" pos="0.01018100203 0.0612 0.01836701385" size=".0048" rgba=".26 .83 1 1"/> <site name="led8" pos="-0.01903246353 0.1008 -0.008874983497" size=".0048" rgba=".26 .83 1 1"/>
+    </body>
+    </body>
+  </worldbody>
+  <sensor>
+    <accelerometer name="specific_force" site="imu"/>
+    <gyro name="angular_rate" site="imu"/>
+    <accelerometer name="tip_force" site="tip"/>
+    <framepos name="centre_m" objtype="site" objname="imu"/>
+    <framelinvel name="velocity_mps" objtype="site" objname="imu"/>
+    <framepos name="tip_m" objtype="site" objname="tip"/>
+    <framepos name="tag_m" objtype="site" objname="tag"/>
+    <framequat name="attitude_wxyz" objtype="site" objname="imu"/>
+    <rangefinder name="wall_range_m" site="beam"/>
+    <jointpos name="yaw_rad" joint="yaw"/>
+    <jointvel name="spin_radps" joint="yaw"/>
+  </sensor>
+</mujoco>

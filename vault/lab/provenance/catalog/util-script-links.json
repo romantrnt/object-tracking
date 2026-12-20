@@ -1,0 +1,32 @@
+{
+  "util-csv": {
+    "path": "scripts/flight-dataset/visual_bias_csv.py",
+    "sha": "f8c8661261b484c6b78bf07f5034ada9c217cc6c",
+    "url": "https://github.com/learnsyslab/util-uwb-dataset/blob/fef243ab3ac88674542e53c4282f8f5a52e0d1e9/scripts/flight-dataset/visual_bias_csv.py",
+    "verified": true
+  },
+  "util-static": {
+    "path": "scripts/identification-dataset/nlos_visual.py",
+    "sha": "44b1050bce81b4104125a77188fb7f60cfe5e570",
+    "url": "https://github.com/learnsyslab/util-uwb-dataset/blob/fef243ab3ac88674542e53c4282f8f5a52e0d1e9/scripts/identification-dataset/nlos_visual.py",
+    "verified": true
+  },
+  "util-cond": {
+    "path": "scripts/flight-dataset/visual_obs_const4.py",
+    "sha": "0eae828711df50797e7f96716d4bca1e6527ecbb",
+    "url": "https://github.com/learnsyslab/util-uwb-dataset/blob/fef243ab3ac88674542e53c4282f8f5a52e0d1e9/scripts/flight-dataset/visual_obs_const4.py",
+    "verified": true
+  },
+  "util-time2": {
+    "path": "scripts/flight-dataset/sdcard_scripts/cfusdlog.py",
+    "sha": "6b1a5d8b9e6131e9cb683e248a2caeb8f550cd1e",
+    "url": "https://github.com/learnsyslab/util-uwb-dataset/blob/fef243ab3ac88674542e53c4282f8f5a52e0d1e9/scripts/flight-dataset/sdcard_scripts/cfusdlog.py",
+    "verified": true
+  },
+  "util-time": {
+    "path": "scripts/flight-dataset/sdcard_scripts/log_to_csv.py",
+    "sha": "bb6791a0e1d419ed9ad77f24c24c9ea4f516d688",
+    "url": "https://github.com/learnsyslab/util-uwb-dataset/blob/fef243ab3ac88674542e53c4282f8f5a52e0d1e9/scripts/flight-dataset/sdcard_scripts/log_to_csv.py",
+    "verified": true
+  }
+}

@@ -1,0 +1,36 @@
+extract empty
+extract nw
+extract sw
+extract circle
+extract walk
+extract still
+extract robot
+unconditional fixes in quiet file 2605
+      ungated_x  ungated_y
+0.00    -2.8401    -0.5124
+0.05    -0.8481     0.5976
+0.50    -0.0701     1.6976
+0.95     3.9199     6.4656
+1.00     5.4188     7.7896
+       metric    key  seconds  valid  alarms  episodes  longest  rate_all  threshold   median
+decorrelation circle       99     99      92         5       43  0.929293   0.029627 0.035645
+decorrelation  empty     2605   2601      26        26        1  0.009981   0.029627 0.020662
+decorrelation     nw      156    156     110        18       22  0.705128   0.029627 0.034089
+decorrelation  robot     1290   1288      31        28        2  0.024031   0.029627 0.021495
+decorrelation  still       82     82       1         1        1  0.012195   0.029627 0.020913
+decorrelation     sw      288    288     151        48       22  0.524306   0.029627 0.029966
+decorrelation   walk      560    560     474        50       41  0.846429   0.029627 0.035814
+     residual circle       99     99      99         1       99  1.000000   0.014377 0.062160
+     residual  empty     2605   2601    1215       517       22  0.466411   0.014377 0.014269
+     residual     nw      156    156     156         1      156  1.000000   0.014377 0.062798
+     residual  robot     1290   1288    1288         3      788  0.998450   0.014377 0.062462
+     residual  still       82     82      82         1       82  1.000000   0.014377 0.056580
+     residual     sw      288    288     288         1      288  1.000000   0.014377 0.062742
+     residual   walk      560    560     560         1      560  1.000000   0.014377 0.062999
+      rssi_sd circle       99     99      70        19       14  0.707071   0.141057 0.162169
+      rssi_sd  empty     2605   2601      34        33        2  0.013052   0.141057 0.045972
+      rssi_sd     nw      156    156     106        30       17  0.679487   0.141057 0.158531
+      rssi_sd  robot     1290   1288      53        51        2  0.041085   0.141057 0.078842
+      rssi_sd  still       82     82       4         4        1  0.048780   0.141057 0.071919
+      rssi_sd     sw      288    288     153        53       10  0.531250   0.141057 0.143929
+      rssi_sd   walk      560    560     382        94       21  0.682143   0.141057 0.157586

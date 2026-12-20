@@ -1,0 +1,219 @@
+{
+  "numerics": {
+    "chain.csv": {
+      "vs_commit": {
+        "byte_equal": true,
+        "max_delta": 0
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "chain.json": {
+      "vs_commit": {
+        "byte_equal": false,
+        "changed_values": 1026,
+        "max_delta": 1.8530954548623413e-11
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "events.json": {
+      "vs_commit": {
+        "byte_equal": false,
+        "changed_values": 13,
+        "max_delta": 4.547473508864641e-13
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "inertial.json": {
+      "vs_commit": {
+        "byte_equal": false,
+        "changed_values": 92,
+        "max_delta": 5.059064278611913e-12
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "layouts.json": {
+      "vs_commit": {
+        "byte_equal": true,
+        "max_delta": 0
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "optical-trials.json": {
+      "vs_commit": {
+        "byte_equal": true,
+        "max_delta": 0
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "paired.csv": {
+      "vs_commit": {
+        "byte_equal": true,
+        "max_delta": 0
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "peaks.csv": {
+      "vs_commit": {
+        "byte_equal": false,
+        "changed_values": 2,
+        "max_delta": 1.3145040611561853e-13
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "radio.csv": {
+      "vs_commit": {
+        "byte_equal": true,
+        "max_delta": 0
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "rates.json": {
+      "vs_commit": {
+        "byte_equal": false,
+        "changed_values": 11,
+        "max_delta": 8.526512829121202e-14
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "rays.json": {
+      "vs_commit": {
+        "byte_equal": false,
+        "changed_values": 129,
+        "max_delta": 2.460254222569347e-12
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "restart.csv": {
+      "vs_commit": {
+        "byte_equal": true,
+        "max_delta": 0
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "subsets.csv": {
+      "vs_commit": {
+        "byte_equal": true,
+        "max_delta": 0
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "survey.json": {
+      "vs_commit": {
+        "byte_equal": true,
+        "max_delta": 0
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    },
+    "trials.json": {
+      "vs_commit": {
+        "byte_equal": true,
+        "max_delta": 0
+      },
+      "vs_installed": {
+        "byte_equal": true,
+        "max_delta": 0
+      }
+    }
+  },
+  "publication": {
+    "commit": {
+      "wasm_sha256": "130a436dfb3703843d8ebcb8151c493eaa3d52e9d05debb610577452edd79eb4",
+      "index_sha256": "2623556d5ef27083e8c78861de6133c720ce0e6404fa41f85066856e3f4c93a9",
+      "EN": {
+        "pdf": "4d8d01bfdddec4fa53f50b5c58f049417526a97d7a6ee5f8ef2e613414da2693",
+        "text": "8b90748258537ae16f6d24226c5cc7b600604ea246cc090ce0d6cfbf78c667c9",
+        "pages": 56
+      },
+      "RU": {
+        "pdf": "ae776dce9f9ae51c7b18b007888f22ff9c90c3a0df18fd6f4c59fbdccb9b9b54",
+        "text": "7c754e9331e25e7aea3379f85b411fe3ef050218d165f96bcba890e72b565a6d",
+        "pages": 56
+      },
+      "ZH": {
+        "pdf": "6b2407cdd725cb254867506b04c2f81a7f6eddd3f01f85bb98d064c66b878f14",
+        "text": "b276e97c2fb71056de5cdb6a5e69ea73f99207f79ea0c6256243f81105a356fe",
+        "pages": 56
+      }
+    },
+    "installed": {
+      "wasm_sha256": "866ad73ac6a66f0a6732c79919b87b6d183535497a4a947e2be878f29734460e",
+      "index_sha256": "8f8e9bf4460b1c60d4a208502777c9310a5628244e823109f73d4d32f6ea68cd",
+      "EN": {
+        "pdf": "cb359e9ed68f82c3cb5c058b3a3630eeea4c6421b127615867c69ad1a23a746b",
+        "text": "8b90748258537ae16f6d24226c5cc7b600604ea246cc090ce0d6cfbf78c667c9",
+        "pages": 56
+      },
+      "RU": {
+        "pdf": "8904ec0860f9c23d61e1ac032d1d1dc3215e5c2968e35dc4bebc5e18cb82517c",
+        "text": "7c754e9331e25e7aea3379f85b411fe3ef050218d165f96bcba890e72b565a6d",
+        "pages": 56
+      },
+      "ZH": {
+        "pdf": "263edd27d0c8aa6dee1164ef73ec3b59f1adb568a41fb49f90f879419aad2066",
+        "text": "b276e97c2fb71056de5cdb6a5e69ea73f99207f79ea0c6256243f81105a356fe",
+        "pages": 56
+      }
+    },
+    "fresh": {
+      "wasm_sha256": "866ad73ac6a66f0a6732c79919b87b6d183535497a4a947e2be878f29734460e",
+      "index_sha256": "8f8e9bf4460b1c60d4a208502777c9310a5628244e823109f73d4d32f6ea68cd",
+      "EN": {
+        "pdf": "11dbd941b29dd85af67d1bb5349099db51a56311ea5f185c3c6e8c66d8219e9b",
+        "text": "8b90748258537ae16f6d24226c5cc7b600604ea246cc090ce0d6cfbf78c667c9",
+        "pages": 56
+      },
+      "RU": {
+        "pdf": "228e690ee61c15f528e0159139fbb096757d887130efbeca333db4fe6a5dbea2",
+        "text": "7c754e9331e25e7aea3379f85b411fe3ef050218d165f96bcba890e72b565a6d",
+        "pages": 56
+      },
+      "ZH": {
+        "pdf": "2a203be26f31818a38bd0f1512b8f9fa7e4bb5009ebe4d690e11b4d2255406d2",
+        "text": "b276e97c2fb71056de5cdb6a5e69ea73f99207f79ea0c6256243f81105a356fe",
+        "pages": 56
+      }
+    }
+  }
+}

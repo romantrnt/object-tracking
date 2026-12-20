@@ -1,0 +1,3 @@
+2026-12-20T05:00:57.779486Z  INFO re_perf_telemetry::telemetry: Telemetry initialized enabled=false service=rerun-py trace_mode="off" traces=off logs=off metrics=off tracy=false
+twins.rrd 543114 bytes
+18-Returns visible cells 8 outputs 6 []

@@ -1,0 +1,511 @@
+--- /dev/null
++++ b/web/geometry.js
+@@ -0,0 +1,78 @@
++/* Proper rigid transforms in millimetres. Unit quaternion, scalar first.
++   Each recording is registered independently. Only the four selected
++   controls enter the eigensystem. No centroid from a check point. */
++function properRotation(M){
++ const U=new Float64Array(16); for(let i=0;i<4;i++)U[5*i]=1;
++ for(let s=0;s<22;s++){
++  let moved=false;
++  for(let i=0;i<3;i++)for(let j=i+1;j<4;j++){
++   const b=M[4*i+j];if(Math.abs(b)<1e-13)continue;
++   const z=(M[5*j]-M[5*i])/(2*b),t=(z>=0?1:-1)/(Math.abs(z)+Math.hypot(1,z));
++   const c=1/Math.sqrt(1+t*t),d=t*c;
++   M[5*i]-=t*b;M[5*j]+=t*b;M[4*i+j]=M[4*j+i]=0;
++   for(let k=0;k<4;k++){
++    if(k!==i&&k!==j){
++     const x=M[4*k+i],y=M[4*k+j];
++     M[4*i+k]=M[4*k+i]=x*c-y*d;M[4*j+k]=M[4*k+j]=x*d+y*c
++    }
++    const x=U[4*k+i],y=U[4*k+j];
++    U[4*k+i]=x*c-y*d;U[4*k+j]=x*d+y*c
++   }
++   moved=true
++  }
++  if(!moved)break
++ }
++ let col=0;
++ for(let i=1;i<4;i++)if(M[5*i]<M[5*col])col=i;
++ const w=U[col],x=U[4+col],y=U[8+col],z=U[12+col];
++ return [1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w),2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]
++}
++function rigidFit(X,Y,c){
++ const centre=P=>[0,1,2].map(k=>(P[c[0]-1][k]+P[c[1]-1][k]+P[c[2]-1][k]+P[c[3]-1][k])/4);
++ const a=centre(X),b=centre(Y),M=new Float64Array(16);
++ for(const id of c){
++  const p=X[id-1],q=Y[id-1];
++  const x=p[0]-a[0],y=p[1]-a[1],z=p[2]-a[2],i=q[0]-b[0],j=q[1]-b[1],k=q[2]-b[2];
++  const D=[0,x-i,y-j,z-k, i-x,0,-k-z,j+y, j-y,k+z,0,-i-x, k-z,-j-y,i+x,0];
++  for(let r=0;r<16;r+=4)for(let l=0;l<4;l++)for(let h=0;h<4;h++)M[l*4+h]+=D[r+l]*D[r+h]
++ }
++ const R=properRotation(M);
++ return X.map(([u,v,s],n)=>{
++  const x=u-a[0],y=v-a[1],z=s-a[2],q=Y[n];
++  const dx=x*R[0]+y*R[1]+z*R[2]+b[0]-q[0],dy=x*R[3]+y*R[4]+z*R[5]+b[1]-q[1],dz=x*R[6]+y*R[7]+z*R[8]+b[2]-q[2];
++  return dx*dx+dy*dy+dz*dz
++ })
++}
++function geometryScores(D,name,c,summary=false){
++ const runs=D.systems[name],sums=new Float64Array(36),test=[];
++ let a=0,b=0,out=0;
++ for(const X of runs){
++  const E=rigidFit(X,D.target,c);
++  for(const i of c)a+=E[i-1];
++  for(const i of D.checks){
++   const d=E[i-1];b+=d;
++   if(d>400)out++;
++   if(!summary){test.push(Math.sqrt(d));sums[i-1]+=d}
++  }
++ }
++ const n=runs.length*D.checks.length;
++ const result={fit:Math.sqrt(a/runs.length/c.length),test:Math.sqrt(b/n),out};
++ if(!summary){
++  test.sort((x,y)=>x-y);
++  const u=.95*(n-1),k=Math.floor(u);
++  result.p95=test[k]+(test[k+1]-test[k])*(u-k);
++  result.points=Array.from(sums,x=>Math.sqrt(x/runs.length));result.sorted=test
++ }
++ return result
++}
++function seatSets(D,key,degrees){
++ const lim=D.bounds[key],state=i=>lim[i][0]>degrees?2:lim[i][1]>degrees?1:0;
++ let count=0,maybe=0,first=-1;
++ D.ranks.forEach((c,k)=>{
++  const valid=c.every(i=>state(i)===2);
++  if(valid){count++;if(first===-1)first=k}
++  if(c.every(i=>state(i)>0))maybe++
++ });
++ return {count,maybe,first,state}
++}
++if(typeof module!=='undefined'&&module.exports)module.exports={geometryScores,seatSets,rigidFit};
+--- /dev/null
++++ b/web/fixture.html
+@@ -0,0 +1,41 @@
++<section id="fixture">
++<div class="chapter"><span>Laboratory   /   03|Лаборатория   /   03|实验室   /   03</span><a id="readbench" href="#">Registration study ↗|Исследование привязки ↗|配准研究 ↗</a></div>
++<h2>Four points set the frame|Четыре точки задают систему координат|用四个点确定坐标系</h2>
++<p>Choose four seats for calibration. The browser fits each of 120 bench recordings separately and tests the same 16 unused points. Try the tight cluster first. How far can a good fit travel?|Выберите четыре гнезда для привязки. Браузер пересчитает 120 стендовых записей по отдельности и проверит одни и те же 16 независимых точек. Начните с тесной группы. Как далеко можно доверять точной подгонке?|选择四个标定座。浏览器逐次配准 120 份实测记录，并始终用相同的 16 个独立点检验。先试试相距很近的一组点。拟合良好时，远处的误差有多大？</p>
++<div class="toolbar" id="presets">
++<button id="localfit">Tight cluster|Тесная группа|局部聚集</button>
++<button id="geobest">Best geometry|Лучшая геометрия|几何最优</button>
++<button id="usablefit">Best with clearance|С учётом зазора|留空后的最优解</button>
++<label for="tilt">Tilt cone|Конус наклона|倾角锥</label><select id="tilt"></select>
++<label for="allowance">Extra radius|Добавка к радиусу|附加半径</label><select id="allowance"></select>
++</div>
++<div id="bench">
++<div class="plate">
++<div class="minihead"><span>Fixture · plan view|Стенд · вид сверху|夹具 · 俯视图</span> <span class="caption" id="seatunit">X, Y · mm|X, Y · мм|X, Y · 毫米</span></div>
++<svg id="seatplot" viewBox="0 0 552 517" role="group"></svg>
++<div id="seatkey" class="caption">
++<span class="chosen">●  Control|●  Опора|●  控制点</span>
++<span>○  Candidate|○  Кандидат|○  候选点</span>
++<span class="tester">◆  Check|◆  Проверка|◆  检验点</span>
++<span class="blocked">⊘  Blocked|⊘  Не пройти|⊘  干涉</span>
++</div>
++</div>
++<div class="outcomes">
++<div id="seatbox"></div>
++<p class="caption" id="guidance">Select a control, then a new position. All fits use X, Y and Z.|Выберите опору, затем новое гнездо. Расчёт использует X, Y и Z.|先选一个控制点，再选新位置。配准使用 X、Y、Z 三个坐标。</p>
++<div id="tally" role="status" aria-live="polite"><div class="minihead"><span id="rank"></span><span id="factor"></span></div>
++<p id="access"></p><p id="advice"></p></div>
++<table id="benchstats"><thead><tr>
++<th>System|Система|系统</th><th>Fit RMS|СКО опор|拟合 RMS</th><th>Test RMS|СКО проверки|检验 RMS</th><th>Test P95|P95 проверки|检验 P95</th><th>&gt; 20</th>
++</tr></thead><tbody></tbody></table>
++<div class="caption">mm · 60 fits and 960 held-out readings per system|мм · 60 привязок и 960 измерений контрольных точек на систему|毫米 · 每套系统配准 60 次，检验 960 个留出点读数</div>
++<div class="minihead" id="quant"><span>Check error by percentile|Ошибка по процентилям|各百分位的检验误差</span><span class="caption">mm|мм|毫米</span></div>
++<svg id="distribution" viewBox="0 0 556 164" role="img"></svg>
++</div></div>
++<details id="benchmark"><summary>What determines the ranking?|Как устроен рейтинг?|如何排序？</summary>
++<p>Each set of four fixes a rotation and a translation. Rank follows the expected error at the 16 check points under equal, independent, isotropic perturbations. The multiplier is dimensionless. Neither device’s measured errors influence the ranking. Each percentile pools the 16 × 60 distances, which share frames and are statistically dependent.|Четыре опоры задают поворот и перенос. Рейтинг задаёт ожидаемая ошибка в 16 точках при равных независимых изотропных возмущениях. Множитель безразмерен. Измерения обоих приборов на порядок мест не влияют. Процентили рассчитаны по 16 × 60 расстояниям. Внутри одной привязки ошибки зависимы.|四个控制点确定旋转和平移。排序依据是在等强、独立、各向同性扰动下，16 个检验点的预期误差。倍率无量纲。两套设备的实测误差都不参与排序。百分位基于 16 × 60 个距离。同一次配准中的误差相互关联。</p>
++<p>Mechanical access is a separate calculation on the nominal mesh. The model uses a shaft of radius 1.25 mm over 2.5–40 mm and a grip of radius 10 mm over 48–130 mm, both with hemispherical ends. Every azimuth must clear the specified tilt. The holder is hypothetical. It did not collect these data.|Доступ рассчитан отдельно по номинальной сетке. Радиус стержня 1,25 мм на участке 2,5–40 мм, радиус рукоятки 10 мм на участке 48–130 мм. Концы полусферические. Наклон должен быть возможен по всем азимутам. Держатель расчётный. Измерения получены другими приборами.|可达性根据标称网格单独计算。杆在 2.5–40 毫米段的半径为 1.25 毫米，握把在 48–130 毫米段的半径为 10 毫米，两端均为半球面。指定倾角必须在所有方位都无干涉。该手柄仅用于建模，实测记录由原研究设备采集。</p>
++</details>
++<p class="caption" id="attribution">Federico Salerno · <a href="https://doi.org/10.17632/jxww2xj2dr.2">Mendeley Data v2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span>Local axes, shuffled records, new fits and clearance model. Bench measurements have no room-scale accuracy implication.|Локальные оси, перемешанные записи, новая привязка и модель зазора. Стендовые ошибки нельзя переносить на комнату.|转换至局部坐标、打乱记录顺序，重新配准并计算间隙。台架结果无法直接说明房间尺度的精度。</span></p>
++<div class="links"><a id="fixturefile" download="fixture.json">Local coordinates ↓|Координаты ↓|局部坐标 ↓</a><a id="allsets" href="#">4,845 layouts ↗|4 845 наборов ↗|4,845 种布局 ↗</a><a id="fitcode" href="#">Solver ↗|Расчёт ↗|求解器 ↗</a><a id="conecheck" href="#">CAD bounds ↗|Пределы CAD ↗|CAD 界限 ↗</a></div>
++</section>
+--- /dev/null
++++ b/web/fixture.js
+@@ -0,0 +1,135 @@
++function fixturePage(D){
++ const unit=tr('mm|мм|毫米'),num=i=>i.toLocaleString(locale);
++ const fallback=[...D.ranks[1]],ids=query.get('points')?.split('-').map(Number)||[];
++ let c=ids.length===4&&new Set(ids).size===4&&ids.every(i=>D.choices.includes(i))?ids:fallback;
++ let focusSlot=2,possible=[],active=0;
++ const control=el('seatbox'),tilt=el('tilt'),margin=el('allowance'),pool=el('seatplot');
++ const mark=()=>c.slice().sort((x,y)=>x-y).join('-');
++ for(let i=0;i<=50;i+=5)tilt.append(new Option(i+'°',i));
++ for(const k of Object.keys(D.bounds))margin.append(new Option(number(+k,2)+' '+unit,k));
++ tilt.value=[...tilt.options].some(o=>o.value===query.get('cone'))?query.get('cone'):'10';
++ margin.value=Object.hasOwn(D.bounds,query.get('margin'))?query.get('margin'):'0.0';
++ pool.setAttribute('aria-label',tr('Choose a point on the fixture|Выберите гнездо на стенде|在夹具上选择一个点'));
++ const axis=(x,y)=>[50+2.46*x,468-2.46*y];
++ const C=tr('Control|Опора|控制点'),V=tr('Check|Проверка|检验点');
++ for(let i=0;i<=150;i+=50){
++  line(pool,[axis(i,0),axis(i,186)],i?'l':'d');
++  line(pool,[axis(0,i),axis(188,i)],i?'l':'d');
++  text(pool,[axis(i,0)[0],495],number(i,0),'d',15);
++  text(pool,[36,axis(0,i)[1]+5],number(i,0),'d',15,'end')
++ }
++ text(pool,[521,473],'X','d',16);text(pool,[35,17],'Y','d',16);
++ const names='ABCD';
++ function activate(j,focus=false){
++  focusSlot=j;
++  [...control.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(j===i)));
++  for(const [i,g] of possible)g.querySelector('.selector').style.display=i===c[j]?'':'none';
++  if(focus)control.children[j].focus()
++ }
++ function update(id){
++  const k=c.indexOf(id);
++  if(k>=0){activate(k);return}
++  c[focusSlot]=id;focusSlot=(focusSlot+1)%4;
++  refresh(true)
++ }
++ const hull=svg(pool,'path',{stroke:hue('m'),'stroke-width':1.5,'stroke-dasharray':'5 6',fill:hue('m'),'fill-opacity':.042});
++ D.target.forEach(([x,y,z],i)=>{
++  const id=i+1,check=D.checks.includes(id),group=svg(pool,'g',{transform:'translate('+axis(x,y).join(' ')+')','data-seat':id});
++  const title=svg(group,'title',{});
++  title.textContent=(check?V:C)+' '+id+' · X '+number(x,1)+' / Y '+number(y,1)+' / Z '+number(z,1)+' '+unit;
++  if(check){
++   svg(group,'path',{d:'M0,-14L14,0L0,14L-14,0Z',fill:hue('bg'),stroke:hue('b'),'stroke-width':1.5});
++   text(group,[0,4.7],String(id),'b',13.5)
++  }else{
++   possible.push([id,group]);
++   group.setAttribute('role','button');group.setAttribute('tabindex',0);
++   group.setAttribute('aria-label',title.textContent);
++   svg(group,'circle',{r:17.5,fill:'transparent',class:'selector',stroke:hue('m'),'stroke-dasharray':'4 3','stroke-width':2});
++   svg(group,'circle',{r:14.7,fill:hue('bg'),stroke:hue('d'),class:'ring','stroke-width':1.5});
++   svg(group,'path',{d:'M 8,-10 L 17,-19',stroke:hue('red'),'stroke-width':3,class:'strike'});
++   text(group,[0,5],String(id),'ink',15);
++   group.addEventListener('click',()=>update(id));
++   group.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();update(id)}}
++  }
++ });
++ for(let i=0;i<4;i++){
++  const b=make('button',control);b.type='button';make('span',b,names[i]);make('strong',b);
++  b.onclick=()=>activate(i)
++ }
++ const highlights=['m','g'];
++ function chart(out){
++  const root=el('distribution');root.replaceChildren();
++  const ceiling=Math.max(...out.map(r=>r.sorted.at(-1)));
++  const base=Math.pow(10,Math.floor(Math.log10(ceiling/3))),step=Math.ceil(ceiling/3/base)*base,max=3*step;
++  const tx=q=>43+490*q,ty=x=>134-118*x/max;
++  root.setAttribute('aria-label',tr('Percentile of held-out error|Процентили независимой ошибки|留出误差百分位')+' · '+unit);
++  for(let i=0;i<=3;i++){
++   line(root,[[tx(0),ty(step*i)],[tx(1),ty(step*i)]],i===0?'d':'l');
++   text(root,[35,ty(step*i)+5],number(step*i,Number(step%1!==0)),'d',15,'end')
++  }
++  for(const q of [0,.25,.5,.75,.95]){
++   text(root,[tx(q),155],String(q*100)+'%',q===.95?'ink':'d',15);
++   if(q===.95)line(root,[[tx(q),12],[tx(q),ty(0)]],'d',1.2,'3 4')
++  }
++  out.forEach(({sorted,p95},j)=>{
++   const colour=highlights[j];
++   line(root,sorted.map((x,i)=>[tx(i/(sorted.length-1)),ty(x)]),colour,2.2,j?'6 3':'');
++   dot(root,[tx(.95),ty(p95)],colour,3.5,j===1)
++  })
++ }
++ function choose(rank){
++  if(rank<0)return;
++  c=[...D.ranks[rank]];focusSlot=2;
++  refresh(true)
++ }
++ function refresh(share=false){
++  const lim=seatSets(D,margin.value,+tilt.value),key=mark(),idx=D.ranks.findIndex(a=>a.join('-')===key);
++  const st=Math.min(...c.map(lim.state));
++  el('usablefit').disabled=lim.first<0;active=lim.first;
++  for(const [id,g] of possible){
++   const used=c.includes(id),state=lim.state(id);
++   g.setAttribute('aria-pressed',String(used));
++   const ring=g.querySelector('.ring');
++   ring.style.fill=hue(used?'m':'bg');ring.style.stroke=hue(!state?'red':state===1?'g':used?'m':'d');
++   g.querySelector('text').style.fill=hue(used?'bg':'ink');
++   g.querySelector('.strike').style.display=state?'none':''
++  }
++  const H=c.map(i=>axis(...D.target[i-1])),x=H.reduce((s,t)=>s+t[0]/4,0),y=H.reduce((s,t)=>s+t[1]/4,0);
++  H.sort((a,b)=>Math.atan2(a[1]-y,a[0]-x)-Math.atan2(b[1]-y,b[0]-x));
++  hull.setAttribute('d','M'+H.map(p=>p.join(' ')).join('L')+'Z');
++  [...control.children].forEach((b,i)=>{
++   b.querySelector('strong').textContent=c[i];
++   b.setAttribute('aria-label',C+' '+names[i]+' · '+c[i])
++  });
++  activate(focusSlot);
++  el('rank').textContent=tr('Rank |Место |排名 ')+num(idx+1)+' / '+num(D.ranks.length);
++  el('factor').textContent=number(D.predicted[idx],5)+' ×';
++  el('access').dataset.state=st;
++  const bad=c.filter(i=>lim.state(i)<2);
++  const status=[tr('Blocked at |Помеха у гнезда |发生干涉的位置 '),tr('Unresolved at |Требуется проверка гнезда |需要复核 '),tr('All four clear|Доступны все четыре опоры|四个位置均可达')][st];
++  el('access').textContent=status+bad.join(', ')+'  ·  '+number(+tilt.value,0)+'°';
++  el('advice').textContent=tr('Feasible sets |Допустимых наборов |可行组合 ')+num(lim.count)+(lim.first<0?'':' · '+tr('best rank |лучшее место |最佳排名 ')+num(lim.first+1))+(lim.maybe===lim.count?'':tr(' · uncertain | · спорных | · 待复核 ')+num(lim.maybe-lim.count));
++  const rows=el('benchstats').tBodies[0];rows.replaceChildren();
++  const out=Object.keys(D.systems).map((name,j)=>{
++   const result=geometryScores(D,name,c),row=make('tr',rows);
++   make('td',row,name).style.color=hue(highlights[j]);
++   for(const metric of ['fit','test','p95'])make('td',row,number(result[metric])).dataset.value=result[metric];
++   make('td',row,String(result.out));return result
++  });
++  chart(out);
++  if(share){
++   const u=new URL(location.href);
++   for(const [k,v] of [['points',c.join('-')],['cone',tilt.value],['margin',margin.value],['lang',locale]])u.searchParams.set(k,v);
++   u.hash='fixture';try{history.replaceState(null,'',u)}catch{}
++  }
++ }
++ el('localfit').onclick=()=>choose(D.ranks.length-1);
++ el('geobest').onclick=()=>choose(0);
++ el('usablefit').onclick=()=>choose(active);
++ tilt.onchange=margin.onchange=()=>refresh(true);
++ el('fixturefile').href=URL.createObjectURL(new Blob([JSON.stringify(D)+'\n'],{type:'application/json'}));
++ absolute('allsets',sub+'results/TG-001/sets.csv');absolute('fitcode',sub+'experiments/metrology/register.py');
++ absolute('conecheck',sub+'results/TR-001/bounds.csv');absolute('readbench',url+'Methods/Three%20touches.md');
++ refresh()
++}
++fixturePage(@@FIXTURE@@);
+--- /dev/null
++++ b/web/fixture.css
+@@ -0,0 +1,36 @@
++#bench{display:grid;grid-template-columns:1fr 1.12fr;gap:23px;padding:20px 0;border-bottom:1px solid var(--l);margin-bottom:12px}
++#presets label:first-of-type{margin-left:auto}
++.plate,.outcomes{min-width:0}.outcomes{padding-left:21px;border-left:1px solid var(--l)}
++.minihead,#seatbox,#seatkey{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
++.minihead{font-size:22px;line-height:1.26}
++#seatplot{max-height:518px;margin:6px auto 8px}
++#seatplot text,#distribution text{font-family:var(--ui);font-variant-numeric:tabular-nums;pointer-events:none}
++#seatplot [role="button"]{cursor:pointer;outline:0}
++#seatplot [role="button"]:hover .ring,#seatplot [role="button"]:focus-visible .ring{stroke-width:3.5;stroke:var(--ink)}
++#seatkey{justify-content:center;gap:8px 16px}
++#seatkey .chosen,#seatbox [aria-pressed=true]{color:var(--m)}
++#seatkey .tester{color:var(--b)}
++#seatkey .blocked,#access[data-state="0"]{color:var(--red)}
++#seatbox{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
++#seatbox button{padding:6px 0;border-radius:4px;font-size:17px}
++#seatbox button[aria-pressed=true]{background:var(--p);border-color:var(--m)}
++#seatbox button span{letter-spacing:.8px;font:15px CM;opacity:.87;margin-right:12px}
++#guidance{margin:7px 0 15px}#tally{border-block:1px solid var(--l);padding:13px 0 9px}
++#access,#advice{margin:5px 0 2px}#access{font-size:19px;line-height:1.27}
++#access[data-state="1"]{color:var(--g)}#access[data-state="2"]{color:var(--b)}
++#factor{font-variant-numeric:tabular-nums;color:var(--d)}
++#advice{font:14px/1.4 var(--ui);color:var(--d)}
++#benchstats{width:100%;margin:12px 0 7px}
++#benchstats th{font-weight:400;color:var(--d);white-space:normal}
++#benchstats th,#benchstats td{padding:7px 4px;line-height:1.3}
++#benchstats td:first-child{font-weight:550}
++#quant{margin:23px 0 5px}#distribution{max-height:195px}
++#benchmark summary{padding:6px 0}#benchmark p{max-width:930px}
++#fixture details{font-size:16px}
++@media(max-width:1040px){#presets label:first-of-type{margin-left:0}#bench{gap:15px}.outcomes{padding-left:14px}#benchstats th,#benchstats td{font-size:13px}#seatkey{font-size:13px}}
++@media(max-width:880px){#bench{grid-template-columns:1fr}.outcomes{padding-left:0;border:0}#seatplot{max-width:520px}#tally .minihead{font-size:21px}}
++@media(max-width:520px){#presets button,#presets select{padding:6px 9px}#seatplot{margin-bottom:0}#seatkey{gap:4px 11px;font-size:12px}.minihead{font-size:19px}#guidance,#advice,#benchstats+.caption{font-size:13px}
++#benchstats{table-layout:fixed}#benchstats th,#benchstats td{font-size:12px;padding:6px 2px;white-space:normal;overflow-wrap:anywhere}#benchstats th:first-child{width:23%}#benchstats th:last-child{width:15%}
++#seatbox button span{margin-right:6px}#presets label{font-size:13px}#bench{padding-top:12px}.minihead .caption{font-size:13px}}
++@media(min-width:1001px){#benchstats tbody td:first-child::before{content:"";display:inline-block;width:18px;margin-right:6px;vertical-align:middle;border-top:2px solid currentColor}#benchstats tbody tr:nth-child(2) td:first-child::before{border-top-style:dashed}}
++@media(max-width:760px){header{height:auto;padding:10px 0 9px;row-gap:10px}nav{display:flex;order:3;width:100%;justify-content:space-between;font-size:13px;gap:6px}#seatbox button{min-height:41px}}
+--- /dev/null
++++ b/replay.py
+@@ -0,0 +1,37 @@
++"""Build one self-contained player. Packet bytes and truth are exported from the research branch."""
++from pathlib import Path
++from base64 import b64encode,b64decode
++import hashlib,gzip,json
++def build_player():
++    data=Path('docs/replay.json').read_text().strip()
++    assert '</' not in data
++    bundle=json.loads(data)
++    assert bundle['batch']=='DP-001' and bundle['schema']=='object-tracking/replay-1'
++    for key,t in bundle['trials'].items():
++        compressed=b64decode(t['packets'],validate=True)
++        assert hashlib.sha256(compressed).hexdigest()==t['sha256']
++        packets=gzip.decompress(compressed).splitlines()
++        assert len(packets)==1600
++        seen=set()
++        for line in packets:
++            x=json.loads(line);k=(x['device_id'],x['pose_us'])
++            assert k not in seen and k[0] in bundle['ids'] and k[1] in range(0,8000000,10000)
++            seen.add(k)
++    def b64(name):return b64encode(Path(name).read_bytes()).decode('ascii')
++    script=Path('web/replay.js').read_text().replace('@@PACKETS@@',data)
++    fixture=Path("docs/fixture.json").read_text().strip()
++    bench=json.loads(fixture)
++    assert '</' not in fixture and len(bench["target"])==36 and len(bench["ranks"])==4845
++    assert set(bench['checks']).isdisjoint(bench['choices']) and len(bench['checks'])==16 and len(bench['choices'])==20
++    assert all(len(rows)==60 and all(len(series)==36 for series in rows) for rows in bench['systems'].values())
++    script+='\n'+Path('web/geometry.js').read_text()+'\n'+Path('web/fixture.js').read_text().replace('@@FIXTURE@@',fixture)
++    assert '</script' not in script.lower()
++    html=Path('web/replay.html').read_text().replace('@@FIXTURE_PANEL@@',Path('web/fixture.html').read_text()).replace('@@STYLES@@',Path('web/replay.css').read_text()+'\n'+Path('web/fixture.css').read_text()).replace('@@REPLAYAPP@@',script)
++    html=html.replace('@@MARK@@',b64('docs/figures/mark.svg'))
++    for f in ('rm','ti'):html=html.replace('@@'+f+'@@',b64('fonts/'+f+'.woff'))
++    html=html.replace('</html>','<!--\n'+Path('FONT-LICENSE.txt').read_text().replace('--','–')+'\n--></html>')
++    assert '@@' not in html
++    Path('dist').mkdir(exist_ok=True)
++    Path('dist/lab.html').write_text(html)
++    print('Lab player',len(bundle['trials']),'recordings',len(html.encode()),'bytes')
++if __name__=='__main__':build_player()
+--- /dev/null
++++ b/docs/check_geometry.cjs
+@@ -0,0 +1,27 @@
++/* Check the JS registration against the SVD scores from a research checkout. */
++const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
++const lab=process.argv[2],fixture=process.argv[3]||'docs/fixture.json',js=process.argv[4]||'web/geometry.js';
++if(!lab)throw Error('Expected a results directory containing TG-001 and TR-001');
++const {geometryScores,seatSets}=require(path.resolve(js)),D=JSON.parse(fs.readFileSync(fixture));
++function rows(run,file){
++ const [top,...body]=fs.readFileSync(path.join(lab,run,file+'.csv'),'utf8').trimEnd().split(/\r?\n/);
++ const names=top.split(',');
++ return body.map(line=>Object.fromEntries(line.split(',').map((s,i)=>[names[i],s])))
++}
++const sim=rows('TG-001','sets'),plans=rows('TR-001','robust');
++assert.equal(sim.length,9690);assert.equal(plans.length,40);
++let worst=0;
++for(const r of sim){
++ const c=r.ids.split(' ').map(Number);
++ assert.deepEqual(c,D.ranks[+r.index-1]);
++ const actual=geometryScores(D,r.system,c,true);
++ worst=Math.max(worst,Math.abs(actual.fit-Number(r.fit)),Math.abs(actual.test-Number(r.test)));
++ assert.equal(actual.out,+r.above20)
++}
++for(const r of plans){
++ const z=seatSets(D,r.extra_mm,Number(r.max_tilt));
++ assert.equal(z.count,+r.certified);assert.equal(z.maybe,+r.possible);
++ assert.equal(z.first+1,Number(r.rank));if(z.first>=0)assert.equal(D.ranks[z.first].join(' '),r.controls)
++}
++assert(worst<1.5e-7);
++console.log('Validated',sim.length,'fits and held-out distributions, worst RMS difference',worst,'mm,',plans.length,'access conditions.')
+--- /dev/null
++++ b/docs/check_replay.cjs
+@@ -0,0 +1,136 @@
++/* Run against a generated file or the same public URL. Requires playwright-core and Chromium. */
++const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url');
++const {chromium}=require('playwright-core');
++const base=process.argv[2]||'dist/lab.html',target=/^https?:/.test(base)?base:pathToFileURL(path.resolve(base)).href;
++const root=process.env.OT_REVIEW;
++const shot=async(p,key)=>{if(root){fs.mkdirSync(root,{recursive:true});await p.screenshot({path:path.join(root,'replay-'+key+'.png'),fullPage:true})}};
++async function checkBench(p,lang,width,all){
++ const metric=async()=>p.locator('#benchstats td[data-value]').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.value)));
++ const points=async()=>p.locator('#seatbox strong').allTextContents();
++ await p.locator('#fixture').scrollIntoViewIfNeeded();
++ assert.deepEqual(await points(),['9','10','21','32']);
++ assert.equal(await p.locator('#seatplot [role=button]').count(),20);
++ const a=await metric();assert.equal(a.length,6);
++ assert(Math.abs(a[1]-2.4679658256459147)<1e-7&&Math.abs(a[4]-2.984096807450298)<1e-7);
++ assert.equal(await p.locator('#access').getAttribute('data-state'),'2');
++ if(root)await p.locator('#fixture').screenshot({path:path.join(root,'fixture-'+lang+'-'+width+'.png')});
++ await p.locator('#geobest').click();assert.equal(await p.locator('#access').getAttribute('data-state'),'0');
++ assert.deepEqual(await points(),['9','10','27','32']);
++ await p.locator('#seatplot [data-seat="21"]').press('Enter');
++ assert.deepEqual(await points(),['9','10','21','32']);
++ await p.locator('#seatbox button').first().click();await p.locator('#seatplot [data-seat="7"]').click();
++ assert.deepEqual(await points(),['7','10','21','32']);
++ await p.locator('#localfit').click();assert.deepEqual(await points(),['1','5','9','18']);
++ assert((await metric())[1]>a[1]*1.7);
++ await p.locator('#allowance').selectOption('0.25');await p.locator('#usablefit').click();
++ assert.deepEqual(await points(),['9','21','28','32']);assert.equal(await p.locator('#access').getAttribute('data-state'),'2');
++ assert.equal(new URL(p.url()).searchParams.get('points'),'9-21-28-32');
++ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
++ await p.locator('#tilt').selectOption('45');await p.locator('#usablefit').click();assert.deepEqual(await points(),['3','5','9','19']);
++ await p.locator('#tilt').selectOption('50');assert(await p.locator('#usablefit').isDisabled());
++ await p.locator('#tilt').selectOption('10');await p.locator('#usablefit').click();
++ if(all){
++  const [file]=await Promise.all([p.waitForEvent('download'),p.locator('#fixturefile').click()]);
++  const data=JSON.parse(fs.readFileSync(await file.path(),'utf8'));
++  assert.equal(data.ranks.length,4845);assert.equal(data.checks.length,16);
++  for(const s of Object.values(data.systems))assert.equal(s.length,60);
++  await p.reload({waitUntil:'load'});
++  await p.waitForFunction(()=>document.getElementById('hash').textContent.length>40);
++  assert.deepEqual(await points(),['9','21','28','32']);
++  assert.equal(await p.locator('#allowance').inputValue(),'0.25')
++ }
++}
++async function seek(p,k){
++ await p.locator('#cursor').evaluate((item,k)=>{item.value=String(k);item.dispatchEvent(new Event('input'));item.dispatchEvent(new Event('change'))},k)
++}
++async function load(p,key){
++ const answer=await p.locator('#scenario').selectOption(key);
++ assert.deepEqual(answer,[key]);
++ await p.waitForFunction(k=>document.getElementById('idlabel').textContent.includes(k)&&!document.getElementById('play').disabled,key,{timeout:8000})
++}
++async function inspect(p,k){
++ await seek(p,k);
++ const state=await p.evaluate(()=>({
++  ids:[...document.querySelectorAll('#space [data-device]')].map(n=>n.dataset.device),
++  data:['one','two'].map(id=>JSON.parse(document.getElementById(id).textContent)),
++  hints:[...document.querySelectorAll('.device')].map(n=>[n.dataset.device,n.dataset.state]),
++  width:document.documentElement.scrollWidth-innerWidth,
++  invalid:[...document.querySelectorAll('svg path,svg polyline')].filter(t=>/NaN|Infinity|undefined/.test(t.outerHTML)).length
++ }));
++ assert.equal(state.width,0);assert.equal(state.invalid,0);
++ assert.deepEqual(state.hints,state.data.map(d=>[d.device_id,d.status]));
++ assert.deepEqual(state.ids,state.data.filter(x=>x.valid.tip).map(d=>d.device_id));
++ for(let m of state.data){
++  assert.equal(m.pose_us,k*10000);
++  if(m.status==='unavailable'){
++   for(let col of ['axis','tip_m','wall_xz_m','xyzw','centre_m'])assert.equal(m[col],null);
++   continue
++  }
++  if(m.valid.wall)for(const [j,i] of [[0,0],[1,2]]){
++   let plane=m.tip_m[i]+(10-m.tip_m[1])*m.axis[i]/m.axis[1];
++   assert.ok(Math.abs(plane-m.wall_xz_m[j])<1e-8)
++  }
++ }
++ return state.data
++}
++async function test(browser,lang,width,night,all){
++ let p=await browser.newPage({viewport:{width,height:1000},colorScheme:night?'dark':'light',acceptDownloads:true});
++ let errors=[],req=[];
++ p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
++ p.on('request',r=>{if(/^https?:/.test(r.url()))req.push(r.url())});
++ await p.goto(target+'?lang='+lang+'&trial=visits-first&k=427',{waitUntil:'load'});
++ await p.waitForFunction(()=>document.querySelector('#hash').textContent.length>40);
++ assert.equal(await p.locator('html').getAttribute('lang'),lang==='zh'?'zh-CN':lang);
++ const langIssue=await p.evaluate(()=>[...document.querySelectorAll('main,header')].map(n=>n.innerText.includes('|')));
++ assert.deepEqual(langIssue,[false,false]);await shot(p,lang+'-'+width+'-'+Number(night));
++ await checkBench(p,lang,width,all);
++ await p.locator('#packets > summary').click();
++ const ss=await inspect(p,427);
++ assert.deepEqual(ss.map(d=>[d.device_id,d.status,d.visit]),[['OT-17','current',1],['OT-42','current',2]]);
++ let leave=await inspect(p,387);
++ assert.equal(leave[0].status,'current');assert.equal(leave[1].reason,'absent');
++ const back=await inspect(p,389);
++ assert.equal(back[0].visit,1);assert.equal(back[1].visit,2);assert.equal(back[1].status,'unavailable');
++ assert.equal((await inspect(p,400))[1].status,'current');
++ const early=await inspect(p,80);assert.equal(early[1].reason,'absent');
++ await p.locator('#turn').click();await p.locator('#compare').check();
++ await p.locator('#theme').click();await seek(p,387);assert.equal(new URL(p.url()).searchParams.get('k'),'387');
++ await p.locator('#ahead').click();assert.equal(await p.locator('#cursor').inputValue(),'388');
++ await p.locator('#back').click();assert.equal(await p.locator('#cursor').inputValue(),'387');
++ await p.locator('#play').click();await p.waitForFunction(()=>+document.querySelector('#cursor').value>390);
++ await p.locator('#play').click();
++ const file=await Promise.all([p.waitForEvent('download'),p.locator('#save').click()]);
++ const crypto=require('node:crypto'),buf=fs.readFileSync(await file[0].path());
++ const digest=crypto.createHash('sha256').update(buf).digest('hex');
++ assert.equal(digest,'ee24b5da2b661c4dd90753fd7fde53b899924777f2dd84ff8382b23d9e5e5313');
++ const raw=require('node:zlib').gunzipSync(buf).toString().trimEnd().split('\n').map(x=>JSON.parse(x));
++ assert.equal(raw.length,1600);
++ for(let d of ss)assert.deepEqual(d,raw.find(m=>m.device_id===d.device_id&&m.pose_us===4270000));
++ await load(p,'visits-second');let swapped=await inspect(p,387);
++ assert.equal(swapped[0].reason,'absent');assert.equal(swapped[1].status,'current');
++ await load(p,'identity-swap');await inspect(p,260);
++ if(all){
++  const choices=await p.locator('#scenario option').evaluateAll(options=>options.map(o=>o.value));
++  assert.equal(choices.length,14);
++  for(const key of choices){
++   await load(p,key);
++   for(const k of [0,127,230,260,389,532,700,799])await inspect(p,k);
++  }
++  await load(p,'identity-order');await inspect(p,262);await shot(p,lang+'-ordering');
++  await p.locator('#lang').selectOption('zh');
++  await p.waitForFunction(()=>document.documentElement.lang==='zh-CN'&&document.getElementById('hash').textContent.length>40);
++  assert.equal(await p.locator('#scenario').inputValue(),'identity-order');
++  assert.equal(await p.locator('#cursor').inputValue(),'262')
++ }
++ assert.deepEqual(errors,[]);
++ if(!target.startsWith('http'))assert.deepEqual(req,[]);
++ await p.close();console.log(lang,width,night?'dark':'light',all?'14 trials':'visits and swap','download, status and calibration verified')
++}
++(async()=>{
++ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--disable-background-networking','--disable-dev-shm-usage']});
++ try{
++ for(const lang of ['en','ru','zh'])for(const width of [1380,390]){
++  await test(browser,lang,width,width===390||lang==='ru',lang==='en'&&width===1380)
++ }
++ }finally{await browser.close()}
++})().catch(e=>{console.error(e);process.exitCode=1})

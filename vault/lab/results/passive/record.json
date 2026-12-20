@@ -1,0 +1,19 @@
+{
+  "doi": "10.18419/DARUS-4973",
+  "credit": "F. Euchner, D. Kellner, P. Stephan, S. ten Brink (2025). ESPARGOS-0007 V1, CC BY 4.0. Parsed and aggregated independently.",
+  "spec_sha256": "afbf1fd15045188d9c71f8c7f01332f216171d36713d51ee135e5f47e4cc14e0",
+  "channels": 2472000000,
+  "bandwidth": 16562500,
+  "shape": [
+    4,
+    2,
+    4,
+    53
+  ],
+  "variants": {
+    "empty": "The room is empty, no passive target and no human inside the room.",
+    "person": "The passive target is a walking person. The recorded position is the position of the retroreflector mounted to a helmet the person is wearing.",
+    "robot": "The passive target is a large trashcan (height around 0.68m, diameter around 0.43m) wrapped in aluminium foil on top of a robot. The recorded position is the position of the retroreflector on the pole (compare to photos)."
+  },
+  "axes": "seconds from earliest packet, array, row, column, LLTF index. Original xyz in metres from the passive prism. No position in empty."
+}

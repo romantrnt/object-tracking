@@ -1,0 +1,1316 @@
+{
+  "draws": 32,
+  "started": "2026-12-20T10:36:48.995618+00:00",
+  "grid_s": 0.01,
+  "ticks": 800,
+  "root": {
+    "OT-17": 308221,
+    "OT-42": 935371
+  },
+  "visits": {
+    "both": {
+      "OT-17": [
+        [
+          0,
+          800
+        ]
+      ],
+      "OT-42": [
+        [
+          0,
+          800
+        ]
+      ]
+    },
+    "first": {
+      "OT-17": [
+        [
+          0,
+          800
+        ]
+      ],
+      "OT-42": [
+        [
+          102,
+          387
+        ],
+        [
+          389,
+          621
+        ],
+        [
+          682,
+          800
+        ]
+      ]
+    },
+    "second": {
+      "OT-42": [
+        [
+          0,
+          800
+        ]
+      ],
+      "OT-17": [
+        [
+          102,
+          387
+        ],
+        [
+          389,
+          621
+        ],
+        [
+          682,
+          800
+        ]
+      ]
+    },
+    "alternate": {
+      "OT-17": [
+        [
+          113,
+          361
+        ],
+        [
+          420,
+          620
+        ],
+        [
+          755,
+          800
+        ]
+      ],
+      "OT-42": [
+        [
+          0,
+          235
+        ],
+        [
+          303,
+          564
+        ],
+        [
+          755,
+          800
+        ]
+      ]
+    },
+    "joint": {
+      "OT-17": [
+        [
+          0,
+          102
+        ],
+        [
+          105,
+          357
+        ],
+        [
+          462,
+          733
+        ]
+      ],
+      "OT-42": [
+        [
+          0,
+          102
+        ],
+        [
+          105,
+          357
+        ],
+        [
+          462,
+          733
+        ]
+      ]
+    }
+  },
+  "symbols": {
+    "OT-17": "00101101",
+    "OT-42": "11010010"
+  },
+  "optics": {
+    "camera": [
+      0.004,
+      0.18
+    ],
+    "sweep": [
+      0.007,
+      0.3
+    ]
+  },
+  "centre": [
+    [
+      0.6,
+      0.6,
+      2.75
+    ],
+    [
+      9.4,
+      0.6,
+      2.75
+    ],
+    [
+      9.4,
+      9.4,
+      2.75
+    ],
+    [
+      0.6,
+      9.4,
+      2.75
+    ],
+    [
+      0.6,
+      0.6,
+      0.65
+    ],
+    [
+      9.4,
+      0.6,
+      0.65
+    ],
+    [
+      9.4,
+      9.4,
+      0.65
+    ],
+    [
+      0.6,
+      9.4,
+      0.65
+    ],
+    [
+      5.0,
+      5.0,
+      2.9
+    ]
+  ],
+  "tag": [
+    0.0,
+    -0.08,
+    0.0
+  ],
+  "tip": [
+    0.0,
+    0.18,
+    0.0
+  ],
+  "age_us": [
+    30000,
+    80000
+  ],
+  "history_ticks": 12,
+  "schedule_sha256": "50a7c70b15cd47e4a8e421b12d54c5eb49fd456ae3d15b9c71647fe9bf71d6a4",
+  "schedule_only": "MILUV times, no measured radio values in this simulation",
+  "cases": [
+    {
+      "key": "clear-enough",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-enough-OT-17",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "clear-enough-OT-42",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-reserved",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "reserved",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-priority",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "priority",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-phase",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "phase",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-common",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "clear-common-OT-17",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "clear-common-OT-42",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-enough",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-enough-OT-17",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "mixed-enough-OT-42",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-reserved",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "reserved",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-priority",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "priority",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-phase",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "phase",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-common",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-common-OT-17",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "mixed-common-OT-42",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-first",
+      "profile": "first",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-first-OT-17",
+      "profile": "first",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "visits-first-OT-42",
+      "profile": "first",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-second",
+      "profile": "second",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-second-OT-17",
+      "profile": "second",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "visits-second-OT-42",
+      "profile": "second",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-alternate",
+      "profile": "alternate",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-alternate-OT-17",
+      "profile": "alternate",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "visits-alternate-OT-42",
+      "profile": "alternate",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-joint",
+      "profile": "joint",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-joint-OT-17",
+      "profile": "joint",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17"
+      ]
+    },
+    {
+      "key": "visits-joint-OT-42",
+      "profile": "joint",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-reordered",
+      "profile": "first",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": true,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "visits-elastic",
+      "profile": "first",
+      "mask": "mixed",
+      "budget": "elastic",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "roles-reversed",
+      "profile": "both",
+      "mask": "reverse",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-bias_open",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "bias_open",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-bias",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "bias",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "mixed-off",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "off",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "identity-order",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "enough",
+      "optics": "order",
+      "rf": "off",
+      "blind_sweep": true,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "identity-coded",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "off",
+      "blind_sweep": true,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "identity-erased",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "off",
+      "blind_sweep": true,
+      "codes": "erased",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "identity-degraded",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "off",
+      "blind_sweep": true,
+      "codes": "degraded",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "identity-swap",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "enough",
+      "optics": "coded",
+      "rf": "off",
+      "blind_sweep": true,
+      "codes": "swap",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "identity-overlap",
+      "profile": "both",
+      "mask": "clear",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "clean",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": true,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-one-0",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "one",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-one-1",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "one",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 1,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-one-2",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "one",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 2,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-one-3",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "one",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 3,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-one-4",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "one",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 4,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-one-5",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "one",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 5,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-one-6",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "one",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 6,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-one-7",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "one",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 7,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-two-0",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "two",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-two-1",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "two",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 1,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-two-2",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "two",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 2,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-two-3",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "two",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 3,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-two-4",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "two",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 4,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-two-5",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "two",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 5,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-two-6",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "two",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 6,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-two-7",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "two",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 7,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-cir-0",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "cir",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 0,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-cir-1",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "cir",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 1,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-cir-2",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "cir",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 2,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-cir-3",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "cir",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 3,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-cir-4",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "cir",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 4,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-cir-5",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "cir",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 5,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-cir-6",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "cir",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 6,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    },
+    {
+      "key": "transfer-cir-7",
+      "profile": "both",
+      "mask": "mixed",
+      "budget": "common",
+      "optics": "coded",
+      "rf": "cir",
+      "blind_sweep": false,
+      "codes": "ok",
+      "physical_overlap": false,
+      "reverse": false,
+      "segment": 7,
+      "devices": [
+        "OT-17",
+        "OT-42"
+      ]
+    }
+  ]
+}

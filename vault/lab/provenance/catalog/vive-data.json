@@ -1,0 +1,19 @@
+{
+  "id": 569884,
+  "doi": "10.5281/zenodo.569884",
+  "doi_url": "https://doi.org/10.5281/zenodo.569884",
+  "title": "Test of position and orientation tracking in the HTC Vive virtual reality system for scientific research",
+  "metadata": {
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "access_right": "open"
+  },
+  "files": [
+    {
+      "key": "dcnieho/ViveTestCodeData-v1.0.0.zip",
+      "size": 5690510,
+      "checksum": "md5:6a588a98a38e4cc74a26cfab199dc4c6"
+    }
+  ]
+}

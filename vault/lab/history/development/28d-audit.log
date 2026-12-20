@@ -1,0 +1,46 @@
+{
+ "git --version": [
+  "git version 2.56.1"
+ ],
+ "rustc --version": [
+  "rustc 1.100.1 (20ddd0171 2026-11-25)"
+ ],
+ "cargo --version": [
+  "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+ ],
+ "node --version": [
+  "v26.15.0"
+ ],
+ "octave-cli --version": [
+  "GNU Octave (x86_64-pc-linux-gnu) version 11.3.0",
+  "Copyright (C) 1993-2026 The Octave Project Developers."
+ ],
+ "chromium --version": [
+  "Chromium 159.0.8154.58 Arch Linux"
+ ],
+ "weston --version": [
+  "weston 15.0.1"
+ ],
+ "pdftotext -v": [
+  "pdftotext version 26.12.0",
+  "Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org"
+ ],
+ "pacman -Q obsidian electron43": [
+  "obsidian 1.15.1-1",
+  "electron43 43.8.9-1"
+ ],
+ "rerun --version": [
+  "rerun-cli 0.47.0 (audio base db_local lance map_view nasm native_viewer perf_telemetry re_db_local release_full release_no_web_viewer web_viewer) [rustc 1.98.1 (48a229cea 2026-09-01), LLVM 22.1.8] x86_64-unknown-linux-gnu prepare-release-0.47.0 fd1f608, built 2026-12-16T14:02:34.388833464Z",
+  "Video features: av1 ffmpeg nasm"
+ ],
+ "playwright-core": "1.66.1"
+}
+...........                                                              [100%]
+11 passed in 1.40s
+14-Sweeps visible cells 9 outputs 6 [
+  "print('Candidate crossings',residual.size,'   max plane residual (m)',abs(residual).max())",
+  'Candidate crossings 28800    max plane residual (m) 9.518167504163344e-13'
+]
+Verified source, publication, field fixture, dimensions and cross-tool checks
+Layouts 21 screens 13 books 16 cells 60
+Peak median parity mm 3.518607627484016e-11 browser absolute discrepancy 8.787992555880919e-11

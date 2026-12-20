@@ -1,0 +1,162 @@
+--- /dev/null
++++ b/src/common.py
+@@ -0,0 +1,49 @@
++"""Filesystem, experiment constants, transparent formats. No study code is imported."""
++import hashlib, json, os
++from pathlib import Path
++import numpy as np
++
++ROOT=Path(__file__).resolve().parents[1]
++LAB=ROOT.parents[1]
++REPO=LAB/'object-tracking'
++BUILT=Path((LAB/'verify/reproduction-path.txt').read_text().strip())
++COMMIT='5e98fcf37e4c6dd621b0ee91a004971c18347181'
++RUN=ROOT/'runs'/os.getenv('OT_RUN','OT-001')
++XY=np.array([[.6,.6],[9.4,.6],[9.4,9.4],[.6,9.4]])
++NODES=np.vstack([np.column_stack([XY,[h]*4]) for h in [2.75,.65]]+[[[5.,5.,2.9]]])
++G=np.array([0.,0.,-9.80665])
++TIP=np.array([0.,.18,0.])
++TAG=np.array([0.,-.08,0.])
++
++def folder(name):
++    out=RUN/name
++    out.mkdir(parents=True,exist_ok=True)
++    return out
++
++def dump(path,obj):
++    def cast(v):
++        if isinstance(v,np.ndarray):return v.tolist()
++        if isinstance(v,np.generic):return v.item()
++        if isinstance(v,Path):return str(v)
++        raise TypeError(str(type(v)))
++    Path(path).write_text(json.dumps(obj,indent=2,ensure_ascii=False,allow_nan=False,default=cast)+'\n')
++
++def get(path):return json.loads(Path(path).read_text())
++
++def sha(path):
++    with Path(path).open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
++
++def norm(vec):return np.linalg.norm(vec,axis=-1)
++def unit(vec):return vec/norm(vec)[...,None]
++def mv(m,x):return (m@x[...,None])[...,0]
++def tr(m):return m.swapaxes(-1,-2)
++def skew(x):
++    return np.einsum('...i,ijk->...jk',x,np.cross(np.eye(3)[:,None],np.eye(3)[None]).transpose(0,2,1))
++
++def hit(p,d):
++    """Forward ray -> bounded XZ wall. Invalid hits are NaN."""
++    dy=d[...,1]
++    t=np.divide(10.-p[...,1],dy,out=np.full_like(dy,np.nan,dtype=float),where=dy>1e-8)
++    uv=(p+t[...,None]*d)[...,[0,2]]
++    good=(t>0)&(uv>=0).all(-1)&(uv<=[10,3]).all(-1)
++    return np.where(good[...,None],uv,np.nan)
+--- /dev/null
++++ b/src/reference.py
+@@ -0,0 +1,69 @@
++"""Rebuild a Git archive in a private temporary directory. Only this adapter runs upstream code."""
++import csv,os,subprocess as sp,shutil,tempfile,re,base64,hashlib
++from common import *
++
++def compare(a,b):
++    """Match structure and values. Compare CSV text as text unless both values are numbers."""
++    def scan(left,right):
++        if isinstance(left,dict):
++            assert set(left)==set(right)
++            for k in left:yield from scan(left[k],right[k])
++        elif isinstance(left,(tuple,list)):
++            assert len(left)==len(right)
++            for v,w in zip(left,right):yield from scan(v,w)
++        else:
++            if left==right:return
++            try:yield abs(float(left)-float(right))
++            except (TypeError,ValueError):raise AssertionError((left,right))
++    def data(path):
++        if path.suffix=='.json':return get(path)
++        return list(csv.reader(path.read_text().splitlines()))
++    if sha(a)==sha(b):return dict(byte_equal=True,max_delta=0)
++    errors=list(scan(data(a),data(b)))
++    return dict(byte_equal=False,changed_values=len(errors),max_delta=max(errors,default=0))
++
++def build():
++    out=folder('reference')
++    def git(*args):return sp.check_output(['git','--no-optional-locks','-C',REPO,*args])
++    assert git('rev-parse','HEAD').decode().strip()==COMMIT
++    assert not git('status','--porcelain'), 'The source tree has local edits. Verify before using local comparisons.'
++    files=git('ls-files','-z').decode().strip('\0').split('\0')
++    digests={name:sha(REPO/name) for name in files}
++    dump(out/'checkout_sha256.json',digests)
++    env=os.environ.copy()
++    env['PATH']=str(LAB/'.repro/bin')+':'+env['PATH']
++    env.pop('PYTHONPATH',None)
++    assert all(sha(BUILT/name)==h for h,name in (line.split() for line in (LAB/'verify/reproduced-sha256.txt').read_text().splitlines()))
++    with tempfile.TemporaryDirectory(dir=out,prefix='archive-') as tmp:
++        tmp=Path(tmp)
++        sp.run(['tar','-xf','-','-C',tmp],input=git('archive','--format=tar',COMMIT),check=True)
++        assert all(sha(tmp/n)==v for n,v in digests.items())
++        with (out/'rebuild.log').open('w') as log:
++            sp.run(['sh','docs/reproduce.sh'],cwd=tmp,env=env,stdout=log,stderr=sp.STDOUT,check=True)
++        result={}
++        for name in ('chain.csv','chain.json','events.json','inertial.json','layouts.json','optical-trials.json','paired.csv','peaks.csv','radio.csv','rates.json','rays.json','restart.csv','subsets.csv','survey.json','trials.json'):
++            f=tmp/'docs'/name
++            result[name]={'vs_commit':compare(REPO/'docs'/name,f),'vs_installed':compare(BUILT/'docs'/name,f)}
++            shutil.copyfile(f,out/name)
++        wasm=tmp/'target/wasm32-unknown-unknown/release/object_tracking.wasm'
++        shutil.copyfile(wasm,out/'engine.wasm')
++        packs={}
++        for label,path in [('commit',REPO),('installed',BUILT),('fresh',tmp)]:
++            d=path/'dist'
++            html=(d/'index.html').read_text()
++            segment=re.search(r"atob\('([a-zA-Z0-9+/=]+)'\)",html).group(1)
++            buf=base64.b64decode(segment)
++            check={'wasm_sha256':hashlib.sha256(buf).hexdigest(),'index_sha256':sha(d/'index.html')}
++            for lang in ['EN','RU','ZH']:
++                file=d/f'Object-Tracking-{lang}.pdf'
++                pdf=sp.check_output(['pdftotext','-layout',file,'-'])
++                check[lang]={'pdf':sha(file),'text':hashlib.sha256(pdf).hexdigest(),'pages':pdf.count(b'\x0c')}
++            packs[label]=check
++        assert packs['fresh']['wasm_sha256']==sha(wasm)
++        dump(out/'comparison.json',dict(numerics=result,publication=packs))
++        print('Numeric differences',[(k,v['vs_commit']['max_delta']) for k,v in result.items() if not v['vs_commit']['byte_equal']])
++        print('PDF text matches',[(k,packs['fresh'][k]['text']==packs['commit'][k]['text']) for k in ['EN','RU','ZH']])
++        print('Fresh engine matches installed',packs['fresh']['wasm_sha256']==packs['installed']['wasm_sha256'])
++        assert all(v[arm]['max_delta']<1e-6 for v in result.values() for arm in v)
++    assert not git('status','--porcelain')
++if __name__=='__main__':build()
+--- /dev/null
++++ b/tools/checkpoint.py
+@@ -0,0 +1,18 @@
++"""Append a local, human-readable record of authored code changes. No remotes."""
++from pathlib import Path
++import sys,datetime,difflib,json,re,hashlib
++root=Path(__file__).resolve().parents[1]
++history=root/'development'
++label=sys.argv[1]
++assert re.fullmatch('[a-z0-9-]+',label)
++snap={str(p.relative_to(root)):p.read_text() for p in root.rglob('*') if p.is_file() and p.relative_to(root).parts[0] in ['src','tools','tests','run.sh','README.md','open.sh'] and p.suffix in {'.py','.m','.mjs','.cjs','.sh','.css','.md','.json','.html','.toml','.js','.xml'}}
++cache=history/'last.json'
++prev=json.loads(cache.read_text()) if cache.exists() else {}
++data=''.join(''.join(difflib.unified_diff(prev.get(k,'').splitlines(True),snap.get(k,'').splitlines(True),'a/'+k if k in prev else '/dev/null','b/'+k if k in snap else '/dev/null')) for k in sorted(snap.keys()|prev.keys()))
++assert data
++when=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
++dest=history/(label+'.patch')
++with dest.open('x') as f:f.write(data)
++with (history/'index.tsv').open('a') as f:f.write(f'{when}\t{label}\t{hashlib.sha256(data.encode()).hexdigest()}\n')
++cache.write_text(json.dumps(snap,indent=1))
++print(when,dest,len(data))
+--- /dev/null
++++ b/tools/env.sh
+@@ -0,0 +1,14 @@
++# Source from this project's root after setting OT_RUN.
++export LAB=lab-environment
++export PROJECT="$LAB/data/object-tracking-rd"
++export PATH="$LAB/.research/bin:$LAB/.toolchains/cargo/bin:$PATH"
++export PYTHONPATH="$PROJECT/src" PYTHONDONTWRITEBYTECODE=1
++export XDG_CONFIG_HOME="$LAB/.toolchains/rerun-config"
++export RERUN_ANALYTICS_ENABLED=false
++export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=2
++export CARGO_HOME="$LAB/.toolchains/cargo" RUSTUP_HOME="$LAB/.toolchains/rustup"
++export CARGO_BUILD_JOBS=2 CARGO_NET_OFFLINE=true
++export MPLBACKEND=Agg MPLCONFIGDIR="$PROJECT/.runtime/mpl"
++export JUPYTER_RUNTIME_DIR="$PROJECT/.runtime/jupyter"
++export OT_RUN
++umask 077

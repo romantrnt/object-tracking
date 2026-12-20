@@ -1,0 +1,23 @@
+{
+  "draws": 64,
+  "seed": {
+    "OT-17": 6847291,
+    "OT-42": 4193711
+  },
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "survey_seed": 999523,
+  "phase_shift_ms": 170,
+  "frame_yaw_deg": 0.23,
+  "centre_shift_m": [
+    0.03,
+    0.0,
+    0.0
+  ],
+  "pose": "Frame error affects camera and receiver optical estimates. Independent radio reference. A single estimated correction per draw covers both devices and both visits from start to end. The common correction is external and treated as certain by the filter.",
+  "profiles": "Both stay. Or OT-42 stays and OT-17 leaves twice. The single additional blockage affects OT-42. First target at 10 ms. Scores use 10 ms forecast and 10 ms presentation on current evidence. No host delay.",
+  "controls": "Fresh, 20 ms after any fresh interruption, tip covariance trace root <=7 mm, perfect veto for device or room.",
+  "calibration": "Four corresponding 3D points with independent 2 mm optical axis noise. Cluster and spread use identical errors. Survey adds the systematic translation to the labels of spread. Score independent exact controls on the 3 x 3 x 3 grid. Optical targets never enter the IMU filter.",
+  "design": "dd87469207ba2084f3c328629b7229d12b9bc08d9c5aebf649b8359adffba951",
+  "cohort": "Held-out deterministic trajectory phase and seeds, same motion family and noise law as PC-001."
+}

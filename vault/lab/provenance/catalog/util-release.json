@@ -1,0 +1,10 @@
+{
+  "tag_name": "dataset-v1.0",
+  "assets": [
+    {
+      "name": "dataset.7z",
+      "size": 1861803968,
+      "browser_download_url": "https://github.com/learnsyslab/util-uwb-dataset/releases/download/dataset-v1.0/dataset.7z"
+    }
+  ]
+}

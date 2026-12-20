@@ -1,0 +1,103 @@
+--- a/tools/annotate.py
++++ b/tools/annotate.py
+@@ -16,7 +16,7 @@
+         old=sum(1 for p in d for a in p.annots() if a.type[0]==8)
+         for page,anchor,place,note in recipe['marks']:
+             p=d[page-1]
+-            matches=p.search_for(anchor,quads=True)
++            matches=[fitz.Rect(anchor).quad] if isinstance(anchor,list) else p.search_for(anchor,quads=True)
+             assert matches,(label,page,anchor)
+             if len(matches)>1:
+                 # PDF writers can split a single line into separate font runs. Accept adjacent quads only.
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1372,5 +1372,89 @@
+         "This value conflicts with Table III of the same preprint. The discussion alone cannot support a model ranking."
+       ]
+     ]
++  },
++  "Fitzpatrick-1998": {
++    "source": "J. M. Fitzpatrick, J. B. West and C. R. Maurer Jr. Predicting Error in Rigid-body, Point-based Registration. Revised manuscript for IEEE TMI, 1998. DOI 10.1109/42.736021.",
++    "access": "Public RIRE project manuscript. Page references include its title page. No redistribution assumed. The original Type 3 glyphs have no usable text mapping. Read pages visually and register highlights in PDF points.",
++    "use": "Identify the difference between residuals on controls and errors at independent targets. Test the small isotropic prediction in a 3D room and separate a wrong reference frame from random localization noise. No patient records or medical accuracy values enter the study.",
++    "marks": [
++      [
++        4,
++        [
++          220,
++          466,
++          378,
++          501
++        ],
++        "§II, Eq. 1",
++        "Fit residual is an RMS distance over the matched controls. A target elsewhere has no role in that minimization."
++      ],
++      [
++        4,
++        [
++          258,
++          548,
++          343,
++          566
++        ],
++        "§II, Eq. 2",
++        "Use the centroids after the rotation is estimated. The tool transform must also rotate its direction."
++      ],
++      [
++        6,
++        [
++          225,
++          181,
++          379,
++          202
++        ],
++        "Eq. 10, 3D fit",
++        "With four controls and 2 mm independent noise per axis in one frame, the leading-order expected mean square residual is 6 mm² in either layout."
++      ],
++      [
++        9,
++        [
++          171,
++          540,
++          420,
++          586
++        ],
++        "§IV-E, Eq. 31",
++        "Principal axes and their spreads govern the additional rotation error at a remote query. The linearized Jacobian test gives a second calculation."
++      ],
++      [
++        12,
++        [
++          62,
++          117,
++          536,
++          143
++        ],
++        "§VI, simulations and Table I",
++        "This paper uses random controls inside a 200 mm cube, with targets drawn over a wider region. Our 10 m room and chosen tetrahedra are separate synthetic conditions."
++      ],
++      [
++        13,
++        [
++          198,
++          469,
++          398,
++          511
++        ],
++        "§VII, Eq. 46",
++        "Each squared distance from a principal axis is divided by the controls' mean squared radius about that axis. Check all 54 predictions. The formula is a small-noise expectation."
++      ],
++      [
++        14,
++        [
++          64,
++          413,
++          535,
++          429
++        ],
++        "§VIII, use of residuals",
++        "Validate away from the fit. Independent survey data is needed to detect a common offset in the reference coordinates."
++      ]
++    ]
+   }
+ }

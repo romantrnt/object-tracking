@@ -1,0 +1,401 @@
+{
+  "notes": 21,
+  "file_links": 147,
+  "wiki_mentions": 88,
+  "distinct_directed": 88,
+  "distinct_pairs": 61,
+  "non_index_pairs": 23,
+  "reachable": 21,
+  "unreachable": [],
+  "orphans": [],
+  "broken_wiki": [],
+  "missing_files": [],
+  "embedded_assets": 13,
+  "unembedded": [
+    "Figures/first-crossing.svg",
+    "Figures/mechanical-lever.svg",
+    "Figures/packet-clocks.svg",
+    "Figures/paired-fusion.svg",
+    "Figures/weak-bias.svg"
+  ],
+  "colour_groups": 0,
+  "scale": 0.19753086419753071,
+  "distance": 250,
+  "degree": {
+    "Lab Notebook.md": 20,
+    "Start Here.md": 19,
+    "Instrument gallery.md": 8,
+    "Journal/04 A false recovery.md": 6,
+    "Journal/06 Intervene on the state.md": 6,
+    "Journal/05 Four rays and a hidden degree of freedom.md": 5,
+    "Source record.md": 5,
+    "Research/Room and rays.md": 5,
+    "Journal/12 Three synchronized recordings.md": 5,
+    "Journal/01 The first rebuild.md": 5,
+    "Study design.md": 5,
+    "Journal/11 Two physical fixtures in simulation.md": 4,
+    "Journal/09 Twenty filter conditions.md": 4,
+    "Journal/13 Replaying from a blank notebook.md": 4,
+    "Journal/07 A causal velocity repair.md": 4,
+    "Journal/Upstream chronology.md": 3,
+    "Journal/02 The browser is an instrument.md": 3,
+    "Journal/14 Seven plates and five derivations.md": 3,
+    "Journal/03 Rewind in error coordinates.md": 3,
+    "Journal/08 A square root for the covariance.md": 3,
+    "Journal/10 Which clock is wrong.md": 2
+  },
+  "edges": [
+    [
+      "Instrument gallery.md",
+      "Journal/02 The browser is an instrument.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Journal/04 A false recovery.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Journal/11 Two physical fixtures in simulation.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Journal/12 Three synchronized recordings.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Journal/13 Replaying from a blank notebook.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Instrument gallery.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/01 The first rebuild.md",
+      "Journal/Upstream chronology.md"
+    ],
+    [
+      "Journal/01 The first rebuild.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/01 The first rebuild.md",
+      "Study design.md"
+    ],
+    [
+      "Journal/02 The browser is an instrument.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/02 The browser is an instrument.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/03 Rewind in error coordinates.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/03 Rewind in error coordinates.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/04 A false recovery.md",
+      "Journal/03 Rewind in error coordinates.md"
+    ],
+    [
+      "Journal/04 A false recovery.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/04 A false recovery.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/05 Four rays and a hidden degree of freedom.md",
+      "Journal/04 A false recovery.md"
+    ],
+    [
+      "Journal/05 Four rays and a hidden degree of freedom.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/05 Four rays and a hidden degree of freedom.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/06 Intervene on the state.md",
+      "Journal/04 A false recovery.md"
+    ],
+    [
+      "Journal/06 Intervene on the state.md",
+      "Journal/05 Four rays and a hidden degree of freedom.md"
+    ],
+    [
+      "Journal/06 Intervene on the state.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/06 Intervene on the state.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/07 A causal velocity repair.md",
+      "Journal/06 Intervene on the state.md"
+    ],
+    [
+      "Journal/07 A causal velocity repair.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/07 A causal velocity repair.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/08 A square root for the covariance.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/08 A square root for the covariance.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/09 Twenty filter conditions.md",
+      "Journal/08 A square root for the covariance.md"
+    ],
+    [
+      "Journal/09 Twenty filter conditions.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/09 Twenty filter conditions.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/10 Which clock is wrong.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/10 Which clock is wrong.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/11 Two physical fixtures in simulation.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Journal/11 Two physical fixtures in simulation.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/11 Two physical fixtures in simulation.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/12 Three synchronized recordings.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Journal/12 Three synchronized recordings.md",
+      "Journal/09 Twenty filter conditions.md"
+    ],
+    [
+      "Journal/12 Three synchronized recordings.md",
+      "Journal/11 Two physical fixtures in simulation.md"
+    ],
+    [
+      "Journal/12 Three synchronized recordings.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/12 Three synchronized recordings.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/13 Replaying from a blank notebook.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Journal/13 Replaying from a blank notebook.md",
+      "Journal/07 A causal velocity repair.md"
+    ],
+    [
+      "Journal/13 Replaying from a blank notebook.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/13 Replaying from a blank notebook.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/14 Seven plates and five derivations.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Journal/14 Seven plates and five derivations.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/14 Seven plates and five derivations.md",
+      "Start Here.md"
+    ],
+    [
+      "Journal/Upstream chronology.md",
+      "Journal/01 The first rebuild.md"
+    ],
+    [
+      "Journal/Upstream chronology.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Journal/Upstream chronology.md",
+      "Source record.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/01 The first rebuild.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/02 The browser is an instrument.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/03 Rewind in error coordinates.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/04 A false recovery.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/05 Four rays and a hidden degree of freedom.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/06 Intervene on the state.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/07 A causal velocity repair.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/08 A square root for the covariance.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/09 Twenty filter conditions.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/10 Which clock is wrong.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/11 Two physical fixtures in simulation.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/12 Three synchronized recordings.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/13 Replaying from a blank notebook.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/14 Seven plates and five derivations.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Journal/Upstream chronology.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Source record.md"
+    ],
+    [
+      "Lab Notebook.md",
+      "Start Here.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Journal/05 Four rays and a hidden degree of freedom.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Journal/06 Intervene on the state.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Start Here.md"
+    ],
+    [
+      "Research/Room and rays.md",
+      "Study design.md"
+    ],
+    [
+      "Source record.md",
+      "Journal/01 The first rebuild.md"
+    ],
+    [
+      "Source record.md",
+      "Journal/Upstream chronology.md"
+    ],
+    [
+      "Source record.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Start Here.md",
+      "Instrument gallery.md"
+    ],
+    [
+      "Start Here.md",
+      "Journal/01 The first rebuild.md"
+    ],
+    [
+      "Start Here.md",
+      "Journal/04 A false recovery.md"
+    ],
+    [
+      "Start Here.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Start Here.md",
+      "Source record.md"
+    ],
+    [
+      "Start Here.md",
+      "Study design.md"
+    ],
+    [
+      "Study design.md",
+      "Journal/01 The first rebuild.md"
+    ],
+    [
+      "Study design.md",
+      "Lab Notebook.md"
+    ],
+    [
+      "Study design.md",
+      "Research/Room and rays.md"
+    ],
+    [
+      "Study design.md",
+      "Source record.md"
+    ],
+    [
+      "Study design.md",
+      "Start Here.md"
+    ]
+  ]
+}

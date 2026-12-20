@@ -1,0 +1,64 @@
+Read bytes 0 32
+Read bytes 1861279680 1861803968
+: vault/lab/.runtime/tmptmry1dpy.7z
+
+--
+Path = vault/lab/.runtime/tmptmry1dpy.7z
+Type = 7z
+Physical Size = 1861803968
+Headers Size = 6437
+Method = LZMA2:26
+Solid = +
+Blocks = 114
+
+
+Files 443 blocks 114
+Blocks ['78', '91', '92', '93', '94', '95', '96', '97', '98', '99', '100', '101', '102', '103', '104', '105'] transfer 349325571 bytes.
+Read bytes 1519573890 1536351106
+Read bytes 1536351106 1549061618
+Verified 105 150 150 files
+Read bytes 943574272 960351488
+Read bytes 960351488 961029305
+Verified 78 24 174 files
+Read bytes 1217191080 1233968296
+Read bytes 1233968296 1239871666
+Verified 91 1 175 files
+Read bytes 1239871666 1256648882
+Read bytes 1256648882 1262280452
+Verified 92 3 178 files
+Read bytes 1262280452 1279057668
+Read bytes 1279057668 1284342822
+Verified 93 3 181 files
+Read bytes 1284342822 1301120038
+Read bytes 1301120038 1306501984
+Verified 94 3 184 files
+Read bytes 1306501984 1323279200
+Read bytes 1323279200 1328358994
+Verified 95 3 187 files
+Read bytes 1328358994 1345136210
+Read bytes 1345136210 1350456279
+Verified 96 3 190 files
+Read bytes 1350456279 1367233495
+Read bytes 1367233495 1372347606
+Verified 97 3 193 files
+Read bytes 1372347606 1389124822
+Read bytes 1389124822 1394292480
+Verified 98 3 196 files
+Read bytes 1394292480 1411069696
+Read bytes 1411069696 1416063925
+Verified 99 3 199 files
+Read bytes 1416063925 1432841141
+Read bytes 1432841141 1437917815
+Verified 100 3 202 files
+Read bytes 1437917815 1454695031
+Read bytes 1454695031 1459634884
+Verified 101 3 205 files
+Read bytes 1459634884 1476412100
+Read bytes 1476412100 1481613869
+Verified 102 3 208 files
+Read bytes 1481613869 1498391085
+Read bytes 1498391085 1503315808
+Verified 103 3 211 files
+Read bytes 1503315808 1519573890
+Verified 104 25 236 files
+Complete 236 items

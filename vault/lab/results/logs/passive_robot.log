@@ -1,0 +1,17 @@
+robot plane -0.5 evaluated 1289 of 1290 median 0.2638566290499137 P95 4.082342980555798
+robot plane -1.4 evaluated 1289 of 1290 median 0.26308373004958463 P95 4.084878670963786
+   key        metric  seconds  consecutive  eligible  positive  fraction  episodes  longest
+circle decorrelation       99            1        99        92    0.9293         5       43
+circle decorrelation       99            2        98        87    0.8788         5       42
+ empty decorrelation     2605            1      2601        26    0.0100        26        1
+ empty decorrelation     2605            2      2596         0    0.0000         0        0
+    nw decorrelation      156            1       156       110    0.7051        18       22
+    nw decorrelation      156            2       155        92    0.5897        13       21
+ robot decorrelation     1290            1      1288        31    0.0240        28        2
+ robot decorrelation     1290            2      1285         3    0.0023         3        1
+ still decorrelation       82            1        82         1    0.0122         1        1
+ still decorrelation       82            2        81         0    0.0000         0        0
+    sw decorrelation      288            1       288       151    0.5243        48       22
+    sw decorrelation      288            2       287       103    0.3576        32       21
+  walk decorrelation      560            1       560       474    0.8464        50       41
+  walk decorrelation      560            2       559       424    0.7571        43       40

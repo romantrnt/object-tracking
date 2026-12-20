@@ -1,0 +1,13 @@
+..                                                                       [100%]
+2 passed in 0.58s
+   case  depth_m  incidence_deg  valid  paired  tip_peak_mm  beam_peak_deg  wall_peak_mm
+coaxial      5.0            0.0    721     721          0.0            0.0      0.000000
+ radial      5.0            0.0    721     721         24.0            0.0     24.000000
+ tilted      5.0            0.0    721     721          0.0            0.6     50.475383
+   both      5.0            0.0    721     721         24.0            0.6     74.475383
+opposed      5.0            0.0    721     721         24.0            0.6     26.475383
+ range_mm  axes  rectified  rank  field_norm  sigma_first  sigma_observed  sigma_last  roll_column_norm  reversal_distance  half_turn_distance
+      123     1      False     5    2.723610     0.067664        0.000617    0.000000           0.00000            5.44722            0.000000
+      123     1       True     5    2.723610     0.067664        0.000617    0.000000           0.00000            0.00000            0.000000
+      123     2      False     6    3.305511     0.081618        0.001167    0.001167           0.00388            5.44722            3.746117
+      123     2       True     6    3.305511     0.081618        0.001167    0.001167           0.00388            0.00000            0.000000

@@ -1,0 +1,93 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "file:\"Start Here\" OR file:\"Study design\" OR file:\"Research map\"",
+      "color": {
+        "a": 1,
+        "rgb": 16046938
+      }
+    },
+    {
+      "query": "path:\"Sensors/IR\"",
+      "color": {
+        "a": 1,
+        "rgb": 7912676
+      }
+    },
+    {
+      "query": "path:\"Sensors/Lighthouse\"",
+      "color": {
+        "a": 1,
+        "rgb": 10209401
+      }
+    },
+    {
+      "query": "path:\"Sensors/UWB\"",
+      "color": {
+        "a": 1,
+        "rgb": 12823793
+      }
+    },
+    {
+      "query": "path:\"Sensors/IMU\"",
+      "color": {
+        "a": 1,
+        "rgb": 15444044
+      }
+    },
+    {
+      "query": "path:\"Instruments/\" OR file:\"Instrument gallery\"",
+      "color": {
+        "a": 1,
+        "rgb": 6409931
+      }
+    },
+    {
+      "query": "path:\"Evidence/\" OR file:\"Source record\" OR file:\"Upstream chronology\"",
+      "color": {
+        "a": 1,
+        "rgb": 8432572
+      }
+    },
+    {
+      "query": "path:\"Methods/\" OR path:\"Research/\"",
+      "color": {
+        "a": 1,
+        "rgb": 7969780
+      }
+    },
+    {
+      "query": "path:\"Trials/\"",
+      "color": {
+        "a": 1,
+        "rgb": 16746875
+      }
+    },
+    {
+      "query": "path:\"Journal/\" OR file:\"Lab Notebook\"",
+      "color": {
+        "a": 1,
+        "rgb": 12037530
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": -1.0,
+  "nodeSizeMultiplier": 1.04,
+  "lineSizeMultiplier": 1.0,
+  "collapse-forces": true,
+  "centerStrength": 0.54,
+  "repelStrength": 11.5,
+  "linkStrength": 0.74,
+  "linkDistance": 112,
+  "scale": 0.78,
+  "close": true
+}

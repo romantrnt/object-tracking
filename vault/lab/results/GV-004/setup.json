@@ -1,0 +1,12 @@
+{
+  "input_id": "TV-001",
+  "input_sha": "904f3a4828fbb44828354e1878f343072292fa3695c412730ea9061673022df5",
+  "attribution": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stueckler, D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS, 2018. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "reader": "gain",
+  "probe": false,
+  "restored_cam3": "GV-001",
+  "configuration": "Unique two-view proposals. Each pose needs all four corners. Fixed 0.68 px spread, correctly padded Kalibr print. No grid pose, IMU or neighbouring observations in any fit.",
+  "subpix": "Kalibr cornerSubPix half-window 2, 30 iterations, 0.1 eps, 1.5 px^2 maximum displacement, all corners required for this score.",
+  "parameter_source": "https://github.com/ethz-asl/kalibr/blob/1f60227442d25e36365ef5f72cd80b9666d73467/aslam_cv/aslam_cameras_april/src/GridCalibrationTargetAprilgrid.cpp#L218-L222",
+  "run_utc": "2026-12-20T14:03:21.489180+00:00"
+}

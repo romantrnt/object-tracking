@@ -1,0 +1,55 @@
+{
+  "attribution": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stueckler, D. Cremers. The TUM VI Benchmark for Evaluating Visual-Inertial Odometry. IROS, 2018. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "source": "AV-001",
+  "manifest": "6ef2ce80f64fd12124d33ab4349f271456eec487dd568840e99e2d522679970e",
+  "stride": 20000,
+  "prior": 2000,
+  "train": 800,
+  "test": 3198,
+  "basis": [
+    [
+      0.9909741366899107,
+      -0.002508278732048277,
+      0.1340297315877651
+    ],
+    [
+      -0.002508278732048277,
+      0.9993029517530347,
+      0.03724673348730423
+    ],
+    [
+      -0.1340297315877651,
+      -0.03724673348730423,
+      0.9902770884429455
+    ]
+  ],
+  "thermal": [
+    [
+      0.029555871466646986,
+      0.006650952207648144,
+      0.016214861027456205,
+      -1.4138338775688168,
+      -0.38836990961608897,
+      10.472297265747079
+    ],
+    [
+      -2.4255958515591857e-05,
+      -0.00017592164895248932,
+      -0.0001654109137007372,
+      0.010557844395995318,
+      -0.005054383743836228,
+      -0.005300591073023869
+    ]
+  ],
+  "centre_temperature": 32.6142825,
+  "train_temp_range": [
+    30.9403701171875,
+    39.034666015625
+  ],
+  "train_end_s": 80162.795862,
+  "first_test_s": 80263.129851,
+  "test_end_s": 400978.503331,
+  "assumptions": "Stationary record, effective offset includes mounting and gravity. Fixed basis from first mean. Known exact initial orientation, position and zero velocity on every test. Subtract fitted six-vector then add standard upward gravity to specific force. Body rate constant over each interval. Midpoint attitude, exact horizon. Nominal is a clock sensitivity control with the local mean.",
+  "scope": "Measured at rest, synthetic release of motion constraints. Zero-motion truth assumed from experiment. A thermal fit exploits the preceding temperature only. No moving target, hardware guarantee, independent motion reference or static detector tested.",
+  "run_utc": "2026-12-20T15:10:40.602702+00:00"
+}

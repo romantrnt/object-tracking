@@ -1,0 +1,75 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -1456,5 +1456,72 @@
+         "Validate away from the fit. Independent survey data is needed to detect a common offset in the reference coordinates."
+       ]
+     ]
++  },
++  "Tooltip-2026": {
++    "source": "F. Salerno, L. Ulrich, G. Maculotti, S. Moos, G. Genta, E. Vezzetti and M. Galetto. A metrological approach for Augmented Reality tooltip tracking assessment. Computers in Industry 175 (2026) 104430. DOI 10.1016/j.compind.2025.104430.",
++    "access": "CC BY 4.0. IRIS author institution copy with a dated cover. In this file printed page n is PDF page n+1. Added private study annotations on a separate working copy.",
++    "use": "Check the frame convention and the difference between expanded uncertainty, RMS distance and the tails of a distribution. This is a repeated placement experiment on a small artifact. The two conditions change the optics, software, markers and operator interaction together.",
++    "marks": [
++      [
++        7,
++        "36 divots",
++        "§3.1 and Figs. 4–5",
++        "Matched spherical tip and seats. The nominal 200 mm square and STL geometry do not independently locate each manufactured seat."
++      ],
++      [
++        8,
++        "GOM Inspect Pro",
++        "§3.2, Fig. 6",
++        "The authors qualified the divots with optical metrology. A tip lever and measured fixture deserve different uncertainty terms."
++      ],
++      [
++        8,
++        "39 points",
++        "§3.3 and Fig. 8",
++        "Three frame controls precede 36 test positions in each run. Preserve their common error by resampling whole runs."
++      ],
++      [
++        9,
++        "right-hand rule",
++        "§3.3, Fig. 8b and Eq. 2",
++        "The printed y = x cross z has the opposite sign from the figure and Algorithm 2. Use y = z cross x. Check determinant, target sign and distance separately."
++      ],
++      [
++        10,
++        "dynamic",
++        "§3.4, Eqs. 9–15",
++        "Distance is a norm. Use the sample SD with the mean contribution divided by sqrt(3), calibration and resolution. Static placement does not establish dynamic performance."
++      ],
++      [
++        11,
++        "smallest point-to-line distance",
++        "§3.5 and Algorithm 1",
++        "The stereo system pairs fluorescent blobs and tests tool permutations. This is a different acquisition and association pipeline from the planar marker on the other system."
++      ],
++      [
++        15,
++        "Table 4",
++        "§5, Table 4",
++        "Combine the means and sample variances two ways to recover the root mean square distance. Compare with the independently reported total sums of squares."
++      ],
++      [
++        16,
++        "5.071",
++        "§5, Tables 5–6",
++        "Expanded uncertainty uses a coverage factor of two. This value for one system is neither its 95th empirical percentile nor a bound on the largest displacement."
++      ],
++      [
++        17,
++        "Algorithm 2:",
++        "Appendix A, lines 2–10",
++        "Check the inverse transformation at the measured origin explicitly. Preserve the distinction between the pseudocode and the implementation."
++      ],
++      [
++        22,
++        "CC BY 4.0",
++        "Appendix A, Tables A.13–14 and data availability",
++        "There are 2,159 total degrees of freedom per setup. The separate dataset DOI identifies version 2 of the raw inputs and code."
++      ]
++    ]
+   }
+ }

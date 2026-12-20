@@ -1,0 +1,73 @@
+{
+  "doi": "10.25452/figshare.plus.28386041.v1",
+  "url": "https://ndownloader.figshare.com/files/52317539",
+  "archive": "cirObstacles_3_random_0.zip",
+  "size": 3152244500,
+  "members": {
+    "cirObstacles_3_random_0/ifo002/mocap.csv": {
+      "bytes": 1187965,
+      "crc32": "e40afc5a",
+      "sha256": "f6184648cc935afc97e037677dd2486100db3ccfb375672f542d00349c075677"
+    },
+    "cirObstacles_3_random_0/ifo002/imu_px4.csv": {
+      "bytes": 2051966,
+      "crc32": "5f5ed5c4",
+      "sha256": "5b33666b0b2b767b270e56084380a061502b2a118d172d6eaeddf5ec2b3d3500"
+    },
+    "cirObstacles_3_random_0/ifo002/uwb_range.csv": {
+      "bytes": 116443,
+      "crc32": "65193ee3",
+      "sha256": "8bf7381fc06d7dd2126fab59951533f054e00e91b13d0bb05ccc14bff8349305"
+    },
+    "cirObstacles_3_random_0/ifo002/uwb_passive.csv": {
+      "bytes": 218353,
+      "crc32": "38769419",
+      "sha256": "be2f71bc93d3a6611b34d0b32e6dbcb116cf9dd8ef509d8dd3bab24b2aff5bd6"
+    },
+    "cirObstacles_3_random_0/ifo003/mocap.csv": {
+      "bytes": 1184364,
+      "crc32": "24a05691",
+      "sha256": "684ac2748dce9f5343d055a55e52b4f3b0195de882a35ab3503288baac5c28cb"
+    },
+    "cirObstacles_3_random_0/ifo003/imu_px4.csv": {
+      "bytes": 2041861,
+      "crc32": "82d27225",
+      "sha256": "c8485e51de4667c5b5be69ffec8ac2ca23ca367f8603a0acf83edc5d9dd35eb6"
+    },
+    "cirObstacles_3_random_0/ifo003/uwb_range.csv": {
+      "bytes": 111472,
+      "crc32": "e1fbcc6a",
+      "sha256": "14729982c5cf392a37c4abc80a1d90481581342ed2a1af4fe229839ebfceab14"
+    },
+    "cirObstacles_3_random_0/ifo003/uwb_passive.csv": {
+      "bytes": 212663,
+      "crc32": "65e56cd2",
+      "sha256": "6d6d66df9ea70f865c770d17beb6b5f2033d3145d81b38519d802a7802c726fc"
+    },
+    "cirObstacles_3_random_0/ifo001/uwb_range.csv": {
+      "bytes": 115348,
+      "crc32": "8da51a12",
+      "sha256": "d79d77aafa44715a0f5f3302de4eb08ff158837c423597807481c029a552dad8"
+    },
+    "cirObstacles_3_random_0/ifo001/uwb_passive.csv": {
+      "bytes": 228703,
+      "crc32": "fb6487f7",
+      "sha256": "8e66863a832e0a4ed2c584f3af29787b7ae56ed35e50d7fede4b2ffbbfe2104d"
+    },
+    "cirObstacles_3_random_0/ifo001/imu_px4.csv": {
+      "bytes": 2091532,
+      "crc32": "fbcdf037",
+      "sha256": "1a73a055ebab33d90d01944520e64b26a56989ad41da2576f7aa380375f9d801"
+    },
+    "cirObstacles_3_random_0/ifo001/mocap.csv": {
+      "bytes": 1192501,
+      "crc32": "d9394c47",
+      "sha256": "e633dc86e442b4b6a92643db3501a9bac1c912d5b8c9b6194b90437cb540e7d8"
+    },
+    "cirObstacles_3_random_0/timeshift.yaml": {
+      "bytes": 47,
+      "crc32": "ab875ab0",
+      "sha256": "4b392d2924fa445bb930b059da8b7eacca9e1bd0386ba642e93fba6b79be475f"
+    }
+  }
+}

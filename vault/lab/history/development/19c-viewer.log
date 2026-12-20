@@ -1,0 +1,12 @@
+2026-12-20T03:51:28.836288Z  INFO re_perf_telemetry::telemetry: Telemetry initialized enabled=false service=rerun-py trace_mode="off" traces=off logs=off metrics=off tracy=false
+Traceback (most recent call last):
+  File "vault/lab/src/rig_view.py", line 73, in <module>
+    if not sys.argv[1:] or f.__name__ in sys.argv[1:]:f()
+                                                      ~^^
+  File "vault/lab/src/rig_view.py", line 20, in cradle
+    A=Rotation.from_euler('Z',f.yaw_rad).as_matrix()
+      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "lab-environment/.research/lib/python3.13/site-packages/scipy/spatial/transform/_rotation.py", line 814, in from_euler
+    quat = backend.from_euler(seq, angles, degrees=degrees)
+  File "scipy/spatial/transform/_rotation_cy.pyx", line 454, in scipy.spatial.transform._rotation_cy.from_euler
+ValueError: Expected last dimension of `angles` to match number of sequence axes specified, got 501.

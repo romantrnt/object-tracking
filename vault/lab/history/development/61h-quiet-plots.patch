@@ -1,0 +1,54 @@
+--- a/src/passive.py
++++ b/src/passive.py
+@@ -27,12 +27,12 @@
+     # Match the packet ledger. Preserve the original time base across rejected packets.
+     last=-np.inf
+     for t,tx,p,r,h in blocks(key):
++        if last==-np.inf:origin=t.min()
+         if np.any(np.diff(t)<=0):
+             j=np.argsort(t,kind="stable")
+             # One packet reordered by 39 ms inside the same one-second robot slot.
+             assert key=="robot" and np.all(np.floor(t-origin)==np.floor(t[j]-origin))
+             t,tx,p,r,h=t[j],tx[j],p[j],r[j],h[j]
+-        if last==-np.inf:origin=t[0]
+         assert t[0]>last and (np.diff(t)>0).all()
+         last=t[-1]
+         ok=(tx>=0)&np.isfinite(r).all((1,2,3))&np.isfinite(h).all((1,2,3,4))&(np.abs(h).max(-1)>0).all((1,2,3))
+--- a/src/passive_robot.py
++++ b/src/passive_robot.py
+@@ -20,7 +20,7 @@
+         y.loc[g.usable,['x_est','y_est']]=q
+         y.loc[g.usable,'error']=norm(q-last)
+         records.append(y)
+-        print('robot plane',h,'evaluated',len(q),'of',len(g),'median',np.median(y.error),'P95',y.error.quantile(.95))
++        print('robot plane',h,'evaluated',len(q),'of',len(g),'median',y.error.median(),'P95',y.error.quantile(.95))
+     pd.concat(records,ignore_index=True).to_csv(OUT/'robot-circle.csv',index=False,float_format='%.12g')
+     info=get(OUT/'starts.json')
+     info['delta_s']=elapsed()
+--- /dev/null
++++ b/src/passive_speed.py
+@@ -0,0 +1,24 @@
++"""Chord length is scoring truth, excluded from the change indicator."""
++from passive import *
++def check():
++    quiet=pd.read_csv(OUT/'quiet-slots.csv')
++    rows=[]
++    for key in ['sw','nw','walk','circle','still','robot']:
++        f=table_for(key)
++        times=np.arange(int(f.t.max())+1)
++        loc=np.stack([np.interp(times,f.t,f[k]) for k in ['x','y']],axis=-1)
++        d=norm(np.diff(loc,axis=0))
++        a=quiet[quiet.key==key].sort_values('sec').copy()
++        assert np.array_equal(a.sec.to_numpy(),times[:-1])
++        a['chord']=d
++        a['band']=pd.cut(a.chord,[-np.inf,.02,.05,.10,.20,.35,.50,np.inf],labels=['0-20','20-50','50-100','100-200','200-350','350-500','500+'])
++        rows.append(a)
++        print(key,'seconds',len(a),'median chord mm',np.median(d)*1000,'over 20 mm',(d>.02).sum())
++    a=pd.concat(rows,ignore_index=True)
++    g=a.groupby(['key','band'],observed=True).agg(slots=('sec','size'),available=('eligible','sum'),
++        marked=('decorrelation_alarm','sum'),median_chord_m=('chord','median'),median_score=('decorrelation','median'))
++    g.to_csv(OUT/'speed.csv',float_format='%.12g')
++    print(g.loc[['walk','robot']])
++    for k,p in pd.read_csv(OUT/'robot-circle.csv').groupby('assumed_z'):
++        print('Robot control',k,'coverage',p.error.count(),len(p),'median P95',p.error.quantile([.5,.95]).values)
++if __name__=='__main__':check()

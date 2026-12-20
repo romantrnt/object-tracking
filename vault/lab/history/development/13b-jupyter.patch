@@ -1,0 +1,68 @@
+--- /dev/null
++++ b/tools/jupyter.cjs
+@@ -0,0 +1,65 @@
++// Open a disposable copy using the installed JupyterLab server and a private browser.
++// The workstation's existing notebook server, profiles and browser are never queried.
++const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),net=require('node:net'),crypto=require('node:crypto');
++const {chromium}=require(path.join(process.env.LAB,'.toolchains/browser/node_modules/playwright-core'));
++const run=path.resolve('runs',process.env.OT_RUN),out=path.join(run,'views'),root=fs.mkdtempSync(path.resolve('.runtime/jlab-'));
++const sub='Object Tracking R&D',data=path.join(root,sub);
++const token=crypto.randomBytes(28).toString('hex');
++const scrub=s=>String(s).replaceAll(token,'[redacted]').replace(/token=[^\s&'"]+/gi,'token=[redacted]');
++fs.mkdirSync(out,{recursive:true});
++fs.cpSync(path.join(run,'notebooks'),data,{recursive:true});
++async function free(){return new Promise((res,rej)=>{const s=net.createServer();s.once('error',rej);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>res(p))})})}
++async function work(){
++ const port=await free(),url='http://127.0.0.1:'+port;
++ const env={...process.env,JUPYTER_TOKEN:token,JUPYTERLAB_SETTINGS_DIR:path.join(root,'.settings'),JUPYTERLAB_WORKSPACES_DIR:path.join(root,'.workspaces'),JUPYTER_DATA_DIR:path.join(root,'.data'),XDG_DATA_HOME:path.join(root,'.data'),JUPYTER_RUNTIME_DIR:path.join(root,'.server')};
++ const proc=cp.spawn(path.join(env.LAB,'.research/bin/jupyter-lab'),['--no-browser','--ip=127.0.0.1','--notebook-dir='+root,'--port='+port,'--ServerApp.port_retries=0','--ServerApp.allow_remote_access=False'],{env,cwd:root});
++ let log='',browser;
++ proc.stderr.on('data',b=>log+=b);proc.stdout.on('data',b=>log+=b);
++ try{
++  for(let i=0;i<160;i++){
++   if(proc.exitCode!==null)throw Error(scrub(log.slice(-600)));
++   try{const r=await fetch(url+'/api/status',{headers:{Authorization:'token '+token}});if(r.ok)break;}catch{}
++   await new Promise(r=>setTimeout(r,125));
++  }
++  browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-background-networking']});
++  for(const name of process.argv.slice(2).length?process.argv.slice(2):['01-Blackout']){
++   const page=await browser.newPage({viewport:{width:1520,height:1070}});
++   await page.route('**/*',r=>r.request().url().startsWith(url+'/')?r.continue():r.abort());
++   try{
++    await page.goto(url+'/lab/tree/'+encodeURIComponent(sub)+'/'+name+'.ipynb?token='+token,{waitUntil:'domcontentloaded'});
++    const nb=page.locator('.jp-NotebookPanel:not(.lm-mod-hidden) .jp-Notebook');
++    await nb.first().waitFor({timeout:25000});
++    await page.waitForTimeout(2800);
++    for(const choice of ['No, thanks','Disable','Select']){
++      const b=page.getByRole('button',{name:choice,exact:true});
++      if(await b.isVisible())await b.click();
++    }
++    const button=page.locator('.lm-MenuBar-item').filter({hasText:/^Run$/}).first();
++    await button.click({timeout:7000});
++    await page.locator('.lm-Menu-item').filter({hasText:/^Run All Cells$/}).first().click({timeout:5000});
++    await page.waitForTimeout(1000);
++    const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':'';
++    if(target)await nb.getByText(target,{exact:false}).first().waitFor({timeout:25000});
++    await page.waitForTimeout(3600);
++    if(await nb.locator('.jp-OutputArea-error').count())throw Error('Error output');
++    const active=nb.locator('.jp-OutputArea-output img').first();
++    if(await active.count())await active.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
++    await page.waitForTimeout(600);
++    const lines=await nb.innerText();
++    console.log(name,'visible cells',await nb.locator('.jp-Cell').count(),'outputs',await nb.locator('.jp-OutputArea-output').count(),lines.split('\n').filter(x=>x.includes('fields checked')||x.includes('Release +')||x.includes('Fixed tip')).slice(-6));
++    if(!lines.includes(target))throw Error('Missing expected result');
++    await page.screenshot({path:path.join(out,'jupyter-'+name+'.png')});
++   }catch(e){
++    console.error(scrub((await page.locator('body').innerText()).slice(-540)));
++    await page.screenshot({path:path.resolve('.runtime/views/jlab-attempt.png')});
++    throw e;
++   }finally{await page.close()}
++  }
++ }finally{
++  if(browser)await browser.close();
++  if(proc.exitCode===null){proc.kill('SIGTERM');await Promise.race([new Promise(r=>proc.on('exit',r)),new Promise(r=>{let t=setTimeout(r,8000);t.unref()})]);}
++  if(proc.exitCode===null&&proc.signalCode===null){proc.kill('SIGTERM');}
++  if(proc.exitCode!==null||proc.signalCode!==null)fs.rmSync(root,{recursive:true,force:true});
++ }
++}
++work().catch(e=>{console.error(scrub(e.stack));process.exitCode=1});

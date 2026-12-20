@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "vault/lab/src/plates.py", line 2, in <module>
+    from ink import *
+  File "vault/lab/src/ink.py", line 10, in <module>
+    if f!='cmunbx.ttf':fm.fontManager.ttflist[-1].weight=400
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 22, in __setattr__
+dataclasses.FrozenInstanceError: cannot assign to field 'weight'

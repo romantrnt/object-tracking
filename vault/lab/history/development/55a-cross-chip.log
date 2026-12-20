@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "vault/lab/src/chip.py", line 55, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "vault/lab/src/chip.py", line 37, in main
+    x,mag,ok=decode_radio(b)
+             ~~~~~~~~~~~~^^^
+  File "vault/lab/src/chip.py", line 25, in decode_radio
+    assert np.all(n==103) and x['len'].eq(104).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

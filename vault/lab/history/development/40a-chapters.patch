@@ -1,0 +1,200 @@
+--- /dev/null
++++ b/docs/boundaries.txt
+@@ -0,0 +1,69 @@
++Two motions, one record|Два движения, одна запись|两种运动，同一组读数
++One radio tag moves in a straight line. The body may turn left or right. Both motions give the same ranges, angular readings and specific force. Which wall point should we draw?|Радиометка движется по прямой. Корпус может поворачивать влево или вправо. Дальности, показания гироскопа и удельная сила совпадают. Где рисовать точку на стене?|一枚无线标签沿直线运动，物体可以左转，也可以右转。两种运动的测距、陀螺仪读数和比力完全相同。该在墙上哪一点落笔？
++How can the IMU agree?|Почему совпадают показания IMU?|为何惯性读数相同？
++Let s be the tag position and r its body offset. Put the IMU at p = s − Rr. For opposite constant yaw rates ±ω, a constant gyro bias cancels each rate. Both accelerometers read ω²r − g in body axes. With an 80 mm offset and 0.5°/s, the initial velocities of the IMU differ by 1.40 mm/s. Set the offset to zero to remove this difference.|Пусть s — положение метки, r — её смещение в корпусе. Центр IMU находится в p = s − Rr. Два постоянных смещения гироскопа компенсируют противоположные скорости ±ω. Оба акселерометра в осях корпуса показывают ω²r − g. При плече 80 мм и 0,5°/с начальные скорости IMU различаются на 1,40 мм/с. При нулевом плече они совпадают.|设 s 为标签位置，r 为其在机体内的偏移。令惯性单元位于 p = s − Rr。两种相反的恒定偏航角速度 ±ω 分别被恒定陀螺仪偏置抵消。两个加速度计在机体系中都读出 ω²r − g。偏移 80 毫米、转速 0.5°/秒时，两个惯性单元的初速度相差 1.40 毫米/秒。偏移为零时，初速度相同。
++What must fail?|Что нельзя гарантировать?|什么无法保证？
++After 2 s at 0.5°/s the two tips are 9.08 mm apart with the tag 80 mm behind the IMU. The wall hits differ by 174.55 mm. Any one answer misses at least one possible hit by 87.27 mm or more. This constructed motion leaves initial velocity and gyro bias uncertain. A known bias or a second direction measurement changes the problem.|За 2 с при 0,5°/с и метке в 80 мм позади IMU кончики расходятся на 9,08 мм, а точки на стене — на 174,55 мм. Для любого ответа хотя бы в одном случае промах составит не менее 87,27 мм. В этом примере начальная скорость и смещение гироскопа известны неточно. Измерение направления или точное знание смещения меняет задачу.|角速度为 0.5°/秒，标签在惯性单元后方 80 毫米时，2 秒后两个尖端相距 9.08 毫米，墙面落点相距 174.55 毫米。任何单一答案至少在一种情况下会偏离 87.27 毫米或更多。本例允许初速度和陀螺仪偏置存在不确定性。已知偏置或独立的方向测量会改变条件。
++
++Where does the ray end?|Где заканчивается луч?|射线落在哪里？
++A 0.2° turn displaces a tip on a 180 mm arm by 0.63 mm. At normal incidence from 5 m away, the wall hit moves 17.45 mm. Now change the angle or the wall survey.|Поворот на 0,2° сдвигает кончик на плече 180 мм на 0,63 мм. В пяти метрах от стены при наведении по нормали пятно уходит на 17,45 мм. Измените угол или параметры обмера стены.|转动 0.2° 时，180 毫米力臂上的尖端移动 0.63 毫米。在 5 米外垂直瞄准墙面，落点移动 17.45 毫米。试着改变入射角或墙面测量参数。
++Why does the error grow?|Почему растёт промах?|误差为何增大？
++For origin o, direction u and plane through a with normal n, use o + λu with λ = n·(a − o) / (n·u). A small denominator amplifies errors in position, pointing and plane calibration. In the horizontal slice, an angle error δθ in radians moves the spot by approximately d δθ / cos²θ on a fixed plane at normal distance d.|Для начала луча o, направления u и плоскости через a с нормалью n точка равна o + λu, где λ = n·(a − o) / (n·u). Малый знаменатель усиливает ошибки положения, направления и калибровки стены. В горизонтальном сечении угловая ошибка δθ в радианах даёт смещение около d δθ / cos²θ на плоскости на расстоянии d по нормали.|射线起点为 o、方向为 u。平面经过 a，法向为 n。交点为 o + λu，其中 λ = n·(a − o) / (n·u)。分母很小时，位置、方向和墙面标定误差都会放大。在水平截面内，若垂直距离为 d，角度误差 δθ 以弧度计，固定墙面上的位移约为 d δθ / cos²θ。
++When should the stroke stop?|Когда прервать штрих?|何时应当断笔？
++Reject a parallel ray, a plane behind the tip or an intersection outside the 10 × 3 m surface. The survey rotates about the vertical centre line. Compare both hits in room coordinates. Axial roll leaves this centred ray unchanged, yet still matters for an offset tip or an oriented brush. Survey the static surface separately.|Исключите параллельный луч, плоскость позади кончика и пересечение вне поверхности 10 × 3 м. Модель стены поворачивается вокруг центральной вертикали. Сравнивайте точки в комнате. Крен вокруг оси сохраняет этот центральный луч, но важен для смещённого кончика или плоской кисти. Статическую поверхность измеряют отдельно.|射线平行、墙面在尖端后方或交点超出 10 × 3 米的墙面时停止绘制。测得的墙面绕中央竖轴旋转。两点都在房间坐标中比较。轴向滚转不改变这条中心射线，但会影响偏心尖端或有方向的笔刷。静态墙面应单独测量。
++
++Eight image points|Восемь точек в кадре|八个图像点
++One camera sees four lights twice. Two cameras each see four lights once. Which measurement tells us more about depth? The moving pattern, time and number of pixel coordinates stay fixed.|Одна камера дважды видит четыре огонька. Две камеры видят по четыре огонька один раз. Где точнее восстанавливается глубина? Движение, момент съёмки и число координат на снимках одинаковы.|一台相机对四个光点采样两次，或两台相机各对四个光点采样一次。哪种方案更能分辨深度？运动、时刻和图像坐标的数量保持相同。
++What do the cameras see?|Что видят камеры?|相机看到了什么？
++A synthetic carriage slides and turns for 601 frames at 100 Hz. Each visible LED contributes two coordinates with 0.18 px noise per axis. Repeated exposures are independent at the same instant. Each fit starts at the room centre with zero rotation. Views can see different labels. The two-camera grip case marked with an asterisk has only five points.|В модели каретка движется и поворачивается. За 601 кадр при 100 Гц каждый видимый светодиод даёт две координаты с шумом 0,18 пикселя по каждой оси. Повторные снимки независимы и одновременны. Подгонка начинается в центре комнаты без поворота. Из разных точек видны разные метки. При хвате и двух камерах остаётся пять точек.|模拟滑台在平移的同时转动，以 100 赫兹记录 601 帧。每个可见发光点提供两个坐标，每轴噪声标准差为 0.18 像素。同一时刻的重复采样相互独立。每次从房间中心、零转角开始拟合。不同视角可见的标记可能不同。带星号的双相机握持工况只有五个点。
++Can every camera agree and still be wrong?|Могут ли все камеры ошибаться согласованно?|所有相机都会一致地出错吗？
++Move every surveyed optical centre by 30 mm along X. Translating the reconstructed body by the same amount preserves every image. N3 and N4 still agree to a fraction of a pixel, yet all 601 tips exceed 20 mm. Keep independent check points tied to the room and remeasure them after a mount moves.|Сместим координаты всех оптических центров на 30 мм вдоль X. Такой же перенос расчётного положения корпуса сохраняет каждую проекцию. Камеры N3 и N4 согласуются до долей пикселя, но во всех 601 кадрах промах кончика больше 20 мм. Контрольные точки следует независимо привязать к комнате и проверить после сдвига креплений.|把所有相机的标定光心沿 X 轴移动 30 毫米。将估计的物体位置平移同样的距离，图像投影保持不变。N3 与 N4 的拟合残差仍小于一个像素，但全部 601 帧的尖端误差都超过 20 毫米。应在房间内独立测设检查点，支架移动后重新核验。
++
++After the cover comes off|После снятия преграды|遮挡解除后
++Two public tests covered a stationary device. If it really stayed fixed, how far apart can the returned positions be? Try to fit as many readings as possible inside one sphere.|В двух открытых опытах закрывали неподвижное устройство. Какой разброс допустим, если оно действительно не двигалось? Попробуйте вместить как можно больше показаний в один шар.|两组公开试验都遮挡了静止设备。如果设备确实未动，恢复后的读数能相差多远？试着用一个球体容纳尽可能多的读数。
++What can we infer without a surveyed target?|Что можно узнать без эталонной координаты?|没有测量基准能推断什么？
++Any two points in a sphere of radius r are at most 2r apart. Readings 1 and 8 in the stylus series differ by 195.22 mm. Their midpoint encloses all ten at radius 97.61 mm. Even with the most favourable centre, a 20 mm sphere can contain only three. This is a lower bound on the worst miss under the fixed-point assumption.|Две точки шара радиуса r могут отстоять друг от друга не более чем на 2r. У пера отсчёты 1 и 8 разошлись на 195,22 мм. Шар с центром между ними и радиусом 97,61 мм охватывает все десять. При радиусе 20 мм даже лучший центр охватывает лишь три. Если точка неподвижна, получаем нижнюю границу наибольшего промаха.|半径为 r 的球内任意两点的距离不超过 2r。笔的第 1 和第 8 次读数相距 195.22 毫米。以两者中点为球心，半径 97.61 毫米可覆盖全部十次读数。即使选取最有利的球心，半径 20 毫米也只能覆盖三次。在固定点假设下，这给出了最大误差的下界。
++How were the reports sampled?|Как получены показания?|这些读数如何采集？
++Rijnieks recorded ten single positions about four seconds after uncovering. Niehorster, Li and Lappe waited five seconds after recovery and recorded 180 frames per hold. We use the 20 hold means from their Fig. 8. These are different instruments, protocols and coordinate frames. Neither series measures the first usable frame or establishes room accuracy.|В данных K. Rijnieks десять отдельных отсчётов примерно через четыре секунды после снятия преграды. Во втором опыте через пять секунд после восстановления записывали по 180 кадров. Взяты средние 20 серий для рис. 8 из статьи 2017 года. Приборы, протоколы и системы координат различаются. Время до первого пригодного кадра и точность во всей комнате здесь не измерены.|Rijnieks 在移除遮挡约四秒后各记录一次位置，共十次。Niehorster、Li 和 Lappe 在恢复五秒后每次记录 180 帧。这里使用其图 8 的 20 组均值。设备、规程和坐标系不同。两组数据都无法确定首个可用帧的时间或整个房间的定位精度。
++
++What time is this pose for?|К какому времени относится поза?|位姿对应哪个时刻？
++A renderer can ask for a pose in the future. The reply describes that instant. When did the last optical measurement arrive? A pose query alone cannot tell us.|Можно запросить позу на будущий момент показа. Ответ описывает этот момент. Когда пришло последнее оптическое измерение? Из одного запроса позы этого не узнать.|渲染器可以请求未来显示时刻的位姿，返回值对应所请求的时刻。上一次光学测量何时到达？单靠位姿查询无法得知。
++Which components are available?|Какие компоненты доступны?|哪些分量可以使用？
++OpenXR separates validity from active tracking for position and orientation. A position may remain valid after tracking stops. An orientation may still be tracked by inertia. OpenVR returns an aggregate result, pose validity and connection state. These fields supply neither a covariance matrix nor the age of a particular sensor reading.|В OpenXR у положения и ориентации есть отдельные признаки достоверности и активного отслеживания. При потере позиции её последнее значение может оставаться допустимым, а ориентация — отслеживаться по инерции. OpenVR возвращает общий статус, пригодность позы и состояние связи. Эти поля не дают ковариацию и возраст конкретного измерения.|OpenXR 分别标明位置和姿态是否有效、是否仍在跟踪。失去位置跟踪后，最后的位置仍可能有效，惯性传感器也可能继续跟踪姿态。OpenVR 提供整体跟踪结果、位姿有效性和连接状态。这些字段没有给出协方差矩阵或具体观测的时龄。
++What qualifies for an independent update?|Когда допустима независимая поправка?|何时可作为独立观测更新？
++A preview can use valid components in a known frame. For the illustrative update rule, require a unique observation, aligned capture time, known uncertainty and checked independence. At a 110 ms draw deadline a verified capture at 95 ms is 15 ms old. A requested display time of 120 ms says nothing about optical age. Stroke release has additional error checks.|В предварительном просмотре пригодны допустимые компоненты в известной системе координат. Для независимой поправки в этом примере нужны уникальное измерение, согласованное время съёмки, оценка погрешности и проверенная независимость. В момент 110 мс кадру со временем 95 мс исполнилось 15 мс. Запрос на 120 мс не определяет возраст оптики. Для штриха нужны дополнительные проверки точности.|预览可在已知坐标系中使用有效分量。本例要求独立更新有唯一观测、同步的采集时刻、已知不确定度和经过核验的独立性。在 110 毫秒的绘制截止时刻，95 毫秒采集的观测已有 15 毫秒。请求 120 毫秒的显示位姿并不能说明光学时龄。落笔前仍需检查误差。
++
++Sixty reports from one source|Шестьдесят поз из одного источника|同一来源的六十次报告
++A static point has one prior estimate and a stream of pose reports. Each has an 8 mm standard deviation per axis. How often does the nominal 95% region actually contain the point?|Для неподвижной точки есть исходная оценка и поток сообщений. У каждого стандартное отклонение 8 мм по оси. Как часто точка попадает в расчётную 95%-ю область?|静止点有一个先验估计和一系列位姿报告。每个估计的单轴标准差均为 8 毫米。标称 95% 的区域实际有多大概率包含真值？
++What does a shared error do?|Как влияет общая ошибка?|共有误差有什么影响？
++In a synthetic test, 60% of the variance is common to all estimates. The remaining report errors have lag-one correlation 0.9. Treating 61 vectors as independent predicts 1.02 mm per axis. The actual value is 6.71 mm. Only 1.98% of 8,192 independent draws fall inside the nominal 95% region. Real tracker correlations need measurements.|В модели 60% дисперсии общие для всех оценок. В оставшейся части ошибка соседних сообщений имеет корреляцию 0,9. При допущении независимости 61 вектора расчёт даёт 1,02 мм на ось. Фактически получается 6,71 мм. В расчётную 95%-ю область попали 1,98% из 8 192 независимых реализаций. Корреляции реального трекера нужно измерить.|在模拟中，所有估计共享 60% 的方差。报告中剩余误差的一阶相关系数为 0.9。若把 61 个向量视为相互独立，每轴标准差估计为 1.02 毫米，实际为 6.71 毫米。8,192 次独立试验中，只有 1.98% 落在标称 95% 区域内。真实设备的相关性需要实测。
++Does a wider region cure bias?|Поможет ли более широкая область при смещении?|扩大区域能消除偏置吗？
++Equal-weight covariance intersection retains one marginal covariance here. It gives 98.89% coverage with the shared noise above. Adding 30 mm to X in the reports alone reduces coverage to 9.33%. A known joint covariance helps with dependence. A persistent offset still needs calibration or an explicit bias model.|В этом примере пересечение ковариаций с равными весами сохраняет ковариацию одного измерения. При общем шуме охват достигает 98,89%. Если сдвинуть только поток сообщений по X на 30 мм, охват снизится до 9,33%. Известная совместная ковариация учитывает зависимость. Постоянный сдвиг требует калибровки или явной модели смещения.|在本例中，等权协方差交集法保留单次估计的协方差。采用上述共有噪声时覆盖率为 98.89%。若只把各次报告的 X 坐标平移 30 毫米，覆盖率降至 9.33%。已知联合协方差有助于处理相关性，持续偏移仍需标定或显式偏置模型。
++
++When a gate rejects the good ranges|Когда фильтр отвергает верные дальности|正确的测距为何被拒绝
++Four biased ranges agree with a position 420 mm east of the true centre. Five other ranges are exact. Keep the readings fixed and move only the initial estimate.|Четыре завышенные дальности согласуются с точкой на 420 мм восточнее истинного центра. Остальные пять точны. Сохраним показания и сдвинем только начальную оценку.|四个带正偏差的距离与真值以东 420 毫米的位置相符，另外五个距离准确无误。保持读数不变，只移动初始估计。
++How can the wrong ranges pass?|Почему проходят неверные дальности?|有偏测距如何通过检验？
++Increase the ranges to N1, N4, N5 and N8 by 295.6–303.7 mm. Start at the displaced point. All four residuals are zero. A sequential 3σ check accepts the biased links and rejects the four clean links on the opposite side. The ceiling range passes, leaving 419.70 mm of X error. Starting at truth reverses the four wrong decisions on each side.|Завысим дальности до N1, N4, N5 и N8 на 295,6–303,7 мм. В смещённой точке все четыре невязки равны нулю. Последовательная проверка 3σ принимает эти измерения и отклоняет четыре верных на противоположной стороне. Потолочный якорь проходит проверку. По X остаётся 419,70 мм ошибки. При старте в истинной точке решение по всем восьми меняется.|将 N1、N4、N5 和 N8 的测距增加 295.6 至 303.7 毫米。从偏移位置开始时，四个残差均为零。顺序 3σ 检验接受了四个有偏测距，却拒绝了对面四个正确测距。顶部锚点通过检验，X 轴仍有 419.70 毫米的误差。从真值开始，八个判断全部反转。
++What did we assume?|Какие приняты допущения?|采用了哪些假设？
++Each range is checked against the current estimate and covariance, from N1 to N9. The assumed range deviation is 60 mm. The initial position deviation is 8 mm even for the displaced estimate. This deliberate overconfidence isolates a failure mode. Check groups of paths and independent references before trusting a small residual.|Дальности проверяются по текущей оценке и ковариации в порядке от N1 до N9. Принятое стандартное отклонение дальности — 60 мм. Для исходной позиции оставлены 8 мм даже при большом сдвиге. Такой заведомо избыточной уверенностью мы выделяем механизм отказа. Нужны проверки групп лучей и независимых ориентиров.|按 N1 到 N9 的顺序，使用当前估计及协方差检验每个测距。假定距离标准差为 60 毫米，即使初值偏离很远，位置标准差仍设为 8 毫米。这种刻意的过度自信用于分离一种失效模式。应同时核查路径组和独立基准。
++
++A closed loop at the wrong point|Контур замкнулся в неверной точке|错误位置也能闭合
++A receiver measures differences between paths. A late first path makes the difference smaller. Can the sum around a ring detect every such error?|Приёмник измеряет разности длин путей. Если первый сигнал опоздал, разность уменьшается. Позволяет ли сумма по кольцу найти любую такую ошибку?|接收器测量路径长度之差。第一条路径的信号延迟会使差值减小。沿环路求和能发现所有这类误差吗？
++Construct a second solution|Как построить второе решение?|如何构造另一组解？
++Let d(i) and d(i)′ be distances from two different points to anchor i. Add a delay in metres b(i) = d(i)′ − d(i) + c. Choose c so that the smallest delay is zero. Every path is now at least as long as before. Every difference matches the second point exactly. The loop sum is zero at any displacement.|Пусть d(i) и d(i)′ — расстояния от двух точек до якоря i. Добавим задержку в метрах b(i) = d(i)′ − d(i) + c. Выберем c так, чтобы наименьшая задержка стала нулевой. Теперь каждый путь не короче исходного. Все разности точно соответствуют второй точке. Сумма по кольцу равна нулю при любом сдвиге.|设 d(i) 和 d(i)′ 为两个位置到第 i 个锚点的距离。加入以米表示的延迟 b(i) = d(i)′ − d(i) + c，选择 c 使最小延迟为零。此时每条路径都不短于原路径，所有差值都与第二个位置完全一致。无论位移多大，环路和都为零。
++What survives on a moving target?|Что меняется при движении?|目标移动时会怎样？
++This exact counterexample assumes synchronized observations at one instant. In a time-difference-of-arrival system, clock errors or motion between packets can also break closure. Preserve the order of each anchor pair, the packet times and the obstructions along each path. The public UTIL flights provide an example with measured radio differences and an optical reference.|В примере все сигналы синхронны. При измерении разностей времени прихода на сумму влияют ошибки часов и движение между пакетами. Сохраняйте порядок якорей в каждой паре, времена пакетов и препятствия на каждом пути. В открытых записях полётов UTIL есть измеренные разности и оптическая опора.|这个反例假设各观测在同一时刻同步完成。到达时间差系统的时钟误差和包间运动也可能破坏闭合。应保留锚点对的顺序、数据包时刻以及各路径的遮挡信息。公开的 UTIL 飞行数据包含实测无线差值和光学参考。
++
++Fifty updates, two schedules|Пятьдесят поправок по двум расписаниям|五十次更新，两种时序
++Two streams fail together for one second. Then both return. Move one stream into the empty second. The same 50 noise samples now arrive in a different order. Does the tip stay within 20 mm?|Два потока одновременно пропадают на секунду и вместе возвращаются. Перенесём один поток в пустую секунду. Те же 50 реализаций шума теперь приходят в другом порядке. Уложится ли кончик в 20 мм?|两路观测同时中断一秒，随后一起恢复。将其中一路移到空缺的一秒，完全相同的 50 组噪声样本便按不同顺序出现。尖端能始终保持在 20 毫米内吗？
++What is held fixed?|Что остаётся неизменным?|哪些条件不变？
++Use the same motion, 100 Hz IMU and 15-state filter in 64 paired draws. The synthetic poses have per-axis noise of 4 mm and 0.18°, zero latency and no radio. Joint loss gives 37 complete passes. Spreading the updates gives 64. The median of the peaks drops from 18.19 to 5.37 mm. One continuous 25 Hz stream also passes 64 times.|В 64 парных прогонах сохраняются движение, IMU на 100 Гц и фильтр с 15 компонентами ошибки. У синтетических поз шум по оси 4 мм и 0,18°, задержки и радио нет. При совместной потере допуск выдержан в 37 прогонах, при разнесении — в 64. Медиана пиков снизилась с 18,19 до 5,37 мм. Один непрерывный поток на 25 Гц также проходит 64 раза.|64 组配对试验使用相同的运动、100 赫兹惯性单元和 15 维误差状态滤波器。模拟位姿的单轴噪声为 4 毫米和 0.18°，无延迟，也不使用无线测距。共同中断时有 37 组全程达标，错开后有 64 组。峰值中位数从 18.19 降至 5.37 毫米。单路连续 25 赫兹观测也有 64 组达标。
++Does a second source help by itself?|Достаточно ли добавить второй источник?|增加一个来源就有帮助吗？
++With 100 independent observations, one 50 Hz stream and two simultaneous 25 Hz streams yield similar median peaks. Giving both streams the same name changes no estimate. Correlation of 0.90 raises the mean final NEES from 13.93 to 19.07 if ignored. Modelling it in the joint update brings NEES to 14.47 for 15 error coordinates.|При 100 независимых наблюдениях один поток на 50 Гц и два одновременных по 25 Гц дают близкие медианы пиков. Переименование потоков ничего не меняет. Если игнорировать корреляцию 0,90, средняя итоговая NEES растёт с 13,93 до 19,07. При учёте связи в совместной поправке NEES равна 14,47 на 15 компонент ошибки.|同样使用 100 次独立观测时，单路 50 赫兹与同时采样的两路 25 赫兹得到相近的峰值中位数。更改来源名称不改变估计。若忽略 0.90 的相关系数，末端平均 NEES 从 13.93 升至 19.07。在联合更新中计入相关性后，15 维误差状态的平均 NEES 为 14.47。
++
++Count the missing time|Сколько времени нет координат?|把缺失时间算进去
++Every released tip can be within tolerance while nearly half the stroke is missing. Change the maximum age of an optical update and keep every requested instant in the denominator.|Все выданные точки могут быть в допуске, пока почти половина штриха отсутствует. Измените допустимый возраст оптической поправки и сохраните в знаменателе все запрошенные моменты.|每个输出的尖端位置都可能达标，但笔画却缺了近一半。改变允许的光学观测时龄，分母始终保留所有请求时刻。
++Which requirement is being tested?|Какое требование проверяем?|检验哪项要求？
++The primary test requires every sampled tip to stay within 20 mm and every requested output to be present. In the shared outage, 12,216 of 12,800 requested tips meet 20 mm with no age cut. That is 95.44% of the time, yet only 37 of 64 runs pass throughout. With an 80 ms cut, 6,848 meet the limit and 5,952 are withheld.|Основной тест требует выдать каждую точку и удержать ошибку кончика в пределах 20 мм. При совместной потере без ограничения возраста проходят 12 216 из 12 800 точек. Это 95,44% времени, но целиком проходят лишь 37 из 64 прогонов. При пороге 80 мс в допуске 6 848 точек, ещё 5 952 не выданы.|主要检验要求每个时刻都有输出，且尖端误差始终不超过 20 毫米。共同中断且不限时龄时，12,800 个请求中有 12,216 个达标，占 95.44%，但仅 37 组全程达标。时龄限制为 80 毫秒时，6,848 个达标，另有 5,952 个停止输出。
++What else should be reported?|Что ещё нужно показать?|还需报告什么？
++Compare the centre and tip separately. Count wall misses above 50 mm and tip excursions above 100 mm as additional diagnostics. These are illustrative thresholds. The 2 s window has 200 ticks per draw and excludes display latency. Measure actual capture, delivery, calculation and first light on a common clock before using a release rule in hardware.|Раздельно проверяйте центр и кончик. Как дополнительные показатели считайте промахи на стене свыше 50 мм и выбросы кончика свыше 100 мм. Эти пороги иллюстративны. За 2 с в каждом прогоне 200 тактов без задержки экрана. На стенде привяжите съёмку, доставку, расчёт и появление света к общим часам.|应分别检查中心和尖端。另行统计墙面误差超过 50 毫米和尖端误差超过 100 毫米的次数，这些阈值只用于辅助分析。每次试验的两秒窗口有 200 个时刻，不含显示延迟。部署前应以统一时钟实测采集、接收、计算和首次发光的时刻。
+--- /dev/null
++++ b/evidence.py
+@@ -0,0 +1,106 @@
++"""Shared text, controls and data for the boundary experiments, figures 57–66."""
++from html import escape
++from pathlib import Path
++import json
++from inside import slider, buttons
++
++anchors = 'twins incidence centroids returns runtime dependence masking closure budgets availability'.split()
++chapters = [s.splitlines() for s in Path('docs/boundaries.txt').read_text().strip().split('\n\n')]
++assert len(chapters) == len(anchors)
++assert all(len(c) == 6 and all(line.count('|') == 2 for line in c) for c in chapters)
++root = 'https://github.com/romantrnt/object-tracking/blob/main/docs/'
++files = ['opposite.csv', 'incidence.csv', 'sight.csv', 'returns.csv', 'boundaries.py', 'dependence.csv',
++         'boundaries.py', 'boundaries.py', 'budget-trials.csv', 'budgets.csv']
++papers = [
++    [('Solà', 'https://arxiv.org/abs/1711.02508')],
++    [('RoomAlive', 'https://www.microsoft.com/en-us/research/project/roomalive/')],
++    [('Python', root+'sight.py')],
++    [('Rijnieks', 'https://doi.org/10.5281/zenodo.23338806'),
++     ('Niehorster et al.', 'https://doi.org/10.5281/zenodo.569884'),
++     ('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/')],
++    [('OpenXR', 'https://github.com/KhronosGroup/OpenXR-Docs/blob/18ebc0374da23c020ef4c949f9b144ffae6160ef/specification/sources/chapters/spaces.adoc#L657-L862'),
++     ('OpenVR', 'https://github.com/ValveSoftware/openvr/blob/89a78f2224fae83a99334ee87609be92daed17f1/headers/openvr.h#L2514-L2531')],
++    [('Cros et al.', 'https://arxiv.org/abs/2403.03543')],
++    [('ESKF', root+'inertial.py')],
++    [('Zhao et al.', 'https://arxiv.org/abs/2203.14471')],
++    [('Python', root+'budgets.py')],
++    [('Python', root+'budgets.py')]]
++nav = ['Two motions|Два движения|两种运动', 'Wall|Стена|墙面', 'Pixels|Пиксели|像素',
++       'Returns|Возврат|恢复', 'Pose query|Запрос позы|位姿查询', 'Correlation|Корреляция|相关性',
++       'Rejection|Отбраковка|拒绝观测', 'Differences|Разности|距离差', 'Schedules|Расписания|时序',
++       'Coverage|Доступность|可用率']
++
++
++def select(key, title, opts, default=0):
++    return (f'<div class="chooseQ"><label for="{key}"><span>{title}</span></label><select id="{key}">' +
++            ''.join(f'<option value="{i}"'+(' selected' if i == default else '')+'>'+escape(s)+'</option>'
++                    for i, s in enumerate(opts)) + '</select></div>')
++
++
++def controls():
++    return [
++        slider('timeQ', 'Elapsed|Прошло|经过时间', 0, 2, .01, 2) +
++        slider('turnQ', 'Yaw rate|Скорость поворота|偏航角速度', 0, 1.5, .05, .5) +
++        buttons('tagQ', ['IMU = UWB', 'UWB −80 mm|UWB −80 мм|UWB −80 毫米']),
++        slider('angleQ', 'Incidence|Угол к нормали|入射角', 0, 100, .1, 0) +
++        slider('biasQ', 'Pointing error|Ошибка угла|指向误差', -1, 1, .05, .2) +
++        slider('planeQ', 'Wall shift|Сдвиг стены|墙面偏移', -50, 50, 1, 0) +
++        slider('tiltQ', 'Wall yaw|Разворот стены|墙面偏转角', -2, 2, .1, 0) +
++        buttons('depthQ', ['5 m|5 м|5 米', '0.5 m|0,5 м|0.5 米']),
++        select('viewsQ', 'Views|Камеры|视角', ['N3 × 2', 'N4 × 2', 'N7 × 2', 'N3 + N7', 'N4 + N7', 'N3 + N4',
++                'N3 + N4 · grip *|N3 + N4 · хват *|N3 + N4 · 握持 *',
++                '4 views · grip|4 камеры · хват|4 个视角 · 握持'], 5) +
++        buttons('surveyQ', ['Ideal|Точно|理想', 'Survey|Обмер|标定', 'X + 30 mm|X + 30 мм|X + 30 毫米']) +
++        buttons('metricQ', ['Tip|Кончик|尖端', 'Wall|Стена|墙面', 'RMS · px']),
++        buttons('recordQ', ['Stylus · 2026|Перо · 2026|笔 · 2026', 'Vive · 2017']) +
++        slider('radiusQ', 'Radius|Радиус|半径', 0, 110, .5, 20),
++        select('stateQ', 'Example|Пример|示例', [
++            'Predicted pose|Прогноз позы|预测位姿', 'Last position held|Последняя позиция|保持最后位置',
++            'Orientation only|Только ориентация|仅姿态', 'Raw observation|Проверенный кадр|已核验观测',
++            'Stale capture|Старый кадр|过时采样', 'Unverified source|Неясный источник|来源未核验']) +
++        slider('deadlineQ', 'Decision time|Время решения|决策时刻', 95, 145, 1, 110),
++        select('correlationQ', 'Errors|Ошибки|误差', ['Independent|Независимые|独立', 'Serial|Последовательные|序列相关',
++               'Shared|Общие|共有', 'Copies|Копии|副本', 'Shared + 30 mm|Общие + 30 мм|共有 + 30 毫米'], 2) +
++        buttons('reportsQ', ['1', '2', '4', '8', '16', '32', '60']),
++        slider('priorQ', 'Prior error|Сдвиг оценки|先验偏移', 0, 600, 10, 420) +
++        buttons('sigmaQ', ['2σ', '3σ', '5σ']),
++        slider('fakeQ', 'Apparent shift|Мнимый сдвиг|表观位移', -500, 500, 10, 300) +
++        buttons('pathQ', ['Path delays|Задержки|路径延迟', 'Differences|Разности|距离差']),
++        select('scheduleQ', 'Schedule|Расписание|时序', ['Shared gap|Общий перерыв|共同中断',
++               'Redistributed|Разнесённые|错开', '1 × 25 Hz|1 × 25 Гц|1 × 25 赫兹',
++               '1 × 50 Hz|1 × 50 Гц|1 × 50 赫兹', '2 × 25 Hz|2 × 25 Гц|2 × 25 赫兹',
++               'Ignore ρ|Без учёта ρ|忽略 ρ', 'Model ρ|С учётом ρ|计入 ρ',
++               'Common offset|Общий сдвиг|共同偏移', 'Copies|Копии|副本']) +
++        buttons('traceQ', ['Tip|Кончик|尖端', 'Centre|Центр|中心', 'Angle|Угол|角度', 'Wall|Стена|墙面']),
++        select('lossQ', 'Schedule|Расписание|时序', ['Shared gap|Общий перерыв|共同中断',
++               'Redistributed|Разнесённые|错开', 'IMU', 'Common offset|Общий сдвиг|共同偏移']) +
++        buttons('ageQ', ['No cut|Все точки|不限', '80 ms|80 мс|80 毫秒', '30 ms|30 мс|30 毫秒'])
++    ]
++
++
++def section():
++    out = ['<section id="evidence" class="story">',
++           '<h2>What can the measurements prove?|Что доказывают измерения?|测量能够证明什么？</h2>',
++           '<p>Change one assumption at a time. The return records are public measurements. The remaining figures use controlled models and interface examples.|Меняйте по одному условию. Для опыта с возвратом взяты открытые измерения. Остальные схемы показывают расчёты и примеры работы интерфейсов.|每次只改变一个条件。恢复试验使用公开实测数据。其余图示使用受控模型和接口示例。</p>',
++           '<div class="books">']
++    out.extend(f'<a href="#{key}">{name}</a>' for key, name in zip(anchors, nav))
++    out.append('</div></section>')
++    for i, (key, content, setting) in enumerate(zip(anchors, chapters, controls())):
++        title, lead, a, b, c, d = map(escape, content)
++        page = 57+i
++        refs = ''.join(f'<a href="{link}">{name} ↗</a>' for name, link in papers[i])
++        out.append(f'''<section class="research proofQ" id="{key}">
++        <div><h2>{title}</h2><p>{lead}</p>{setting}
++        <div class="books"><a data-page="{page}">PDF · {page}</a>{refs}
++        <a href="{root+files[i]}">{files[i]}</a><a class="methodQ" data-part="{key}" href="{root}bounds.md#{key}">Method|Методика|方法</a>
++        <a href="#evidence">Index ↑|К опытам ↑|目录 ↑</a></div></div>
++        <div><canvas id="plotQ{i}" role="img"></canvas><p class="reading" id="readQ{i}" aria-live="polite"></p></div>
++        <div class="learnR"><details><summary>{a}</summary><p>{b}</p></details>
++        <details><summary>{c}</summary><p>{d}</p></details></div></section>''')
++    return ''.join(out)
++
++
++def evidence_data():
++    data = {k: json.loads(Path('docs/'+k+'.json').read_text())
++            for k in ('boundaries', 'sight', 'returns', 'budgets')}
++    return json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+--- a/web/style.css
++++ b/web/style.css
+@@ -250,3 +250,16 @@
+ .timelineS #stepS{grid-column:auto;margin:0;gap:14px}
+ .timelineS #stopsS{grid-column:1/-1}
+ @media(max-width:620px){.timelineS{grid-template-columns:auto 1fr}.timelineS label{grid-column:1/-1}.timelineS #stepS{justify-content:flex-end}}
++
++/* Measurement limits use the same type, ink and two-column plate as the sensor chapters. */
++.proofQ > div{min-width:0}
++.proofQ .chooseQ{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;border-block:1px solid var(--l);padding:9px 0;margin:12px 0}
++.proofQ .chooseQ label{display:block;margin:0}
++.proofQ select{font:inherit;padding:4px 8px;min-width:0;background:var(--bg);color:var(--m);border:1px solid var(--l);border-radius:5px}
++.proofQ .choicesR button{flex:1;white-space:normal}
++.proofQ canvas{height:294px}
++.proofQ .reading{min-height:4.3em}
++.proofQ :focus-visible{outline:2px solid var(--m);outline-offset:3px}
++#evidence{scroll-margin-top:30px}
++@media(max-width:850px){.proofQ canvas{height:268px}.proofQ .reading{min-height:0}}
++@media(max-width:430px){.proofQ .chooseQ{grid-template-columns:minmax(0,1fr);gap:5px}.proofQ select{width:100%}.proofQ label{font-size:16px}}

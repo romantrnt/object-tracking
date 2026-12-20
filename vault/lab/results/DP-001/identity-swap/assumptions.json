@@ -1,0 +1,47 @@
+{
+  "plan": {
+    "key": "identity-swap",
+    "profile": "both",
+    "mask": "clear",
+    "budget": "enough",
+    "optics": "coded",
+    "rf": "off",
+    "blind_sweep": true,
+    "codes": "swap",
+    "physical_overlap": false,
+    "reverse": false,
+    "segment": 0
+  },
+  "enabled": [
+    "OT-17",
+    "OT-42"
+  ],
+  "summary": {
+    "OT-17": {
+      "present": 800,
+      "camera": 400,
+      "sweep": 0,
+      "radio": 0,
+      "expired": 0,
+      "wrong_input": 67,
+      "received": 400,
+      "ambiguous": 0,
+      "transitions": 1198,
+      "draw0_segments": 1,
+      "draw0_append": 790
+    },
+    "OT-42": {
+      "present": 800,
+      "camera": 400,
+      "sweep": 0,
+      "radio": 0,
+      "expired": 0,
+      "wrong_input": 67,
+      "received": 400,
+      "ambiguous": 0,
+      "transitions": 1198,
+      "draw0_segments": 1,
+      "draw0_append": 790
+    }
+  }
+}

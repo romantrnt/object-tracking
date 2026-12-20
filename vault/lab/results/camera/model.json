@@ -1,0 +1,71 @@
+{
+  "seed": 440719,
+  "opencv": "5.1.0",
+  "calibration": {
+    "board_rms_px": 0.16331924265241757,
+    "K_estimate": [
+      [
+        1370.6309121919526,
+        0.0,
+        962.9444192384824
+      ],
+      [
+        0.0,
+        1376.5469689484823,
+        593.4468100875274
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "D_estimate": [
+      -0.17390003827480985,
+      0.04444542541415494,
+      0.0007304499346929429,
+      -0.000718579483637388,
+      0.0
+    ],
+    "K_true": [
+      [
+        1370.0,
+        0.0,
+        962.0
+      ],
+      [
+        0.0,
+        1376.0,
+        594.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "D_true": [
+      -0.174,
+      0.045,
+      0.0008,
+      -0.00055,
+      0.0
+    ],
+    "model": "Shared Brown-Conrady lens with k3 fixed to zero. Separate 3D control points before screen, 340 room-wide and 160 near the centre, every fourth point withheld.",
+    "image_wh": [
+      1920,
+      1200
+    ],
+    "board_frames": 26,
+    "grid_step_m": 0.04,
+    "board_corner_sd_px": 0.12,
+    "survey_sd_m": 0.0002,
+    "control_sd_px": 0.16
+  },
+  "centroid_sd_px": 0.18,
+  "path": "MuJoCo rail at 100 Hz including t=0 and t=6, synthetic, no exposure integration",
+  "condition": "Projection in bounds, outward radial LED cosine >0.05 and screen line of sight. Missing slots remain NaN.",
+  "mask": "Grip hides 28..72 percent of body length. Wrap hides 10..80 percent. Valid LED needs two rays and min information eigenvalue >0.015.",
+  "position": "At least three mapped, noncollinear 3D markers. SVD singular value #2 >1e-7 m². 3 mm RMS gate for identity_gate only.",
+  "identity": "Swap the two most axially distant available labels at 2 <= t < 3 s after triangulation. This is a severe fault injection."
+}

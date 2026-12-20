@@ -1,0 +1,59 @@
+const4-trial1-tdoa2-traj1 outside 0
+const4-trial1-tdoa2-traj2 outside 0
+const4-trial1-tdoa2-traj3 outside 0
+const4-trial1-tdoa3-traj1 outside 0
+const4-trial1-tdoa3-traj2 outside 0
+const4-trial1-tdoa3-traj3 outside 0
+const4-trial2-tdoa2-traj1 outside 0
+const4-trial2-tdoa2-traj2 outside 0
+const4-trial2-tdoa2-traj3 outside 0
+const4-trial2-tdoa3-traj1 outside 0
+const4-trial2-tdoa3-traj2 outside 0
+const4-trial2-tdoa3-traj3 outside 0
+const4-trial3-tdoa2-traj1 outside 0
+const4-trial3-tdoa2-traj2 outside 0
+const4-trial3-tdoa2-traj3 outside 2
+    start    cost       x       y       z  v_mps   error_mm  success
+ reported 24.6711 -2.9926 -3.6301 16.7094 0.1472 15444.1238     True
+   centre 22.5766 -0.9409 -1.1774  1.8069 0.3440   234.9136     True
+station 0 28.0429 -3.1964 -1.1683  1.8759 0.1771  2182.7051     True
+station 1 22.5766 -0.9409 -1.1774  1.8069 0.3440   234.9136     True
+station 2 28.0429 -3.1964 -1.1683  1.8759 0.1771  2182.7049     True
+station 3 22.5766 -0.9409 -1.1774  1.8069 0.3440   234.9136     True
+station 4 22.5766 -0.9409 -1.1774  1.8069 0.3440   234.9136     True
+station 5 22.5766 -0.9409 -1.1774  1.8069 0.3440   234.9136     True
+station 6 22.5766 -0.9409 -1.1774  1.8069 0.3440   234.9136     True
+station 7 22.5766 -0.9409 -1.1774  1.8069 0.3440   234.9136     True
+const4-trial3-tdoa3-traj1 outside 17
+const4-trial3-tdoa3-traj2 outside 3
+const4-trial3-tdoa3-traj3 outside 8
+const4-trial4-tdoa2-traj1 outside 17
+const4-trial4-tdoa2-traj2 outside 35
+const4-trial4-tdoa2-traj3 outside 20
+const4-trial4-tdoa3-traj1 outside 16
+const4-trial4-tdoa3-traj2 outside 21
+const4-trial4-tdoa3-traj3 outside 16
+const4-trial5-tdoa2-traj1 outside 0
+const4-trial5-tdoa2-traj2 outside 0
+const4-trial5-tdoa2-traj3 outside 0
+const4-trial5-tdoa3-traj1 outside 3
+const4-trial5-tdoa3-traj2 outside 4
+const4-trial5-tdoa3-traj3 outside 1
+const4-trial6-tdoa2-traj1 outside 2
+const4-trial6-tdoa2-traj2 outside 1
+const4-trial6-tdoa2-traj3 outside 5
+const4-trial6-tdoa3-traj1 outside 12
+const4-trial6-tdoa3-traj2 outside 4
+const4-trial6-tdoa3-traj3 outside 8
+const4-trial7-tdoa2-manual1 outside 1
+const4-trial7-tdoa2-manual2 outside 0
+const4-trial7-tdoa2-manual3 outside 1
+trial     n  issued   ref  excluded_reference_outside  outside  retained  paired  peak_mm   p95_mm  above100  within20
+  all 49554   49481 49170                           0      197     49284   48926 3038.362  692.040     43666        55
+    1  7670    7669  7617                           0        0      7669    7616 1987.333  316.012      5762        19
+    2  7608    7607  7576                           0        0      7607    7575 1188.367  365.463      6625         7
+    3  7612    7603  7553                           0       30      7573    7514 3032.880 1449.505      7069         4
+    4  7596    7575  7525                           0      125      7450    7385 2779.726 1457.091      7338         0
+    5  7601    7581  7518                           0        8      7573    7503 2618.688  675.869      6569        18
+    6  7588    7569  7523                           0       32      7537    7479 2856.512  748.289      7254         0
+    7  3879    3877  3858                           0        2      3875    3854 3038.362  389.691      3049         7

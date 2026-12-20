@@ -1,0 +1,270 @@
+<mujoco model="Object Tracking • Three-axis calibration cradle">
+  <compiler angle="radian" inertiafromgeom="true"/>
+  <option timestep=".001" integrator="RK4" gravity="0 0 -9.80665"/>
+  <statistic center="5 5 1.43" extent="1.72"/>
+  <visual>
+    <global azimuth="130" elevation="-26" offwidth="1280" offheight="800"/>
+    <quality shadowsize="2048"/>
+    <headlight ambient=".44 .44 .44" diffuse=".7 .7 .7" specular=".6 .6 .6"/>
+    <map znear=".005" zfar="40"/>
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".115 .148 .192" rgb2=".139 .181 .227" mark="edge" markrgb=".28 .33 .36"/>
+    <material name="tile" texture="grid" texrepeat="8 8" reflectance=".08"/>
+    <material name="ceramic" rgba=".91 .90 .86 1" specular=".35"/>
+    <material name="black" rgba=".074 .093 .12 1"/>
+    <material name="brass" rgba=".96 .63 .18 1" specular=".74"/>
+    <material name="blue" rgba=".135 .405 .68 1" specular=".5"/>
+    <material name="steel" rgba=".54 .615 .69 1" specular=".72"/>
+    <material name="green" rgba=".18 .61 .43 1" specular=".48"/>
+    <material name="violet" rgba=".56 .39 .81 1" specular=".5"/>
+  </asset>
+  <default><geom contype="0" conaffinity="0" condim="1"/></default>
+  <worldbody>
+    <light pos="4 3.4 4" dir=".25 .42 -1" diffuse=".79 .79 .79"/>
+    <geom type="plane" pos="5 5 .78" size="3 3 .1" material="tile"/>
+    <geom type="box" pos="5 5 .83" size=".412 .412 .046" material="black"/>
+    <geom type="cylinder" pos="5 5 .89" size=".316 .014" material="black"/>
+    <geom type="capsule" fromto="5.271 5 0.905 5.303 5 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.28343874 5.029790612 0.905 5.301340134 5.031672124 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.278772066 5.059254832 0.905 5.296378723 5.062997242 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.271051107 5.088069843 0.905 5.288170124 5.093632149 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.260360455 5.115919943 0.905 5.276804274 5.123241203 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.234692884 5.1355 0.905 5.262405697 5.1515 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.230569843 5.167518797 0.905 5.245132149 5.178098931 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.211796275 5.190702223 0.905 5.225172882 5.202746574 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.190702223 5.211796275 0.905 5.202746574 5.225172882 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.167518797 5.230569843 0.905 5.178098931 5.245132149 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.1355 5.234692884 0.905 5.1515 5.262405697 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.115919943 5.260360455 0.905 5.123241203 5.276804274 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.088069843 5.271051107 0.905 5.093632149 5.288170124 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.059254832 5.278772066 0.905 5.062997242 5.296378723 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.029790612 5.28343874 0.905 5.031672124 5.301340134 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5 5.271 0.905 5 5.303 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.970209388 5.28343874 0.905 4.968327876 5.301340134 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.940745168 5.278772066 0.905 4.937002758 5.296378723 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.911930157 5.271051107 0.905 4.906367851 5.288170124 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.884080057 5.260360455 0.905 4.876758797 5.276804274 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.8645 5.234692884 0.905 4.8485 5.262405697 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.832481203 5.230569843 0.905 4.821901069 5.245132149 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.809297777 5.211796275 0.905 4.797253426 5.225172882 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.788203725 5.190702223 0.905 4.774827118 5.202746574 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.769430157 5.167518797 0.905 4.754867851 5.178098931 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.765307116 5.1355 0.905 4.737594303 5.1515 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.739639545 5.115919943 0.905 4.723195726 5.123241203 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.728948893 5.088069843 0.905 4.711829876 5.093632149 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.721227934 5.059254832 0.905 4.703621277 5.062997242 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.71656126 5.029790612 0.905 4.698659866 5.031672124 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.729 5 0.905 4.697 5 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.71656126 4.970209388 0.905 4.698659866 4.968327876 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.721227934 4.940745168 0.905 4.703621277 4.937002758 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.728948893 4.911930157 0.905 4.711829876 4.906367851 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.739639545 4.884080057 0.905 4.723195726 4.876758797 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.765307116 4.8645 0.905 4.737594303 4.8485 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.769430157 4.832481203 0.905 4.754867851 4.821901069 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.788203725 4.809297777 0.905 4.774827118 4.797253426 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.809297777 4.788203725 0.905 4.797253426 4.774827118 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.832481203 4.769430157 0.905 4.821901069 4.754867851 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.8645 4.765307116 0.905 4.8485 4.737594303 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.884080057 4.739639545 0.905 4.876758797 4.723195726 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.911930157 4.728948893 0.905 4.906367851 4.711829876 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.940745168 4.721227934 0.905 4.937002758 4.703621277 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="4.970209388 4.71656126 0.905 4.968327876 4.698659866 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5 4.729 0.905 5 4.697 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.029790612 4.71656126 0.905 5.031672124 4.698659866 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.059254832 4.721227934 0.905 5.062997242 4.703621277 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.088069843 4.728948893 0.905 5.093632149 4.711829876 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.115919943 4.739639545 0.905 5.123241203 4.723195726 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.1355 4.765307116 0.905 5.1515 4.737594303 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.167518797 4.769430157 0.905 5.178098931 4.754867851 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.190702223 4.788203725 0.905 5.202746574 4.774827118 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.211796275 4.809297777 0.905 5.225172882 4.797253426 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.230569843 4.832481203 0.905 5.245132149 4.821901069 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.234692884 4.8645 0.905 5.262405697 4.8485 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.260360455 4.884080057 0.905 5.276804274 4.876758797 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.271051107 4.911930157 0.905 5.288170124 4.906367851 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.278772066 4.940745168 0.905 5.296378723 4.937002758 0.905" size=".0017" material="brass"/><geom type="capsule" fromto="5.28343874 4.970209388 0.905 5.301340134 4.968327876 0.905" size=".0017" material="brass"/><geom type="cylinder" pos="4.64 4.64 .87" size=".025 .019" material="steel"/><geom type="cylinder" pos="4.64 5.36 .87" size=".025 .019" material="steel"/><geom type="cylinder" pos="5.36 4.64 .87" size=".025 .019" material="steel"/><geom type="cylinder" pos="5.36 5.36 .87" size=".025 .019" material="steel"/>
+    <geom type="cylinder" pos="5 5 .91" size=".178 .006" material="brass"/>
+    <geom type="cylinder" pos="5 5 .929" size=".147 .02" material="steel"/>
+    <geom type="cylinder" pos="5 5 .98" size=".052 .043" material="black"/>
+    <geom type="cylinder" pos="5 5 1.016" size=".028 .013" material="brass"/>
+    <body name="azimuth" pos="5 5 1.5">
+      <joint name="yaw" axis="0 0 1" stiffness=".43" damping=".018" springref=".55" armature=".0006"/>
+      <geom type="capsule" fromto="0.47 0 0 0.4677368215 0 0.04606805595" size="0.012" material="brass" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4677368215 0 0.04606805595 0.4609690818 0 0.09169245135" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4609690818 0 0.09169245135 0.4497619578 0 0.1364337983" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4497619578 0 0.1364337983 0.4342233803 0 0.1798612132" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4342233803 0 0.1798612132 0.4145029942 0 0.2215564663" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4145029942 0 0.2215564663 0.3907907178 0 0.2611180095" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.3907907178 0 0.2611180095 0.3633149131 0 0.2981648436" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.3633149131 0 0.2981648436 0.3323401872 0 0.3323401872" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.3323401872 0 0.3323401872 0.2981648436 0 0.3633149131" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.2981648436 0 0.3633149131 0.2611180095 0 0.3907907178" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.2611180095 0 0.3907907178 0.2215564663 0 0.4145029942" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.2215564663 0 0.4145029942 0.1798612132 0 0.4342233803" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.1798612132 0 0.4342233803 0.1364337983 0 0.4497619578" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.1364337983 0 0.4497619578 0.09169245135 0 0.4609690818" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.09169245135 0 0.4609690818 0.04606805595 0 0.4677368215" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.04606805595 0 0.4677368215 2.877919978e-17 0 0.47" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="2.877919978e-17 0 0.47 -0.04606805595 0 0.4677368215" size="0.012" material="brass" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.04606805595 0 0.4677368215 -0.09169245135 0 0.4609690818" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.09169245135 0 0.4609690818 -0.1364337983 0 0.4497619578" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.1364337983 0 0.4497619578 -0.1798612132 0 0.4342233803" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.1798612132 0 0.4342233803 -0.2215564663 0 0.4145029942" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.2215564663 0 0.4145029942 -0.2611180095 0 0.3907907178" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.2611180095 0 0.3907907178 -0.2981648436 0 0.3633149131" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.2981648436 0 0.3633149131 -0.3323401872 0 0.3323401872" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.3323401872 0 0.3323401872 -0.3633149131 0 0.2981648436" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.3633149131 0 0.2981648436 -0.3907907178 0 0.2611180095" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.3907907178 0 0.2611180095 -0.4145029942 0 0.2215564663" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4145029942 0 0.2215564663 -0.4342233803 0 0.1798612132" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4342233803 0 0.1798612132 -0.4497619578 0 0.1364337983" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4497619578 0 0.1364337983 -0.4609690818 0 0.09169245135" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4609690818 0 0.09169245135 -0.4677368215 0 0.04606805595" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4677368215 0 0.04606805595 -0.47 0 5.755839956e-17" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.47 0 5.755839956e-17 -0.4677368215 0 -0.04606805595" size="0.012" material="brass" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4677368215 0 -0.04606805595 -0.4609690818 0 -0.09169245135" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4609690818 0 -0.09169245135 -0.4497619578 0 -0.1364337983" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4497619578 0 -0.1364337983 -0.4342233803 0 -0.1798612132" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4342233803 0 -0.1798612132 -0.4145029942 0 -0.2215564663" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.4145029942 0 -0.2215564663 -0.3907907178 0 -0.2611180095" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.3907907178 0 -0.2611180095 -0.3633149131 0 -0.2981648436" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.3633149131 0 -0.2981648436 -0.3323401872 0 -0.3323401872" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.3323401872 0 -0.3323401872 -0.2981648436 0 -0.3633149131" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.2981648436 0 -0.3633149131 -0.2611180095 0 -0.3907907178" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.2611180095 0 -0.3907907178 -0.2215564663 0 -0.4145029942" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.2215564663 0 -0.4145029942 -0.1798612132 0 -0.4342233803" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.1798612132 0 -0.4342233803 -0.1364337983 0 -0.4497619578" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.1364337983 0 -0.4497619578 -0.09169245135 0 -0.4609690818" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.09169245135 0 -0.4609690818 -0.04606805595 0 -0.4677368215" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-0.04606805595 0 -0.4677368215 -8.633759934e-17 0 -0.47" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="-8.633759934e-17 0 -0.47 0.04606805595 0 -0.4677368215" size="0.012" material="brass" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.04606805595 0 -0.4677368215 0.09169245135 0 -0.4609690818" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.09169245135 0 -0.4609690818 0.1364337983 0 -0.4497619578" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.1364337983 0 -0.4497619578 0.1798612132 0 -0.4342233803" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.1798612132 0 -0.4342233803 0.2215564663 0 -0.4145029942" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.2215564663 0 -0.4145029942 0.2611180095 0 -0.3907907178" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.2611180095 0 -0.3907907178 0.2981648436 0 -0.3633149131" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.2981648436 0 -0.3633149131 0.3323401872 0 -0.3323401872" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.3323401872 0 -0.3323401872 0.3633149131 0 -0.2981648436" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.3633149131 0 -0.2981648436 0.3907907178 0 -0.2611180095" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.3907907178 0 -0.2611180095 0.4145029942 0 -0.2215564663" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4145029942 0 -0.2215564663 0.4342233803 0 -0.1798612132" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4342233803 0 -0.1798612132 0.4497619578 0 -0.1364337983" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4497619578 0 -0.1364337983 0.4609690818 0 -0.09169245135" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4609690818 0 -0.09169245135 0.4677368215 0 -0.04606805595" size="0.012" material="blue" mass="0.003437500000"/>
+<geom type="capsule" fromto="0.4677368215 0 -0.04606805595 0.47 0 -1.151167991e-16" size="0.012" material="blue" mass="0.003437500000"/>
+      <geom type="cylinder" fromto="0.418 0 0 0.49 0 0" size="0.017" mass=".008" material="steel"/>
+<geom type="cylinder" fromto="-0.418 -0 -0 -0.49 -0 -0" size="0.017" mass=".008" material="steel"/>
+      <geom type="cylinder" fromto="0.45 0 0 0.48 0 0" size="0.028" mass=".008" material="black"/>
+<geom type="cylinder" fromto="-0.45 -0 -0 -0.48 -0 -0" size="0.028" mass=".008" material="black"/>
+      <body name="elevation">
+        <joint name="pitch" axis="1 0 0" stiffness=".65" damping=".009" springref="-.39" armature=".0005"/>
+        <geom type="capsule" fromto="0.43 0 0 0.4279294325 0.04214737034 0" size="0.01" material="brass" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.4279294325 0.04214737034 0 0.4217376706 0.08388883847 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.4217376706 0.08388883847 0 0.4114843444 0.1248224112 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.4114843444 0.1248224112 0 0.397268199 0.1645538759 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.397268199 0.1645538759 0 0.3792261437 0.2027005968 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.3792261437 0.2027005968 0 0.3575319333 0.2388952002 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.3575319333 0.2388952002 0 0.3323944949 0.2727891122 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.3323944949 0.2727891122 0 0.3040559159 0.3040559159 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.3040559159 0.3040559159 0 0.2727891122 0.3323944949 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.2727891122 0.3323944949 0 0.2388952002 0.3575319333 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.2388952002 0.3575319333 0 0.2027005968 0.3792261437 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.2027005968 0.3792261437 0 0.1645538759 0.397268199 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.1645538759 0.397268199 0 0.1248224112 0.4114843444 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.1248224112 0.4114843444 0 0.08388883847 0.4217376706 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.08388883847 0.4217376706 0 0.04214737034 0.4279294325 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.04214737034 0.4279294325 0 2.632990618e-17 0.43 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="2.632990618e-17 0.43 0 -0.04214737034 0.4279294325 0" size="0.01" material="brass" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.04214737034 0.4279294325 0 -0.08388883847 0.4217376706 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.08388883847 0.4217376706 0 -0.1248224112 0.4114843444 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.1248224112 0.4114843444 0 -0.1645538759 0.397268199 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.1645538759 0.397268199 0 -0.2027005968 0.3792261437 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.2027005968 0.3792261437 0 -0.2388952002 0.3575319333 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.2388952002 0.3575319333 0 -0.2727891122 0.3323944949 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.2727891122 0.3323944949 0 -0.3040559159 0.3040559159 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.3040559159 0.3040559159 0 -0.3323944949 0.2727891122 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.3323944949 0.2727891122 0 -0.3575319333 0.2388952002 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.3575319333 0.2388952002 0 -0.3792261437 0.2027005968 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.3792261437 0.2027005968 0 -0.397268199 0.1645538759 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.397268199 0.1645538759 0 -0.4114843444 0.1248224112 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.4114843444 0.1248224112 0 -0.4217376706 0.08388883847 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.4217376706 0.08388883847 0 -0.4279294325 0.04214737034 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.4279294325 0.04214737034 0 -0.43 5.265981236e-17 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.43 5.265981236e-17 0 -0.4279294325 -0.04214737034 0" size="0.01" material="brass" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.4279294325 -0.04214737034 0 -0.4217376706 -0.08388883847 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.4217376706 -0.08388883847 0 -0.4114843444 -0.1248224112 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.4114843444 -0.1248224112 0 -0.397268199 -0.1645538759 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.397268199 -0.1645538759 0 -0.3792261437 -0.2027005968 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.3792261437 -0.2027005968 0 -0.3575319333 -0.2388952002 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.3575319333 -0.2388952002 0 -0.3323944949 -0.2727891122 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.3323944949 -0.2727891122 0 -0.3040559159 -0.3040559159 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.3040559159 -0.3040559159 0 -0.2727891122 -0.3323944949 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.2727891122 -0.3323944949 0 -0.2388952002 -0.3575319333 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.2388952002 -0.3575319333 0 -0.2027005968 -0.3792261437 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.2027005968 -0.3792261437 0 -0.1645538759 -0.397268199 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.1645538759 -0.397268199 0 -0.1248224112 -0.4114843444 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.1248224112 -0.4114843444 0 -0.08388883847 -0.4217376706 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.08388883847 -0.4217376706 0 -0.04214737034 -0.4279294325 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-0.04214737034 -0.4279294325 0 -7.898971855e-17 -0.43 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="-7.898971855e-17 -0.43 0 0.04214737034 -0.4279294325 0" size="0.01" material="brass" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.04214737034 -0.4279294325 0 0.08388883847 -0.4217376706 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.08388883847 -0.4217376706 0 0.1248224112 -0.4114843444 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.1248224112 -0.4114843444 0 0.1645538759 -0.397268199 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.1645538759 -0.397268199 0 0.2027005968 -0.3792261437 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.2027005968 -0.3792261437 0 0.2388952002 -0.3575319333 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.2388952002 -0.3575319333 0 0.2727891122 -0.3323944949 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.2727891122 -0.3323944949 0 0.3040559159 -0.3040559159 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.3040559159 -0.3040559159 0 0.3323944949 -0.2727891122 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.3323944949 -0.2727891122 0 0.3575319333 -0.2388952002 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.3575319333 -0.2388952002 0 0.3792261437 -0.2027005968 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.3792261437 -0.2027005968 0 0.397268199 -0.1645538759 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.397268199 -0.1645538759 0 0.4114843444 -0.1248224112 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.4114843444 -0.1248224112 0 0.4217376706 -0.08388883847 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.4217376706 -0.08388883847 0 0.4279294325 -0.04214737034 0" size="0.01" material="green" mass="0.002343750000"/>
+<geom type="capsule" fromto="0.4279294325 -0.04214737034 0 0.43 -1.053196247e-16 0" size="0.01" material="green" mass="0.002343750000"/>
+        <geom type="cylinder" fromto="0 0.38 0 0 0.45 0" size="0.015" mass=".008" material="steel"/>
+<geom type="cylinder" fromto="-0 -0.38 -0 -0 -0.45 -0" size="0.015" mass=".008" material="steel"/>
+        <geom type="cylinder" fromto="0 0.411 0 0 0.439 0" size="0.024" mass=".008" material="black"/>
+<geom type="cylinder" fromto="-0 -0.411 -0 -0 -0.439 -0" size="0.024" mass=".008" material="black"/>
+        <body name="axial">
+          <joint name="roll" axis="0 1 0" stiffness=".31" damping=".0018" springref="1.31" armature=".0005"/>
+          <geom type="capsule" fromto="0 0.39 0 0 0.3881220434 0.03822668473" size="0.009" material="brass" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3881220434 0.03822668473 0 0.3825062594 0.07608522559" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3825062594 0.07608522559 0 0.3732067309 0.1132110241" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3732067309 0.1132110241 0 0.3603130177 0.1492465386" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3603130177 0.1492465386 0 0.3439492931 0.1838447274" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3439492931 0.1838447274 0 0.3242731488 0.2166723909" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3242731488 0.2166723909 0 0.3014740768 0.2474133808" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3014740768 0.2474133808 0 0.2757716447 0.2757716447" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.2757716447 0.2757716447 0 0.2474133808 0.3014740768" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.2474133808 0.3014740768 0 0.2166723909 0.3242731488" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.2166723909 0.3242731488 0 0.1838447274 0.3439492931" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.1838447274 0.3439492931 0 0.1492465386 0.3603130177" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.1492465386 0.3603130177 0 0.1132110241 0.3732067309" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.1132110241 0.3732067309 0 0.07608522559 0.3825062594" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.07608522559 0.3825062594 0 0.03822668473 0.3881220434" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.03822668473 0.3881220434 0 2.388061258e-17 0.39" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 2.388061258e-17 0.39 0 -0.03822668473 0.3881220434" size="0.009" material="brass" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.03822668473 0.3881220434 0 -0.07608522559 0.3825062594" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.07608522559 0.3825062594 0 -0.1132110241 0.3732067309" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.1132110241 0.3732067309 0 -0.1492465386 0.3603130177" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.1492465386 0.3603130177 0 -0.1838447274 0.3439492931" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.1838447274 0.3439492931 0 -0.2166723909 0.3242731488" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.2166723909 0.3242731488 0 -0.2474133808 0.3014740768" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.2474133808 0.3014740768 0 -0.2757716447 0.2757716447" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.2757716447 0.2757716447 0 -0.3014740768 0.2474133808" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3014740768 0.2474133808 0 -0.3242731488 0.2166723909" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3242731488 0.2166723909 0 -0.3439492931 0.1838447274" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3439492931 0.1838447274 0 -0.3603130177 0.1492465386" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3603130177 0.1492465386 0 -0.3732067309 0.1132110241" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3732067309 0.1132110241 0 -0.3825062594 0.07608522559" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3825062594 0.07608522559 0 -0.3881220434 0.03822668473" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3881220434 0.03822668473 0 -0.39 4.776122517e-17" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.39 4.776122517e-17 0 -0.3881220434 -0.03822668473" size="0.009" material="brass" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3881220434 -0.03822668473 0 -0.3825062594 -0.07608522559" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3825062594 -0.07608522559 0 -0.3732067309 -0.1132110241" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3732067309 -0.1132110241 0 -0.3603130177 -0.1492465386" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3603130177 -0.1492465386 0 -0.3439492931 -0.1838447274" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3439492931 -0.1838447274 0 -0.3242731488 -0.2166723909" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3242731488 -0.2166723909 0 -0.3014740768 -0.2474133808" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.3014740768 -0.2474133808 0 -0.2757716447 -0.2757716447" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.2757716447 -0.2757716447 0 -0.2474133808 -0.3014740768" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.2474133808 -0.3014740768 0 -0.2166723909 -0.3242731488" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.2166723909 -0.3242731488 0 -0.1838447274 -0.3439492931" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.1838447274 -0.3439492931 0 -0.1492465386 -0.3603130177" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.1492465386 -0.3603130177 0 -0.1132110241 -0.3732067309" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.1132110241 -0.3732067309 0 -0.07608522559 -0.3825062594" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.07608522559 -0.3825062594 0 -0.03822668473 -0.3881220434" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -0.03822668473 -0.3881220434 0 -7.164183775e-17 -0.39" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 -7.164183775e-17 -0.39 0 0.03822668473 -0.3881220434" size="0.009" material="brass" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.03822668473 -0.3881220434 0 0.07608522559 -0.3825062594" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.07608522559 -0.3825062594 0 0.1132110241 -0.3732067309" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.1132110241 -0.3732067309 0 0.1492465386 -0.3603130177" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.1492465386 -0.3603130177 0 0.1838447274 -0.3439492931" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.1838447274 -0.3439492931 0 0.2166723909 -0.3242731488" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.2166723909 -0.3242731488 0 0.2474133808 -0.3014740768" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.2474133808 -0.3014740768 0 0.2757716447 -0.2757716447" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.2757716447 -0.2757716447 0 0.3014740768 -0.2474133808" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3014740768 -0.2474133808 0 0.3242731488 -0.2166723909" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3242731488 -0.2166723909 0 0.3439492931 -0.1838447274" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3439492931 -0.1838447274 0 0.3603130177 -0.1492465386" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3603130177 -0.1492465386 0 0.3732067309 -0.1132110241" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3732067309 -0.1132110241 0 0.3825062594 -0.07608522559" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3825062594 -0.07608522559 0 0.3881220434 -0.03822668473" size="0.009" material="violet" mass="0.001468750000"/>
+<geom type="capsule" fromto="0 0.3881220434 -0.03822668473 0 0.39 -9.552245033e-17" size="0.009" material="violet" mass="0.001468750000"/>
+          <geom type="cylinder" fromto="0 -.391 0 0 -.36 0" size=".009" material="steel" mass=".012"/>
+          <geom type="cylinder" fromto="0 -.36 0 0 0 0" size=".020" material="ceramic" mass=".22"/>
+          <geom type="cylinder" fromto="0 -.345 0 0 -.29 0" size=".0204" material="black" mass="0"/>
+          <geom type="cylinder" fromto="0 -.266 0 0 -.254 0" size=".02065" material="violet" mass="0"/>
+          <geom type="cylinder" fromto="0 -.189 0 0 -.17 0" size=".02065" material="brass" mass="0"/>
+          <geom type="cylinder" fromto="0 -.069 0 0 -.01 0" size=".0204" material="blue" mass="0"/>
+          <geom type="cylinder" fromto="0 -.01 0 0 0 0" size=".0206" material="brass" mass="0"/>
+          <geom type="cylinder" fromto="0 .39 0 0 .277 0" size=".008" material="steel" mass=".009"/>
+          <geom type="cylinder" fromto="0 .258 0 0 .342 0" size=".037" material="black" mass=".137015"/>
+          <geom type="cylinder" fromto="0 .289 0 0 .311 0" size=".0374" material="brass" mass="0"/>
+          <site type="sphere" pos="0.01973354504 -0.3276 0.00718242301" size=".005" rgba=".33 .93 1 1"/><site type="sphere" pos="-0.01800051331 -0.2484 0.01081579957" size=".005" rgba=".33 .93 1 1"/><site type="sphere" pos="0.002195097729 -0.1584 -0.0208849598" size=".005" rgba=".33 .93 1 1"/><site type="sphere" pos="0.001099055081 -0.0468 0.02097122023" size=".005" rgba=".33 .93 1 1"/><site type="sphere" pos="-0.01677134571 -0.2952 -0.01263811549" size=".005" rgba=".33 .93 1 1"/><site type="sphere" pos="0.02028444235 -0.2232 -0.005435199947" size=".005" rgba=".33 .93 1 1"/><site type="sphere" pos="0.01018100203 -0.1188 0.01836701385" size=".005" rgba=".33 .93 1 1"/><site type="sphere" pos="-0.01903246353 -0.0792 -0.008874983497" size=".005" rgba=".33 .93 1 1"/>
+          <site name="pivot" pos="0 0 0" size=".009" rgba=".99 .46 .24 1"/>
+          <site name="tracker" pos="-0.0032 -0.179 -0.0017" size=".003" rgba="1 .70 .12 1"/>
+          <site name="tag" pos="0 -.26 0" size=".003" rgba=".55 .33 .88 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <sensor>
+    <framepos name="centre_m" objtype="site" objname="tracker"/>
+    <framequat name="attitude_wxyz" objtype="site" objname="tracker"/>
+    <framelinvel name="velocity_mps" objtype="site" objname="tracker"/>
+    <framepos name="tip_m" objtype="site" objname="pivot"/>
+    <framepos name="tag_m" objtype="site" objname="tag"/>
+    <accelerometer name="specific_force" site="tracker"/>
+    <gyro name="angular_rate" site="tracker"/>
+    <accelerometer name="pivot_force" site="pivot"/>
+    <jointpos name="yaw_rad" joint="yaw"/>
+    <jointpos name="pitch_rad" joint="pitch"/>
+    <jointpos name="roll_rad" joint="roll"/>
+  </sensor>
+</mujoco>

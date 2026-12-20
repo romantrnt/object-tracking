@@ -1,0 +1,109 @@
+--- /dev/null
++++ b/open.sh
+@@ -0,0 +1,84 @@
++#!/usr/bin/env bash
++# Use the installed tools without replacing desktop launchers or changing the system theme.
++set -euo pipefail
++umask 077
++cd "$(dirname "$0")"
++ROOT="$PWD"
++LAB=lab-environment
++V="$HOME/Documents/Obsidian/Object Tracking R&D"
++RUN_ID="${OT_RUN:-OT-001}"
++[[ "$RUN_ID" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$ ]] || exit 2
++OUT="$ROOT/runs/$RUN_ID"
++BIN="$LAB/.research/bin"
++SHOW=0
++if [[ ${1:-} == --show ]]; then SHOW=1; shift; fi
++key="${1:-help}"
++launch() {
++  if (( SHOW )); then printf '%q ' "$@"; echo; exit 0; fi
++  exec "$@"
++}
++case "$key" in
++  help|--help)
++    echo 'Usage: bash open.sh [--show] <target>'
++    echo 'Reading       vault  journal  research  map  simulator  results'
++    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-15'
++    echo 'MuJoCo        pivot  rail  cradle'
++    echo 'Rerun         fusion  blackout  pivot-log  rig  pixels'
++    echo 'Integrity     verify'
++    echo 'map restores only this vault’s graph preset. Close its own window before using map.'
++    echo 'Default numerical archive OT-001. Override with OT_RUN for another local run.'
++    exit 0 ;;
++  vault|journal|research|map)
++    page="Start%20Here"
++    if [[ "$key" == journal ]]; then page="Lab%20Notebook"; fi
++    if [[ "$key" == research || "$key" == map ]]; then page="Research%20map"; fi
++    if [[ "$key" == map && "$SHOW" == 0 ]]; then
++      target="$V/.obsidian/graph.json"
++      [[ -d "$V/.obsidian" && ! -L "$target" && -s development/graph-preset.json ]]
++      if [[ -f "$target" ]]; then cp "$target" "$(mktemp development/graph-backup-XXXXXXXX.json)"; fi
++      cp development/graph-preset.json "$target"
++    fi
++    launch /usr/bin/xdg-open "obsidian://open?vault=Object%20Tracking%20R%26D&file=$page" ;;
++  simulator)
++    SITE="$(cat "$LAB/verify/reproduction-path.txt")/dist/index.html"
++    test -s "$SITE"
++    launch /usr/bin/xdg-open "file://$SITE?lang=en&moment=radio#fusion" ;;
++  results) test -d "$OUT"; launch /usr/bin/xdg-open "$OUT" ;;
++  jupyter|jupyter-[0-1][0-9])
++    book=00
++    [[ "$key" == jupyter ]] || book="${key#jupyter-}"
++    files=("$LAB/notebooks/Object Tracking R&D/$book-"*.ipynb)
++    [[ ${#files[@]} -eq 1 && -f "${files[0]}" ]] || { echo "Cannot identify notebook $book" >&2; exit 2; }
++    name="$(basename "${files[0]}")"
++    [[ "$name" =~ ^[0-9][0-9]-[A-Za-z0-9-]+[.]ipynb$ ]]
++    export OT_RUN="$RUN_ID" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
++    export JUPYTER_RUNTIME_DIR="${JUPYTER_RUNTIME_DIR:-$LAB/.toolchains/jupyter-runtime}"
++    args=()
++    if [[ -n ${OT_LOCAL_PROBE_PORT:-} ]]; then
++      [[ "$OT_LOCAL_PROBE_PORT" =~ ^[0-9]{4,5}$ ]]
++      args+=(--no-browser "--port=$OT_LOCAL_PROBE_PORT" --ServerApp.port_retries=0)
++    fi
++    cd "$LAB/notebooks"
++    launch "$BIN/jupyter-lab" --ip=127.0.0.1 --ServerApp.allow_remote_access=False --notebook-dir="$LAB/notebooks" "--LabApp.default_url=/lab/tree/Object%20Tracking%20R%26D/$name" "${args[@]}" ;;
++  pivot|rail|cradle)
++    scene="$OUT/mujoco/$key.xml"
++    test -s "$scene"
++    cd "$ROOT/.runtime"
++    launch "$BIN/mujoco-studio" --gfx web --private --port 0 --model "$scene" ;;
++  fusion|blackout|pivot-log|rig|pixels)
++    case "$key" in fusion) log=four-streams;; blackout) log=fixed-gain;; pivot-log) log=pivot;; rig) log=cradle;; pixels) log=centroids;; esac
++    file="$OUT/rerun/$log.rrd"
++    test -s "$file"
++    export XDG_CONFIG_HOME="$LAB/.toolchains/rerun-config" RERUN_ANALYTICS_ENABLED=false
++    args=()
++    if [[ "${OT_RERUN_CAPTURE:-}" == yes ]]; then
++      args+=(--threads 2 --hide-welcome-screen --window-size 1550x990 --screenshot-to "$OUT/views/rerun-$log.png")
++      [[ ! -e "$OUT/manifest.json" ]]
++    fi
++    launch "$BIN/rerun" --port auto --bind 127.0.0.1 "${args[@]}" "$file" ;;
++  verify)
++    export OT_RUN="$RUN_ID"
++    . tools/env.sh
++    launch "$BIN/python" tools/protocol.py verify ;;
++  *) echo "Unknown target $key. Try bash open.sh help" >&2;exit 2 ;;
++esac
+--- a/tools/rerun-view.sh
++++ b/tools/rerun-view.sh
+@@ -11,5 +11,7 @@
+ export LP_NUM_THREADS=2
+ name="$1"
+ [[ "$name" =~ ^(four-streams|fixed-gain|pivot|cradle|centroids)$ ]]
+-timeout 45s rerun --port auto --bind 127.0.0.1 --threads 2 --hide-welcome-screen --window-size 1550x990 --screenshot-to "$OUT/views/rerun-$name.png" "$OUT/rerun/$name.rrd"
++case "$name" in four-streams) key=fusion;; fixed-gain) key=blackout;; pivot) key=pivot-log;; cradle) key=rig;; centroids) key=pixels;; esac
++export OT_RERUN_CAPTURE=yes
++timeout 45s /usr/bin/bash "$PWD/open.sh" "$key"
+ test -s "$OUT/views/rerun-$name.png"
+--- a/tools/studio.cjs
++++ b/tools/studio.cjs
+@@ -12,7 +12,7 @@
+    await page.route('**/*',route=>local(route.request().url())?route.continue():route.abort());
+    const model=path.join(root,'mujoco',name+'.xml');
+    const env={...process.env,DISPLAY:'',WAYLAND_DISPLAY:'',BROWSER:'/bin/true'};
+-   const s=cp.spawn(path.join(env.LAB,'.research/bin/mujoco-studio'),['--gfx','web','--private','--port','0','--model',model],{env,cwd:path.resolve('.runtime')});
++   const s=cp.spawn('/usr/bin/bash',[path.resolve('open.sh'),name],{env,cwd:path.resolve('.runtime')});
+    let log='';
+    s.stdout.on('data',buf=>log+=buf);s.stderr.on('data',buf=>log+=buf);
+    const warnings=[];

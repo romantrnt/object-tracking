@@ -1,0 +1,31 @@
+--- a/guard_plot.py
++++ b/guard_plot.py
+@@ -8,7 +8,7 @@
+     f.text(.06,.854,'Predicted RMS error at Z = 1.5 m    /    Four controls per fit    ·    2 mm independent error per optical axis',size=13,color=MUTED)
+     x,y=np.meshgrid(np.linspace(0,10,101),np.linspace(0,10,101))
+     t=np.column_stack([x.ravel(),y.ravel(),np.full(x.size,1.5)])
+-    for j,(k,levels,col) in enumerate([('cluster',[5,10,20,30,40,50,60],IMU),('spread',[1.8,2,2.2,2.4,2.6],IR)]):
++    for j,(k,levels,col) in enumerate([('cluster',[5,10,20,30,40,50,60],IMU),('spread',[1.8,2,2.2,2.4],IR)]):
+         a=f.add_axes([.068+j*.326,.215,.271,.51])
+         a.grid(False);a.set_xlim(0,10);a.set_ylim(0,10);a.set_aspect('equal')
+         a.set_xticks([0,5,10]);a.set_yticks([0,5,10])
+@@ -24,8 +24,10 @@
+             # Choose a point on the diagonal for each contour.
+             d=np.diag(q)
+             manual=[tuple([x[0,np.argmin(abs(d-v))]]*2) for v in levels]
++            manual[0]=(1.6,1.6)
+         else:
+             d=np.diag(q)[:51];manual=[tuple([x[0,np.argmin(abs(d-v))]]*2) for v in levels]
++            manual[-1]=(8,9.65)
+         a.clabel(curve,inline=True,fmt='%g',fontsize=10.8,manual=manual)
+         a.scatter(*p[:,:2].T,marker='s',s=19,color=INK,zorder=5)
+         h=TARGETS[TARGETS[:,2]==1.5]
+@@ -57,7 +59,7 @@
+         for i,key in enumerate(group):
+             y=4-i;z=data.loc[key,field]
+             ax.barh(y,z,.43,color=cols[i])
+-            ax.text(z+lim*.02,y,format(z,','),va='center',color=cols[i],size=12)
++            ax.text(z+lim*.033,y,format(z,','),va='center',color=cols[i],size=12)
+             if z==0:ax.scatter(.004*lim,y,marker='|',color=cols[i],s=45,zorder=6)
+         ax.set_xlim(0,lim);ax.set_ylim(-.6,4.6)
+         ax.set_xticks([0,2000,4000,6000,8000] if ax==a else [0,10,20])

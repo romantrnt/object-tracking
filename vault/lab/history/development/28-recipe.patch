@@ -1,0 +1,160 @@
+--- /dev/null
++++ b/run.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env bash
++# Launch a clean local reproduction. Existing and interrupted run IDs are immutable here.
++set -euo pipefail
++cd "$(dirname "$0")"
++if [[ "$#" != 1 || ! "$1" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$ || "$1" == "dev" ]]; then
++  echo 'Usage: bash run.sh <fresh-run-ID>  (letters, digits, dash, underscore)' >&2
++  exit 2
++fi
++export OT_RUN="$1"
++. tools/env.sh
++if [[ "$PWD" != "$PROJECT" ]]; then echo "Use the installed SSD project at $PROJECT" >&2; exit 2; fi
++if [[ -e "runs/$1" || -L "runs/$1" ]]; then echo 'Choose a fresh run ID. Existing results were left intact.' >&2; exit 2; fi
++mkdir -p .runtime/{views,mpl,jupyter,ipython,jupyter-config} runs
++export PYTHONNOUSERSITE=1 PYTHONHASHSEED=0
++unset PYTHONOPTIMIZE
++exec nice -n 10 "$LAB/.research/bin/python" -u tools/protocol.py start
+--- a/src/common.py
++++ b/src/common.py
+@@ -1,5 +1,5 @@
+ """Filesystem, experiment constants, transparent formats. No study code is imported."""
+-import hashlib, json, os
++import hashlib, json, os, re
+ from pathlib import Path
+ import numpy as np
+ 
+@@ -8,7 +8,9 @@
+ REPO=LAB/'object-tracking'
+ BUILT=Path((LAB/'verify/reproduction-path.txt').read_text().strip())
+ COMMIT='5e98fcf37e4c6dd621b0ee91a004971c18347181'
+-RUN=ROOT/'runs'/os.getenv('OT_RUN','OT-001')
++RUN_ID=os.getenv('OT_RUN','OT-001')
++if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,47}',RUN_ID):raise ValueError('Invalid run ID')
++RUN=ROOT/'runs'/RUN_ID
+ XY=np.array([[.6,.6],[9.4,.6],[9.4,9.4],[.6,9.4]])
+ NODES=np.vstack([np.column_stack([XY,[h]*4]) for h in [2.75,.65]]+[[[5.,5.,2.9]]])
+ G=np.array([0.,0.,-9.80665])
+@@ -16,6 +18,7 @@
+ TAG=np.array([0.,-.08,0.])
+ 
+ def folder(name):
++    if (RUN/'manifest.json').exists():raise FileExistsError('Sealed run. Start a new run.sh ID.')
+     out=RUN/name
+     out.mkdir(parents=True,exist_ok=True)
+     return out
+--- /dev/null
++++ b/tools/protocol.py
+@@ -0,0 +1,110 @@
++"""Local pipeline. The log names are part of the navigation contract in the vault."""
++from pathlib import Path
++from datetime import datetime,timezone
++import os,sys,subprocess as sp,re,time,platform,shlex,shutil,json
++from common import ROOT,RUN,LAB,REPO,COMMIT,BUILT,sha,dump,get
++
++def utc():return datetime.now(timezone.utc).isoformat(timespec='seconds')
++def steps():
++    yield 'reference',['python','src/reference.py']
++    yield 'browser',['node','tools/simulator.cjs']
++    yield 'tests',['python','-m','pytest','-q','-p','no:cacheprovider','tests']
++    for x in ('timing restart return_plot geometry challenges refit navigation ablations physics gimbal camera pixels '
++            'calibration transfer correlation capture field readiness wasm_audit grip grip_direct sweeps sweep_checks').split():
++        yield x,['python',f'src/{x}.py']
++    yield 'surface',[str(LAB/'.geometry/bin/python'),'src/surface.py']
++    yield 'pad',['node','tools/pad.cjs']
++    for x in 'output stroke endpoint plates optical_plates calibration_plots transfer_plates surface_plot diagrams recordings rig_view'.split():
++        yield x,['python',f'src/{x}.py']
++    yield 'books',['python','tools/workbooks.py']
++    yield 'studio',['node','tools/studio.cjs','pivot','rail','cradle']
++    yield 'viewer',['bash','tools/view-rerun.sh']
++    yield 'jupyter',['node','tools/jupyter.cjs','01-Blackout','06-Mechanics','14-Sweeps']
++    yield 'validate',['python','tools/validate.py']
++def packages():
++    report=dict(architecture=platform.machine(),kernel=platform.release(),run=RUN.name,commit=COMMIT,lab=str(LAB),
++        installed_release=str(BUILT),versions={},selected_environment={k:os.getenv(k) for k in
++        'OT_RUN PYTHONHASHSEED OPENBLAS_NUM_THREADS OMP_NUM_THREADS MKL_NUM_THREADS NUMEXPR_NUM_THREADS RAYON_NUM_THREADS CARGO_NET_OFFLINE'.split()})
++    def capture(args):
++        return sp.check_output(args,text=True,stderr=sp.STDOUT,timeout=25).strip()
++    for arg in ['git --version','rustc --version','cargo --version','node --version','octave-cli --version','chromium --version',
++                'weston --version','pdftotext -v','pacman -Q obsidian electron43','rerun --version']:
++        report['versions'][arg]=capture(shlex.split(arg)).splitlines()[:2]
++    report['versions']['playwright-core']=get(LAB/'.toolchains/browser/node_modules/playwright-core/package.json')['version']
++    pkgcode="import json,sys,importlib.metadata as m;print(json.dumps({'python':sys.version,'packages':dict(sorted((p.name,p.version) for p in m.distributions()))}))"
++    for v in ['.repro','.research','.geometry']:
++        report[v]=json.loads(capture([str(LAB/v/'bin/python'),'-c',pkgcode]))
++    return report
++def paths(root):
++    return sorted(x for x in root.rglob('*') if x.is_file() and not x.name.startswith('.'))
++def archive_source():
++    for tree in ('src','tests','tools'):
++        for p in paths(ROOT/tree):
++            if p.suffix not in ('.py','.css','.sh','.m','.js','.cjs','.mjs','.md','.json','.html','.toml'):continue
++            out=RUN/'source'/p.relative_to(ROOT)
++            out.parent.mkdir(exist_ok=True,parents=True)
++            shutil.copyfile(p,out)
++    for f in ['run.sh','open.sh','README.md']:
++        if (ROOT/f).is_file():shutil.copyfile(ROOT/f,RUN/'source'/f)
++def preflight():
++    if not __debug__:raise RuntimeError('Assertions must remain enabled')
++    if Path.cwd()!=ROOT:raise RuntimeError('Start from project root')
++    if shutil.disk_usage(ROOT).free<2*1024**3:raise RuntimeError('Insufficient working space for archive, renderers and outputs')
++    for label,cmd in steps():
++        if not shutil.which(cmd[0]):raise FileNotFoundError(cmd[0])
++        for x in cmd[1:]:
++            if x.endswith(('.sh','.py','.cjs')) and not Path(x).is_file():raise FileNotFoundError(x)
++    if sp.check_output(['git','--no-optional-locks','-C',REPO,'rev-parse','HEAD'],text=True).strip()!=COMMIT:raise ValueError('Source commit mismatch')
++    if sp.check_output(['git','--no-optional-locks','-C',REPO,'status','--porcelain']):raise ValueError('Checkout contains local changes')
++    return packages()
++def seal():
++    paths0=paths(RUN)
++    hashes={str(f.relative_to(RUN)):sha(f) for f in paths0}
++    dump(RUN/'manifest.json',dict(experiment=RUN.name,source=COMMIT,algorithm='sha256',sealed_utc=utc(),files=hashes))
++    print('Manifest',sha(RUN/'manifest.json'),'files',len(hashes),'MiB',round(sum(f.stat().st_size for f in paths0)/1024**2,2))
++def verify():
++    doc=get(RUN/'manifest.json')
++    if doc['experiment']!=RUN.name:raise ValueError('Wrong manifest')
++    listed=doc['files']
++    inventory={str(p.relative_to(RUN)) for p in paths(RUN) if p!=RUN/'manifest.json'}
++    extra=sorted(inventory-set(listed));missing=sorted(set(listed)-inventory)
++    bad=[n for n in sorted(inventory&set(listed)) if (RUN/n).is_symlink() or sha(RUN/n)!=listed[n]]
++    if bad or missing or extra:raise ValueError(dict(changed=bad,missing=missing,added=extra))
++    print('Verified',len(listed),'files in',RUN)
++    print('Manifest SHA-256',sha(RUN/'manifest.json'))
++def run():
++    if RUN.name=='dev':raise ValueError('Choose a new run ID')
++    v=preflight()
++    RUN.mkdir(exist_ok=False)
++    (RUN/'logs').mkdir()
++    archive_source()
++    dump(RUN/'environment.json',v)
++    rec=dict(id=RUN.name,began_utc=utc(),source=COMMIT,working_directory=str(ROOT),state='running',steps=[])
++    ledger=RUN/'execution.json'
++    dump(ledger,rec)
++    work=list(steps())
++    for j,(key,cmd) in enumerate(work,1):
++        out=RUN/'logs'/(key+'.log')
++        start=time.monotonic()
++        row=dict(index=j,step=key,command=shlex.join(cmd),log=out.relative_to(RUN).as_posix(),start_utc=utc())
++        print(f"{j:02}/{len(work):02}",row['start_utc'],row['command'],flush=True)
++        rec['steps'].append(row);dump(ledger,rec)
++        with out.open('x') as stream:
++            proc=sp.run(cmd,stdout=stream,stderr=sp.STDOUT,cwd=ROOT)
++        row.update(exit=proc.returncode,stop_utc=utc(),elapsed_s=round(time.monotonic()-start,3))
++        if proc.returncode:rec['state']='failed'
++        dump(ledger,rec)
++        if proc.returncode:
++            print('Failed',key,'Evidence retained at',out,flush=True)
++            raise SystemExit(proc.returncode)
++    rec.update(state='complete',completed_utc=utc())
++    dump(ledger,rec);seal();verify()
++if __name__=='__main__':
++    mode=sys.argv[1]
++    if mode=='start':run()
++    elif mode=='verify':verify()
++    elif mode=='plan':
++        for name,cmd in steps():print(name,shlex.join(cmd))
++    elif mode=='check':print(json.dumps(preflight()['versions'],indent=1))
++    elif mode=='versions':print(json.dumps(packages()['versions'],indent=1))
++    else:raise ValueError(mode)

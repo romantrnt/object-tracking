@@ -1,0 +1,16 @@
+{
+ "choices.csv": "3ef062555a2c514af1c55088eb3d222b3e9ee1ba33099daa7df447d1054a2dee",
+ "cones.csv": "0ecc01a9a564754930e206ebf4e18be2b99c64db47160df7c6b5892c57930a9c",
+ "setup.json": "e1f171de300a92fe9f582fbef30549dc98bd1560877b04bdf4ddbf7782e9d63c",
+ "source/access.py": "746358ac3d9ae119c81b3468b25bed3cbc39c5370e382a30c601a8b790faed1e",
+ "source/allsets.py": "4ddd545ab68483f6fef330be876df3d02e3e3e63ec03060fd2c17aa9eccd142f",
+ "source/cones.py": "6a50a079a1fe8eb30fed806ab3309ab738f9860dac029911dea79539bb791729",
+ "source/fetch.py": "87cf335dd56203f20fa098f63ec345d527c1191835b8114823e2547beab79176",
+ "source/fixture.py": "720e0dc2fdaea140426770383c1bfb3486ffb0bfeffd832a425ef2c2a8a6a082",
+ "source/paper.py": "5e404e131c8d37773c08361e6d674e226f122083af8e5254b7529fb8e0a2d984",
+ "source/plan.md": "0bdeab915fd28b24cc437796825a2111a84935a0e1af131650b38953586af710",
+ "source/register.py": "fbe7e86d15280a38e2274d40d3b690ccc50f4a98d5ddfbae6f141b0798610d4d",
+ "source/seats.py": "60b57c27d613a0039ed4319e70cf03c0da55e537b5b8e865dffd7968f0c8dd88",
+ "source/tables.py": "de77eb92b102266c0fcc1fc7320bb3ca7bc880ba130bbbd6928f65a99be3c502",
+ "source/v2.json": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf"
+}

@@ -1,0 +1,17 @@
+--- a/tools/entry.cjs
++++ b/tools/entry.cjs
+@@ -26,10 +26,10 @@
+     const btn=page.getByRole('button',{name:q,exact:true});
+     if(await btn.isVisible())await btn.click()
+   }
+-  console.log('Rendered index headings',await cell.locator('h2').allTextContents(),'linked experiments',await cell.locator('a').count());
+-  if(await cell.locator('a').count()<15)throw Error('Expected fifteen linked chapters');
+-  await page.screenshot({path:path.resolve('development/entry-'+run+'.png')});
+-  await cell.locator('a').first().click({timeout:5000});
++  console.log('Rendered index headings',await cell.locator('h2').allTextContents(),'linked experiments',await cell.locator('a:not(.jp-InternalAnchorLink)').count());
++  if(await cell.locator('a:not(.jp-InternalAnchorLink)').count()!==15)throw Error('Expected fifteen linked chapters');
++  await page.screenshot({path:path.resolve('development/index-'+run+'.png')});
++  await cell.locator('a').filter({hasText:'The first 100 milliseconds'}).click({timeout:5000});
+   await page.locator('.jp-NotebookPanel:not(.lm-mod-hidden) .jp-RenderedHTMLCommon').filter({hasText:'The first 100 milliseconds'}).first().waitFor({timeout:18000});
+   console.log('The first experiment opened through its rendered link');
+  }finally{

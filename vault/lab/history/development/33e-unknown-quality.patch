@@ -1,0 +1,39 @@
+--- a/src/cttc.py
++++ b/src/cttc.py
+@@ -38,7 +38,7 @@
+     assert len(buf)==int(sizes[0])
+     cols='date time n valid neighbour node cm x y z q'.split()
+     j=pd.read_csv(io.BytesIO(buf.replace(b'\r',b'')),header=None,names=cols,dtype={'node':str})
+-    assert not j.isna().any().any() and j.valid.isin([0,1]).all(),p
++    assert not j.drop(columns='q').isna().any().any() and j.valid.isin([0,1]).all(),p
+     cut=(j.neighbour==1)
+     idx=cut.to_numpy().nonzero()[0]
+     assert idx[0]==0 and np.array_equal(np.diff(np.r_[idx,len(j)]),j.n.values[idx]),p
+@@ -46,7 +46,8 @@
+     assert np.array_equal(j.neighbour,np.arange(1,len(j)+1)-idx[g]),p
+     e=j.iloc[idx].reset_index(drop=True)
+     for col in 'date time valid n x y z q'.split():
+-        assert np.array_equal(j[col].values,e[col].values[g]),(p,col)
++        if col=='q':assert np.array_equal(j.q.values,e.q.values[g],equal_nan=True),p
++        else:assert np.array_equal(j[col].values,e[col].values[g]),(p,col)
+     times=pd.to_datetime(e.date+' '+e.time,format='%Y/%m/%d %H:%M:%S.%f')
+     assert times.is_monotonic_increasing,p
+     assert (j.cm>0).all(),p
+@@ -62,7 +63,7 @@
+         xy_mm=np.nanmedian(q.xy_mm) if len(q) else np.nan,xyz_mm=q.xyz_mm.median(),
+         xyz_p95_mm=q.xyz_mm.quantile(.95),xyz_max_mm=q.xyz_mm.max(),z_signed_mm=q.z_signed_mm.median(),
+         within20_xyz=int((q.xyz_mm<=20).sum()),within20_xy=int((q.xy_mm<=20).sum()),within100_xy=int((q.xy_mm<=100).sum()),
+-        high_q=int((q.q>=90).sum()),high_q_within100_xy=int(((q.q>=90)&(q.xy_mm<=100)).sum()),
++        missing_q=int(q.q.isna().sum()),high_q=int((q.q>=90).sum()),high_q_within100_xy=int(((q.q>=90)&(q.xy_mm<=100)).sum()),
+         median_q=q.q.median(),range_sum_offset_mm=a.mean_excess_mm.median(),
+         range_lower_rms_mm=a.lower_rms_mm.median(),p95_range_lower_rms_mm=a.lower_rms_mm.quantile(.95))
+ def run():
+@@ -81,7 +82,7 @@
+         d=norm(tag-a)
+         j,e=read(p)
+         n=len(e);good=e.valid==1
+-        assert np.all((~good)|e.q.between(0,100))
++        assert np.all((~good)|e.q.isna()|e.q.between(0,100))
+         e['file']=p.name;e['scenario']=scenario
+         e['assigned_date']=date;e['rep']=int(version[1:])
+         e['condition']=CONDITION[scenario]

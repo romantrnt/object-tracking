@@ -1,0 +1,2133 @@
+{
+ "source": "https://github.com/learnsyslab/util-uwb-dataset/releases/download/dataset-v1.0/dataset.7z",
+ "release": "dataset-v1.0",
+ "citation": "Zhao, Goudar, Qiao and Schoellig, UTIL, IJRR (2024)",
+ "access": "Original public dataset provided for research. No general redistribution permission inferred.",
+ "selection": "All identification CSV and text files, all constellation 4 flight CSV files and their survey.",
+ "items": {
+  "foam-anTag-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data6/foam-anTag-data6_data.csv",
+   "Size": "501044",
+   "Packed Size": "29487728",
+   "CRC": "814367BA",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "89147b4847fa5eabf94781b1bf74443bef276be380bbc63ebd2ed1f6e8231bc9"
+  },
+  "los-data_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/los-data/los-data_data.csv",
+   "Size": "498813",
+   "Packed Size": "",
+   "CRC": "8DD0B0C8",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "c648b4119179835345c63a5ea476f6ae51676433a78e65c93e3d0dfa21ff1a9b"
+  },
+  "metal-anAn-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data1/metal-anAn-data1_data.csv",
+   "Size": "499426",
+   "Packed Size": "",
+   "CRC": "B938E5D9",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "5bd9e7cf2e078a3fce7b549fbc02c5429c1f9eb4fc7498e95b796aa4c18d8fde"
+  },
+  "metal-anAn-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data2/metal-anAn-data2_data.csv",
+   "Size": "506113",
+   "Packed Size": "",
+   "CRC": "A860E22C",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "cfb04c0cfb085f2cb26254bab232f1cfb8be5fbb6e69a9238dbc5229c452bfc2"
+  },
+  "metal-anAn-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data3/metal-anAn-data3_data.csv",
+   "Size": "493732",
+   "Packed Size": "",
+   "CRC": "45B93B39",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "f05e3f8bb2f16816bace098fb66b7840f5ce45b23335f532fcadc30e908525d3"
+  },
+  "metal-anAn-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data4/metal-anAn-data4_data.csv",
+   "Size": "503536",
+   "Packed Size": "",
+   "CRC": "4A963E56",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "889830553971596c332cf3ffb59e97e8bc99ee8c77770d62bd13dd4bccbc1649"
+  },
+  "metal-anAn-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data5/metal-anAn-data5_data.csv",
+   "Size": "501739",
+   "Packed Size": "",
+   "CRC": "71B32BE2",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e8cac6d8a846e827b1d20006c5387ec6399be6c8167b045226491b5c411ce6bb"
+  },
+  "metal-anAn-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data6/metal-anAn-data6_data.csv",
+   "Size": "496012",
+   "Packed Size": "",
+   "CRC": "8DE23419",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e8f9a08e89de8adbfd2ae57a78c3f55735fee45c74a6650e4e930772fe25a13f"
+  },
+  "metal-anTag-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data1/metal-anTag-data1_data.csv",
+   "Size": "499896",
+   "Packed Size": "",
+   "CRC": "72CB4C3F",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "f2fe6676c690965b80482c81fe5ddd600c808d25e27281030dd0d56a33065d80"
+  },
+  "metal-anTag-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data2/metal-anTag-data2_data.csv",
+   "Size": "497386",
+   "Packed Size": "",
+   "CRC": "BFAA2AAA",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "06ff32184b3edd3f1d3055d5a8b3843c0f9d7888d9bf185758eed4e9ddcaad83"
+  },
+  "metal-anTag-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data3/metal-anTag-data3_data.csv",
+   "Size": "492719",
+   "Packed Size": "",
+   "CRC": "E5D40A56",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "de14675b9efc043545bdbcbab073538fd01674a2d959ea202b4afb5613d87a41"
+  },
+  "metal-anTag-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data4/metal-anTag-data4_data.csv",
+   "Size": "499517",
+   "Packed Size": "",
+   "CRC": "BECBD477",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7fce88566e3838326a124496b5f425c01b4cde55677a2b2244937cc34146abb2"
+  },
+  "metal-anTag-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data5/metal-anTag-data5_data.csv",
+   "Size": "503092",
+   "Packed Size": "",
+   "CRC": "DE2E5619",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "841a7f912e1b16e9a2bb2fb2b6ad7b7aef82bbba709886622d6f74edd08c090d"
+  },
+  "metal-anTag-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data6/metal-anTag-data6_data.csv",
+   "Size": "502000",
+   "Packed Size": "",
+   "CRC": "25A1A107",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "88eb04dd8eb2b58e068f7385ae039cb4de39301e9d2c2c494789bb07535c1c87"
+  },
+  "plastic-anAn-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data1/plastic-anAn-data1_data.csv",
+   "Size": "516401",
+   "Packed Size": "",
+   "CRC": "4A2CC646",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "27de6f888fd8ccde1ce390e56222ca60a6797e186fc2c8d384c656a1f95fa61b"
+  },
+  "plastic-anAn-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data2/plastic-anAn-data2_data.csv",
+   "Size": "513592",
+   "Packed Size": "",
+   "CRC": "BB6B84B6",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "f15bea9cf160dc76d059b7eaa345ab45ebb941117e31caa04436fdae68bbc9cd"
+  },
+  "plastic-anAn-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data3/plastic-anAn-data3_data.csv",
+   "Size": "514072",
+   "Packed Size": "",
+   "CRC": "C41175D3",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a5b5c8839ac44ce0b9067f819c11219a4659acc387a6c285a9b6d6011df0ccf0"
+  },
+  "plastic-anAn-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data4/plastic-anAn-data4_data.csv",
+   "Size": "511379",
+   "Packed Size": "",
+   "CRC": "F829F5E9",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "17d0604d9ba9fe54955b7f78f889baf64c4fd5299f747e95035d5b76d7bcfef1"
+  },
+  "plastic-anAn-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data5/plastic-anAn-data5_data.csv",
+   "Size": "508130",
+   "Packed Size": "",
+   "CRC": "9A0D9ED8",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "5689dec9e65e77c3fed0cd8acfd934171214282302e3d55352bb13e2e3a668a7"
+  },
+  "plastic-anAn-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data6/plastic-anAn-data6_data.csv",
+   "Size": "512461",
+   "Packed Size": "",
+   "CRC": "AAA4E202",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "76c8dc95edda717cde104a2f6b7dd6fcb4ac30badebd6b30beda64373d487585"
+  },
+  "plastic-anTag-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data1/plastic-anTag-data1_data.csv",
+   "Size": "503782",
+   "Packed Size": "",
+   "CRC": "C3FCCC60",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "38c9a170229383ecaa4964076ea96f120ecc5f19366d57eed6809eb7f30b984d"
+  },
+  "plastic-anTag-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data2/plastic-anTag-data2_data.csv",
+   "Size": "507589",
+   "Packed Size": "",
+   "CRC": "D11B5CC6",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "bd02995bc84b37c6b2730fc8d8f8ae436e4425463e88487e9842c56d59b857d9"
+  },
+  "plastic-anTag-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data3/plastic-anTag-data3_data.csv",
+   "Size": "502507",
+   "Packed Size": "",
+   "CRC": "8D22C1A5",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "cd45e68403b3afa2c21fd504f672063ee8893ddc43b48ba068bf30c3b910230b"
+  },
+  "plastic-anTag-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data4/plastic-anTag-data4_data.csv",
+   "Size": "503959",
+   "Packed Size": "",
+   "CRC": "12381288",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e1fe8fd997979bab6021d113423ce2d684d0d17a93d11540d0988fbe1b75f6d0"
+  },
+  "plastic-anTag-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data5/plastic-anTag-data5_data.csv",
+   "Size": "505564",
+   "Packed Size": "",
+   "CRC": "CEE59C3C",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8a58980b3ea2c839382d6382376017d11a03c99cb26a3d4f4b9da9898e43aa10"
+  },
+  "plastic-anTag-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data6/plastic-anTag-data6_data.csv",
+   "Size": "512139",
+   "Packed Size": "",
+   "CRC": "81443131",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "bdcee9bb5c2d1b95ad82c27315353e2fd040a225c72057e96cce9e39834f640d"
+  },
+  "wooden-cabinet-anAn-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data1/wooden-cabinet-anAn-data1_data.csv",
+   "Size": "508323",
+   "Packed Size": "",
+   "CRC": "111ECE1F",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "3be151b2b211e621367d07f7dbadf3c39a5f53c7398294f594f561fbad57ebf3"
+  },
+  "wooden-cabinet-anAn-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data2/wooden-cabinet-anAn-data2_data.csv",
+   "Size": "506285",
+   "Packed Size": "",
+   "CRC": "CC22C3B0",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a0798927bd2cdf08361a6c76fe59c733377eb94813d848daffab79f37c1aa40a"
+  },
+  "wooden-cabinet-anAn-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data3/wooden-cabinet-anAn-data3_data.csv",
+   "Size": "505224",
+   "Packed Size": "",
+   "CRC": "A244D1BA",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8b7c47512163c118e9cb498d92761c40edc61001d3f7ef4f4f9d45f322a1481b"
+  },
+  "wooden-cabinet-anAn-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data4/wooden-cabinet-anAn-data4_data.csv",
+   "Size": "506509",
+   "Packed Size": "",
+   "CRC": "6B3BCA44",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "f6b4fec6eea4bda574822f0a31a8d4765c49c237343b81808853873ad56e87fc"
+  },
+  "wooden-cabinet-anAn-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data5/wooden-cabinet-anAn-data5_data.csv",
+   "Size": "504979",
+   "Packed Size": "",
+   "CRC": "E1007ADD",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "87124ab49fa303f08940ed6d38faa3fb1069ea6612414c6076b2bd82e7af6f44"
+  },
+  "wooden-cabinet-anAn-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data6/wooden-cabinet-anAn-data6_data.csv",
+   "Size": "498559",
+   "Packed Size": "",
+   "CRC": "1CDBF199",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "778fe590d29943c83db390da73bfd6632ad36b1fd060d73fe807724327b73d0d"
+  },
+  "wooden-cabinet-anTag-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data1/wooden-cabinet-anTag-data1_data.csv",
+   "Size": "500419",
+   "Packed Size": "",
+   "CRC": "5EAC5536",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2eff5f757f5e6221194274730719bd076f73fea1374d25d4fc4079b3300988c5"
+  },
+  "wooden-cabinet-anTag-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data2/wooden-cabinet-anTag-data2_data.csv",
+   "Size": "498962",
+   "Packed Size": "",
+   "CRC": "A1792896",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7cf1f9709d16fb7a92baf331e5b26362ca4e656824f453d932ef54e40f923bb2"
+  },
+  "wooden-cabinet-anTag-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data3/wooden-cabinet-anTag-data3_data.csv",
+   "Size": "497432",
+   "Packed Size": "",
+   "CRC": "3F1EE4A4",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "944b38724606247c57e36a824a25b002e5d51cf84d8e2167210fca3f12c9b8a5"
+  },
+  "wooden-cabinet-anTag-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data4/wooden-cabinet-anTag-data4_data.csv",
+   "Size": "502386",
+   "Packed Size": "",
+   "CRC": "E72ED923",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "4739d40cd4f7740552cad22b66f797d9f1045f6f5aaf99a82f3650e164ad4097"
+  },
+  "wooden-cabinet-anTag-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data5/wooden-cabinet-anTag-data5_data.csv",
+   "Size": "503700",
+   "Packed Size": "",
+   "CRC": "DE04237D",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "0f7bb1d0517011ca1128202e4fd9f5e6108b37de1dce6951620a37d880edc09f"
+  },
+  "wooden-cabinet-anTag-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data6/wooden-cabinet-anTag-data6_data.csv",
+   "Size": "502932",
+   "Packed Size": "",
+   "CRC": "9CC7A33F",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "322da8a9926e1deec8814b8d228d469a0620dc772de50ee2a9d3c5aa6782faa6"
+  },
+  "wooden-shelf-anAn-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data1/wooden-shelf-anAn-data1_data.csv",
+   "Size": "505592",
+   "Packed Size": "",
+   "CRC": "87DF53E1",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "3c746241199e8b95355c04d7ed80bfa9b4b3f4883288742f567cc0b054cbe32a"
+  },
+  "wooden-shelf-anAn-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data2/wooden-shelf-anAn-data2_data.csv",
+   "Size": "498681",
+   "Packed Size": "",
+   "CRC": "0AF61004",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "06bc38c2f96c7bfc9241e1e1d30a19890140a28a851aa24b354288ef934d0857"
+  },
+  "wooden-shelf-anAn-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data3/wooden-shelf-anAn-data3_data.csv",
+   "Size": "500536",
+   "Packed Size": "",
+   "CRC": "74D8BBB3",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "87130b78cc381fc6582470459d8a614a40e75b75c2783253cf4c7da9ccfc4df3"
+  },
+  "wooden-shelf-anAn-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data4/wooden-shelf-anAn-data4_data.csv",
+   "Size": "500071",
+   "Packed Size": "",
+   "CRC": "4C7C5725",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "1b78a8c2ed8f29a19b7a377cb6130d564e02dc6f0158cf56e26e7865ce478607"
+  },
+  "wooden-shelf-anAn-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data5/wooden-shelf-anAn-data5_data.csv",
+   "Size": "504417",
+   "Packed Size": "",
+   "CRC": "29BF5D68",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "13273336011e9b5db8f5d04ddbc63cfb64c4105aabfb28b9ac0e12f843b900ac"
+  },
+  "wooden-shelf-anAn-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data6/wooden-shelf-anAn-data6_data.csv",
+   "Size": "502126",
+   "Packed Size": "",
+   "CRC": "848BF1AC",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8fdc65f4a0dcafd8572f1e4ceef5b9ec29a3d16d629dc6fc6c6b87eea1521cc1"
+  },
+  "wooden-shelf-anTag-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data1/wooden-shelf-anTag-data1_data.csv",
+   "Size": "503279",
+   "Packed Size": "",
+   "CRC": "E0424726",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e8104a1e119ae5b4c40397fcf2c0fa2157323fc53770b4fbb42df4eaca7cc861"
+  },
+  "wooden-shelf-anTag-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data2/wooden-shelf-anTag-data2_data.csv",
+   "Size": "500269",
+   "Packed Size": "",
+   "CRC": "B704D6B6",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "0c007438620444b8faf98f764548bb085dc74268f4cf79946e01a8e2305ad72a"
+  },
+  "wooden-shelf-anTag-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data3/wooden-shelf-anTag-data3_data.csv",
+   "Size": "506778",
+   "Packed Size": "",
+   "CRC": "CCFB2C7F",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a4730fd4e4b24ed873ffa73e058c5cc59a6d8075784d3ca025bb8f36174637c3"
+  },
+  "wooden-shelf-anTag-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data4/wooden-shelf-anTag-data4_data.csv",
+   "Size": "505212",
+   "Packed Size": "",
+   "CRC": "639E2C31",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "814cfdcdf70b1c3728c8c1cdb2fd3364f2e5fd17354c98986847b122ff38b512"
+  },
+  "wooden-shelf-anTag-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data5/wooden-shelf-anTag-data5_data.csv",
+   "Size": "501591",
+   "Packed Size": "",
+   "CRC": "D01432EC",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "81693536afeea65edfc11c87455808dc7981870749235d19e509bab9cac62253"
+  },
+  "wooden-shelf-anTag-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data6/wooden-shelf-anTag-data6_data.csv",
+   "Size": "497841",
+   "Packed Size": "",
+   "CRC": "DB7EB3F8",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "995391ff9f9654f0de26bacf4d8f7f9f471fcdefcd964778244721f4954d9b44"
+  },
+  "anchor_const4.npz.gz": {
+   "Path": "dataset/flight-dataset/survey-results/anchor_const4.npz",
+   "Size": "960",
+   "Packed Size": "",
+   "CRC": "2F99277B",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "bb2bd8e5c2d44b86c4156468d0676a28d60c26c9b71810e84638375eeee21b5a"
+  },
+  "anchor_const4.txt.gz": {
+   "Path": "dataset/flight-dataset/survey-results/raw-data/anchor_const4.txt",
+   "Size": "1297",
+   "Packed Size": "",
+   "CRC": "2EF04DBA",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "28e3dc8702d177c82fbd593b10d97f9cc162e6a496182aced2268fbfa9c7dbb1"
+  },
+  "anchor_const4_survey.txt.gz": {
+   "Path": "dataset/flight-dataset/survey-results/anchor_const4_survey.txt",
+   "Size": "1196",
+   "Packed Size": "",
+   "CRC": "31E26396",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "6d5174dc363f27279a1f2b2e5d649aab6325df959a71eb88293cfefe7754f57e"
+  },
+  "angleT10_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT10/angleT10_pose.txt",
+   "Size": "224",
+   "Packed Size": "",
+   "CRC": "080A32A6",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7a1221063d96f22eecf1690a56310c63e8a70288bac97926ba87ae822f4ffa57"
+  },
+  "angleT11_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT11/angleT11_pose.txt",
+   "Size": "224",
+   "Packed Size": "",
+   "CRC": "2BD71938",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "66120510504782fef7c9dc8a1a93b1b3fe439c6d662f2594856150eaef8b4b79"
+  },
+  "angleT12_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT12/angleT12_pose.txt",
+   "Size": "225",
+   "Packed Size": "",
+   "CRC": "783B55B7",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "965fc8c94f50e0858901360af3a60bf9c5ed58ed3d32af012c1c377338ee156a"
+  },
+  "angleT1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT1/angleT1_pose.txt",
+   "Size": "222",
+   "Packed Size": "",
+   "CRC": "6D34A7A9",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "115ebba31b3c1634b46dae8a82b34a755582960ad0462a07424d518d71dbad7b"
+  },
+  "angleT2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT2/angleT2_pose.txt",
+   "Size": "223",
+   "Packed Size": "",
+   "CRC": "2AAFC29A",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "4ebd732da85afed93de2e02be75b1bedda9c5d18017ff4499e27849c1e88ef7e"
+  },
+  "angleT3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT3/angleT3_pose.txt",
+   "Size": "219",
+   "Packed Size": "",
+   "CRC": "C7D3CE13",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "fee6514cbdfef3c26cbc5a7f3b543af98607d3ace2cd59c616ab477d51c8c669"
+  },
+  "angleT4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT4/angleT4_pose.txt",
+   "Size": "223",
+   "Packed Size": "",
+   "CRC": "C8AE9B5D",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "208f285a7418e85043caf4f9d7b50c246e1599040825ebb2ab59060f5764a279"
+  },
+  "angleT5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT5/angleT5_pose.txt",
+   "Size": "221",
+   "Packed Size": "",
+   "CRC": "84158B29",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "b427e48b87ad5b2ae43e8781b073b182597e3ed9d4c521ab30b57123c0be8b24"
+  },
+  "angleT6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT6/angleT6_pose.txt",
+   "Size": "219",
+   "Packed Size": "",
+   "CRC": "F2BE2BF5",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "da7dcf840c958b8f6ccab3ea46e70adeb8ea2ecd4633c33f1a9ffe7d28b94e2b"
+  },
+  "angleT7_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT7/angleT7_pose.txt",
+   "Size": "222",
+   "Packed Size": "",
+   "CRC": "6991FDC5",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e37a4c3dcf127134efcefb81bce99972a6b60b49aedcd1a196c91c8c61246f9e"
+  },
+  "angleT8_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT8/angleT8_pose.txt",
+   "Size": "220",
+   "Packed Size": "",
+   "CRC": "D3536586",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "541da8b2c93b2a7487d2c570b0957f43a473879d8a7f5376fca4ce6b3f0ca410"
+  },
+  "angleT9_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT9/angleT9_pose.txt",
+   "Size": "225",
+   "Packed Size": "",
+   "CRC": "3190DCBD",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "d581e2785b6699ceb62368de70035174b6bb4f4997ce500047643c725d7feb15"
+  },
+  "cardboard-anAn-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data1/cardboard-anAn-data1_pose.txt",
+   "Size": "345",
+   "Packed Size": "",
+   "CRC": "C50BD028",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "c7b2aba0e7a2fecae4fc4fb49e7de2ca0f91add3e16eaa50ed171157e1c8568f"
+  },
+  "cardboard-anAn-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data2/cardboard-anAn-data2_pose.txt",
+   "Size": "342",
+   "Packed Size": "",
+   "CRC": "6C67F578",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "5c812c2fc19eaa9f4eb01fee125e07bf4def4266f46747e1328e9cf629b13736"
+  },
+  "cardboard-anAn-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data3/cardboard-anAn-data3_pose.txt",
+   "Size": "341",
+   "Packed Size": "",
+   "CRC": "2B58A19A",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "026cad0da804bc52c753eabc3a6d71bd61114659cf3e39b66475f6d84b25b712"
+  },
+  "cardboard-anAn-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data4/cardboard-anAn-data4_pose.txt",
+   "Size": "339",
+   "Packed Size": "",
+   "CRC": "0D614F6D",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "6f974fe649f9a7f5898700eff434c449507c6c1c5e88096ac479e14103fe48ce"
+  },
+  "cardboard-anAn-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data5/cardboard-anAn-data5_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "B430281C",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "aa586027f6f840eb5954f25b9916950c92252260e97b541adab51120c669608b"
+  },
+  "cardboard-anAn-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data6/cardboard-anAn-data6_pose.txt",
+   "Size": "342",
+   "Packed Size": "",
+   "CRC": "892EB12A",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2077777f789b2529996e0f603d6a876c8bd45ae11e6a21e59fa82ed9b9d36aa7"
+  },
+  "cardboard-anTag-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data1/cardboard-anTag-data1_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "F690FB6D",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "4bccb11503fb7e850d455b5edd73ca2e3e46d821f841197479a7e381129d2f89"
+  },
+  "cardboard-anTag-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data2/cardboard-anTag-data2_pose.txt",
+   "Size": "349",
+   "Packed Size": "",
+   "CRC": "679985F3",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a241484bc11e9994a7be89daa0049aff33768d39ae6365e6220abcd8c1c4c003"
+  },
+  "cardboard-anTag-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data3/cardboard-anTag-data3_pose.txt",
+   "Size": "345",
+   "Packed Size": "",
+   "CRC": "45CB3526",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "4f1f775558b14bc2d0a13d4b6a5a55f13de04d5505078793594c9edd300d738c"
+  },
+  "cardboard-anTag-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data4/cardboard-anTag-data4_pose.txt",
+   "Size": "345",
+   "Packed Size": "",
+   "CRC": "2B561D48",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "b8180bbe0e831934103a43bb44f417ed32754abdc75239dec2c38c3b29171e28"
+  },
+  "cardboard-anTag-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data5/cardboard-anTag-data5_pose.txt",
+   "Size": "347",
+   "Packed Size": "",
+   "CRC": "753D7A50",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8446522b9851203ced74290dbbdaa71a6bd273c0459ae4ef0ba5826addaf823e"
+  },
+  "cardboard-anTag-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data6/cardboard-anTag-data6_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "759E5A8B",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7770dd726636b933d32915902978551b962e41c24b984d6021683f3ad74aed2e"
+  },
+  "distT10_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT10/distT10_pose.txt",
+   "Size": "216",
+   "Packed Size": "",
+   "CRC": "FF2E6460",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "403044999b531cf32efee28836dc2ee6726d8c5727bfef8dbf73c811b6f2a9f3"
+  },
+  "distT11_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT11/distT11_pose.txt",
+   "Size": "218",
+   "Packed Size": "",
+   "CRC": "7413E067",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "5bae53dd46bc18e17d8ad33a1cc2703f1b7e1f511752e54580aa7591a79cdc0e"
+  },
+  "distT12_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT12/distT12_pose.txt",
+   "Size": "220",
+   "Packed Size": "",
+   "CRC": "A9B6DF87",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "10c52915d8ea954ef7d7b701a76ba67ada3274a4b8e8dc8ebf3dece2ba3baa5c"
+  },
+  "distT1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT1/distT1_pose.txt",
+   "Size": "218",
+   "Packed Size": "",
+   "CRC": "4515C040",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "0658ed8cf7e326a8931e6876c91173bac099d544b6625a913cd26ff47d6f0eca"
+  },
+  "distT2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT2/distT2_pose.txt",
+   "Size": "220",
+   "Packed Size": "",
+   "CRC": "EA071AAF",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a19af54183aa8c7be4c9338de88d8cc6098310c90482b56023724fa12c47865e"
+  },
+  "distT3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT3/distT3_pose.txt",
+   "Size": "218",
+   "Packed Size": "",
+   "CRC": "672E3A65",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "18f299cf82081f29edb18c33ba4c601c8177c6f128ee6177f1b01dff64dd33b6"
+  },
+  "distT4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT4/distT4_pose.txt",
+   "Size": "215",
+   "Packed Size": "",
+   "CRC": "281CB8AD",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "0588ce6dc2259cb669e536456b3c85d2de65d51186fd5b9beeaf3980ad15c43c"
+  },
+  "distT5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT5/distT5_pose.txt",
+   "Size": "218",
+   "Packed Size": "",
+   "CRC": "74514317",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "fcb701e149809c4f997dab811a3fed64716c7384d7609d0e9f661a87cbb45ba0"
+  },
+  "distT6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT6/distT6_pose.txt",
+   "Size": "216",
+   "Packed Size": "",
+   "CRC": "BA3B01DE",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "3117e307a46fba1b38894d913f2896ae3113179f2dd0dca9c20a64b8387463a2"
+  },
+  "distT7_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT7/distT7_pose.txt",
+   "Size": "215",
+   "Packed Size": "",
+   "CRC": "D33D736E",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "138c5ed31eb47b83a9009152703d75329556f4c5d1c294d9d8195a16e026a85b"
+  },
+  "distT8_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT8/distT8_pose.txt",
+   "Size": "220",
+   "Packed Size": "",
+   "CRC": "EF934DA8",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2880932c6b5a7267049b859d8986f080e38234ac9b374ad6ae935e9d4dc0b9c8"
+  },
+  "distT9_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT9/distT9_pose.txt",
+   "Size": "218",
+   "Packed Size": "",
+   "CRC": "876C32C0",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a639739689766b211134bf6f227e899fd2c61309304bc62ebb888d0c03a89d7e"
+  },
+  "foam-anAn-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data1/foam-anAn-data1_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "42E46F07",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "675794d6a489370e7a759e8dc6d5f01c0118572d75df64f00f5fb4cf76afdff2"
+  },
+  "foam-anAn-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data2/foam-anAn-data2_pose.txt",
+   "Size": "344",
+   "Packed Size": "",
+   "CRC": "A8393E52",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "d4c23f4c7d0446e0ea9c475b042d561fefe10232ae3d06af6911cdda93eb712a"
+  },
+  "foam-anAn-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data3/foam-anAn-data3_pose.txt",
+   "Size": "340",
+   "Packed Size": "",
+   "CRC": "1A993E71",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "3c2ebc251c3e57335b4eb04b3a2b0af2c7450974b40b3681874a69745cb9b84c"
+  },
+  "foam-anAn-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data4/foam-anAn-data4_pose.txt",
+   "Size": "339",
+   "Packed Size": "",
+   "CRC": "D822EC12",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2a51e869ea6f79fc6dbde4e1cc1406bc810d5bfff6a2ad7077ba15eb6f2a3ab6"
+  },
+  "foam-anAn-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data5/foam-anAn-data5_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "65D9CC1C",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "38dbcce0a39c37f70b33af73020d8b753d01feee44d3f9c847c35dc771be145f"
+  },
+  "foam-anAn-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data6/foam-anAn-data6_pose.txt",
+   "Size": "343",
+   "Packed Size": "",
+   "CRC": "75169636",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "df2885b0c5d7cb62326d7e971211a9189659a4692527e0a25fb367956edb7521"
+  },
+  "foam-anTag-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data1/foam-anTag-data1_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "8DA8B66D",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "3e8f7e35981d9805279f3691ad4f368f80f40405c5134a617d751edb7b63a782"
+  },
+  "foam-anTag-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data2/foam-anTag-data2_pose.txt",
+   "Size": "344",
+   "Packed Size": "",
+   "CRC": "3331FB90",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "15182e2935a171c938e0af8346d96bd9f63aa8035826df00acdb445ba96b1427"
+  },
+  "foam-anTag-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data3/foam-anTag-data3_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "51F055D3",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "1740ae92ddec09eecdee7e50dbc61af3314b8d66107356d751474e0b487417be"
+  },
+  "foam-anTag-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data4/foam-anTag-data4_pose.txt",
+   "Size": "345",
+   "Packed Size": "",
+   "CRC": "5EFAFE4C",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "f0320d32384a3b466774506af938842b47ab0623d480dec0b6cf6ddeedfdd4bd"
+  },
+  "foam-anTag-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data5/foam-anTag-data5_pose.txt",
+   "Size": "350",
+   "Packed Size": "",
+   "CRC": "16873220",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e76513b0d8d698f4a72d8503fa23f00b543dbfc25ee92ec46a80e875c9cfe32c"
+  },
+  "foam-anTag-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data6/foam-anTag-data6_pose.txt",
+   "Size": "350",
+   "Packed Size": "",
+   "CRC": "22A4C8F0",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "107d4a7385868cbd8f085b608fa12143e4d9f9611279a9f60963c56f029b1175"
+  },
+  "los-data_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/los-data/los-data_pose.txt",
+   "Size": "219",
+   "Packed Size": "",
+   "CRC": "7C897995",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "f220f5faa2722aff0f5a561696964b1dcbe3fc60c67cc2cd944adcd86d344c66"
+  },
+  "metal-anAn-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data1/metal-anAn-data1_pose.txt",
+   "Size": "345",
+   "Packed Size": "",
+   "CRC": "D82DECAB",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "53315bd7c95e740c8dd5751b4147155791834c0cb290fc417c8d278585b03471"
+  },
+  "metal-anAn-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data2/metal-anAn-data2_pose.txt",
+   "Size": "344",
+   "Packed Size": "",
+   "CRC": "22753C14",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "ece4d7a4ae002ae7c77e79369c4b43d5f1674f07378d27ef9f30803ebab3d563"
+  },
+  "metal-anAn-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data3/metal-anAn-data3_pose.txt",
+   "Size": "341",
+   "Packed Size": "",
+   "CRC": "24C6A696",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "65405ad1f4aefd7864ddddfe14238fef295497cf33ffd3e201ddfa507b49003d"
+  },
+  "metal-anAn-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data4/metal-anAn-data4_pose.txt",
+   "Size": "344",
+   "Packed Size": "",
+   "CRC": "D23F1F66",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "b42bb8c89eb1be7e3958acafccef948882df3a8da3d621d8cc4b1b15be296171"
+  },
+  "metal-anAn-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data5/metal-anAn-data5_pose.txt",
+   "Size": "347",
+   "Packed Size": "",
+   "CRC": "70812D2F",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8bcb322d224fc841c4f8be34ad2a5497ddb1377fd4b9e738af1d504436221d03"
+  },
+  "metal-anAn-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/metal/data6/metal-anAn-data6_pose.txt",
+   "Size": "342",
+   "Packed Size": "",
+   "CRC": "B73F8BB4",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "02acc29a7362ebc029123ef6e5a9b8a58bdb2590d9c13581bd5a66772de52745"
+  },
+  "metal-anTag-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data1/metal-anTag-data1_pose.txt",
+   "Size": "349",
+   "Packed Size": "",
+   "CRC": "A6F23715",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "49d9df97e8e1072248c673adae469aabe9eb51ecd971e1f33fa2abb9154a9fa2"
+  },
+  "metal-anTag-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data2/metal-anTag-data2_pose.txt",
+   "Size": "347",
+   "Packed Size": "",
+   "CRC": "226E8A4C",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2f37b04e5a17f67a48f2b238465540e31a0790013d6b9b8bd885336094542857"
+  },
+  "metal-anTag-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data3/metal-anTag-data3_pose.txt",
+   "Size": "350",
+   "Packed Size": "",
+   "CRC": "36109478",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "cff4aeb79156b55d461b931dcf706c17298ff8679ecf65888412dca87f132b11"
+  },
+  "metal-anTag-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data4/metal-anTag-data4_pose.txt",
+   "Size": "349",
+   "Packed Size": "",
+   "CRC": "EEACA8EE",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8cc0946557d7e16edacb6b44f73342377aabc68724a1af14b8808f78ee78d313"
+  },
+  "metal-anTag-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data5/metal-anTag-data5_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "E28366A7",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "33cf89a9909ba30a8a347960f847687825f56f8dd1c97abb8d0d74384bada87c"
+  },
+  "metal-anTag-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/metal/data6/metal-anTag-data6_pose.txt",
+   "Size": "349",
+   "Packed Size": "",
+   "CRC": "B0D996FF",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "13e4a1f70dcf47b18f1171f849ed14d3b22c80e1da1dd6c57c13ad841e04d1f1"
+  },
+  "plastic-anAn-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data1/plastic-anAn-data1_pose.txt",
+   "Size": "342",
+   "Packed Size": "",
+   "CRC": "173EDC94",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "ae226ef19e2700dae9fcc5391798757cb79bb2b78d5bd93b1b60b191d682fe72"
+  },
+  "plastic-anAn-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data2/plastic-anAn-data2_pose.txt",
+   "Size": "343",
+   "Packed Size": "",
+   "CRC": "13474EBD",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "39132d829f2de57326fc02823be038757b22027a9330fd1f67957d81cf5fb656"
+  },
+  "plastic-anAn-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data3/plastic-anAn-data3_pose.txt",
+   "Size": "338",
+   "Packed Size": "",
+   "CRC": "82F656AA",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7686cdb28b40a9111b26828c28c5929d9e3148a1a52c5fa90f59e84ab49a135e"
+  },
+  "plastic-anAn-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data4/plastic-anAn-data4_pose.txt",
+   "Size": "342",
+   "Packed Size": "",
+   "CRC": "0338C1A0",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "08a219f6c6e7d7848b8cd6b29401aa3a7c94a82fd81566ed87db2c80975cd8e2"
+  },
+  "plastic-anAn-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data5/plastic-anAn-data5_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "027711B8",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "c324af93fd5e08ae0205e36826554b32d522eefd43a0ba32439b3ce4fe1dcfa6"
+  },
+  "plastic-anAn-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/plastic/data6/plastic-anAn-data6_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "A50BBBA1",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "438afdc962115fab2fc96110eaa9dae54f36553223a36c61dad10bdaf80ce741"
+  },
+  "plastic-anTag-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data1/plastic-anTag-data1_pose.txt",
+   "Size": "340",
+   "Packed Size": "",
+   "CRC": "585A0FF9",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "ec85325d7fa4fa8abebe68f12154c570f4fd43639a5666efcfe00156c14c8920"
+  },
+  "plastic-anTag-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data2/plastic-anTag-data2_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "A5D55F6B",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "0c8303989b6e8428b837662684dea370a073f35443a3bea669c231545fe1bf2b"
+  },
+  "plastic-anTag-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data3/plastic-anTag-data3_pose.txt",
+   "Size": "347",
+   "Packed Size": "",
+   "CRC": "320E4032",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "333ee016368f404b5c1b2e235231ef45575dd0e46627c9c1ceb8f3b2912e8a23"
+  },
+  "plastic-anTag-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data4/plastic-anTag-data4_pose.txt",
+   "Size": "348",
+   "Packed Size": "",
+   "CRC": "CD7E4070",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "532be704be7bacfbbd16167fb1b63b9d22f754a1f1d0255b02d87a829603c413"
+  },
+  "plastic-anTag-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data5/plastic-anTag-data5_pose.txt",
+   "Size": "344",
+   "Packed Size": "",
+   "CRC": "A0A18C6F",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "9d9c6a16f40cdee62cdff915728e159fe0963352089cdadf24257c12cd58e82d"
+  },
+  "plastic-anTag-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/plastic/data6/plastic-anTag-data6_pose.txt",
+   "Size": "352",
+   "Packed Size": "",
+   "CRC": "E72D1AC1",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "cb72c6061a5786756b4e7e8105c1b81913ca8227d1485d8e6504aad95196ab23"
+  },
+  "wooden-cabinet-anAn-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data1/wooden-cabinet-anAn-data1_pose.txt",
+   "Size": "344",
+   "Packed Size": "",
+   "CRC": "2CA82E33",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "31e39f4a2dca32a9b8bfbcd0c1581694d1ebf1b20b36678d16bfe92c02669601"
+  },
+  "wooden-cabinet-anAn-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data2/wooden-cabinet-anAn-data2_pose.txt",
+   "Size": "344",
+   "Packed Size": "",
+   "CRC": "C7B5B323",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8c9ae672f3ab834fda88c3e742bcc65be9609ea30a27dbd949f97c062eec4e1c"
+  },
+  "wooden-cabinet-anAn-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data3/wooden-cabinet-anAn-data3_pose.txt",
+   "Size": "339",
+   "Packed Size": "",
+   "CRC": "14BD1733",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "3310b670bf6b52c02b52fdd1fd7d5c826a49ed7c180e5a7c5f10dbabef62415d"
+  },
+  "wooden-cabinet-anAn-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data4/wooden-cabinet-anAn-data4_pose.txt",
+   "Size": "341",
+   "Packed Size": "",
+   "CRC": "3976FCEE",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "6f155a7af9a1897bfb342b74a7bb2373da67bfac1d375aa0d720c600701fd370"
+  },
+  "wooden-cabinet-anAn-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data5/wooden-cabinet-anAn-data5_pose.txt",
+   "Size": "339",
+   "Packed Size": "",
+   "CRC": "AE8B817C",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2ef0cca825caf81fa47d8e9e230042b2cef0c6a3c68923635f5c1ea019742e24"
+  },
+  "wooden-cabinet-anAn-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-cabinet/data6/wooden-cabinet-anAn-data6_pose.txt",
+   "Size": "341",
+   "Packed Size": "",
+   "CRC": "04E57306",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "72ccf1b5d3ed5b300219e2a86bb817f28b3377da87fbead22907f9a60a7b8fef"
+  },
+  "wooden-cabinet-anTag-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data1/wooden-cabinet-anTag-data1_pose.txt",
+   "Size": "349",
+   "Packed Size": "",
+   "CRC": "77299AFD",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a0eaf02fa6811a7c33a97a7582afb1f1a972e17df546963159749a17b3ae0a49"
+  },
+  "wooden-cabinet-anTag-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data2/wooden-cabinet-anTag-data2_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "E5C447FF",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e9e2d716a7acfbe732481353dfdaf93bd578d83c87087b67b9c47faf643a976e"
+  },
+  "wooden-cabinet-anTag-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data3/wooden-cabinet-anTag-data3_pose.txt",
+   "Size": "343",
+   "Packed Size": "",
+   "CRC": "8ED6ED44",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "278d62bac8d3efe5a4a2bd1af54815086cf25fe11b7407a50c66a36e9c0c49d4"
+  },
+  "wooden-cabinet-anTag-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data4/wooden-cabinet-anTag-data4_pose.txt",
+   "Size": "340",
+   "Packed Size": "",
+   "CRC": "5C6272FE",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7a6d1dfe1ceb6bb559c69f81eaed4f814104babdfd00ca039aa28a41de6313ff"
+  },
+  "wooden-cabinet-anTag-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data5/wooden-cabinet-anTag-data5_pose.txt",
+   "Size": "346",
+   "Packed Size": "",
+   "CRC": "5790F7BD",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "9885d30cc7ecb4090591749447685994052d34dd104282e9afbc032f9485574d"
+  },
+  "wooden-cabinet-anTag-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-cabinet/data6/wooden-cabinet-anTag-data6_pose.txt",
+   "Size": "351",
+   "Packed Size": "",
+   "CRC": "27C1DB30",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e3aa1cd680e4373a34db920c48157b2bcbde01a33c9f06155baf1599f48a5773"
+  },
+  "wooden-shelf-anAn-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data1/wooden-shelf-anAn-data1_pose.txt",
+   "Size": "348",
+   "Packed Size": "",
+   "CRC": "328C2768",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a88184e5f1d106b3d13443e1474996fa5cf0503960391adedf09564745df92c5"
+  },
+  "wooden-shelf-anAn-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data2/wooden-shelf-anAn-data2_pose.txt",
+   "Size": "340",
+   "Packed Size": "",
+   "CRC": "E6CCB0AE",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "738bd5720fb13c97055c303e6fb20dbacbd6ec3425fc23b36202d22d8ed411e6"
+  },
+  "wooden-shelf-anAn-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data3/wooden-shelf-anAn-data3_pose.txt",
+   "Size": "345",
+   "Packed Size": "",
+   "CRC": "A6F626AA",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "fcf4540b034b4ee7ab4d242f13c8ab5f94c255d5d42d9e7235d5375a27d6ac98"
+  },
+  "wooden-shelf-anAn-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data4/wooden-shelf-anAn-data4_pose.txt",
+   "Size": "349",
+   "Packed Size": "",
+   "CRC": "89138EC6",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "229a699590322b68a8e0b8f24edfc9e27ca9c562e9d6277d903c473e49244be6"
+  },
+  "wooden-shelf-anAn-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data5/wooden-shelf-anAn-data5_pose.txt",
+   "Size": "341",
+   "Packed Size": "",
+   "CRC": "B700FBC9",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "b5ad2580f8b3aa8c25fd59e99ba942e811f05742fc63156f075cd5d4e53e39c8"
+  },
+  "wooden-shelf-anAn-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/wooden-shelf/data6/wooden-shelf-anAn-data6_pose.txt",
+   "Size": "343",
+   "Packed Size": "",
+   "CRC": "D9A9C2AC",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "c49e57a900ac74b63a675b367c8c0ce5e0bd9e5a319fe4bac61ec5fde498d634"
+  },
+  "wooden-shelf-anTag-data1_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data1/wooden-shelf-anTag-data1_pose.txt",
+   "Size": "343",
+   "Packed Size": "",
+   "CRC": "B83E3913",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "ef3df00dc4682b4d227ca1ef9ba959c59cfbadd79e9156bcde23f4a12ed181f2"
+  },
+  "wooden-shelf-anTag-data2_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data2/wooden-shelf-anTag-data2_pose.txt",
+   "Size": "349",
+   "Packed Size": "",
+   "CRC": "33929D1B",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "f67914c7ec09863af6e8fb57f86a60d6d6910035806358ada0c1c3e243ce3e6c"
+  },
+  "wooden-shelf-anTag-data3_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data3/wooden-shelf-anTag-data3_pose.txt",
+   "Size": "349",
+   "Packed Size": "",
+   "CRC": "BF2E4129",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "ab43d43ada1253887da02a74512396861cd22f7311b0703beef068b4aa041ea2"
+  },
+  "wooden-shelf-anTag-data4_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data4/wooden-shelf-anTag-data4_pose.txt",
+   "Size": "350",
+   "Packed Size": "",
+   "CRC": "7ACBA29E",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "674929b1f68577df2a99b66a0d792809b64e5791efc2c604f336527c9d02a47a"
+  },
+  "wooden-shelf-anTag-data5_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data5/wooden-shelf-anTag-data5_pose.txt",
+   "Size": "347",
+   "Packed Size": "",
+   "CRC": "DEBC27D6",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "33f0881a2cc3d63dc47b96b7308ef5fa9cdaefd104739b2f73faaf817322e8df"
+  },
+  "wooden-shelf-anTag-data6_pose.txt.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/wooden-shelf/data6/wooden-shelf-anTag-data6_pose.txt",
+   "Size": "348",
+   "Packed Size": "",
+   "CRC": "56892932",
+   "Block": "105",
+   "Method": "LZMA2:26",
+   "raw_sha256": "21ab239c990ed6f432322ecbaca7e9ba05bfd5d618ae1635e42df0ad7ec1ae19"
+  },
+  "angleT10_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT10/angleT10_data.csv",
+   "Size": "506307",
+   "Packed Size": "17455033",
+   "CRC": "8DCA96DE",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "3fd74e83ebd117d7bf1b60de194c44efc268defb4dc0425b96ae91613a0c5c39"
+  },
+  "angleT11_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT11/angleT11_data.csv",
+   "Size": "499763",
+   "Packed Size": "",
+   "CRC": "3D2FA8A7",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7a7744ed0569b287f729f64f1cd6609ec13a2f2257645fd09c0149369f69001f"
+  },
+  "angleT12_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT12/angleT12_data.csv",
+   "Size": "515879",
+   "Packed Size": "",
+   "CRC": "59023C09",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "4f181e0b304dcf79db8fe5fcc5b7bd25e605fbc837cd006404e0a768ce946582"
+  },
+  "angleT1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT1/angleT1_data.csv",
+   "Size": "506942",
+   "Packed Size": "",
+   "CRC": "F2036521",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "ccb39883cddcd711604f9476681057d4bd1236bafad1acddc606294db0c3a00c"
+  },
+  "angleT2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT2/angleT2_data.csv",
+   "Size": "504129",
+   "Packed Size": "",
+   "CRC": "83F44C3D",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8874511ab11fd83618e7b7d8f77cb46337b43ebdfc4027bd4639565b00baeec0"
+  },
+  "angleT3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT3/angleT3_data.csv",
+   "Size": "506128",
+   "Packed Size": "",
+   "CRC": "1F966FCF",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "6dc2f636c3244c55aa001aa52859b2056285106187e86e9d2423039e0f0b9914"
+  },
+  "angleT4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT4/angleT4_data.csv",
+   "Size": "505067",
+   "Packed Size": "",
+   "CRC": "77414862",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "21abf2c648ebccbf129642a6af4af7a2564c00c59aa74c9831fa9b21a4491d84"
+  },
+  "angleT5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT5/angleT5_data.csv",
+   "Size": "507189",
+   "Packed Size": "",
+   "CRC": "8F26C27E",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2cc1b6e3a7842e544c72648ad12e9fb8ec7c73ffb67cf14a525afa889fe4b83a"
+  },
+  "angleT6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT6/angleT6_data.csv",
+   "Size": "505662",
+   "Packed Size": "",
+   "CRC": "67BBAE0A",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "76afdfee0aec285892233988f086903dea51aaf18f15d7253800d8d3663fd073"
+  },
+  "angleT7_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT7/angleT7_data.csv",
+   "Size": "506923",
+   "Packed Size": "",
+   "CRC": "227F235F",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "c438e12bf0beb7c6409abb4b65d1baad5643c712094bfcc3de688966b0841bb2"
+  },
+  "angleT8_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT8/angleT8_data.csv",
+   "Size": "503099",
+   "Packed Size": "",
+   "CRC": "445EC44F",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "72db25339b62da2366e85abd6b69a6fc94e3d74d3ece44a3fdd4bc6ae931820f"
+  },
+  "angleT9_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/angleTest/angleT9/angleT9_data.csv",
+   "Size": "511498",
+   "Packed Size": "",
+   "CRC": "9C07B84E",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "427c5740a81af29e141a83aafb36b036d679498a92d5e5903a855ace15e59091"
+  },
+  "cardboard-anAn-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data1/cardboard-anAn-data1_data.csv",
+   "Size": "496887",
+   "Packed Size": "",
+   "CRC": "BD820704",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "38da7829f1d35af3b5380af117fca86aab5f7c91f470baf13b2bb02e5fd836c7"
+  },
+  "cardboard-anAn-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data2/cardboard-anAn-data2_data.csv",
+   "Size": "502358",
+   "Packed Size": "",
+   "CRC": "C3A3A85B",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "4a3b2262045c31f1934caafe326feb550a9758047a8166b1a2102b0613d7f8cd"
+  },
+  "cardboard-anAn-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data3/cardboard-anAn-data3_data.csv",
+   "Size": "504198",
+   "Packed Size": "",
+   "CRC": "9F2C0CA1",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "6d0cffcd358cdc9942ecdc78cd58932e7a2362908a924d83ad25f43c02530dbb"
+  },
+  "cardboard-anAn-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data4/cardboard-anAn-data4_data.csv",
+   "Size": "498286",
+   "Packed Size": "",
+   "CRC": "A05A1D92",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2f8fc4047ca89faf152b275ff18c8b1002919e870cd527c4bd62c46254bbfd4e"
+  },
+  "cardboard-anAn-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data5/cardboard-anAn-data5_data.csv",
+   "Size": "499821",
+   "Packed Size": "",
+   "CRC": "557E2DCD",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "5a08cf4119bab780ae2793db76f22b0a7df9699ca635a35e8ab48b4c4eac5b50"
+  },
+  "cardboard-anAn-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/cardboard/data6/cardboard-anAn-data6_data.csv",
+   "Size": "491802",
+   "Packed Size": "",
+   "CRC": "E1A83DAD",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "9005a0877f5fec8233c648ebb0c9409e1f45d1fa2e01d5f59f1dded04d881c86"
+  },
+  "cardboard-anTag-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data1/cardboard-anTag-data1_data.csv",
+   "Size": "503995",
+   "Packed Size": "",
+   "CRC": "779CD3A4",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "b63eb162acc76d1e069362867c73aca6f69d25976fed5e6aad14e8aa0c8e4178"
+  },
+  "cardboard-anTag-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data2/cardboard-anTag-data2_data.csv",
+   "Size": "502663",
+   "Packed Size": "",
+   "CRC": "D161FB62",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "ef2a6bd20b8c39e4db5a537d1619efd27bb62e8018463e0ee0700f4007ac1738"
+  },
+  "cardboard-anTag-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data3/cardboard-anTag-data3_data.csv",
+   "Size": "505246",
+   "Packed Size": "",
+   "CRC": "2AA214F2",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "854699544121088ce9a4b93bc1dcfa92eeb21090ff18b3dd1193e16c4c4b7e70"
+  },
+  "cardboard-anTag-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data4/cardboard-anTag-data4_data.csv",
+   "Size": "493668",
+   "Packed Size": "",
+   "CRC": "2EB9E2B1",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "d295b85a2d3b37167a6ff2980eab11c714bee81a7d927fb264ab906d5c437253"
+  },
+  "cardboard-anTag-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data5/cardboard-anTag-data5_data.csv",
+   "Size": "502980",
+   "Packed Size": "",
+   "CRC": "A584026D",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8a9d96c3c56dcee79060437e6e144a796161d9fa96ec1fc8608392d2ca307b15"
+  },
+  "cardboard-anTag-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/cardboard/data6/cardboard-anTag-data6_data.csv",
+   "Size": "500745",
+   "Packed Size": "",
+   "CRC": "E3F732A4",
+   "Block": "78",
+   "Method": "LZMA2:26",
+   "raw_sha256": "50213af9aea67af188cf7ec776ba6cab7cc6c6231a6c5e87fb11df7d7641f4aa"
+  },
+  "const4-trial1-tdoa2-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial1-tdoa2-traj1.csv",
+   "Size": "27819679",
+   "Packed Size": "",
+   "CRC": "57B5E17A",
+   "Block": "91",
+   "Method": "LZMA2:26",
+   "raw_sha256": "af95d74bac080170ee2a877fb3a0e946e801081ef5e8709d793a07b27957ad94"
+  },
+  "const4-trial1-tdoa2-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial1-tdoa2-traj2.csv",
+   "Size": "28901661",
+   "Packed Size": "22408786",
+   "CRC": "34AB42FE",
+   "Block": "92",
+   "Method": "LZMA2:26",
+   "raw_sha256": "da55a1b2aae9d6b3bd51ac2530c3e5e9b6adcd38d178657c7c9d0f3d34bc607b"
+  },
+  "const4-trial1-tdoa2-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial1-tdoa2-traj3.csv",
+   "Size": "27683821",
+   "Packed Size": "",
+   "CRC": "FA295F42",
+   "Block": "92",
+   "Method": "LZMA2:26",
+   "raw_sha256": "67f56a8878b38effc8e82d22885367403dc1fed3ba5f9f4099c5fface9c5364b"
+  },
+  "const4-trial1-tdoa3-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial1-tdoa3-traj1.csv",
+   "Size": "27301319",
+   "Packed Size": "",
+   "CRC": "55FE2E35",
+   "Block": "92",
+   "Method": "LZMA2:26",
+   "raw_sha256": "282061dc5bbee997f1ac06837471d5c06ad807955049a75aea1e81cded4c6c1d"
+  },
+  "const4-trial1-tdoa3-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial1-tdoa3-traj2.csv",
+   "Size": "26713481",
+   "Packed Size": "22062370",
+   "CRC": "B94B4AFF",
+   "Block": "93",
+   "Method": "LZMA2:26",
+   "raw_sha256": "99e540acd632e6689cedc5da39519fcea4616b3cee2ca9182beca763659aaf40"
+  },
+  "const4-trial1-tdoa3-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial1-tdoa3-traj3.csv",
+   "Size": "27508636",
+   "Packed Size": "",
+   "CRC": "70B608B7",
+   "Block": "93",
+   "Method": "LZMA2:26",
+   "raw_sha256": "1a472c52bc77d432964a395bb597ea0249913c39d637308b65403a648f7d6ce4"
+  },
+  "const4-trial2-tdoa2-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial2-tdoa2-traj1.csv",
+   "Size": "28194405",
+   "Packed Size": "",
+   "CRC": "5AB4E339",
+   "Block": "93",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a5458f2b592ffd4ab40d9f24400d2e8b408b8ac01598f27c89446ddc9d20f698"
+  },
+  "const4-trial2-tdoa2-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial2-tdoa2-traj2.csv",
+   "Size": "27974259",
+   "Packed Size": "22159162",
+   "CRC": "437E3E2F",
+   "Block": "94",
+   "Method": "LZMA2:26",
+   "raw_sha256": "997f04023981015903b075e0e64ebfcdd1b2d8d5bea30fa615ec397b8394f70b"
+  },
+  "const4-trial2-tdoa2-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial2-tdoa2-traj3.csv",
+   "Size": "27895791",
+   "Packed Size": "",
+   "CRC": "31F6965E",
+   "Block": "94",
+   "Method": "LZMA2:26",
+   "raw_sha256": "682c6df3db4d9f032e79867fdd61dd5e4deb5b93d582fa2c98066ef3cb9be40f"
+  },
+  "const4-trial2-tdoa3-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial2-tdoa3-traj1.csv",
+   "Size": "26888015",
+   "Packed Size": "",
+   "CRC": "40304205",
+   "Block": "94",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a326e5cccc5ed8bb8921c4a3c0a4511f858d2baa0fa8d46981ef2c7f369909a0"
+  },
+  "const4-trial2-tdoa3-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial2-tdoa3-traj2.csv",
+   "Size": "26720086",
+   "Packed Size": "21857010",
+   "CRC": "A179F902",
+   "Block": "95",
+   "Method": "LZMA2:26",
+   "raw_sha256": "1d3c550bbc4a007d81e25b4e839dd572e620f34da72fdcc3943b1c0d37ee3e0b"
+  },
+  "const4-trial2-tdoa3-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial2-tdoa3-traj3.csv",
+   "Size": "27072663",
+   "Packed Size": "",
+   "CRC": "483EDFC1",
+   "Block": "95",
+   "Method": "LZMA2:26",
+   "raw_sha256": "84a677cc7a437f016a445e6b605aa97e435eef580643546dc77d85330cb5ab39"
+  },
+  "const4-trial3-tdoa2-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial3-tdoa2-traj1.csv",
+   "Size": "27805278",
+   "Packed Size": "",
+   "CRC": "36DDCD75",
+   "Block": "95",
+   "Method": "LZMA2:26",
+   "raw_sha256": "d37bd9523a082abed2bfaedc5532b8832136cf8be482087b7546b6ae9722df49"
+  },
+  "const4-trial3-tdoa2-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial3-tdoa2-traj2.csv",
+   "Size": "27785577",
+   "Packed Size": "22097285",
+   "CRC": "11A95C7E",
+   "Block": "96",
+   "Method": "LZMA2:26",
+   "raw_sha256": "32742e797fc72eb7d72e689dd1b4d12f7e1c9b8e2e02567d5b9d1d9c0873fa6c"
+  },
+  "const4-trial3-tdoa2-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial3-tdoa2-traj3.csv",
+   "Size": "28159443",
+   "Packed Size": "",
+   "CRC": "CD6BF263",
+   "Block": "96",
+   "Method": "LZMA2:26",
+   "raw_sha256": "b125ec5df81994a53a2b40bad1c5416da6e193717aff80f0ab4c15e895cce97f"
+  },
+  "const4-trial3-tdoa3-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial3-tdoa3-traj1.csv",
+   "Size": "26792233",
+   "Packed Size": "",
+   "CRC": "F5EBB8CE",
+   "Block": "96",
+   "Method": "LZMA2:26",
+   "raw_sha256": "3f22e92556707f29278d3caa134d955b1a741061219d9357028c1de3ae482ac9"
+  },
+  "const4-trial3-tdoa3-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial3-tdoa3-traj2.csv",
+   "Size": "26842261",
+   "Packed Size": "21891327",
+   "CRC": "839AEF5D",
+   "Block": "97",
+   "Method": "LZMA2:26",
+   "raw_sha256": "0a8e21325ae2ecfab6f3857cb36585b3e9cf2117e55d1b220018b932e4a61cb7"
+  },
+  "const4-trial3-tdoa3-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial3-tdoa3-traj3.csv",
+   "Size": "27331760",
+   "Packed Size": "",
+   "CRC": "E5A36EC3",
+   "Block": "97",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e8d23c621ca75714ae6ac49364d5fac3536026e6204bbca7fdf8a12815a78ad6"
+  },
+  "const4-trial4-tdoa2-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial4-tdoa2-traj1.csv",
+   "Size": "27562278",
+   "Packed Size": "",
+   "CRC": "402EF7CD",
+   "Block": "97",
+   "Method": "LZMA2:26",
+   "raw_sha256": "072fbb458bb1e3ff7d78c5736d41270cd0fb714b7186e6b40af87d227d36c7af"
+  },
+  "const4-trial4-tdoa2-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial4-tdoa2-traj2.csv",
+   "Size": "27383467",
+   "Packed Size": "21944874",
+   "CRC": "DD4FD9C2",
+   "Block": "98",
+   "Method": "LZMA2:26",
+   "raw_sha256": "317c28c0bf285f1239a99a718da3dc07443e21219cbfbc340413041a68707ece"
+  },
+  "const4-trial4-tdoa2-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial4-tdoa2-traj3.csv",
+   "Size": "27943974",
+   "Packed Size": "",
+   "CRC": "5DC77B42",
+   "Block": "98",
+   "Method": "LZMA2:26",
+   "raw_sha256": "f5b40641e9fb8522cbc7f8168213aca51e65059be719104d8d450cf4eb1d42bd"
+  },
+  "const4-trial4-tdoa3-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial4-tdoa3-traj1.csv",
+   "Size": "26598528",
+   "Packed Size": "",
+   "CRC": "9C084868",
+   "Block": "98",
+   "Method": "LZMA2:26",
+   "raw_sha256": "447adbce10477c7705b25206511221217d705579da93362024f1ea49e4220c47"
+  },
+  "const4-trial4-tdoa3-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial4-tdoa3-traj2.csv",
+   "Size": "26724754",
+   "Packed Size": "21771445",
+   "CRC": "AD6A913D",
+   "Block": "99",
+   "Method": "LZMA2:26",
+   "raw_sha256": "c1c8dedc9afe88d586bf34965cef1e930f79c78b849d00226a37ddd032c858dc"
+  },
+  "const4-trial4-tdoa3-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial4-tdoa3-traj3.csv",
+   "Size": "26631116",
+   "Packed Size": "",
+   "CRC": "69CA37C6",
+   "Block": "99",
+   "Method": "LZMA2:26",
+   "raw_sha256": "c0948993977b92ca4dbd783e02cce0fcd06e39ae65a4596b2a6b55ce6d6c19d7"
+  },
+  "const4-trial5-tdoa2-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial5-tdoa2-traj1.csv",
+   "Size": "27784351",
+   "Packed Size": "",
+   "CRC": "FAF4A00F",
+   "Block": "99",
+   "Method": "LZMA2:26",
+   "raw_sha256": "de7cc40ffb6e634f2585a148ba473a53c0ede7ca1ba56b53d19c89f91f90191d"
+  },
+  "const4-trial5-tdoa2-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial5-tdoa2-traj2.csv",
+   "Size": "27385069",
+   "Packed Size": "21853890",
+   "CRC": "CB5C4BA4",
+   "Block": "100",
+   "Method": "LZMA2:26",
+   "raw_sha256": "99e9b87b9d50bc8665098281f5405be9c64e89ac90760deddc33665fa8d1c0fb"
+  },
+  "const4-trial5-tdoa2-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial5-tdoa2-traj3.csv",
+   "Size": "27343479",
+   "Packed Size": "",
+   "CRC": "DE925A22",
+   "Block": "100",
+   "Method": "LZMA2:26",
+   "raw_sha256": "03fad7d8d2cc0a7a2b663b1d2f98df42067ad7ab0309e507ba0a3389f5a06cc4"
+  },
+  "const4-trial5-tdoa3-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial5-tdoa3-traj1.csv",
+   "Size": "26350233",
+   "Packed Size": "",
+   "CRC": "A5A3602F",
+   "Block": "100",
+   "Method": "LZMA2:26",
+   "raw_sha256": "84ecbb6fbbaf6069f16219f6a77a9b89911d53a7f9d4f1957bed4179157979c9"
+  },
+  "const4-trial5-tdoa3-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial5-tdoa3-traj2.csv",
+   "Size": "26877983",
+   "Packed Size": "21717069",
+   "CRC": "E4D74DE5",
+   "Block": "101",
+   "Method": "LZMA2:26",
+   "raw_sha256": "90da984b3daf7107ad3750e8b8d9b32bff0629431257d2b0dc35482ca2af529e"
+  },
+  "const4-trial5-tdoa3-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial5-tdoa3-traj3.csv",
+   "Size": "26828151",
+   "Packed Size": "",
+   "CRC": "09E80D90",
+   "Block": "101",
+   "Method": "LZMA2:26",
+   "raw_sha256": "794d623a993112b7c75ca523e6aea24f447d5c5e31d820fcd55e899d88826632"
+  },
+  "const4-trial6-tdoa2-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial6-tdoa2-traj1.csv",
+   "Size": "27152294",
+   "Packed Size": "",
+   "CRC": "4DB07493",
+   "Block": "101",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7b87a29ee8970df63479c403a8f1132da009c1ccec582cf0274bc704ad268b3c"
+  },
+  "const4-trial6-tdoa2-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial6-tdoa2-traj2.csv",
+   "Size": "27467298",
+   "Packed Size": "21978985",
+   "CRC": "1B0A6A30",
+   "Block": "102",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2af88ace0e8eb09135eecf76583d5246a3e072939587b110126be86c58b7d747"
+  },
+  "const4-trial6-tdoa2-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial6-tdoa2-traj3.csv",
+   "Size": "27346462",
+   "Packed Size": "",
+   "CRC": "953D6048",
+   "Block": "102",
+   "Method": "LZMA2:26",
+   "raw_sha256": "61804809ebfaf570007d21f4c6fd51371f9771cdb10562776b363e2d03e15896"
+  },
+  "const4-trial6-tdoa3-traj1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial6-tdoa3-traj1.csv",
+   "Size": "27066550",
+   "Packed Size": "",
+   "CRC": "A99041CA",
+   "Block": "102",
+   "Method": "LZMA2:26",
+   "raw_sha256": "b8e04c4e18263aec774162987bdf1bac11d2f068d69f956445f955e922aaf392"
+  },
+  "const4-trial6-tdoa3-traj2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial6-tdoa3-traj2.csv",
+   "Size": "26656431",
+   "Packed Size": "21701939",
+   "CRC": "9C22C43B",
+   "Block": "103",
+   "Method": "LZMA2:26",
+   "raw_sha256": "2dc97303e8dad89fb1c540bc6fba33618de990075d5781025c75088c2168228c"
+  },
+  "const4-trial6-tdoa3-traj3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial6-tdoa3-traj3.csv",
+   "Size": "26754704",
+   "Packed Size": "",
+   "CRC": "02B75CE7",
+   "Block": "103",
+   "Method": "LZMA2:26",
+   "raw_sha256": "4660f0229fe5215005561df6dda8b9f5ed10abf8f72a2fb142b1cf60f58edb4c"
+  },
+  "const4-trial7-tdoa2-manual1.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial7-tdoa2-manual1.csv",
+   "Size": "28244334",
+   "Packed Size": "",
+   "CRC": "4540358A",
+   "Block": "103",
+   "Method": "LZMA2:26",
+   "raw_sha256": "0b1a8d09e65d632caaef18fc9c10687fc4a925bbbb1dc88b467a7a73047779db"
+  },
+  "const4-trial7-tdoa2-manual2.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial7-tdoa2-manual2.csv",
+   "Size": "25588797",
+   "Packed Size": "16258082",
+   "CRC": "93684540",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "44ce988acf30c2c759b50337792e701564cb29a81875a13b5c6f0736ccbd9de5"
+  },
+  "const4-trial7-tdoa2-manual3.csv.gz": {
+   "Path": "dataset/flight-dataset/csv-data/const4/const4-trial7-tdoa2-manual3.csv",
+   "Size": "30279722",
+   "Packed Size": "",
+   "CRC": "C53BD555",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "b03e33ec764c847438e1da90ae84f104a19063ae123c354cff1680596c00916a"
+  },
+  "distT10_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT10/distT10_data.csv",
+   "Size": "488765",
+   "Packed Size": "",
+   "CRC": "576F6407",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "16efd9b4e1eae19ad2a679b4f80cd07c85cbb65821748fea185bf76e73f7b175"
+  },
+  "distT11_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT11/distT11_data.csv",
+   "Size": "502209",
+   "Packed Size": "",
+   "CRC": "7F874B6F",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "8e8c9b21ae10b5d84c5e60c1c33fe2ed9beb8a94c8c5c7cdb774cebf495bcee1"
+  },
+  "distT12_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT12/distT12_data.csv",
+   "Size": "501671",
+   "Packed Size": "",
+   "CRC": "6A34A038",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "cb95a5695b7b1ef91280424b2562ecb52968c233a1552f6190d6b70c1a027901"
+  },
+  "distT1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT1/distT1_data.csv",
+   "Size": "492924",
+   "Packed Size": "",
+   "CRC": "0F1E674B",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "0ae5083d943437970a6d6b1373f9c6c85ccd07caaa9f4c29d39c4b93ada342ec"
+  },
+  "distT2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT2/distT2_data.csv",
+   "Size": "480070",
+   "Packed Size": "",
+   "CRC": "77B77D39",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "d881d04cee3b58a0cc1d386d31aa71a55d4d3f1fec21e8b46a95d33e9fe07793"
+  },
+  "distT3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT3/distT3_data.csv",
+   "Size": "485566",
+   "Packed Size": "",
+   "CRC": "304B7862",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "50ee3bd7042dfc6646b009900f14ed97871fe65d7ab1e2d5dcc139dcb6bbc4ae"
+  },
+  "distT4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT4/distT4_data.csv",
+   "Size": "489848",
+   "Packed Size": "",
+   "CRC": "3F379F1F",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "5280b69497309f066ea9a51986b17bd3e6e2d850d184d4de271d55fc64f23b31"
+  },
+  "distT5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT5/distT5_data.csv",
+   "Size": "495169",
+   "Packed Size": "",
+   "CRC": "B4C18D84",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e95fb3d68a1f728df4027c07bae7ea070329208d2e5e283cc2d11394c427d599"
+  },
+  "distT6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT6/distT6_data.csv",
+   "Size": "486382",
+   "Packed Size": "",
+   "CRC": "3CEEA452",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7429a962964d522e3347cbc09644d4ff38c3b9ced5696e9696b1c3ff36b84e47"
+  },
+  "distT7_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT7/distT7_data.csv",
+   "Size": "495024",
+   "Packed Size": "",
+   "CRC": "6200BB5A",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "f93e5cf3d720ebeb48bb5bce984550d3cffdc791f29a672f483a4b19c293b024"
+  },
+  "distT8_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT8/distT8_data.csv",
+   "Size": "486773",
+   "Packed Size": "",
+   "CRC": "9657DA38",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "6cb5e8674441a6db2e8010698660eb9c96f5a2cda0b436797db262974ef8f9c5"
+  },
+  "distT9_data.csv.gz": {
+   "Path": "dataset/identification-dataset/los/distTest/distT9/distT9_data.csv",
+   "Size": "487321",
+   "Packed Size": "",
+   "CRC": "167C8DBE",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "83185e7f3e8391d0af8c15bfb58a0f705eb504c4181799657b2b57fcfa4f1e3b"
+  },
+  "foam-anAn-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data1/foam-anAn-data1_data.csv",
+   "Size": "501152",
+   "Packed Size": "",
+   "CRC": "BAD2A479",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "65706779304a40df7ef2dc4e7110a3810b83a74efd6f8defb4f237842106832a"
+  },
+  "foam-anAn-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data2/foam-anAn-data2_data.csv",
+   "Size": "502070",
+   "Packed Size": "",
+   "CRC": "8896D6EB",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7f471b52c22bd4c804d58bae6b542a37cd5b860f0de8defc7e343015e83e0ff9"
+  },
+  "foam-anAn-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data3/foam-anAn-data3_data.csv",
+   "Size": "491428",
+   "Packed Size": "",
+   "CRC": "11CFFC83",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "7348102bd696581e262cd0a240e43f4cbef6dfcea12e20c7ae7af54828fac3e9"
+  },
+  "foam-anAn-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data4/foam-anAn-data4_data.csv",
+   "Size": "492162",
+   "Packed Size": "",
+   "CRC": "5BBA4410",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "a05fa78428c1ef2e20ce3cda9d1d84e6a783805f3799673c0971e43ebdc8f2fc"
+  },
+  "foam-anAn-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data5/foam-anAn-data5_data.csv",
+   "Size": "503098",
+   "Packed Size": "",
+   "CRC": "293AAE21",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "190c65d094c9642af8b48a4599c8a92e9fd98b9dc565ff46e9418a32fd16bbfe"
+  },
+  "foam-anAn-data6_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anAn/foam/data6/foam-anAn-data6_data.csv",
+   "Size": "505134",
+   "Packed Size": "",
+   "CRC": "3120C0FC",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "d98c2ed2facb711155c68fe4e295313046da592db1b85f8b9fdd6766955d5caa"
+  },
+  "foam-anTag-data1_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data1/foam-anTag-data1_data.csv",
+   "Size": "502630",
+   "Packed Size": "",
+   "CRC": "8B43ED19",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "133a02dda902c2e982264979e2e9ab87025f6816dc41bdd386a348036f370b5a"
+  },
+  "foam-anTag-data2_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data2/foam-anTag-data2_data.csv",
+   "Size": "502697",
+   "Packed Size": "",
+   "CRC": "F38C947C",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "e8b73cab012e9f235808a7329c33fafc02eaf884eb45e7a6ea9918fe34269277"
+  },
+  "foam-anTag-data3_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data3/foam-anTag-data3_data.csv",
+   "Size": "503497",
+   "Packed Size": "",
+   "CRC": "D85FBB2B",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "14b643c676bd5f56d96bf97e0c5a73b2de589610bef8b1b8c0cfcc49f6031913"
+  },
+  "foam-anTag-data4_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data4/foam-anTag-data4_data.csv",
+   "Size": "501427",
+   "Packed Size": "",
+   "CRC": "9ED54154",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "0e13745e293c5f6112d06dd4f2b37ffa9afa11d4c10ca41bcf4dc767a36c351a"
+  },
+  "foam-anTag-data5_data.csv.gz": {
+   "Path": "dataset/identification-dataset/nlos/anTag/foam/data5/foam-anTag-data5_data.csv",
+   "Size": "503563",
+   "Packed Size": "",
+   "CRC": "97348E3A",
+   "Block": "104",
+   "Method": "LZMA2:26",
+   "raw_sha256": "537f2f7f2840408f36ca61097a999b29dff79b1bd13393238bdd30021ef60233"
+  }
+ }
+}

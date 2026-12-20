@@ -1,0 +1,9 @@
+4 LEDs · valid 16009 tip pass 16009 wall pass 11780 wall count better 37 worse 0
+ installed  center_pct  free  mask  pose  wall  p95_tip_mm  p95_wall_mm  tip_20  wall_20  direct_pose  direct_tip_20  direct_wall_20  direct_tip95  direct_wall95  condition
+         4          50     3    11   601   601       2.146       48.376     601      336          601            601             484          1.47         28.598  31448.184
+         4          69     2     3     0     0         NaN          NaN       0        0            0              0               0           NaN            NaN        NaN
+8 LEDs · valid 39065 tip pass 39065 wall pass 24675 wall count better 65 worse 0
+ installed  center_pct  free  mask  pose  wall  p95_tip_mm  p95_wall_mm  tip_20  wall_20  direct_pose  direct_tip_20  direct_wall_20  direct_tip95  direct_wall95  condition
+         8          50     5   155   601   601       3.901       72.789     601      209          601            601             541         1.204         23.016  16115.848
+         8          69     4    51   601   601       9.834      192.971     601       33          601            601             140         4.505         85.529  13121.291
+Largest wall P95 85.52946221137447

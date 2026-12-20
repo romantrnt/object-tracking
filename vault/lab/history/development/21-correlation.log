@@ -1,0 +1,13 @@
+......                                                                   [100%]
+6 passed in 0.55s
+Training mean [ 1.71997749e-04  2.30444445e-05  2.66998477e-05  3.38878217e-04
+ -9.38497984e-03 -2.94516439e-04] test mean [ 1.86374211e-04  3.27890385e-05  7.39645600e-05  3.96854072e-04
+ -8.18454757e-03 -4.05080931e-04]
+Training x/roll correlation -0.7277316780290085
+   mode    weight  median_peak_mm  pass_count  mean_nees  median_angle_deg  predict_mm
+visible  axis_rms          0.7362          32    32.5499            0.1833     11.4986
+visible mean_diag          0.5666          32    19.6007            0.1001     10.0914
+visible mean_full          0.5646          32    24.9333            0.1015     10.0342
+ ranges  axis_rms         29.6805           3    18.5292            0.2752     33.5918
+ ranges mean_diag         29.8307           4    15.4910            0.2150     35.1260
+ ranges mean_full         30.0018           3    15.4667            0.2174     35.5174

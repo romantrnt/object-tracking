@@ -1,0 +1,22 @@
+       model  mean_ms  abs_p95_ms  abs_peak_ms  at_1p2_mps_mm  at_4p5_mps_mm
+         raw 23.25051    25.28000     25.57000       30.33600      113.76000
+      offset  6.74548     8.77497      9.06497       10.52996       39.48736
+     receipt 11.87621    12.23287     12.34759       14.67944       55.04789
+       pulse  0.02145     0.07111      0.12702        0.08533        0.32000
+drift_change  2.72170     5.15999      5.49755        6.19199       23.21995
+      recent  0.38880     0.98159      1.14382        1.17791        4.41717
+sensor correction      rms      p95  maximum
+ accel        raw 0.127085 0.174387 0.214006
+ accel       bias 0.069151 0.112013 0.145290
+ accel     affine 0.033955 0.053016 0.079052
+  gyro        raw 0.024868 0.048470 0.062975
+  gyro       bias 0.024279 0.048363 0.060311
+  gyro     affine 0.002615 0.004186 0.006064
+         method  test_rms_mm  test_p95_mm  systematic_rms_mm  med_site_mm  med_offset_mm
+        nominal       53.858      101.272             45.991       33.897         40.000
+    offset_only       45.009       84.800             33.374       33.897         28.043
+       clean_ls       30.494       59.714              4.408       20.917         18.015
+contaminated_ls       43.430       82.758             29.986       54.024         31.247
+        soft_l1       32.053       62.312              9.518       38.360         20.763
+Octave maximum absolute differences by column [3.24874676e-14 4.41036097e-14 4.28074243e-13 3.64153152e-14
+ 5.06261699e-14 4.27879954e-13 2.80886425e-14]

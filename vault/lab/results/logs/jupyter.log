@@ -1,0 +1,24 @@
+01-Blackout visible cells 9 outputs 5 [
+  "print(f'{web.size:,} fields checked. First breach at {web.time_ms[tip_mm > 20].min()} ms.')",
+  '216,036 fields checked. First breach at 4198 ms.',
+  "print(f'Release +{release} ms  ·  {window.iloc[0]:.2f} mm     Peak +{window.idxmax()} ms  ·  {window.max():.2f} mm')",
+  'Release +20 ms  ·  13.18 mm     Peak +48 ms  ·  27.80 mm'
+]
+06-Mechanics visible cells 7 outputs 4 [
+  "print(f'Fixed tip  ·  largest excursion {tip_mm.max():.2e} mm  ·  {model.nsensor} sensors')",
+  'Fixed tip  ·  largest excursion 8.88e-13 mm  ·  11 sensors'
+]
+14-Sweeps visible cells 9 outputs 6 [
+  "print('Candidate crossings',residual.size,'   max plane residual (m)',abs(residual).max())",
+  'Candidate crossings 28800    max plane residual (m) 9.518167504163344e-13'
+]
+18-Returns visible cells 8 outputs 6 []
+25-Block visible cells 12 outputs 10 []
+26-Axis visible cells 9 outputs 7 []
+27-Order visible cells 10 outputs 6 []
+29-Channel visible cells 8 outputs 6 []
+31-Cue visible cells 8 outputs 5 []
+33-Prism visible cells 7 outputs 5 []
+34-Empty visible cells 7 outputs 6 []
+36-Confirmed visible cells 10 outputs 5 []
+37-Winding visible cells 9 outputs 6 []

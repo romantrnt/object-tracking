@@ -1,0 +1,19 @@
+{
+  "seed": 6319,
+  "draws": 32,
+  "tick_ms": 10,
+  "blocked_ms": [
+    1500,
+    3500
+  ],
+  "quality_max_mm": 20,
+  "budgets_mm": {
+    "centre": 20,
+    "tip": 20,
+    "forecast": 50
+  },
+  "forecast_ms": 30,
+  "warm_from_ms": 60,
+  "observation": "Synthetic exact simultaneous optical loss only. No Wi-Fi or motion labels joined.",
+  "return_check": "First complete 11-point window with all three errors within limits. Retrospective scoring only."
+}

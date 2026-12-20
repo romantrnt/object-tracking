@@ -1,0 +1,22 @@
+--- a/src/twin_view.py
++++ b/src/twin_view.py
+@@ -8,7 +8,7 @@
+         line_grid=bp.LineGrid3D(visible=False),eye_controls=bp.EyeControls3D(position=[5,7.25,9.3],look_target=[5,7.25,1.5],eye_up=[0,1,0]))
+     graphs=[bp.TimeSeriesView(origin='/'+name,name=caption) for name,caption in charts]
+     blueprint=bp.Blueprint(bp.Horizontal(scene,bp.Vertical(*graphs),column_shares=[.85,1.1]),
+-        bp.TimePanel(state='expanded',timeline='motion',playback_speed=.25),
++        bp.TimePanel(state='expanded',timeline='motion',playback_speed=1.75),
+         bp.BlueprintPanel(state='collapsed'),bp.SelectionPanel(state='collapsed'),auto_views=False)
+     rec,path=begin('twins',blueprint)
+     d=np.load(RUN/'ambiguity/mechanical.npz')
+--- a/tools/jupyter.cjs
++++ b/tools/jupyter.cjs
+@@ -41,7 +41,7 @@
+     await button.click({timeout:7000});
+     await page.locator('.lm-Menu-item').filter({hasText:/^Run All Cells$/}).first().click({timeout:5000});
+     await page.waitForTimeout(1000);
+-    const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':name.startsWith('14')?'Candidate crossings':name.startsWith('15')?'Verified 404':'';
++    const target=name=='01-Blackout'?'Release +20 ms':name.startsWith('06')?'Fixed tip':name.startsWith('14')?'Candidate crossings':name.startsWith('15')?'Verified 404':name.startsWith('18')?'Best enclosing radius':'';
+     if(target)await nb.locator('.jp-OutputArea-output').filter({hasText:target}).first().waitFor({timeout:25000});
+     await page.waitForTimeout(3600);
+     if(await nb.locator('.jp-OutputArea-error').count())throw Error('Error output');

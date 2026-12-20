@@ -1,0 +1,108 @@
+{
+ "bootstrap": 5000,
+ "catalog": "def7b3d7d5cc10dec34bdd4aec85cb2420a7b46ef2f5f1126c47e2e907ac7caf",
+ "controls": {
+  "all20": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   10,
+   12,
+   14,
+   16,
+   18,
+   19,
+   21,
+   23,
+   25,
+   27,
+   28,
+   30,
+   32,
+   34,
+   36
+  ],
+  "compact4": [
+   1,
+   5,
+   9,
+   18
+  ],
+  "directed3": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "rigid3": [
+   "L1",
+   "L2",
+   "L3"
+  ],
+  "spread4": [
+   9,
+   10,
+   27,
+   32
+  ],
+  "spread8": [
+   9,
+   10,
+   27,
+   32,
+   21,
+   36,
+   12,
+   34
+  ]
+ },
+ "coordinates": "mm in qualification frame after per-file rigid alignment",
+ "data": "https://doi.org/10.17632/jxww2xj2dr.2",
+ "held": [
+  2,
+  4,
+  6,
+  8,
+  11,
+  13,
+  15,
+  17,
+  20,
+  22,
+  24,
+  26,
+  29,
+  31,
+  33,
+  35
+ ],
+ "numpy": "2.5.5",
+ "pool": [
+  1,
+  3,
+  5,
+  7,
+  9,
+  10,
+  12,
+  14,
+  16,
+  18,
+  19,
+  21,
+  23,
+  25,
+  27,
+  28,
+  30,
+  32,
+  34,
+  36
+ ],
+ "python": "3.13.16",
+ "scipy": "1.18.1",
+ "scope": "whole-run resampling within operator, angle, distance and setup",
+ "seed": 160907,
+ "start": "2026-12-20T13:03:57+00:00"
+}

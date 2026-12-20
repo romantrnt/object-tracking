@@ -1,0 +1,11 @@
+--- a/src/twins.py
++++ b/src/twins.py
+@@ -10,7 +10,7 @@
+     t=np.atleast_1d(np.asarray(t,dtype=float))
+     s=np.stack([4.5+.5*t,np.full_like(t,5.),np.full_like(t,1.5)],-1)
+     w=np.array([-1.,1.])[:,None]*np.deg2rad(rate_dps)
+-    r=Rotation.from_euler('z',(w*t[None]).ravel()).as_matrix().reshape(2,len(t),3,3)
++    r=Rotation.from_euler('z',(w*t[None]).reshape(-1,1)).as_matrix().reshape(2,len(t),3,3)
+     axis=np.array([0.,1.,0.])
+     omega=np.broadcast_to(w[...,None]*[0,0,1],(2,len(t),3))
+     p=s-r@lever

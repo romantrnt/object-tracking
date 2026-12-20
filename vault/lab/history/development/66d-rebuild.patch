@@ -1,0 +1,178 @@
+--- a/README.md
++++ b/README.md
+@@ -12,7 +12,7 @@
+ 
+ [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
+ 
+-**69-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
++**76-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
+ 
+ ![Nine mounts and the oriented object in a room](docs/figures/room.png)
+ 
+@@ -38,6 +38,10 @@
+ | Can a gate accept the wrong paths? | [Rejection](https://romantrnt.github.io/object-tracking/?lang=en#masking) | [63–64](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=63) | [boundaries.py](docs/boundaries.py) |
+ | What can we do with the same 50 updates? | [Equal budgets](https://romantrnt.github.io/object-tracking/?lang=en#budgets) | [65–66](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=65) | [budgets.csv](docs/budgets.csv) |
+ | Can one wearable block help? | [Moving reference](https://romantrnt.github.io/object-tracking/?lang=en#relative) | [67–69](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=67) | [bridge.csv](docs/bridge.csv) |
++| Can a good path run backwards? | [Radio path](https://romantrnt.github.io/object-tracking/?lang=en#order) | [70–71](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=70) | [order.csv](docs/order.csv) |
++| When do errors escape a veto? | [Reopening](https://romantrnt.github.io/object-tracking/?lang=en#reentry) | [72](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=72) | [reentry.csv](docs/reentry.csv) |
++| Does movement transfer to a new link? | [Link change](https://romantrnt.github.io/object-tracking/?lang=en#channel) | [73–74](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=73) | [links-csi.csv](docs/links-csi.csv) |
++| Where does Wi-Fi place a target in an empty room? | [Four arrays](https://romantrnt.github.io/object-tracking/?lang=en#prism) | [75–76](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=75) | [prism.csv](docs/prism.csv) |
+ 
+ [Citation](CITATION.cff) · [Physical validation protocol](docs/fieldwork.md) · [Methods, data and licences](docs/bounds.md)
+ 
+@@ -124,6 +128,30 @@
+ ![Room, local and combined observations from a moving reference](docs/figures/reference.png)
+ 
+ *In a two-second optical gap with radio, a simulated attitude update via a visible block reduces median peak direction error from 0.200° to 0.173°. The tip still misses 20 mm in 58 of 64 runs. A full pose via that block reaches 7.78 mm median peak tip error. A surviving direct view reaches 5.59 mm. [Move the reference](https://romantrnt.github.io/object-tracking/?lang=en#relative) · [Compare inputs](https://romantrnt.github.io/object-tracking/?lang=en#bridge) · [Lose both views](https://romantrnt.github.io/object-tracking/?lang=en#coast) · [Assumptions and sources](docs/bounds.md#relative).*
++
++## Can a stroke run backwards?
++
++Reverse 1,664 positions from an open UWB recording. Distance to the nearest point on the reference path still gives **14.63 mm at P90**. Compare at the same elapsed time instead and P90 jumps from 16.35 to 340.15 mm. The reference can be close in space and several seconds away.
++
++![Two orders on the same UWB path with the reference at 20.102 s](docs/figures/order.png)
++
++*Adapted from [Cao & Dhekne, example 2](https://doi.org/10.5281/zenodo.11496545), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both views keep the archived alignment. [Move the clock](https://romantrnt.github.io/object-tracking/?lang=en#order) · [Hide packets](https://romantrnt.github.io/object-tracking/?lang=en#winding) · [Method](docs/bounds.md#order).*
++
++## When is it safe to resume?
++
++In the [delayed synthetic replay](https://romantrnt.github.io/object-tracking/?lang=en#reentry) two ranges read 450 mm too long. Check the estimated tip RMS and optical age before drawing. An ideal blackout signal then removes 224 correct outputs but misses **all 88 failures**. They come after the view clears. Checking the ranges first removes all 88 in this case without reducing coverage. The slower trajectory develops a second burst even after five good answers. [Inspect the 32 draws](docs/bounds.md#reentry).
++
++![Emitted violations from 50 ms before reopening to 400 ms after](docs/figures/after.png)
++
++## What can Wi-Fi see?
++
++A [change of antenna](https://romantrnt.github.io/object-tracking/?lang=en#channel) can turn an empty office into an alarm. In [another recording](https://romantrnt.github.io/object-tracking/?lang=en#schedule) elapsed time alone identifies 826 of 826 labelled seconds. The repeated activity schedule is enough. Test against these controls before using movement as a signal to pause a stroke.
++
++![The worst planar fix and the two empirical error distributions](docs/figures/prism.png)
++
++*Four synchronized arrays locate a walking person with **775 mm P95** against mean position in each group. The same estimates give 822 mm against the final position. A separate forced search returns a point in every one of 2,605 empty seconds. Adapted from [Euchner et al.](https://doi.org/10.18419/DARUS-4973), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Compare clocks](https://romantrnt.github.io/object-tracking/?lang=en#prism) · [Test an empty room](https://romantrnt.github.io/object-tracking/?lang=en#quiet) · [Data and scoring](docs/bounds.md#prism).*
++
++These recordings have no paired optical blackout, handheld tip or beam reference. Keep Wi-Fi outside the pose estimator pending a synchronized test of its added value.
+ 
+ ## The first 98 milliseconds behind a screen
+ 
+@@ -360,7 +388,7 @@
+ | [build.py](build.py) | Embeds Rust WASM and fonts into the HTML |
+ | [docs/experiment.mjs](docs/experiment.mjs) | Runs the same WASM core under Node |
+ | [docs/report.py](docs/report.py) | Typesets all three editions using vector graphics |
+-| [docs/bounds.md](docs/bounds.md) | Reproduce the observation, coverage and moving-reference tests |
++| [docs/bounds.md](docs/bounds.md) | Reproduce observation, coverage, moving-reference and radio tests |
+ | [evidence.py](evidence.py) | Build the interactive figures with the same sources as the printed report |
+ | [sources.json](sources.json) | Primary references linked in the web application |
+ | [FONT-LICENSE.txt](FONT-LICENSE.txt) | Computer Modern Unicode attribution and OFL terms |
+--- a/README.ru.md
++++ b/README.ru.md
+@@ -10,11 +10,11 @@
+ 
+ Как восстановить положение и ориентацию предмета, если человек закрывает его собой? В комнате 10 × 10 м отслеживаем один рабочий конец и вычисляем, куда он указывает на стене. Проверяем жёсткий критерий. **Ошибка кончика по XYZ не должна превышать 20 мм ни в одном кадре.**
+ 
+-[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Техдок, 69 страниц](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
++[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Техдок, 76 страниц](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
+ 
+ ![Расположение девяти узлов](docs/figures/room-RU.png)
+ 
+-При полном перекрытии на две секунды базовая модель **не выдерживает** допуск. Отдельно разобраны две открытые серии физических измерений после возврата видимости. Для предлагаемой системы ещё нужны испытания в комнате.
++При полном перекрытии на две секунды базовая модель **не выдерживает** допуск. Отдельно разобраны открытые измерения после возврата видимости, записи UWB и Wi-Fi. Для предлагаемой системы ещё нужны испытания в комнате.
+ 
+ ## Навигация по исследованию
+ 
+@@ -36,6 +36,10 @@
+ | Когда фильтр принимает ложные дальности? | [Проверка невязок](https://romantrnt.github.io/object-tracking/?lang=ru#masking) | [63–64](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=63) | [boundaries.py](docs/boundaries.py) |
+ | Как использовать те же 50 обновлений? | [Равный бюджет](https://romantrnt.github.io/object-tracking/?lang=ru#budgets) | [65–66](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=65) | [budgets.csv](docs/budgets.csv) |
+ | Что даст один блок на теле? | [Подвижная опора](https://romantrnt.github.io/object-tracking/?lang=ru#relative) | [67–69](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=67) | [bridge.csv](docs/bridge.csv) |
++| Что скроет обратный порядок точек? | [Радиотраектория](https://romantrnt.github.io/object-tracking/?lang=ru#order) | [70–71](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=70) | [order.csv](docs/order.csv) |
++| Какие ошибки пропустит запрет? | [Возврат](https://romantrnt.github.io/object-tracking/?lang=ru#reentry) | [72](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=72) | [reentry.csv](docs/reentry.csv) |
++| Сохранится ли детекция при смене антенны? | [Смена линии](https://romantrnt.github.io/object-tracking/?lang=ru#channel) | [73–74](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=73) | [links-csi.csv](docs/links-csi.csv) |
++| Где Wi-Fi найдёт цель в пустой комнате? | [Четыре решётки](https://romantrnt.github.io/object-tracking/?lang=ru#prism) | [75–76](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=75) | [prism.csv](docs/prism.csv) |
+ 
+ [Цитирование](CITATION.cff) · [Методика физических измерений](docs/fieldwork.md) · [Методики, данные и лицензии](docs/bounds.ru.md)
+ 
+@@ -122,6 +126,30 @@
+ ![Измерения со стороны комнаты, локальная связь и сочетание двух путей](docs/figures/reference-RU.png)
+ 
+ *В модели при двухсекундном перерыве оптики и работающем радио поправка ориентации через видимый блок снижает медиану пика ошибки направления с 0,200° до 0,173°. В 58 из 64 прогонов кончик всё ещё выходит за 20 мм. Для полной позы через блок медиана максимальной ошибки кончика равна 7,78 мм, для сохранившегося прямого обзора — 5,59 мм. [Сдвинуть опору](https://romantrnt.github.io/object-tracking/?lang=ru#relative) · [Сравнить входы](https://romantrnt.github.io/object-tracking/?lang=ru#bridge) · [Скрыть оба устройства](https://romantrnt.github.io/object-tracking/?lang=ru#coast) · [Условия и источники](docs/bounds.ru.md#relative).*
++
++## Что будет, если развернуть штрих?
++
++Развернём ряд из 1664 позиций в открытой записи UWB. По расстоянию до ближайшей точки эталона **P90 остаётся 14,63 мм**. Если сравнить на одном и том же времени от начала, P90 вырастает с 16,35 до 340,15 мм. До ближайшей в пространстве точки может быть несколько секунд.
++
++![Прямой и обратный порядок точек UWB в момент 20,102 с](docs/figures/order-RU.png)
++
++*По [примеру 2 из архива Cao и Dhekne](https://doi.org/10.5281/zenodo.11496545), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). В обоих случаях сохранена исходная привязка. [Сдвинуть время](https://romantrnt.github.io/object-tracking/?lang=ru#order) · [Скрыть пакеты](https://romantrnt.github.io/object-tracking/?lang=ru#winding) · [Методика](docs/bounds.ru.md#order).*
++
++## Когда возобновлять выдачу?
++
++В [модели с задержками](https://romantrnt.github.io/object-tracking/?lang=ru#reentry) две дальности завышены на 450 мм. Перед выдачей проверяем расчётное СКО кончика и возраст оптики. Идеальный сигнал перекрытия снимает 224 верных ответа, но пропускает **все 88 ошибок**. Они возникают после открытия. Проверка дальностей убирает все 88 в этом сценарии без потери доступности. На медленной траектории возникает вторая волна даже после пяти верных ответов. [Разобрать 32 прогона](docs/bounds.ru.md#reentry).
++
++![Выданные ошибки от 50 мс до открытия до 400 мс после него](docs/figures/after-RU.png)
++
++## Что видит Wi-Fi?
++
++После [смены антенны](https://romantrnt.github.io/object-tracking/?lang=ru#channel) детектор может срабатывать в пустом офисе. В [другой записи](https://romantrnt.github.io/object-tracking/?lang=ru#schedule) по одному времени с начала сеанса удаётся верно оценить 826 из 826 размеченных секунд. Достаточно повторяющегося расписания. Проверьте эти эффекты, прежде чем прерывать штрих по признаку движения.
++
++![Худшая оценка на плоскости и два распределения ошибки](docs/figures/prism-RU.png)
++
++*Четыре синхронные решётки дают для идущего человека **P95 775 мм** по средней позиции в группе и 822 мм по последней позиции при тех же оценках. Отдельный принудительный поиск выдаёт точку в каждой из 2605 пустых секунд. По данным [Euchner и др.](https://doi.org/10.18419/DARUS-4973), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Сравнить моменты](https://romantrnt.github.io/object-tracking/?lang=ru#prism) · [Проверить пустую комнату](https://romantrnt.github.io/object-tracking/?lang=ru#quiet) · [Данные и метод](docs/bounds.ru.md#prism).*
++
++В этих записях нет синхронной разметки пропадания оптики, кончика и луча. До совместного опыта оставляем Wi-Fi за пределами оценки позы.
+ 
+ ## Первые 98 мс за ширмой
+ 
+--- a/README.zh-CN.md
++++ b/README.zh-CN.md
+@@ -10,11 +10,11 @@
+ 
+ 在 10 × 10 米的房间里，当人或织物挡住视线时，能否持续跟踪刚体的工作端并确定它指向墙面上的哪一点？本研究要求**每个采样时刻的尖端三维误差均不超过 20 毫米**。
+ 
+-[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 69 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
++[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 76 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
+ 
+ ![九个节点的空间分布](docs/figures/room-ZH.png)
+ 
+-两条光路同时中断两秒时，基线模型未达到精度要求。另行分析了两组视线恢复后的公开实测记录。所提系统仍需在房间中独立验证。
++两条光路同时中断两秒时，基线模型未达到精度要求。另行分析了视线恢复、UWB 与 Wi-Fi 的公开实测记录。所提系统仍需在房间中独立验证。
+ 
+ ## 阅读索引
+ 
+@@ -36,6 +36,10 @@
+ | 门限何时接受错误测距？ | [残差检验](https://romantrnt.github.io/object-tracking/?lang=zh#masking) | [63–64](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=63) | [boundaries.py](docs/boundaries.py) |
+ | 如何利用同样的 50 次更新？ | [相同预算](https://romantrnt.github.io/object-tracking/?lang=zh#budgets) | [65–66](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=65) | [budgets.csv](docs/budgets.csv) |
+ | 一个可穿戴模块有何帮助？ | [移动参考系](https://romantrnt.github.io/object-tracking/?lang=zh#relative) | [67–69](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=67) | [bridge.csv](docs/bridge.csv) |
++| 路径倒置后评分会变吗？ | [无线电路径](https://romantrnt.github.io/object-tracking/?lang=zh#order) | [70–71](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=70) | [order.csv](docs/order.csv) |
++| 哪些错误绕过了屏蔽？ | [恢复](https://romantrnt.github.io/object-tracking/?lang=zh#reentry) | [72](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=72) | [reentry.csv](docs/reentry.csv) |
++| 换链路还能检测运动吗？ | [更换链路](https://romantrnt.github.io/object-tracking/?lang=zh#channel) | [73–74](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=73) | [links-csi.csv](docs/links-csi.csv) |
++| 空房间里 Wi-Fi 会给出什么位置？ | [四组阵列](https://romantrnt.github.io/object-tracking/?lang=zh#prism) | [75–76](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=75) | [prism.csv](docs/prism.csv) |
+ 
+ [引用](CITATION.cff) · [实测方案](docs/fieldwork.md) · [方法、数据与许可](docs/bounds.zh-CN.md)
+ 
+@@ -122,6 +126,30 @@
+ ![房间观测、局部测量和两者组合](docs/figures/reference-ZH.png)
+ 
+ *在持续两秒的光学中断模拟中仍有无线电测距。通过可见模块修正姿态，使方向误差峰值中位数从 0.200° 降至 0.173°。64 次中仍有 58 次尖端超出 20 毫米。经模块获得完整位姿时，尖端误差峰值中位数为 7.78 毫米。仍有直接视线时为 5.59 毫米。[移动参考系](https://romantrnt.github.io/object-tracking/?lang=zh#relative) · [比较输入](https://romantrnt.github.io/object-tracking/?lang=zh#bridge) · [同时遮挡](https://romantrnt.github.io/object-tracking/?lang=zh#coast) · [条件与来源](docs/bounds.zh-CN.md#relative)。*
++
++## 把笔画反过来会怎样？
++
++倒置公开 UWB 记录的 1664 个位置。到参考路径最近点的距离 **P90 仍为 14.63 毫米**。改为在相同经过时间比较，P90 就从 16.35 升至 340.15 毫米。空间上最近的点在时间上可能相距几秒。
++
++![20.102 秒时同一 UWB 路径的正序与倒序](docs/figures/order-ZH.png)
++
++*改编自 [Cao 与 Dhekne 的示例 2](https://doi.org/10.5281/zenodo.11496545)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。两图均保留原始配准。[调整时钟](https://romantrnt.github.io/object-tracking/?lang=zh#order) · [隐藏数据包](https://romantrnt.github.io/object-tracking/?lang=zh#winding) · [方法](docs/bounds.zh-CN.md#order)。*
++
++## 何时可以恢复输出？
++
++在[带延迟的模拟重放](https://romantrnt.github.io/object-tracking/?lang=zh#reentry)中，两条距离偏大 450 毫米。在绘制之前检查尖端估计均方根误差和光学时龄。理想遮挡信号会删除 224 个正确输出，却让 **88 个错误全部通过**。它们均发生在恢复之后。先检验测距在该情景下能消除这 88 个错误且不减少输出量。较慢轨迹即使连续五次合格也会再次出错。[查看 32 次模拟](docs/bounds.zh-CN.md#reentry)。
++
++![解除遮挡前 50 毫秒到之后 400 毫秒的输出超限](docs/figures/after-ZH.png)
++
++## Wi-Fi 能感知什么？
++
++[更换天线](https://romantrnt.github.io/object-tracking/?lang=zh#channel)后，空办公室也可能触发警报。在[另一组记录](https://romantrnt.github.io/object-tracking/?lang=zh#schedule)中，仅凭经过时间便能判对 826 个计分秒中的全部。重复的活动安排已足够。在根据运动暂停绘制之前应先进行这些对照。
++
++![最差的平面位置与两种误差分布](docs/figures/prism-ZH.png)
++
++*四组同步阵列定位行人。用每组平均位置评分得到 **P95 为 775 毫米**，以末次位置给同一批估计评分则为 822 毫米。另一项强制搜索在 2605 个空房秒内每秒都给出坐标。改编自 [Euchner 等](https://doi.org/10.18419/DARUS-4973)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[比较时间](https://romantrnt.github.io/object-tracking/?lang=zh#prism) · [检验空房](https://romantrnt.github.io/object-tracking/?lang=zh#quiet) · [数据与评分](docs/bounds.zh-CN.md#prism)。*
++
++这些记录没有配对的光学中断、手持尖端或射线参考。在同步试验验证增益前，位姿估计不使用 Wi-Fi。
+ 
+ ## 遮挡后的前 98 毫秒
+ 

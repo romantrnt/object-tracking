@@ -1,0 +1,40 @@
+--- a/tools/compare_measurements.py
++++ b/tools/compare_measurements.py
+@@ -28,7 +28,29 @@
+         if name=='reversed':xyz=xyz[::-1]
+         test(name+' mm',a[key],np.linalg.norm(xyz-ref,axis=1),1e-6)
+     a,b=match(local('channel/branch-counts').query("test==2").rename(columns={'missed':'hidden','max_speed_m_s':'speed_m_s'}),pub('winding'),'hidden speed_m_s guard_mm',63)
+-    test('phase alternatives',a[['total','impossible','ambiguous','unique','wrong']],b[['windows','impossible','ambiguous','unique','wrong_unique']])
++    # Re-running peak identification changes 162 phase entries by more than 0.1 mrad.
++    # Treat the archived log as a separate input. Recount its alternatives independently.
++    from branches import readings,record,board_times,MM,candidates,wrap,LAMBDA
++    t,_=board_times(2)
++    raw=record(2,'archive')['raw']
++    z=readings(raw)
++    test('archive phases',np.c_[t,z],pub('phase'),1e-12)
++    m=raw['accum_phasediff']
++    n_diff=int(np.nansum(abs(z-readings(record(2)['raw']))>1e-4))
++    delta=b.unique-a.unique
++    print('Re-extracted phases differing by >0.1 mrad',n_diff,'unique-count deltas by gap',delta[delta!=0])
++    assert delta.abs().max()<=1 and abs(delta).sum()==2
++    audit=[]
++    for L,v,guard in b.index:
++        i=np.arange(4,len(t)-L-1)
++        i=i[np.logical_and.reduce([np.isfinite(z[i+j]).all(1) for j in range(-4,L+2)])]
++        j=i+1+L
++        n,chosen=candidates(wrap(z[j]-z[i])*MM,t[j]-t[i],v,guard)
++        ok=(n==1).all(1)
++        impossible=(n==0).any(1)
++        bad=np.max(abs(chosen-(m[j]-m[i])*MM),axis=1)>LAMBDA*500
++        audit.append([len(i),impossible.sum(),(~(ok|impossible)).sum(),ok.sum(),(bad&ok).sum()])
++    test('phase alternatives',audit,b[['windows','impossible','ambiguous','unique','wrong_unique']])
+     for file,suffix,n,one,two in [
+         ('return-cue','',140,'requested sent valid_bad bad_trials bad_before bad_during bad_after lag_min_ms lag_max_ms centre_wrong tip_wrong forecast_wrong','requested sent any affected_draws before during after first_min_ms first_max_ms centre tip forecast'),
+         ('return-draws','-trials',4480,'sent wrong first_ms','sent wrong first_ms')]:
+@@ -54,5 +76,5 @@
+     test('trigger counts',a[['seconds','eligible','positive','episodes']],b[['seconds','eligible','marked','starts']])
+     print(pd.DataFrame(checks).T)
+     inputs=['phase.csv','order.csv','order.json','winding.csv','reentry.csv','reentry-trials.csv','reentry.json','links-csi.csv','schedule.csv','bearings.csv','receivers.csv','quiet.csv','trigger.csv','prism.csv','radio_checks.json']
+-    dump(folder('comparison')/'measurements.json',dict(results=checks,inputs={k:sha(docs/k) for k in inputs}))
++    dump(folder('comparison')/'measurements.json',dict(results=checks,phase_input_change=dict(entries=n_diff,unique_count_deltas={str(k):int(v) for k,v in delta[delta!=0].items()}),inputs={k:sha(docs/k) for k in inputs}))
+ if __name__=='__main__':review()

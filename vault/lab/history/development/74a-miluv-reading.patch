@@ -1,0 +1,63 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -968,5 +968,60 @@
+         "Example is a different dataset with a transmitting target. Do not copy its interpretation of pos into 0007."
+       ]
+     ]
++  },
++  "MILUV": {
++    "source": "M. A. Shalaby et al. MILUV: A Multi-UAV Indoor Localization dataset with UWB and Vision. arXiv:2504.14376v1, April 2025.",
++    "access": "Author preprint via arXiv. Reading copy only. Figshare+ data released separately under CC BY 4.0.",
++    "use": "Inspect simultaneous tag identity, transaction duplication, interval distributions and calibration on three multi-vehicle records. No handheld or cloth benchmark.",
++    "marks": [
++      [
++        4,
++        "12 cameras",
++        "§4.1, flight arena",
++        "The observed volume is about 4 × 4 × 3 m. No room-scale performance transfer."
++      ],
++      [
++        6,
++        "pre-defining a sequence of unique",
++        "§5.2.3, access control and Fig. 7",
++        "The schedule selects a pair. Both endpoints and passive listeners can log the same transaction."
++      ],
++      [
++        7,
++        "rate of ranging measurements is reduced",
++        "§5.2.4, recording overhead",
++        "CIR collection and obstruction change together in one comparison. Do not attribute the change in gaps to an occluder alone."
++      ],
++      [
++        8,
++        "utilizing the motion capture data",
++        "§6.1, reference-derived bias",
++        "Exclude generated bias curves from the online input. Keep reference-based correction out of a deployed estimator."
++      ],
++      [
++        10,
++        "UWB transceivers remain unsynchronized",
++        "§6.4, two clock domains",
++        "The network synchronizes host [local] No ground truth for all device clocks is supplied."
++      ],
++      [
++        12,
++        "oneTagPerRobot 3",
++        "Table 6, three-vehicle configuration",
++        "Check the actual initiating identifiers and the development kit. The column is inconsistent with the one-tag record."
++      ],
++      [
++        13,
++        "the initiating transceiver",
++        "Table 8, UWB range fields",
++        "Use directed endpoints and raw timestamps to identify exchanges. A logging folder alone does not identify the initiator."
++      ],
++      [
++        16,
++        "dynamic obstacles",
++        "§10, limitations",
++        "Static obstacle results cannot validate dynamic soft occlusion."
++      ]
++    ]
+   }
+ }

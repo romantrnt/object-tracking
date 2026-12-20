@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "vault/lab/publication/work/docs/sight.py", line 214, in <module>
+    build()
+    ~~~~~^^
+  File "vault/lab/publication/work/docs/sight.py", line 159, in build
+    t, p, r, obj, grip = motion()
+                         ~~~~~~^^
+  File "vault/lab/publication/work/docs/sight.py", line 45, in motion
+    r = Rotation.from_euler('z', yaw).as_matrix()
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "lab-environment/.repro/lib/python3.13/site-packages/scipy/spatial/transform/_rotation.py", line 765, in from_euler
+    quat = backend.from_euler(seq, angles, degrees=degrees)
+  File "scipy/spatial/transform/_rotation_cy.pyx", line 448, in scipy.spatial.transform._rotation_cy.from_euler
+ValueError: Expected last dimension of `angles` to match number of sequence axes specified, got 601.

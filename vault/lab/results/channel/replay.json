@@ -1,0 +1,27 @@
+[
+  {
+    "experiment": 2,
+    "samples": 2070,
+    "receivers": 3,
+    "archive": {
+      "position_max_mm": 2.0454629552792345,
+      "position_p95_mm": 0.014256342629351257,
+      "phase_max_rad": 0.158463716506958
+    },
+    "with_reference": {
+      "position_max_mm": 0.0,
+      "position_p95_mm": 0.0,
+      "phase_max_rad": 0.0
+    }
+  },
+  {
+    "experiment": 1,
+    "samples": 904,
+    "receivers": 5
+  },
+  {
+    "experiment": 3,
+    "samples": 1405,
+    "receivers": 3
+  }
+]

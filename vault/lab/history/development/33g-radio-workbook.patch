@@ -1,0 +1,104 @@
+--- a/open.sh
++++ b/open.sh
+@@ -21,7 +21,7 @@
+   help|--help)
+     echo 'Usage: bash open.sh [--show] <target>'
+     echo 'Reading       vault  journal  research  map  simulator  results'
+-    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-19'
++    echo 'JupyterLab    jupyter  or  jupyter-01 through jupyter-20'
+     echo 'MuJoCo        pivot  rail  cradle  balance'
+     echo 'Rerun         fusion  blackout  pivot-log  rig  pixels  twins'
+     echo 'Integrity     verify'
+@@ -44,7 +44,7 @@
+     test -s "$SITE"
+     launch /usr/bin/xdg-open "file://$SITE?lang=en&moment=radio#fusion" ;;
+   results) test -d "$OUT"; launch /usr/bin/xdg-open "$OUT" ;;
+-  jupyter|jupyter-[0-1][0-9])
++  jupyter|jupyter-[0-9][0-9])
+     book=00
+     [[ "$key" == jupyter ]] || book="${key#jupyter-}"
+     files=("$LAB/notebooks/Object Tracking R&D/$book-"*.ipynb)
+--- a/src/radio_plot.py
++++ b/src/radio_plot.py
+@@ -12,7 +12,7 @@
+     a.set(yticks=y,yticklabels=u.index,ylim=(7.55,-1.35),xscale='log',xlim=(10,10000),xlabel='Median position error (mm)')
+     a.set_xticks([10,20,100,1000,10000],['10','20','100','1,000','10,000'])
+     a.legend(loc='upper center',ncol=2,fontsize=10.6)
+-    head(b,'B.  All logged requests')
++    head(b,'B.  All logged events')
+     b.barh(y,100*u.coverage,color=RULE,height=.59,label='Position available')
+     b.barh(y,100*u.within20_xy/u.epochs,color=IR,height=.59,label='Horizontal ≤ 20 mm')
+     b.barh(y,100*u.within20_xyz/u.epochs,color=UWB,height=.59,label='3D ≤ 20 mm')
+@@ -41,6 +41,6 @@
+     b.set(ylim=(5,15000),yscale='log',xlim=(min(60,q.q.min())-1,102),xticks=[20,40,60,80,90,100] if q.q.min()<=20 else [50,60,70,80,90,100],
+         xlabel='Reported quality (0–100)',ylabel='Median horizontal error (mm)')
+     b.set_yticks([10,20,100,1000,10000],['10','20','100','1,000','10,000'])
+-    b.legend(loc='upper left',ncol=2,fontsize=10.4,columnspacing=.7,handletextpad=.25)
++    b.legend(loc='upper left',bbox_to_anchor=(.21,1),ncol=2,fontsize=10.4,columnspacing=.7,handletextpad=.25)
+     save(f,'radio-layout')
+ if __name__=='__main__':render()
+--- /dev/null
++++ b/tools/book_radio.py
+@@ -0,0 +1,51 @@
++from workbooks import chapter,md,py
++def chapters():
++    yield chapter(20,'Radio','What a radio quality score leaves out',
++        'What does a high score mean for a stationary radio tag? Reconstruct the denominator from [A. Moragrega, 2022, v2](https://doi.org/10.5281/zenodo.5996710), CC BY 4.0. New analysis of measurements from a single laboratory.',
++        md('### From one distance per row to one position per event\n\nThe raw files repeat positions over neighbouring anchors. The first reader grouped ordered neighbour numbers. Use a separate archive reader and time keys here. The workbook gives FLOOR7 in metres and a tripod height of 1.673 m.'),
++        py("""
++        import csv, subprocess
++        tag = np.array([3.277, 4.2934, 1.673])
++        folder = project/'library/datasets/UWB-5996710'
++        events = {}
++        rows = 0
++        for f in sorted(folder.glob('*.rar')):
++            data = subprocess.check_output(['unrar','p','-inul',str(f)],timeout=10)
++            for r in csv.reader(data.decode().splitlines()):
++                if not r: continue
++                rows += 1
++                k = (f.name, r[0], r[1])
++                value = (int(r[3]), r[7], r[8], r[9], r[10])
++                assert events.setdefault(k,value) == value
++        s = pd.DataFrame([(*key,*v) for key,v in events.items()],
++                         columns=['file','date','time','valid','x','y','z','q'])
++        s['setup'] = s.file.str.extract('scenario([A-D][1-4]?)',expand=False)
++        assert s.setup.notna().all() and (rows,len(s),s.valid.sum()) == (361248,95915,89823)
++        s.loc[s.valid==0,['x','y','z','q']] = np.nan
++        dx = 1000*(s[['x','y','z']].astype(float).to_numpy()-tag)
++        s['q'] = pd.to_numeric(s.q,errors='coerce')
++        s['xy'] = np.hypot(dx[:,0],dx[:,1])
++        s['xyz'] = np.hypot(s.xy,dx[:,2])
++        print(f'{rows:,} rows → {len(s):,} events, {s.valid.sum():,} estimates')
++        """),
++        md('### Distinguish conditional error and opportunity\n\nA missing coordinate cannot meet the threshold. The denominator counts logged events. It cannot measure wall-clock coverage.'),
++        py("""
++        summary = s.assign(planar=s.xy<=20, spatial=s.xyz<=20).groupby('setup').agg(
++            events=('file','size'), available=('valid','mean'),
++            xy_mm=('xy','median'), xyz_mm=('xyz','median'),
++            planar20=('planar','mean'), spatial20=('spatial','mean'))
++        saved = pd.read_csv(run/'radio-data/by-setup.csv').set_index('scenario')
++        np.testing.assert_allclose(summary[['xy_mm','xyz_mm']],saved.loc[summary.index,['xy_mm','xyz_mm']])
++        display(summary.round(4))
++        figure('radio-quality')
++        """),
++        md('### A falsifiable threshold\n\nTry changing the threshold. Check which geometries the rule selects before interpreting a pooled rate.'),
++        py("""
++        high = s.query('q >= 90')
++        assert len(high)==19465 and high.xy.min()>20
++        display(high.groupby('setup').agg(events=('file','size'), median_mm=('xy','median'),
++                                        minimum_mm=('xy','min'), below100=('xy',lambda z:(z<=100).mean())))
++        print('Valid coordinates without a score', ((s.valid==1)&s.q.isna()).sum())
++        figure('radio-layout')
++        """),
++        md('The source checked horizontal positioning when setting up the reference condition. A 3D comparison adds the listed tripod height and assumes matching coordinate frames. No transfer to a moving hand, another algorithm or a new room is implied.'))
+--- a/tools/workbooks.py
++++ b/tools/workbooks.py
+@@ -71,7 +71,7 @@
+     articles.sort()
+     assert len(set(k[:2] for k,_ in articles))==len(articles)
+     links=['## Object Tracking  /  Numerical laboratory',
+-        'Open any experiment and choose **Run → Run All Cells** with Python 3. Each notebook starts from files on this SSD. Most trials are synthetic. Chapter 18 reanalyses public measurements, and each chapter identifies its inputs.']
++        'Open any experiment and choose **Run → Run All Cells** with Python 3. Each notebook starts from files on this SSD. Most trials are synthetic. Chapters 18 and 20 reanalyse public measurements. Each chapter identifies its inputs.']
+     for name,cells in articles:
+         line=cells[0].source.split('\n')[0].split('·  ')[-1]
+         links.append(f'**{name[:2]}**   [{line}]({name}.ipynb)  \n{cells[0].source.splitlines()[2]}')

@@ -1,0 +1,11 @@
+--- a/docs/order.py
++++ b/docs/order.py
+@@ -127,7 +127,7 @@
+     t, z = raw[:, 0], raw[:, 1:]
+     assert z.shape == (2070, 3) and np.isfinite(z[0]).all() and np.all(np.diff(t)>0)
+     c, events = phase_track(z)
+-    changed = sum(abs(e[-1])>.1 for e in events)
++    changed = sum(int(abs(e[-1])>.1) for e in events)
+     assert (len(events),changed) == (42,41)
+     rows = []
+     with (ROOT/'winding.csv').open('w', newline='') as f:

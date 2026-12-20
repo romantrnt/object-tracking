@@ -1,0 +1,138 @@
+{
+  "root": 203946,
+  "clocks": {
+    "ppm": 75,
+    "offset_s": 0.012,
+    "device_sd_s": 3e-05,
+    "quantization_s": 1e-05,
+    "reference_pulse_sd_s": 4e-05,
+    "interval_s": 5,
+    "fit_through_s": 120,
+    "test_samples": 6000,
+    "affine": [
+      0.9999252983938025,
+      -0.012021702765194245
+    ],
+    "arrival_fit": [
+      0.9999381018252345,
+      -0.002087820858150791
+    ],
+    "offset_fit": -0.0165050312951938,
+    "additional_ppm_after_fit": 90,
+    "delay": "8 ms plus Gamma(k=2, scale=1.5 ms) plus 18 ms on 3.5% of events. The recent fit uses eight past pulses, refreshing every five seconds."
+  },
+  "axes": {
+    "accel": {
+      "units": "m/s²",
+      "positive_and_negative_level": 9.80665,
+      "sample_count_per_axis": 150,
+      "matrix": [
+        [
+          1.008,
+          -0.003,
+          0.006
+        ],
+        [
+          0.003,
+          0.994,
+          -0.003
+        ],
+        [
+          -0.003,
+          0.006,
+          1.003
+        ]
+      ],
+      "bias": [
+        0.037,
+        -0.061,
+        0.082
+      ],
+      "sd": 0.02,
+      "fit_matrix": [
+        [
+          1.008045120980481,
+          -0.0029290771064480747,
+          0.00592534335828282
+        ],
+        [
+          0.0031336103183934316,
+          0.9940242762552935,
+          -0.003062744009495036
+        ],
+        [
+          -0.002952693509739729,
+          0.006301933117282055,
+          1.0031134110753752
+        ]
+      ],
+      "fit_bias": [
+        0.03727744067142401,
+        -0.06119318192436151,
+        0.08268581414576734
+      ]
+    },
+    "gyro": {
+      "units": "rad/s",
+      "positive_and_negative_level": 2.0,
+      "sample_count_per_axis": 150,
+      "matrix": [
+        [
+          1.003,
+          -0.004,
+          0.002
+        ],
+        [
+          0.005,
+          0.995,
+          -0.004
+        ],
+        [
+          0.001,
+          0.003,
+          1.002
+        ]
+      ],
+      "bias": [
+        0.0012,
+        -0.004,
+        0.003
+      ],
+      "sd": 0.0015,
+      "fit_matrix": [
+        [
+          1.0029624516376319,
+          -0.004022128988448781,
+          0.002097226988643064
+        ],
+        [
+          0.005017401312114478,
+          0.99496387457128,
+          -0.003942993678757001
+        ],
+        [
+          0.0009648660031078282,
+          0.0029519601044379687,
+          1.0020220605623882
+        ]
+      ],
+      "fit_bias": [
+        0.001208592568211442,
+        -0.004060522684997302,
+        0.003006532464043459
+      ]
+    }
+  },
+  "radio": {
+    "fit_positions": 180,
+    "test_positions": 120,
+    "training_bias_count": 189,
+    "training_nlos_m": 0.25,
+    "training_nlos_probability": 0.12,
+    "range_sd_m": 0.03,
+    "anchor_sd_m": 0.018,
+    "survey_sd_m": 0.0005,
+    "soft_scale_m": 0.045,
+    "note": "Extension with a separate noise level, clear-path test set and known tag positions. Position errors and tag offsets are correlated."
+  }
+}

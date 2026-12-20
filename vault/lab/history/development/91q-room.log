@@ -1,0 +1,38 @@
+Preserved plain 400 verified frames and 2364 detector rows
+Preserved room 400 verified frames and 2367 detector rows
+Preserved soft 400 verified frames and 2319 detector rows
+Preserved jpeg 400 verified frames and 2367 detector rows
+Preserved drag 400 verified frames and 2139 detector rows
+Preserved late 400 verified frames and 2367 detector rows
+solo17 400 images 401 decoded {'edge': 400, 'native': 400, 'photo': 400} elapsed 322.31
+solo42 400 images 401 decoded {'edge': 400, 'native': 400, 'photo': 400} elapsed 532.69
+Sealed XI-002 f1a9db2648777a2fc93c3056f0af8109e08d3dec0e431836201fb6f2c72b786c
+Ideal projection round trip max RMS px, centre/tip/wall mm, attitude/axis deg: [1.98897698e-10 8.07089894e-08 8.25505500e-08 1.73927254e-07
+ 1.49125103e-09 1.46830939e-09]
+                 n  pose  centre20  tip20  wall50  joint  other  shift_bad  swap_bad
+case   method                                                                       
+drag   edge    400   326       326    243       6      6      0        326       326
+       native  400   326       326    324      66     66      0        326       326
+       photo   400   324       324    324     160    160      0        324       324
+jpeg   edge    400   388       388    335       8      8      0        388       388
+       native  400   388       388    388     166    166      0        388       388
+       photo   400   388       388    388     280    280      0        388       388
+late   edge    400   388       388    308      15     15      0        388       388
+       native  400   388       388    388     173    173      0        388       388
+       photo   400   388       388    388     270    270      0        388       388
+plain  edge    400   388       388    388     116    116      0        388       388
+       native  400   388       388    388      38     38      0        388       388
+       photo   400   388       388    388     387    387      0        388       388
+room   edge    400   388       388    337      14     14      0        388       388
+       native  400   388       388    388     203    203      0        388       388
+       photo   400   388       388    388     302    302      0        388       388
+soft   edge    400   374       374    277       7      7      0        374       374
+       native  400   374       374    374      56     56      0        374       374
+       photo   400   374       374    374     117    117      0        374       374
+solo17 edge    200   200       200    175      11     11      0        200       200
+       native  200   200       200    200     175    175      0        200       200
+       photo   200   200       200    200     145    145      0        200       200
+solo42 edge    200   200       200    174       3      3      0        200       200
+       native  200   200       200    200      35     35      0        200       200
+       photo   200   200       200    200     163    163      0        200       200
+Sealed XS-002 5d7ede1c953f13dad1ef925471ad089a2bef207fe2b6e1f6c0d67f9bbbd6eb59

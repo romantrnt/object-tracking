@@ -1,0 +1,75 @@
+--- a/tools/reading.json
++++ b/tools/reading.json
+@@ -700,5 +700,72 @@
+         "Within-condition NLOS performance favours the biquad. The evidence does not establish which source transfers better."
+       ]
+     ]
++  },
++  "SemPose-2026": {
++    "source": "Nguyen, Gian and Nguyen. SemPose-Fi. arXiv:2612.22460v1, 14 Dec 2026.",
++    "access": "Public author preprint. Local reading and annotations only. The accompanying implementation uses MIT terms. No MM-Fi participant data or weights used.",
++    "use": "Distinguish test-site adaptation, alignment and human keypoints from rigid point and wall accuracy. Compare inference costs with capture-to-display requirements.",
++    "marks": [
++      [
++        3,
++        "codeword indices are transmitted over the uplink",
++        "Fig. 2 and III.A",
++        "The deployment message contains semantic codes derived from calibrated phase and amplitude. No independent line-of-sight flag is described."
++      ],
++      [
++        5,
++        "Proposition 1 (Bounded-drift stability)",
++        "IV.B, Eq. 13",
++        "This bounds codebook lag under assumed drift. It does not bound a room-frame tool error."
++      ],
++      [
++        6,
++        "of the right-hip-to-left-shoulder distance",
++        "VI.A, metrics",
++        "PCK@50 uses half a torso distance. It must never be relabelled 50 mm."
++      ],
++      [
++        6,
++        "TTVQ-A uses only unlabeled E04 CSI",
++        "VI.A, protocol",
++        "The target site contributes signals for adaptation. Compare source-only, target adaptation and the disjoint-subject check separately."
++      ],
++      [
++        6,
++        "testing on disjoint S36",
++        "VI.A, fairness",
++        "The paper also gives a separate unseen-subject comparison, 335.3 to 285.7 mm."
++      ],
++      [
++        7,
++        "101.0 vs. 103.9 mm before and after",
++        "VI.B, Table I",
++        "Similarity alignment changes the question. Three-seed adapted P1 MPJPE is 266.4 mm, a skeletal average."
++      ],
++      [
++        7,
++        "only E04 as the unseen target",
++        "VI.B, Table II",
++        "Mean across the four target scenes is 225.0 mm. E04 has the largest adaptation gain."
++      ],
++      [
++        8,
++        "matching uniform random indices",
++        "VI.B, communication",
++        "An informative prior can still produce plausible poses when the message carries no useful information. Verify with an ablation."
++      ],
++      [
++        9,
++        "epochs over 4,158 target frames",
++        "VI.E, Table V",
++        "Offline adaptation consumes target recordings in addition to the reported local inference runtime."
++      ],
++      [
++        9,
++        "Split inference transmits 193 B/frame",
++        "Fig. 6 and Table VI",
++        "A 24.6 km network path tests message transfer. It is not a sensing distance. End-to-end here refers to edge compute and RTT."
++      ]
++    ]
+   }
+ }
