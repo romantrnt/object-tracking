@@ -250,3 +250,18 @@ input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--m);widt
 .timelineS #stepS{grid-column:auto;margin:0;gap:14px}
 .timelineS #stopsS{grid-column:1/-1}
 @media(max-width:620px){.timelineS{grid-template-columns:auto 1fr}.timelineS label{grid-column:1/-1}.timelineS #stepS{justify-content:flex-end}}
+
+/* Measurement limits use the same type, ink and two-column plate as the sensor chapters. */
+.proofQ > div{min-width:0}
+.proofQ .chooseQ{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;border-block:1px solid var(--l);padding:9px 0;margin:12px 0}
+.proofQ .chooseQ label{display:block;margin:0}
+.proofQ select{font:inherit;padding:4px 8px;min-width:0;background:var(--bg);color:var(--m);border:1px solid var(--l);border-radius:5px}
+.proofQ .choicesR{padding-inline:9px}
+.proofQ .choicesR button{flex:1;white-space:normal}
+.proofQ canvas{height:294px}
+.proofQ .reading{min-height:4.3em}
+.proofQ :focus-visible{outline:2px solid var(--m);outline-offset:3px}
+#evidence{scroll-margin-top:30px}
+@media(max-width:850px){.proofQ canvas{height:268px}.proofQ .reading{min-height:0}}
+@media(max-width:430px){.proofQ .chooseQ{grid-template-columns:minmax(0,1fr);gap:5px}.proofQ select{width:100%}.proofQ label{font-size:16px}}
+.proofQ .choicesR button[aria-pressed=true]{transform:scale(1.045)}

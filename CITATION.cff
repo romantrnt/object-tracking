@@ -13,7 +13,11 @@ abstract: >-
   Paired numerical studies compare camera geometry, inertial propagation and
   ultra-wideband ranging, distinguishing tip error from projection error.
   A four-stream error-state filter tests delayed updates and display prediction
-  against known motion under clean and biased ranging.
+  against known motion under clean and biased ranging. Controlled comparisons
+  isolate viewpoint diversity, dependence, missing output and an optional
+  moving reference. Two open stationary records give bounds on return error.
+  Radio recordings test phase continuity, schedule confounds, false alarms
+  and the gap between localizing a person and tracking an instrument.
 keywords:
   - object tracking
   - 6DoF

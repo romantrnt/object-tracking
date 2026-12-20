@@ -24,7 +24,7 @@ $('lag').oninput=model;$('play').onclick=()=>{playing=!playing;update()};
 $('step').onclick=()=>{playing=false;frame=Math.min(6000,Math.round(frame)+10);update()};
 $('seek').oninput=()=>{playing=false;frame=+$('seek').value;update()};
 $('speed').onclick=()=>{rate=rate==1?.25:rate==.25?.5:rate==.5?2:1;update()};
-window.onkeydown=e=>{if(e.code==='Space'&&!['INPUT','BUTTON','SUMMARY'].includes(e.target.tagName)){e.preventDefault();$('play').click()}};
+window.onkeydown=e=>{if(e.code==='Space'&&!e.defaultPrevented&&!e.target.isContentEditable&&!['INPUT','BUTTON','SUMMARY','SELECT','TEXTAREA','A'].includes(e.target.tagName)){e.preventDefault();$('play').click()}};
 $('csv').onclick=()=>{let rows=['time_ms,true_x,true_y,true_z,true_yaw,true_pitch,true_roll,x,y,z,yaw,pitch,roll,real_u,real_v,u,v,tip_mm,wall_mm,optical_age_ms,loss_mask,covered_mask,powered_mask,geometric_view_mask,lighthouse_views,camera_views,age_ok,wall_output,arrivals_mask,uwb_axes_mask,uwb_capture_optical_age_ms,uwb_dx_mm,uwb_dy_mm,uwb_dz_mm,uwb_hz,uwb_lag_ms'];for(let i=0;i<=6000;i++){
  const d=data.subarray(i*20,i*20+20),seen=visibility(d),ok=d[18]<=80;
  rows.push([i*2,...d,covered,511&~off,seen,d[19]&2?0:pop(seen&15),d[19]&1?0:pop(seen),+ok,+(ok&&d[14]>=0&&d[14]<=10&&d[15]>=0&&d[15]<=3),...packets.subarray(6*i,6*i+6),radioHz,val("lag")].join(','))
@@ -54,7 +54,7 @@ function geometry(){
 }
 all('#geometry input').forEach(e=>e.oninput=geometry);$('zero').onclick=()=>{for(let k of ['yaw','pitch','roll'])$(k).value=0;geometry()};
 
-function diagrams(){geometry();drawLayouts();research.draw();insideLab.draw();
+function diagrams(){geometry();drawLayouts();research.draw();insideLab.draw();evidenceLab.draw();
 let {w,h,line,dot,txt}=canvas('history'),m=+$('meas').value,k=$('gain').value/100,v=rust.replay(40,20,m,k),X=t=>28+(w-90)*t/40,Y=p=>h-30-(h-54)*p/48;
 $('measVal').textContent=mm(m);$('gainVal').textContent=Math.round(k*100)+'%';
 for(let t of [0,20,40]){line([[X(t),10],[X(t),h-25]],grid);txt(t+' ms',X(t),h-4,D,13)}

@@ -16,12 +16,12 @@ RADIO = (10, 5)
 HPOSE = E[[0, 1, 2, 6, 7, 8]]
 
 
-def movement():
-    t = np.arange(LAST+LEAD+1) * DT
+def movement(rate=1.):
+    t = np.arange(LAST+LEAD+1) * DT * rate
     rot = Rotation.from_euler('ZXY', np.stack((.33*np.sin(3*t), .104*np.cos(4.2*t),
                                                 .54*np.sin(2*t)), -1)).as_matrix()
-    a = np.stack((-2.4*np.sin(2*t), .7*np.cos(1.8*t), -.94*np.sin(2.5*t)), -1)
-    v = np.array([1.2, 0., .376])+np.vstack((np.zeros(3), np.cumsum(DT*a[:-1], axis=0)))
+    a = np.stack((-2.4*np.sin(2*t), .7*np.cos(1.8*t), -.94*np.sin(2.5*t)), -1)*rate**2
+    v = np.array([1.2, 0., .376])*rate+np.vstack((np.zeros(3), np.cumsum(DT*a[:-1], axis=0)))
     p = np.array([4.8, 4.9, 1.5])+np.vstack((np.zeros(3), np.cumsum(
         DT*(v[:-1]+DT*a[:-1]/2), axis=0)))
     return p, rot, v, mv(T(rot), a-G), log(T(rot[:-1])@rot[1:])/DT
@@ -35,14 +35,26 @@ def hit(p, r):
     return point, q[..., [0, 2]]
 
 
-def run():
-    p, rot, v, force, omega = movement()
+def run(stress=None):
+    """With no argument, reproduce the original paired chain and write its outputs.
+    A re-entry experiment can request the same propagation and packet history with
+    a different motion rate, optical loss window, innovation draws and receipt jitter.
+    In that mode the original files are never written.
+    """
+    if stress is None:
+        root, rate, start, end, extra = 6319, 1., START, END, 0
+        names = MODES
+    else:
+        root, rate, start, end, extra = stress
+        names = ['biased','gate','ranges','inertial']
+    jitter = np.random.default_rng(extra)
+    p, rot, v, force, omega = movement(rate)
     tp, wall = hit(p, rot)
     assert np.all(wall > 0) and np.all(wall < [10, 3])
     rnd = np.stack([np.random.default_rng(seed).normal(size=(LAST+1, 33))
-                    for seed in np.random.SeedSequence(6319).spawn(N)], 1)
-    seed = np.tile(np.arange(N), len(MODES))
-    mode = np.repeat(MODES, N)
+                    for seed in np.random.SeedSequence(root).spawn(N)], 1)
+    seed = np.tile(np.arange(N), len(names))
+    mode = np.repeat(names, N)
     n = len(mode)
     e = rnd[0, :, :15]*INITIAL
     ba, bg = e[:, 9:12].copy(), e[:, 12:].copy()
@@ -58,16 +70,24 @@ def run():
     history = {0: deepcopy(f)}
     arrived = [[] for _ in range(LAST+1)]
     updates = [[] for _ in range(LAST+1)]
+    capture = np.full(LAST+1,-10000,dtype=int)
     for h, (period, lag) in enumerate([x[:2] for x in POSE]+[RADIO]):
-        for s in range(period, LAST-lag+1, period):
-            blind = START <= s < END
+        for s in range(period, LAST+1, period):
+            blind = start <= s < end
             if h < 2:
                 # Single-view controls retain one optical system during loss.
                 valid = (~np.full(n, blind)) | (mode=='visible') | (mode==MODES[h+1])
             else:
                 valid = np.full(n, blind) & np.isin(mode, MODES[4:])
-            if valid.any():
-                arrived[s+lag].append((h, s, valid))
+            if not valid.any():
+                continue
+            now = s+lag+(int(jitter.integers(0,5)) if extra else 0)
+            if now > LAST:
+                continue
+            arrived[now].append((h, s, valid))
+            if h < 2:
+                capture[now] = max(capture[now],s)
+    quality, centre = [], []
     gate = mode == 'gate'
     corrupt = (mode == 'biased') | gate
     rows, metrics = [], []
@@ -111,7 +131,7 @@ def run():
         for j in range(earliest, k+1):
             step(f, j, k, rejected)
             history[j] = deepcopy(f)
-        if k in (155, 351, LAST):
+        if stress is None and k in (155, 351, LAST):
             # Reference replay from time zero using only already received packets.
             check = Filter(p[0], v[0], rot[0], e[seed])
             scratch = np.zeros(n, int)
@@ -121,7 +141,7 @@ def run():
                 np.testing.assert_allclose(getattr(f, key), getattr(check, key),
                                            rtol=0, atol=1e-12)
             np.testing.assert_array_equal(rejected, scratch)
-        history.pop(k-6, None)
+        history.pop(k-(10 if extra else 6), None)
         tip, spot = hit(f.p, f.R)
         future_r = f.R @ exp((wm[k][seed]-f.bg)*DT*LEAD)
         _, future = hit(f.p+DT*LEAD*f.v, future_r)
@@ -129,11 +149,21 @@ def run():
         cols = np.column_stack([err(tip-tp[k]), err(spot-wall[k]), err(spot-wall[k+LEAD]),
                                 err(future-wall[k+LEAD]), np.rad2deg(np.linalg.norm(
                                 log(T(f.R)@rot[k]), axis=-1))])
+        if stress is not None:
+            # Linearized tip covariance with a local, right-multiplicative attitude error.
+            H = np.broadcast_to(E[:3], (n, 3, 15)).copy()
+            H[:,:,6:9] = -f.R@hat(TIP)
+            quality.append(1000*np.sqrt(np.trace(H@f.P@T(H),axis1=1,axis2=2)))
+            centre.append(err(f.p-p[k]))
         metrics.append(cols)
         rows.append(np.column_stack((np.full(n, k*10), packets, rejected, cols, tip, spot,
                                     future, f.R[:, :, 1]))[::N])
         assert np.all(np.isfinite(cols))
-    m = np.array(metrics).reshape(LAST, len(MODES), N, 5)
+    m = np.array(metrics).reshape(LAST, len(names), N, 5)
+    if stress is not None:
+        age = 10*(np.arange(1,LAST+1)-np.maximum.accumulate(capture)[1:])
+        shape = (LAST,len(names),N)
+        return names, age, np.array(quality).reshape(shape), np.array(centre).reshape(shape), m[:,:,:,0], m[:,:,:,3]
     rows = np.array(rows).transpose(1, 0, 2)
     assert np.array_equal(rows[4, :, 1], rows[5, :, 1])
     np.testing.assert_allclose(m[:START-1, 0], m[:START-1, 4])

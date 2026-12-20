@@ -10,11 +10,11 @@
 
 在 10 × 10 米的房间里，当人或织物挡住视线时，能否持续跟踪刚体的工作端并确定它指向墙面上的哪一点？本研究要求**每个采样时刻的尖端三维误差均不超过 20 毫米**。
 
-[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 56 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
+[打开实验](https://romantrnt.github.io/object-tracking/?lang=zh) · [查看恢复首帧](https://romantrnt.github.io/object-tracking/?lang=zh&case=blackout&focus=return) · [中文技术报告，共 76 页](dist/Object-Tracking-ZH.pdf) · [事件数据](docs/events.json)
 
 ![九个节点的空间分布](docs/figures/room-ZH.png)
 
-以下结果来自已知轨迹的数值仿真。两条光路同时中断两秒时，模型未达到精度要求。实际设备仍需独立验证。
+两条光路同时中断两秒时，基线模型未达到精度要求。另行分析了视线恢复、UWB 与 Wi-Fi 的公开实测记录。所提系统仍需在房间中独立验证。
 
 ## 阅读索引
 
@@ -30,8 +30,18 @@
 | 增加视角有何作用？ | [四条射线](https://romantrnt.github.io/object-tracking/?lang=zh#rays) | [40–43](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=40) | [comparison.md](docs/comparison.md) |
 | 测距何时产生负面影响？ | [测距偏差](https://romantrnt.github.io/object-tracking/?lang=zh#nlos) | [44–46](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=44) | [inertial.md](docs/inertial.md) |
 | 时间偏差如何影响落点？ | [时钟偏差](https://romantrnt.github.io/object-tracking/?lang=zh#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=47) | [trials.json](docs/trials.json) |
+| 两种运动能否产生相同记录？ | [两条射线](https://romantrnt.github.io/object-tracking/?lang=zh#twins) | [57–59](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=57) | [opposite.csv](docs/opposite.csv) |
+| 静止跟踪器恢复后会回到原点吗？ | [实测恢复](https://romantrnt.github.io/object-tracking/?lang=zh#returns) | [60](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=60) | [returns.csv](docs/returns.csv) |
+| 这个位姿有多新？ | [位姿查询](https://romantrnt.github.io/object-tracking/?lang=zh#runtime) | [61–62](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=61) | [pose-policy.csv](docs/pose-policy.csv) |
+| 门限何时接受错误测距？ | [残差检验](https://romantrnt.github.io/object-tracking/?lang=zh#masking) | [63–64](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=63) | [boundaries.py](docs/boundaries.py) |
+| 如何利用同样的 50 次更新？ | [相同预算](https://romantrnt.github.io/object-tracking/?lang=zh#budgets) | [65–66](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=65) | [budgets.csv](docs/budgets.csv) |
+| 一个可穿戴模块有何帮助？ | [移动参考系](https://romantrnt.github.io/object-tracking/?lang=zh#relative) | [67–69](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=67) | [bridge.csv](docs/bridge.csv) |
+| 路径倒置后评分会变吗？ | [无线电路径](https://romantrnt.github.io/object-tracking/?lang=zh#order) | [70–71](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=70) | [order.csv](docs/order.csv) |
+| 哪些错误绕过了屏蔽？ | [恢复](https://romantrnt.github.io/object-tracking/?lang=zh#reentry) | [72](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=72) | [reentry.csv](docs/reentry.csv) |
+| 换链路还能检测运动吗？ | [更换链路](https://romantrnt.github.io/object-tracking/?lang=zh#channel) | [73–74](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=73) | [links-csi.csv](docs/links-csi.csv) |
+| 空房间里 Wi-Fi 会给出什么位置？ | [四组阵列](https://romantrnt.github.io/object-tracking/?lang=zh#prism) | [75–76](https://romantrnt.github.io/object-tracking/Object-Tracking-ZH.pdf#page=75) | [prism.csv](docs/prism.csv) |
 
-[引用](CITATION.cff) · [实测方案](docs/fieldwork.md)
+[引用](CITATION.cff) · [实测方案](docs/fieldwork.md) · [方法、数据与许可](docs/bounds.zh-CN.md)
 
 ## 两次测距之间发生了什么？
 
@@ -78,6 +88,68 @@
 ![六种测距处理方式的尖端误差](docs/figures/range-test-ZH.png)
 
 [测距偏差](https://romantrnt.github.io/object-tracking/?lang=zh#nlos) · [协方差检验](https://romantrnt.github.io/object-tracking/?lang=zh#consistency) · [时钟偏差](https://romantrnt.github.io/object-tracking/?lang=zh#skew) · [方法与数据](docs/comparison.md)
+
+## 相同记录，两种运动
+
+无线电标签沿直线运动，物体可绕它向两个方向转动。分别选取合理的初速度和符号相反的陀螺仪偏置。九条测距和六路 IMU 读数全部相同。应该在墙上哪一处落笔？
+
+![同一标签轨迹、相反转向和逐渐分离的墙面交点](docs/figures/opposite-ZH.png)
+
+*标签偏移 80 毫米，分别以 0.5°/秒向相反方向旋转，两秒后尖端相距 9.08 毫米，墙面交点相距 174.55 毫米。左图放大横向尺度。[改变运动](https://romantrnt.github.io/object-tracking/?lang=zh#twins) · [核对假设](docs/bounds.zh-CN.md#twins)。*
+
+[八个图像点](https://romantrnt.github.io/object-tracking/?lang=zh#centroids)展示第二个视角如何提高深度精度。相机位置共同偏移 30 毫米时，N3 + N4 的所有图像检验仍通过，但 601 帧的尖端全部超差。应保留独立的房间控制点。
+
+## 遮挡解除后位置是否恢复？
+
+静止期间的低抖动很难预测下一次恢复的位置。假设设备在遮挡前后保持静止。即使允许试验后再选择球心，要覆盖所有恢复位置，球的半径至少多大？
+
+![两组公开记录中覆盖指定数量恢复点所需的最小半径](docs/figures/stationary-ZH.png)
+
+*实测数据。[K. Rijnieks](https://doi.org/10.5281/zenodo.23338806) 记录了十个单次读数。[Niehorster、Li 和 Lappe](https://doi.org/10.5281/zenodo.569884) 记录了 20 组，每组 180 帧。本分析对每组取均值，再按设备分别中心化。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [数据与推导](docs/bounds.zh-CN.md#returns)。*
+
+[将半径设为 20 毫米](https://romantrnt.github.io/object-tracking/?lang=zh#returns)。十个单次读数最多容纳三个。另一组二十个均值中可容纳十六个。两项试验的设备和步骤不同，且均等待数秒后才采样。[接口返回的有效位姿](https://romantrnt.github.io/object-tracking/?lang=zh#runtime)也可能缺少末次光学采样时间。[查看连续报告共享误差的影响](https://romantrnt.github.io/object-tracking/?lang=zh#dependence)。
+
+## 两秒内的五十次校正
+
+在 64 组配对模拟中，保持 IMU 记录和全部 50 个位姿误差不变。两路光学观测同时中断一秒时，37 条轨迹每个采样时刻均满足 20 毫米要求。若将一路观测移入该空档，64 条全部达标。单路连续 25 赫兹也全部达标。
+
+![相同噪声下两种时序的尖端误差中位数及观测时刻](docs/figures/schedules-ZH.png)
+
+*短线表示采样时刻。[移动观测时刻](https://romantrnt.github.io/object-tracking/?lang=zh#budgets) · [计算缺失时间](https://romantrnt.github.io/object-tracking/?lang=zh#availability) · [复现](docs/bounds.zh-CN.md#budgets)。*
+
+在共同中断时设置 80 毫秒时限，所有已输出点都符合要求，代价是每次缺失 930 毫秒。无线电也有自己的失效方式。[移动先验](https://romantrnt.github.io/object-tracking/?lang=zh#masking)直至四条正确测距被拒，或在错误位置[闭合距离差环路](https://romantrnt.github.io/object-tracking/?lang=zh#closure)。
+
+## 一个可穿戴模块能带来什么？
+
+主要方案由房间跟踪手持物体。一个可穿戴模块可以提供相对位置和方向。要把它们映射到墙面，还需知道模块相对房间或墙面的位姿。本方案无需头显。
+
+![房间观测、局部测量和两者组合](docs/figures/reference-ZH.png)
+
+*在持续两秒的光学中断模拟中仍有无线电测距。通过可见模块修正姿态，使方向误差峰值中位数从 0.200° 降至 0.173°。64 次中仍有 58 次尖端超出 20 毫米。经模块获得完整位姿时，尖端误差峰值中位数为 7.78 毫米。仍有直接视线时为 5.59 毫米。[移动参考系](https://romantrnt.github.io/object-tracking/?lang=zh#relative) · [比较输入](https://romantrnt.github.io/object-tracking/?lang=zh#bridge) · [同时遮挡](https://romantrnt.github.io/object-tracking/?lang=zh#coast) · [条件与来源](docs/bounds.zh-CN.md#relative)。*
+
+## 把笔画反过来会怎样？
+
+倒置公开 UWB 记录的 1664 个位置。到参考路径最近点的距离 **P90 仍为 14.63 毫米**。改为在相同经过时间比较，P90 就从 16.35 升至 340.15 毫米。空间上最近的点在时间上可能相距几秒。
+
+![20.102 秒时同一 UWB 路径的正序与倒序](docs/figures/order-ZH.png)
+
+*改编自 [Cao 与 Dhekne 的示例 2](https://doi.org/10.5281/zenodo.11496545)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。两图均保留原始配准。[调整时钟](https://romantrnt.github.io/object-tracking/?lang=zh#order) · [隐藏数据包](https://romantrnt.github.io/object-tracking/?lang=zh#winding) · [方法](docs/bounds.zh-CN.md#order)。*
+
+## 何时可以恢复输出？
+
+在[带延迟的模拟重放](https://romantrnt.github.io/object-tracking/?lang=zh#reentry)中，两条距离偏大 450 毫米。在绘制之前检查尖端估计均方根误差和光学时龄。理想遮挡信号会删除 224 个正确输出，却让 **88 个错误全部通过**。它们均发生在恢复之后。先检验测距在该情景下能消除这 88 个错误且不减少输出量。较慢轨迹即使连续五次合格也会再次出错。[查看 32 次模拟](docs/bounds.zh-CN.md#reentry)。
+
+![解除遮挡前 50 毫秒到之后 400 毫秒的输出超限](docs/figures/after-ZH.png)
+
+## Wi-Fi 能感知什么？
+
+[更换天线](https://romantrnt.github.io/object-tracking/?lang=zh#channel)后，空办公室也可能触发警报。在[另一组记录](https://romantrnt.github.io/object-tracking/?lang=zh#schedule)中，仅凭经过时间便能判对 826 个计分秒中的全部。重复的活动安排已足够。在根据运动暂停绘制之前应先进行这些对照。
+
+![最差的平面位置与两种误差分布](docs/figures/prism-ZH.png)
+
+*四组同步阵列定位行人。用每组平均位置评分得到 **P95 为 775 毫米**，以末次位置给同一批估计评分则为 822 毫米。另一项强制搜索在 2605 个空房秒内每秒都给出坐标。改编自 [Euchner 等](https://doi.org/10.18419/DARUS-4973)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[比较时间](https://romantrnt.github.io/object-tracking/?lang=zh#prism) · [检验空房](https://romantrnt.github.io/object-tracking/?lang=zh#quiet) · [数据与评分](docs/bounds.zh-CN.md#prism)。*
+
+这些记录没有配对的光学中断、手持尖端或射线参考。在同步试验验证增益前，位姿估计不使用 Wi-Fi。
 
 ## 遮挡后的前 98 毫秒
 

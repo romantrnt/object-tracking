@@ -20,6 +20,8 @@ def chinese(s):return lang=='ZH' and any('\u3400'<=v<='\u9fff' for v in s)
 def font(s,f):return 'zh' if chinese(s) else f
 if lang=='ZH':pm.registerFont(TTFont('zh','fonts/SC.ttf'))
 W,H=596,842
+# Use the publication day in UTC. Allow a new release to supply its own build timestamp.
+os.environ.setdefault('SOURCE_DATE_EPOCH','1797724800')
 c=canvas.Canvas(f'dist/Object-Tracking-{lang}.pdf',pagesize=(W,H),pageCompression=1, lang=A('en','ru','zh-CN'))
 c.setTitle(T(0))
 c.setAuthor('Object Tracking')
@@ -36,6 +38,10 @@ bg='#ffffff';panel='#fafafa';white='#141414';ink='#171717';mut='#454545';grey='#
 def text(x,y,s,n=11,col=ink,f='s',a='l'):
  s=str(s);f=font(s,f)
  if lang!='RU':s=re.sub(r'(?<=\d),(?=\d)', '.',s)
+ if pg>=57:
+  glyphs=pm.getFont(f).face.charToGlyph
+  missing={ch for ch in s if not glyphs.get(ord(ch))}
+  if missing:raise ValueError((pg,f,sorted(missing)))
  c.setFillColor(HexColor(col));c.setFont(f,n)
  width=pm.stringWidth(s,f,n)
  left=x-(0 if a=='l' else width if a=='r' else width/2)
@@ -165,9 +171,13 @@ text(44,199,T(10),17,M,'t')
 y=par(225,T(11),11.8)
 line([(44,292),(44,365)],M,1.4)
 par(310,T(12),11.1,476,60,white,h=1.38)
-text(44,414,T(13),18,white,'t')
-for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Coordinates','Координаты','坐标'),A('Reference frames and sensor positions','Положение узлов и систем отсчёта','参考系与传感器位置'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28),(A('Recovery','Возврат','恢复'),A('Error peaks and interruption length','Пики и длительность перекрытия','误差峰值与遮挡时长'),29),(A('Sensor timing','Частоты','传感器时序'),A('Packets, corrections and prediction','Пакеты, поправки и прогноз','数据包、校正与预测'),31),(A('Geometry tests','Сравнение','几何实验'),A('Body, grip and station coverage','Корпус, хват и видимость станций','外壳、握持与基站可见性'),34),(A('Comparisons','Опыты','对照'),A('Sensor subsets, geometry, ESKF and limits','Состав системы, геометрия, ESKF и границы','传感器组合、几何、ESKF 与局限'),37),(A('Inside the IMU','Внутри IMU','惯性传感器'),A('From moving masses to the wall','От движения массы до точки на стене','从质量块到墙面'),49)]):
- y=435+j*19.85;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-10,554,H-y+10),thickness=0)
+text(44,394,T(13),18,white,'t')
+for j,(name,desc,num) in enumerate([(T(14),T(15),3),(T(16),T(17),5),(T(18),T(19),7),(T(20),T(21),10),(T(22),T(23),13),(T(24),T(25),14),(T(26),T(27),16),(T(28),T(29),18),(T(30),T(31),20),(T(32),T(33),21),(A('Coordinates','Координаты','坐标'),A('Reference frames and sensor positions','Положение узлов и систем отсчёта','参考系与传感器位置'),24),(A('Experiments','Эксперименты','实验'),A('Two studies and a visibility test','Две работы и опыт с ширмой','两项研究与屏风实验'),25),(A('Infrared','ИК-свет','红外光'),A('Cover one channel at a time','Раздельное перекрытие двух каналов','分别遮挡两个通道'),28),(A('Recovery','Возврат','恢复'),A('Error peaks and interruption length','Пики и длительность перекрытия','误差峰值与遮挡时长'),29),(A('Sensor timing','Частоты','传感器时序'),A('Packets, corrections and prediction','Пакеты, поправки и прогноз','数据包、校正与预测'),31),(A('Geometry tests','Сравнение','几何实验'),A('Body, grip and station coverage','Корпус, хват и видимость станций','外壳、握持与基站可见性'),34),(A('Comparisons','Опыты','对照'),A('Sensor subsets, geometry, ESKF and limits','Состав системы, геометрия, ESKF и границы','传感器组合、几何、ESKF 与局限'),37),(A('Inside the IMU','Внутри IMU','惯性传感器'),A('From moving masses to the wall','От движения массы до точки на стене','从质量块到墙面'),49),
+    (A('Evidence','Проверки','证据'),A('Geometry, failures and coverage','Геометрия, отказы и пропуски','几何、失效与覆盖率'),57),
+    (A('Moving reference','Подвижная опора','移动参考系'),A('What an optional block adds','Что даёт блок на теле','可穿戴模块带来的变化'),67),
+    (A('Radio timing','Время и фаза','无线电时序'),A('Path order, phase and recovery','Порядок точек, фаза и возврат','路径顺序、相位与恢复'),70),
+    (A('Wi-Fi sensing','Наблюдение Wi-Fi','Wi-Fi 感知'),A('Motion, location and an empty room','Движение, координаты и пустая комната','运动、定位与空房间'),73)]):
+ y=416+j*16.8;line([(44,y+11),(552,y+11)],dark,.5);text(44,y,name,11.2,M,'b');text(178,y,desc,10.9,ink);text(550,y,str(num),11,white,'b','r');c.linkRect(name,'p'+str(num),(42,H-y-7.5,554,H-y+8.5),thickness=0)
 page(T(34),T(35))
 box(44,180,508,186);o=(151,300)
 for dest,col,k in [((236,327),R,'x'),((82,332),M,'y'),((151,210),B,'z')]:
@@ -411,4 +421,6 @@ body(337,[(T(358),T(359)),
 exec(Path('docs/appendix.py').read_text())
 exec(Path('docs/pages.py').read_text())
 exec(Path('docs/plates.py').read_text())
+exec(Path('docs/proof_plates.py').read_text())
+assert pg == 56 + len(proof.chapters)
 c.save()

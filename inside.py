@@ -1,4 +1,4 @@
-"""One source for the sensor lab and the last eight report plates."""
+"""One source for the sensor lab and report plates 49–56."""
 from html import escape
 from pathlib import Path
 import json
@@ -42,7 +42,7 @@ def inside():
  h+=plate(5,'<p id="traceS"></p>'+buttons('otherS',['IMU','IMU + UWB','Arrival time|По приходу|接收时刻','3σ'])+'<p class="hintR">Select a point on the trace to move the shared clock.|Нажмите на график, чтобы переместить общие часы.|点击曲线可移动公共时间轴。</p><a class="returnS" href="#chain">↑ <span>All streams|К потокам|全部通道</span></a>')
  h+=plate(6,'<p id="targetS"></p>'+buttons('wallS',['Wall|Стена|墙面','Error over time|График ошибки|误差曲线'])+bar('Wall')+'<a class="returnS" href="#chain">↑ <span>All streams|К потокам|全部通道</span></a>')
  h+='<section id="outcome" class="story"><h2>'+chapters[7][0]+'</h2><p>'+chapters[7][1]+'</p><div id="outTable"></div><p class="hintR">All errors in mm. Columns show medians of peaks except for the pass count. The last two columns use the true hit 30 ms later.|Ошибки в мм. Кроме числа зачётов, показаны медианы пиков. В двух последних столбцах эталон взят на 30 мс позже.|误差单位为毫米。除通过数外，各列为峰值中位数。最后两列与 30 毫秒后的真值比较。</p>'
- return h+'<div class="books"><a data-page="56">PDF · 56</a><a href="'+links+'chain.csv">CSV ↗</a><a href="'+links+'chain.py">Python ↗</a><a href="#imu">IMU ↑</a></div>'+notes(7)+'</section>'
+ return h+'<div class="books"><a data-page="56">PDF · 56</a><a href="'+links+'chain.csv">CSV ↗</a><a href="'+links+'chain.py">Python ↗</a><a href="#evidence">Evidence ↓|Проверки ↓|验证 ↓</a><a href="#imu">IMU ↑</a></div>'+notes(7)+'</section>'
 def chain_data():
  d=json.loads(Path('docs/chain.json').read_text())
  d['names']=names

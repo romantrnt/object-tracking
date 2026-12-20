@@ -10,11 +10,11 @@
 
 Как восстановить положение и ориентацию предмета, если человек закрывает его собой? В комнате 10 × 10 м отслеживаем один рабочий конец и вычисляем, куда он указывает на стене. Проверяем жёсткий критерий. **Ошибка кончика по XYZ не должна превышать 20 мм ни в одном кадре.**
 
-[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Техдок, 56 страниц](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
+[Открыть эксперимент](https://romantrnt.github.io/object-tracking/?lang=ru) · [Перейти к пику и возврату](https://romantrnt.github.io/object-tracking/?lang=ru&case=blackout&focus=return) · [Техдок, 76 страниц](dist/Object-Tracking-RU.pdf) · [Исходные данные](docs/events.json)
 
 ![Расположение девяти узлов](docs/figures/room-RU.png)
 
-Модель использует заданную траекторию. Все числа ниже получены в симуляции. При полном перекрытии на две секунды система **не выдерживает** допуск. Результат на реальном оборудовании ещё предстоит измерить.
+При полном перекрытии на две секунды базовая модель **не выдерживает** допуск. Отдельно разобраны открытые измерения после возврата видимости, записи UWB и Wi-Fi. Для предлагаемой системы ещё нужны испытания в комнате.
 
 ## Навигация по исследованию
 
@@ -30,8 +30,18 @@
 | Что дают дополнительные ракурсы? | [Четыре луча](https://romantrnt.github.io/object-tracking/?lang=ru#rays) | [40–43](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=40) | [comparison.md](docs/comparison.md) |
 | Когда радио мешает? | [Смещение дальности](https://romantrnt.github.io/object-tracking/?lang=ru#nlos) | [44–46](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=44) | [inertial.md](docs/inertial.md) |
 | Как задержка влияет на попадание? | [Сдвиг часов](https://romantrnt.github.io/object-tracking/?lang=ru#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=47) | [trials.json](docs/trials.json) |
+| Могут ли два движения дать одинаковые отсчёты? | [Два луча](https://romantrnt.github.io/object-tracking/?lang=ru#twins) | [57–59](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=57) | [opposite.csv](docs/opposite.csv) |
+| Куда вернулся неподвижный трекер? | [Измерения](https://romantrnt.github.io/object-tracking/?lang=ru#returns) | [60](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=60) | [returns.csv](docs/returns.csv) |
+| Как давно измерена поза? | [Запрос позы](https://romantrnt.github.io/object-tracking/?lang=ru#runtime) | [61–62](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=61) | [pose-policy.csv](docs/pose-policy.csv) |
+| Когда фильтр принимает ложные дальности? | [Проверка невязок](https://romantrnt.github.io/object-tracking/?lang=ru#masking) | [63–64](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=63) | [boundaries.py](docs/boundaries.py) |
+| Как использовать те же 50 обновлений? | [Равный бюджет](https://romantrnt.github.io/object-tracking/?lang=ru#budgets) | [65–66](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=65) | [budgets.csv](docs/budgets.csv) |
+| Что даст один блок на теле? | [Подвижная опора](https://romantrnt.github.io/object-tracking/?lang=ru#relative) | [67–69](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=67) | [bridge.csv](docs/bridge.csv) |
+| Что скроет обратный порядок точек? | [Радиотраектория](https://romantrnt.github.io/object-tracking/?lang=ru#order) | [70–71](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=70) | [order.csv](docs/order.csv) |
+| Какие ошибки пропустит запрет? | [Возврат](https://romantrnt.github.io/object-tracking/?lang=ru#reentry) | [72](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=72) | [reentry.csv](docs/reentry.csv) |
+| Сохранится ли детекция при смене антенны? | [Смена линии](https://romantrnt.github.io/object-tracking/?lang=ru#channel) | [73–74](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=73) | [links-csi.csv](docs/links-csi.csv) |
+| Где Wi-Fi найдёт цель в пустой комнате? | [Четыре решётки](https://romantrnt.github.io/object-tracking/?lang=ru#prism) | [75–76](https://romantrnt.github.io/object-tracking/Object-Tracking-RU.pdf#page=75) | [prism.csv](docs/prism.csv) |
 
-[Цитирование](CITATION.cff) · [Методика физических измерений](docs/fieldwork.md)
+[Цитирование](CITATION.cff) · [Методика физических измерений](docs/fieldwork.md) · [Методики, данные и лицензии](docs/bounds.ru.md)
 
 ## Что происходит между двумя пакетами UWB?
 
@@ -78,6 +88,68 @@
 ![Шесть способов обработки дальностей и ошибка кончика](docs/figures/range-test-RU.png)
 
 [Ошибки дальности](https://romantrnt.github.io/object-tracking/?lang=ru#nlos) · [Проверка неопределённости](https://romantrnt.github.io/object-tracking/?lang=ru#consistency) · [Сдвиг часов](https://romantrnt.github.io/object-tracking/?lang=ru#skew) · [Методика и данные](docs/comparison.md)
+
+## Два движения с одинаковыми измерениями
+
+Радиометка движется по прямой. Корпус может поворачиваться вокруг неё в любую сторону. Для каждого варианта подберём допустимую начальную скорость и противоположное смещение гироскопа. Все девять дальностей и шесть показаний IMU совпадут. Где на стене поставить точку?
+
+![Два поворота вокруг одной метки и расхождение на стене](docs/figures/opposite-RU.png)
+
+*При смещении метки на 80 мм и противоположных скоростях поворота по 0,5°/с за две секунды кончики разойдутся на 9,08 мм, а точки на стене на 174,55 мм. Слева растянут горизонтальный масштаб. [Изменить движение](https://romantrnt.github.io/object-tracking/?lang=ru#twins) · [Проверить допущения](docs/bounds.ru.md#twins).*
+
+[Восемь точек на снимках](https://romantrnt.github.io/object-tracking/?lang=ru#centroids) показывают, как второй ракурс уточняет глубину. Общий сдвиг камер на 30 мм проходит все проверки изображений для пары N3 + N4. Ошибка кончика превышает допуск во всех 601 кадрах. Нужна независимая контрольная точка в комнате.
+
+## Куда возвращается неподвижная точка?
+
+Малый разброс во время удержания не предсказывает положение после следующего перекрытия. Допустим, прибор неподвижен. Каков минимальный радиус шара, который охватит все вернувшиеся точки, если даже центр разрешено выбрать после опыта?
+
+![Минимальный радиус для заданного числа возвратов в двух открытых сериях](docs/figures/stationary-RU.png)
+
+*Открытые измерения. [K. Rijnieks](https://doi.org/10.5281/zenodo.23338806) записал десять отдельных отсчётов. [Niehorster, Li и Lappe](https://doi.org/10.5281/zenodo.569884) записали 20 серий по 180 кадров. Взяты средние по сериям, а данные каждого прибора центрированы отдельно. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Данные и расчёт](docs/bounds.ru.md#returns).*
+
+[Задайте радиус 20 мм](https://romantrnt.github.io/object-tracking/?lang=ru#returns). В него попадает не более трёх из десяти отдельных точек. Во второй серии помещаются шестнадцать из двадцати средних. Приборы и условия разные. В обоих опытах ждали несколько секунд. Даже [допустимая поза в API](https://romantrnt.github.io/object-tracking/?lang=ru#runtime) может приходить без времени последнего оптического отсчёта. Проверьте, [как влияет общая ошибка](https://romantrnt.github.io/object-tracking/?lang=ru#dependence).
+
+## Пятьдесят коррекций за две секунды
+
+В 64 парных симуляциях сохраняем показания IMU и все 50 ошибок позы. При общем перерыве на одну секунду 37 траекторий целиком укладываются в 20 мм. Перенесём один из потоков в эту секунду. Теперь проходят все 64. Единственный непрерывный поток 25 Гц тоже проходит все 64 раза.
+
+![Медиана ошибки кончика и моменты наблюдений при одинаковом шуме](docs/figures/schedules-RU.png)
+
+*Штрихи обозначают моменты съёмки. [Переместить наблюдения](https://romantrnt.github.io/object-tracking/?lang=ru#budgets) · [Посчитать пропуски](https://romantrnt.github.io/object-tracking/?lang=ru#availability) · [Воспроизвести](docs/bounds.ru.md#budgets).*
+
+Порог давности 80 мс при общем перерыве оставляет только точки в допуске ценой 930 мс пропуска за прогон. У радио свои отказы. [Сдвиньте начальную оценку](https://romantrnt.github.io/object-tracking/?lang=ru#masking), пока фильтр не отвергнет четыре верные дальности, или [замкните контур разностей](https://romantrnt.github.io/object-tracking/?lang=ru#closure) при ложной позиции.
+
+## Что даст один блок на теле?
+
+В основной схеме за объектом следит комната. Один блок на теле может дать относительные положение и направление. Для точки на стене нужна ещё поза блока относительно комнаты или поверхности. Гарнитура не требуется.
+
+![Измерения со стороны комнаты, локальная связь и сочетание двух путей](docs/figures/reference-RU.png)
+
+*В модели при двухсекундном перерыве оптики и работающем радио поправка ориентации через видимый блок снижает медиану пика ошибки направления с 0,200° до 0,173°. В 58 из 64 прогонов кончик всё ещё выходит за 20 мм. Для полной позы через блок медиана максимальной ошибки кончика равна 7,78 мм, для сохранившегося прямого обзора — 5,59 мм. [Сдвинуть опору](https://romantrnt.github.io/object-tracking/?lang=ru#relative) · [Сравнить входы](https://romantrnt.github.io/object-tracking/?lang=ru#bridge) · [Скрыть оба устройства](https://romantrnt.github.io/object-tracking/?lang=ru#coast) · [Условия и источники](docs/bounds.ru.md#relative).*
+
+## Что будет, если развернуть штрих?
+
+Развернём ряд из 1664 позиций в открытой записи UWB. По расстоянию до ближайшей точки эталона **P90 остаётся 14,63 мм**. Если сравнить на одном и том же времени от начала, P90 вырастает с 16,35 до 340,15 мм. До ближайшей в пространстве точки может быть несколько секунд.
+
+![Прямой и обратный порядок точек UWB в момент 20,102 с](docs/figures/order-RU.png)
+
+*По [примеру 2 из архива Cao и Dhekne](https://doi.org/10.5281/zenodo.11496545), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). В обоих случаях сохранена исходная привязка. [Сдвинуть время](https://romantrnt.github.io/object-tracking/?lang=ru#order) · [Скрыть пакеты](https://romantrnt.github.io/object-tracking/?lang=ru#winding) · [Методика](docs/bounds.ru.md#order).*
+
+## Когда возобновлять выдачу?
+
+В [модели с задержками](https://romantrnt.github.io/object-tracking/?lang=ru#reentry) две дальности завышены на 450 мм. Перед выдачей проверяем расчётное СКО кончика и возраст оптики. Идеальный сигнал перекрытия снимает 224 верных ответа, но пропускает **все 88 ошибок**. Они возникают после открытия. Проверка дальностей убирает все 88 в этом сценарии без потери доступности. На медленной траектории возникает вторая волна даже после пяти верных ответов. [Разобрать 32 прогона](docs/bounds.ru.md#reentry).
+
+![Выданные ошибки от 50 мс до открытия до 400 мс после него](docs/figures/after-RU.png)
+
+## Что видит Wi-Fi?
+
+После [смены антенны](https://romantrnt.github.io/object-tracking/?lang=ru#channel) детектор может срабатывать в пустом офисе. В [другой записи](https://romantrnt.github.io/object-tracking/?lang=ru#schedule) по одному времени с начала сеанса удаётся верно оценить 826 из 826 размеченных секунд. Достаточно повторяющегося расписания. Проверьте эти эффекты, прежде чем прерывать штрих по признаку движения.
+
+![Худшая оценка на плоскости и два распределения ошибки](docs/figures/prism-RU.png)
+
+*Четыре синхронные решётки дают для идущего человека **P95 775 мм** по средней позиции в группе и 822 мм по последней позиции при тех же оценках. Отдельный принудительный поиск выдаёт точку в каждой из 2605 пустых секунд. По данным [Euchner и др.](https://doi.org/10.18419/DARUS-4973), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Сравнить моменты](https://romantrnt.github.io/object-tracking/?lang=ru#prism) · [Проверить пустую комнату](https://romantrnt.github.io/object-tracking/?lang=ru#quiet) · [Данные и метод](docs/bounds.ru.md#prism).*
+
+В этих записях нет синхронной разметки пропадания оптики, кончика и луча. До совместного опыта оставляем Wi-Fi за пределами оценки позы.
 
 ## Первые 98 мс за ширмой
 

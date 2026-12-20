@@ -12,7 +12,7 @@ How do you track one end of a moving rigid body, identify its pointing direction
 
 [**Open the live lab**](https://romantrnt.github.io/object-tracking/) · [Infrared experiment](https://romantrnt.github.io/object-tracking/#infrared)
 
-**56-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
+**76-page technical report** · [English](dist/Object-Tracking-EN.pdf) · [Русский](dist/Object-Tracking-RU.pdf) · [中文](dist/Object-Tracking-ZH.pdf) · [Reproduction data](docs/peaks.csv) · [Measurement protocol](docs/fieldwork.md)
 
 ![Nine mounts and the oriented object in a room](docs/figures/room.png)
 
@@ -32,8 +32,18 @@ The study includes a working Rust/WebAssembly experiment, a proposed sensor layo
 | What do extra viewpoints buy? | [Four rays](https://romantrnt.github.io/object-tracking/?lang=en#rays) | [40–43](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=40) | [comparison.md](docs/comparison.md) |
 | When do ranges hurt? | [Biased ranges](https://romantrnt.github.io/object-tracking/?lang=en#nlos) | [44–46](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=44) | [inertial.md](docs/inertial.md) |
 | How does time affect the hit? | [Clock offset](https://romantrnt.github.io/object-tracking/?lang=en#skew) | [47](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=47) | [trials.json](docs/trials.json) |
+| Can two motions give the same record? | [Two rays](https://romantrnt.github.io/object-tracking/?lang=en#twins) | [57–59](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=57) | [opposite.csv](docs/opposite.csv) |
+| Does a stationary tracker return to one point? | [Measured returns](https://romantrnt.github.io/object-tracking/?lang=en#returns) | [60](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=60) | [returns.csv](docs/returns.csv) |
+| How old is this pose? | [A pose query](https://romantrnt.github.io/object-tracking/?lang=en#runtime) | [61–62](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=61) | [pose-policy.csv](docs/pose-policy.csv) |
+| Can a gate accept the wrong paths? | [Rejection](https://romantrnt.github.io/object-tracking/?lang=en#masking) | [63–64](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=63) | [boundaries.py](docs/boundaries.py) |
+| What can we do with the same 50 updates? | [Equal budgets](https://romantrnt.github.io/object-tracking/?lang=en#budgets) | [65–66](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=65) | [budgets.csv](docs/budgets.csv) |
+| Can one wearable block help? | [Moving reference](https://romantrnt.github.io/object-tracking/?lang=en#relative) | [67–69](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=67) | [bridge.csv](docs/bridge.csv) |
+| Can a good path run backwards? | [Radio path](https://romantrnt.github.io/object-tracking/?lang=en#order) | [70–71](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=70) | [order.csv](docs/order.csv) |
+| When do errors escape a veto? | [Reopening](https://romantrnt.github.io/object-tracking/?lang=en#reentry) | [72](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=72) | [reentry.csv](docs/reentry.csv) |
+| Does movement transfer to a new link? | [Link change](https://romantrnt.github.io/object-tracking/?lang=en#channel) | [73–74](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=73) | [links-csi.csv](docs/links-csi.csv) |
+| Where does Wi-Fi place a target in an empty room? | [Four arrays](https://romantrnt.github.io/object-tracking/?lang=en#prism) | [75–76](https://romantrnt.github.io/object-tracking/Object-Tracking-EN.pdf#page=75) | [prism.csv](docs/prism.csv) |
 
-[Citation](CITATION.cff) · [Physical validation protocol](docs/fieldwork.md)
+[Citation](CITATION.cff) · [Physical validation protocol](docs/fieldwork.md) · [Methods, data and licences](docs/bounds.md)
 
 ## What happens between two radio bursts?
 
@@ -80,6 +90,68 @@ A [separate inertial filter](https://romantrnt.github.io/object-tracking/?lang=e
 ![Peak tip errors for six treatments of the range data](docs/figures/range-test.png)
 
 [Compare biased ranges](https://romantrnt.github.io/object-tracking/?lang=en#nlos) · [Check covariance](https://romantrnt.github.io/object-tracking/?lang=en#consistency) · [Shift the clock](https://romantrnt.github.io/object-tracking/?lang=en#skew) · [Methods and raw data](docs/comparison.md)
+
+## Two motions leave the same record
+
+A radio tag moves on a straight line. The body can rotate around it in either direction. Choose opposite gyro biases and an admissible initial velocity in each case. All nine ranges and all six IMU channels agree. Which mark belongs on the wall?
+
+![Same tag path, opposite turns and the growing separation on a wall](docs/figures/opposite.png)
+
+*With an 80 mm offset and opposite yaw rates of 0.5°/s, two seconds separate the tips by 9.08 mm and the hits by 174.55 mm. The left sketch expands the horizontal scale. [Change the motion](https://romantrnt.github.io/object-tracking/?lang=en#twins) · [Check the assumptions](docs/bounds.md#twins).*
+
+[Eight image points](https://romantrnt.github.io/object-tracking/?lang=en#centroids) show how another viewpoint changes depth precision. A common 30 mm shift in camera locations still passes every image check on the N3 + N4 pair. All 601 reconstructed tips then miss the limit. Monitor an independent point in the room.
+
+## What returns after an interruption?
+
+A low jitter reading during a hold says little about the next hold. Suppose the instrument stays still between occlusions. How small could a ball enclosing all returned positions be, even if we could choose its centre after the test?
+
+![Minimum radius covering k stationary returns in two public records](docs/figures/stationary.png)
+
+*Measured data. [K. Rijnieks](https://doi.org/10.5281/zenodo.23338806) recorded ten individual readings. [Niehorster, Li and Lappe](https://doi.org/10.5281/zenodo.569884) recorded 20 holds of 180 frames. We averaged each hold and centred each series separately. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Data and derivation](docs/bounds.md#returns).*
+
+[Try a 20 mm radius](https://romantrnt.github.io/object-tracking/?lang=en#returns). At most three of ten single readings fit. The other record fits sixteen of twenty means. The protocols and instruments differ. Both sampled after waiting several seconds. A [valid runtime pose](https://romantrnt.github.io/object-tracking/?lang=en#runtime) can also lack the timestamp of the last optical fix. Check [what happens if successive reports share an error](https://romantrnt.github.io/object-tracking/?lang=en#dependence).
+
+## Fifty corrections in two seconds
+
+Keep the IMU trace and all 50 pose errors fixed in 64 paired simulations. When both optical streams go dark together for one second, 37 trajectories stay within 20 mm at every sampled instant. Move one stream into that second and all 64 pass. A single 25 Hz stream without a gap also passes all 64.
+
+![Median tip error and observation times for two schedules with the same noise](docs/figures/schedules.png)
+
+*The ticks mark capture times. [Move the observations](https://romantrnt.github.io/object-tracking/?lang=en#budgets) · [Count missing time](https://romantrnt.github.io/object-tracking/?lang=en#availability) · [Reproduce](docs/bounds.md#budgets).*
+
+An 80 ms age limit during the shared loss keeps every released point within tolerance while withholding 930 ms per run. Radio has its own failure modes. [Move the prior](https://romantrnt.github.io/object-tracking/?lang=en#masking) until four clean ranges are rejected, or [close a loop of radio differences](https://romantrnt.github.io/object-tracking/?lang=en#closure) at the wrong position.
+
+## Does one block on the body help?
+
+The primary design tracks the object from the room. A single wearable block can give relative position and direction. To put them on a wall we also need the block’s pose relative to the room or the surface. No headset is assumed.
+
+![Room, local and combined observations from a moving reference](docs/figures/reference.png)
+
+*In a two-second optical gap with radio, a simulated attitude update via a visible block reduces median peak direction error from 0.200° to 0.173°. The tip still misses 20 mm in 58 of 64 runs. A full pose via that block reaches 7.78 mm median peak tip error. A surviving direct view reaches 5.59 mm. [Move the reference](https://romantrnt.github.io/object-tracking/?lang=en#relative) · [Compare inputs](https://romantrnt.github.io/object-tracking/?lang=en#bridge) · [Lose both views](https://romantrnt.github.io/object-tracking/?lang=en#coast) · [Assumptions and sources](docs/bounds.md#relative).*
+
+## Can a stroke run backwards?
+
+Reverse 1,664 positions from an open UWB recording. Distance to the nearest point on the reference path still gives **14.63 mm at P90**. Compare at the same elapsed time instead and P90 jumps from 16.35 to 340.15 mm. The reference can be close in space and several seconds away.
+
+![Two orders on the same UWB path with the reference at 20.102 s](docs/figures/order.png)
+
+*Adapted from [Cao & Dhekne, example 2](https://doi.org/10.5281/zenodo.11496545), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both views keep the archived alignment. [Move the clock](https://romantrnt.github.io/object-tracking/?lang=en#order) · [Hide packets](https://romantrnt.github.io/object-tracking/?lang=en#winding) · [Method](docs/bounds.md#order).*
+
+## When is it safe to resume?
+
+In the [delayed synthetic replay](https://romantrnt.github.io/object-tracking/?lang=en#reentry) two ranges read 450 mm too long. Check the estimated tip RMS and optical age before drawing. An ideal blackout signal then removes 224 correct outputs but misses **all 88 failures**. They come after the view clears. Checking the ranges first removes all 88 in this case without reducing coverage. The slower trajectory develops a second burst even after five good answers. [Inspect the 32 draws](docs/bounds.md#reentry).
+
+![Emitted violations from 50 ms before reopening to 400 ms after](docs/figures/after.png)
+
+## What can Wi-Fi see?
+
+A [change of antenna](https://romantrnt.github.io/object-tracking/?lang=en#channel) can turn an empty office into an alarm. In [another recording](https://romantrnt.github.io/object-tracking/?lang=en#schedule) elapsed time alone identifies 826 of 826 labelled seconds. The repeated activity schedule is enough. Test against these controls before using movement as a signal to pause a stroke.
+
+![The worst planar fix and the two empirical error distributions](docs/figures/prism.png)
+
+*Four synchronized arrays locate a walking person with **775 mm P95** against mean position in each group. The same estimates give 822 mm against the final position. A separate forced search returns a point in every one of 2,605 empty seconds. Adapted from [Euchner et al.](https://doi.org/10.18419/DARUS-4973), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Compare clocks](https://romantrnt.github.io/object-tracking/?lang=en#prism) · [Test an empty room](https://romantrnt.github.io/object-tracking/?lang=en#quiet) · [Data and scoring](docs/bounds.md#prism).*
+
+These recordings have no paired optical blackout, handheld tip or beam reference. Keep Wi-Fi outside the pose estimator pending a synchronized test of its added value.
 
 ## The first 98 milliseconds behind a screen
 
@@ -316,6 +388,8 @@ sh docs/reproduce.sh
 | [build.py](build.py) | Embeds Rust WASM and fonts into the HTML |
 | [docs/experiment.mjs](docs/experiment.mjs) | Runs the same WASM core under Node |
 | [docs/report.py](docs/report.py) | Typesets all three editions using vector graphics |
+| [docs/bounds.md](docs/bounds.md) | Reproduce observation, coverage, moving-reference and radio tests |
+| [evidence.py](evidence.py) | Build the interactive figures with the same sources as the printed report |
 | [sources.json](sources.json) | Primary references linked in the web application |
 | [FONT-LICENSE.txt](FONT-LICENSE.txt) | Computer Modern Unicode attribution and OFL terms |
 
