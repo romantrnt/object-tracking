@@ -16,7 +16,7 @@
 
 *建议的房间几何：九个观测节点与一台带姿态的工具。这是参考布局，并非已验证的硬件安装。*
 
-<a name="first-look"></a>
+<a id="first-look"></a>
 
 ## 从一个缺失的点开始
 
@@ -28,7 +28,7 @@
 
 [回放并检查消息](https://romantrnt.github.io/object-tracking/?lang=zh#pair) · [选择四个配准点](https://romantrnt.github.io/object-tracking/?lang=zh#fixture)
 
-<a name="measurement-path"></a>
+<a id="measurement-path"></a>
 
 ## 沿时间线追踪一次测量
 
@@ -40,7 +40,7 @@
 
 [查看四路数据](https://romantrnt.github.io/object-tracking/?lang=zh#chain) · [时序方法](docs/timing.md) · [Rust 模型](src/lib.rs)
 
-<a name="evidence"></a>
+<a id="evidence"></a>
 
 ## 实验能够说明什么
 
@@ -54,7 +54,7 @@
 
 [完整研究指南](docs/STUDY.zh-CN.md)保留所有实验推导、图表与数值结果，阅读索引将每个问题对应到 PDF 页码、代码和数据。可继续阅读[测量条件与许可](docs/bounds.md)、[现场验证流程](docs/fieldwork.md)或 [CSV 模板](docs/observations.csv)。
 
-<a name="where-to-start"></a>
+<a id="where-to-start"></a>
 
 ## 选择下一个问题
 
@@ -67,7 +67,7 @@
 
 阅读器展示笔记本中保存的结果，不在浏览器里执行 Python。[阅读器的构建与导航](catalog/README.md)。
 
-<a name="build-and-reproduce"></a>
+<a id="build-and-reproduce"></a>
 
 ## 在本地复现
 
@@ -84,64 +84,61 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 [完整研究指南](docs/STUDY.zh-CN.md) · [引用](CITATION.cff) · [来源](sources.json) · [材料使用条件](docs/bounds.md)
 
-<details>
-<summary>完整参考目录</summary>
+## 完整参考目录
 
-<a name="阅读索引"></a>
+<a id="阅读索引"></a>
 [阅读索引](docs/STUDY.zh-CN.md#阅读索引)
 
-<a name="399-秒时哪条笔画继续"></a>
+<a id="399-秒时哪条笔画继续"></a>
 [3.99 秒时哪条笔画继续？](docs/STUDY.zh-CN.md#399-秒时哪条笔画继续)
 
-<a name="配准检验"></a>
+<a id="配准检验"></a>
 [配准检验](docs/STUDY.zh-CN.md#配准检验)
 
-<a name="两次测距之间发生了什么"></a>
+<a id="两次测距之间发生了什么"></a>
 [两次测距之间发生了什么？](docs/STUDY.zh-CN.md#两次测距之间发生了什么)
 
-<a name="每次只用四条射线九台相机有什么用"></a>
+<a id="每次只用四条射线九台相机有什么用"></a>
 [每次只用四条射线，九台相机有什么用？](docs/STUDY.zh-CN.md#每次只用四条射线九台相机有什么用)
 
-<a name="无线电何时有帮助"></a>
+<a id="无线电何时有帮助"></a>
 [无线电何时有帮助？](docs/STUDY.zh-CN.md#无线电何时有帮助)
 
-<a name="相同记录两种运动"></a>
+<a id="相同记录两种运动"></a>
 [相同记录，两种运动](docs/STUDY.zh-CN.md#相同记录两种运动)
 
-<a name="遮挡解除后位置是否恢复"></a>
+<a id="遮挡解除后位置是否恢复"></a>
 [遮挡解除后位置是否恢复？](docs/STUDY.zh-CN.md#遮挡解除后位置是否恢复)
 
-<a name="两秒内的五十次校正"></a>
+<a id="两秒内的五十次校正"></a>
 [两秒内的五十次校正](docs/STUDY.zh-CN.md#两秒内的五十次校正)
 
-<a name="一个可穿戴模块能带来什么"></a>
+<a id="一个可穿戴模块能带来什么"></a>
 [一个可穿戴模块能带来什么？](docs/STUDY.zh-CN.md#一个可穿戴模块能带来什么)
 
-<a name="把笔画反过来会怎样"></a>
+<a id="把笔画反过来会怎样"></a>
 [把笔画反过来会怎样？](docs/STUDY.zh-CN.md#把笔画反过来会怎样)
 
-<a name="何时可以恢复输出"></a>
+<a id="何时可以恢复输出"></a>
 [何时可以恢复输出？](docs/STUDY.zh-CN.md#何时可以恢复输出)
 
-<a name="wi-fi-能感知什么"></a>
+<a id="wi-fi-能感知什么"></a>
 [Wi-Fi 能感知什么？](docs/STUDY.zh-CN.md#wi-fi-能感知什么)
 
-<a name="遮挡后的前-98-毫秒"></a>
+<a id="遮挡后的前-98-毫秒"></a>
 [遮挡后的前 98 毫秒](docs/STUDY.zh-CN.md#遮挡后的前-98-毫秒)
 
-<a name="从物体结构到房间几何"></a>
+<a id="从物体结构到房间几何"></a>
 [从物体结构到房间几何](docs/STUDY.zh-CN.md#从物体结构到房间几何)
 
-<a name="两条红外光路"></a>
+<a id="两条红外光路"></a>
 [两条红外光路](docs/STUDY.zh-CN.md#两条红外光路)
 
-<a name="两秒遮挡的影响"></a>
+<a id="两秒遮挡的影响"></a>
 [两秒遮挡的影响](docs/STUDY.zh-CN.md#两秒遮挡的影响)
 
-<a name="从位姿到墙面"></a>
+<a id="从位姿到墙面"></a>
 [从位姿到墙面](docs/STUDY.zh-CN.md#从位姿到墙面)
 
-<a name="复现实验"></a>
+<a id="复现实验"></a>
 [复现实验](docs/STUDY.zh-CN.md#复现实验)
-
-</details>

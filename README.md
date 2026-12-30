@@ -16,7 +16,7 @@ Two instruments, one room, a person in the way. This study asks whether each too
 
 *Proposed room geometry: nine observation nodes and an oriented tool. This is a reference layout, not a validated hardware installation.*
 
-<a name="first-look"></a>
+<a id="first-look"></a>
 
 ## Start with one missing point
 
@@ -28,7 +28,7 @@ Open the two messages below the scene. The device ID, visit, timestamp and valid
 
 [Replay and inspect messages](https://romantrnt.github.io/object-tracking/?lang=en#pair) · [Try four registration points](https://romantrnt.github.io/object-tracking/?lang=en#fixture)
 
-<a name="measurement-path"></a>
+<a id="measurement-path"></a>
 
 ## Follow a measurement through time
 
@@ -40,7 +40,7 @@ The repository separates **estimation**, **permission to emit a point** and **pr
 
 [Scrub the four streams](https://romantrnt.github.io/object-tracking/?lang=en#chain) · [Read the timing method](docs/timing.md) · [Inspect the Rust model](src/lib.rs)
 
-<a name="evidence"></a>
+<a id="evidence"></a>
 
 ## What the experiments establish
 
@@ -54,7 +54,7 @@ The proposed system has **no established physical performance guarantee**. Open 
 
 The [full study guide](docs/STUDY.md) keeps every worked experiment, figure and numerical result. Its reading index links each question to the relevant PDF pages, code and data. Start with [measurement conditions and licences](docs/bounds.md), [the field protocol](docs/fieldwork.md) or the [CSV template](docs/observations.csv).
 
-<a name="where-to-start"></a>
+<a id="where-to-start"></a>
 
 ## Choose the next question
 
@@ -67,7 +67,7 @@ The [full study guide](docs/STUDY.md) keeps every worked experiment, figure and 
 
 The reader displays saved notebook results; it does not run Python in the browser. [Reader build and navigation](catalog/README.md).
 
-<a name="build-and-reproduce"></a>
+<a id="build-and-reproduce"></a>
 
 ## Reproduce it locally
 
@@ -84,88 +84,85 @@ Serve `dist/` and open the printed local URL. Keep `index.html` and `lab.html` t
 
 [Full study guide](docs/STUDY.md) · [Citation](CITATION.cff) · [Sources](sources.json) · [Fonts and material terms](docs/bounds.md)
 
-<details>
-<summary>Complete reference index</summary>
+## Complete reference index
 
-<a name="who-owns-the-stroke-at-399-s"></a>
+<a id="who-owns-the-stroke-at-399-s"></a>
 [Who owns the stroke at 3.99 s?](docs/STUDY.md#who-owns-the-stroke-at-399-s)
 
-<a name="the-registration-check"></a>
+<a id="the-registration-check"></a>
 [The registration check](docs/STUDY.md#the-registration-check)
 
-<a name="what-happens-between-two-radio-bursts"></a>
+<a id="what-happens-between-two-radio-bursts"></a>
 [What happens between two radio bursts?](docs/STUDY.md#what-happens-between-two-radio-bursts)
 
-<a name="does-a-better-view-help-if-the-observation-count-stays-fixed"></a>
+<a id="does-a-better-view-help-if-the-observation-count-stays-fixed"></a>
 [Does a better view help if the observation count stays fixed?](docs/STUDY.md#does-a-better-view-help-if-the-observation-count-stays-fixed)
 
-<a name="when-does-radio-help"></a>
+<a id="when-does-radio-help"></a>
 [When does radio help?](docs/STUDY.md#when-does-radio-help)
 
-<a name="two-motions-leave-the-same-record"></a>
+<a id="two-motions-leave-the-same-record"></a>
 [Two motions leave the same record](docs/STUDY.md#two-motions-leave-the-same-record)
 
-<a name="what-returns-after-an-interruption"></a>
+<a id="what-returns-after-an-interruption"></a>
 [What returns after an interruption?](docs/STUDY.md#what-returns-after-an-interruption)
 
-<a name="fifty-corrections-in-two-seconds"></a>
+<a id="fifty-corrections-in-two-seconds"></a>
 [Fifty corrections in two seconds](docs/STUDY.md#fifty-corrections-in-two-seconds)
 
-<a name="does-one-block-on-the-body-help"></a>
+<a id="does-one-block-on-the-body-help"></a>
 [Does one block on the body help?](docs/STUDY.md#does-one-block-on-the-body-help)
 
-<a name="can-a-stroke-run-backwards"></a>
+<a id="can-a-stroke-run-backwards"></a>
 [Can a stroke run backwards?](docs/STUDY.md#can-a-stroke-run-backwards)
 
-<a name="when-is-it-safe-to-resume"></a>
+<a id="when-is-it-safe-to-resume"></a>
 [When is it safe to resume?](docs/STUDY.md#when-is-it-safe-to-resume)
 
-<a name="what-can-wi-fi-see"></a>
+<a id="what-can-wi-fi-see"></a>
 [What can Wi-Fi see?](docs/STUDY.md#what-can-wi-fi-see)
 
-<a name="the-first-98-milliseconds-behind-a-screen"></a>
+<a id="the-first-98-milliseconds-behind-a-screen"></a>
 [The first 98 milliseconds behind a screen](docs/STUDY.md#the-first-98-milliseconds-behind-a-screen)
 
-<a name="from-the-body-to-the-room"></a>
+<a id="from-the-body-to-the-room"></a>
 [From the body to the room](docs/STUDY.md#from-the-body-to-the-room)
 
-<a name="try-the-experiment"></a>
+<a id="try-the-experiment"></a>
 [Try the experiment](docs/STUDY.md#try-the-experiment)
 
-<a name="find-an-instrument"></a>
+<a id="find-an-instrument"></a>
 [Find an instrument](docs/STUDY.md#find-an-instrument)
 
-<a name="reproduce-the-visibility-plates"></a>
+<a id="reproduce-the-visibility-plates"></a>
 [Reproduce the visibility plates](docs/STUDY.md#reproduce-the-visibility-plates)
 
-<a name="share-a-failure-frame"></a>
+<a id="share-a-failure-frame"></a>
 [Share a failure frame](docs/STUDY.md#share-a-failure-frame)
 
-<a name="three-points-and-one-direction"></a>
+<a id="three-points-and-one-direction"></a>
 [Three points and one direction](docs/STUDY.md#three-points-and-one-direction)
 
-<a name="room-geometry-and-sensor-placement"></a>
+<a id="room-geometry-and-sensor-placement"></a>
 [Room geometry and sensor placement](docs/STUDY.md#room-geometry-and-sensor-placement)
 
-<a name="two-optical-paths-at-the-same-mount"></a>
+<a id="two-optical-paths-at-the-same-mount"></a>
 [Two optical paths at the same mount](docs/STUDY.md#two-optical-paths-at-the-same-mount)
 
-<a name="what-survives-occlusion"></a>
+<a id="what-survives-occlusion"></a>
 [What survives occlusion?](docs/STUDY.md#what-survives-occlusion)
 
-<a name="time-alignment-and-replay"></a>
+<a id="time-alignment-and-replay"></a>
 [Time alignment and replay](docs/STUDY.md#time-alignment-and-replay)
 
-<a name="reading-the-published-evidence"></a>
+<a id="reading-the-published-evidence"></a>
 [Reading the published evidence](docs/STUDY.md#reading-the-published-evidence)
 
-<a name="reproducible-failure-study"></a>
+<a id="reproducible-failure-study"></a>
 [Reproducible failure study](docs/STUDY.md#reproducible-failure-study)
 
-<a name="the-first-point-after-a-gap"></a>
+<a id="the-first-point-after-a-gap"></a>
 [The first point after a gap](docs/STUDY.md#the-first-point-after-a-gap)
 
-<a name="rendering-and-validation"></a>
+<a id="rendering-and-validation"></a>
 [Rendering and validation](docs/STUDY.md#rendering-and-validation)
-
-</details>
