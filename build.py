@@ -12,7 +12,7 @@ for key,value in [('STYLE',Path('web/style.css').read_text()+'\n'+Path('web/inli
 ranks=json.loads(Path('docs/fixture.json').read_text())['ranks']
 for key,rank in [('BEST',0),('MEDIAN',len(ranks)//2),('WORST',-1)]:
  html=html.replace('@@'+key+'@@','-'.join(map(str,ranks[rank])))
-html=html.replace('@@MARK@@',base64.b64encode(Path('docs/figures/mark.svg').read_bytes()).decode())
+html=html.replace('@@MARK@@',base64.b64encode(Path('docs/figures/mark-128.png').read_bytes()).decode())
 plates=[base64.b64encode(Path('docs/figures/body'+suffix+'.png').read_bytes()).decode() for suffix in ('','-RU','-ZH')]
 html=html.replace('@@BODIES@@',json.dumps(plates))
 for pic in ('utrack','mobile'):

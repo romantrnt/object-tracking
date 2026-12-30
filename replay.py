@@ -33,7 +33,7 @@ def build_player():
     script+='\n'+Path('web/geometry.js').read_text()+'\n'+Path('web/fixture.js').read_text().replace('@@FIXTURE@@',fixture)
     assert '</script' not in script.lower()
     html=with_navigation(Path('web/replay.html').read_text()).replace('@@FIXTURE_PANEL@@',Path('web/fixture.html').read_text()).replace('@@STYLES@@',Path('web/style.css').read_text()+'\n'+Path('web/replay.css').read_text()+'\n'+Path('web/fixture.css').read_text()).replace('@@REPLAYAPP@@',script)
-    html=html.replace('@@MARK@@',b64('docs/figures/mark.svg'))
+    html=html.replace('@@MARK@@',b64('docs/figures/mark-128.png'))
     for f in ('rm','ti'):html=html.replace('@@'+f+'@@',b64('fonts/'+f+'.woff'))
     html=html.replace('</html>','<!--\n'+Path('FONT-LICENSE.txt').read_text().replace('--','–')+'\n--></html>')
     assert '@@' not in html

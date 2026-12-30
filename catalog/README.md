@@ -1,6 +1,6 @@
 [English](../README.md) · [Русский](../README.ru.md) · [简体中文](../README.zh-CN.md)
 
-<img src="../docs/figures/mark.svg" align="right" width="74" alt="">
+<img src="../docs/figures/mark.png" align="right" width="74" alt="">
 
 # Object Tracking
 

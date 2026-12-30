@@ -65,7 +65,7 @@ OUT = ROOT / "dist" / "research"
 PIN = (HERE / "research.rev").read_text().strip()
 GUIDE = "https://romantrnt.github.io/object-tracking/"
 REPO = "https://github.com/romantrnt/object-tracking"
-MARK = ROOT / "docs/figures/mark.svg"
+MARK = ROOT / "docs/figures/mark-128.png"
 
 def check(condition, *detail):
     if not condition:
@@ -246,8 +246,11 @@ def md(s, name):
             check(p in pictures, name, p)
             cited[p].add(name)
             w,h = pictures[p]
+            # Show the current mark without rewriting the pinned research archive.
+            src = ("data:image/png;base64," + base64.b64encode(MARK.read_bytes()).decode()
+                   if p == "Figures/mark.svg" else quote(p))
             img = '<img loading="lazy" decoding="async" width="%d" height="%d" src="%s" alt="%s">' % (
-                w,h,quote(p),esc(PurePosixPath(p).stem.replace("-"," ")))
+                w,h,src,esc(PurePosixPath(p).stem.replace("-"," ")))
             return put('<a class="illustration" href="#'+route(p)+'">'+img+'</a>')
         if t.startswith("[["):
             return put(link_wiki(t[2:-2],name))
